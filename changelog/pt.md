@@ -5,6 +5,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.18.0
 
 - **✨ Novidades**
+- **Loja de rotinas:** em Meu Capri › Rotinas abra «Loja da comunidade» e adicione rotinas que a galera fez e a Emma revisou (modo estudo, descanso, rotinas gamer…). Você vê todos os passos antes de adicionar, elas nunca rodam sozinhas e não há passos que enviem, liguem, apaguem, comprem ou paguem. Também dá para compartilhar as suas com «Compartilhar na loja».
 - **Isso é golpe?** compartilhe uma mensagem, cole no chat ou envie uma captura e pergunte «isso é golpe?». A Capri diz quais sinais suspeitos ela vê (pressa, pedido de código ou dinheiro, links que imitam um banco) e o que fazer. Ela nunca abre links, esconde números longos e senhas antes de consultar e nunca diz que algo é seguro: só aponta indícios. Sem internet, ela ainda marca o que vê no texto.
 - **Momentos especiais:** diga à Capri «anote uma data especial: o aniversário da mamãe é 3 de maio» e ela comemora esse dia com você. O aniversário de vocês também é comemorado (aos 7, 30 e 100 dias, e todo ano), e «guarda este momento: passei na prova» enche seu álbum de lembranças. Diga «meu álbum» para vê-lo. Tudo fica no seu celular.
 - **Sem internet, sem susto:** se você ficar sem conexão, a Capri diz o que ela não consegue fazer naquele momento e o que ainda consegue (lembretes, listas, gastos, agenda, hábitos, conversar com ela). Pergunte «o que você faz sem internet?».

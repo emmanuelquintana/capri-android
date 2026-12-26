@@ -6,6 +6,7 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.18.0
 
 - **✨ Novedades**
+- **Tienda de rutinas:** en Mi Capri › Rutinas abre «Tienda de la comunidad» y añade las rutinas que hizo la gente y Emma revisó (modo estudio, descanso, rutinas gamer…). Ves todos los pasos antes de añadir, nunca se hacen solas, y no hay pasos que envíen, llamen, borren, compren o paguen. También puedes compartir las tuyas desde su tarjeta con «Compartir en la tienda».
 - **Momentos especiales:** dile a Capri «apunta una fecha especial: el cumpleaños de mamá es el 3 de mayo» y la celebra contigo ese día. Tu aniversario con ella también se celebra (a los 7, 30 y 100 días, y cada año), y «guarda este momento: aprobé el examen» llena tu álbum de recuerdos. Di «mi álbum» para verlo. Todo se queda en tu teléfono.
 - **Sin internet, sin sustos:** si te quedas sin conexión, Capri te dice qué no puede hacer en ese momento y qué sí (recordatorios, listas, gastos, agenda, hábitos, hablar con ella). Pregúntale «¿qué puedes hacer sin internet?».
 - **Reporte con un toque:** si Capri falla o se cierra sola, aparece un botón para avisarnos. Ves exactamente qué se manda y solo se envía si tocas «Enviar»; nunca tus conversaciones. También está en Ajustes.

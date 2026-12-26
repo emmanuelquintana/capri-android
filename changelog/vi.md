@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.18.0
 
 - **✨ Có gì mới**
+- **Cửa hàng quy trình:** trong Capri của tôi › Quy trình, mở «Cửa hàng cộng đồng» và thêm các quy trình do mọi người làm và Emma đã duyệt (chế độ học, nghỉ ngơi, quy trình game…). Bạn thấy mọi bước trước khi thêm, chúng không bao giờ tự chạy, và không có bước nào gửi, gọi, xoá, mua hay trả tiền. Bạn cũng có thể chia sẻ quy trình của mình bằng «Chia sẻ lên cửa hàng».
 - **Đây có phải lừa đảo không?** hãy chia sẻ tin nhắn, dán vào khung chat hoặc gửi ảnh chụp màn hình rồi hỏi «đây có phải lừa đảo không?». Capri sẽ nói những dấu hiệu đáng ngờ cô ấy thấy (thúc giục, đòi mã hoặc tiền, liên kết giả ngân hàng) và nên làm gì. Cô ấy không bao giờ mở liên kết, ẩn số dài và mật khẩu trước khi hỏi, và không bao giờ nói điều gì đó là an toàn: chỉ chỉ ra các dấu hiệu. Khi không có mạng, cô ấy vẫn đánh dấu những gì thấy trong văn bản.
 - **Khoảnh khắc đặc biệt:** nói với Capri «ghi một ngày đặc biệt: sinh nhật mẹ là ngày 3 tháng 5», và cô ấy sẽ cùng bạn kỷ niệm ngày đó. Ngày kỷ niệm của hai bạn cũng được đón mừng (vào 7, 30, 100 ngày và mỗi năm), còn «lưu khoảnh khắc này: mình đã đậu kỳ thi» sẽ lấp đầy album kỷ niệm của bạn. Nói «album của tôi» để xem. Tất cả chỉ nằm trên điện thoại của bạn.
 - **Không có mạng cũng không lo:** nếu mất kết nối, Capri cho bạn biết lúc đó cô ấy không làm được gì và vẫn làm được gì (nhắc việc, danh sách, chi tiêu, lịch, thói quen, trò chuyện với cô ấy). Hãy hỏi «không có internet bạn làm được gì?».

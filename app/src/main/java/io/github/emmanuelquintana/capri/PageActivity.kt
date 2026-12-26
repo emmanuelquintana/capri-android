@@ -318,6 +318,17 @@ class PageActivity : Activity() {
     }
 
     private inner class Bridge {
+        /**
+         * (1.18) «Compartir en la tienda» (routines.html): her own website opened in the browser, with the routine written into the form
+         * (the text only; she reads it and sends it herself). Only https://capri-web-sdkn.vercel.app/…, nothing else.
+         */
+        @JavascriptInterface
+        fun openUrl(url: String): Boolean {
+            if (!url.startsWith("https://capri-web-sdkn.vercel.app/")) return false
+            runOnUiThread { runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) } }
+            return true
+        }
+
         /** (1.18) «Ponerlo en mi pantalla» on Mis widgets: asks the launcher to pin that design; false when it can't (the page then shows the manual steps). */
         @JavascriptInterface
         fun widgetPin(id: String): Boolean = runCatching {

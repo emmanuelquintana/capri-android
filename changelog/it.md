@@ -5,6 +5,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.18.0
 
 - **✨ Novità**
+- **Negozio di routine:** in Il mio Capri › Routine apri «Negozio della comunità» e aggiungi routine fatte dalla gente e controllate da Emma (modalità studio, pausa, routine gamer…). Vedi ogni passo prima di aggiungere, non partono mai da sole e non ci sono passi che inviano, chiamano, cancellano, comprano o pagano. Puoi condividere le tue con «Condividi nel negozio».
 - **È una truffa?** condividi un messaggio, incollalo nella chat o manda uno screenshot e chiedi «è una truffa?». Capri ti dice quali segnali sospetti vede (fretta, richiesta di un codice o di soldi, link che imitano una banca) e cosa fare. Non apre mai i link, nasconde numeri lunghi e password prima di chiedere e non ti dice mai che qualcosa è sicuro: indica solo gli indizi. Senza internet segnala comunque ciò che vede nel testo.
 - **Momenti speciali:** di’ a Capri «segna una data speciale: il compleanno di mamma è il 3 maggio» e lei la festeggia con te quel giorno. Anche il vostro anniversario viene festeggiato (a 7, 30 e 100 giorni, e ogni anno), e «salva questo momento: ho superato l’esame» riempie il tuo album di ricordi. Di’ «il mio album» per vederlo. Tutto resta sul tuo telefono.
 - **Niente internet, niente paura:** se perdi la connessione, Capri ti dice cosa non può fare in quel momento e cosa può ancora fare (promemoria, liste, spese, agenda, abitudini, parlare con lei). Chiedile «cosa puoi fare senza internet?».
