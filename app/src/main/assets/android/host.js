@@ -35,6 +35,10 @@ import { routines, loadRoutines } from './routines.js'; // (1.17.0) your own rou
 import { automations } from './automations.js'; // (1.18.0, Emma: «automatizaciones con tu voz») «cuando conecte los audífonos, pon mi música»
 import { nameKey } from './routines-core.js';
 import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
+import { journal } from './journal.js'; // (1.18) Diario por voz: «querido diario, hoy…» (kept on this phone)
+import { mood } from './mood.js'; // (1.18) Tu ánimo: one mood tap a day, kept on this phone
+import { breathe } from './breathe.js'; // (1.18) Respirar juntas: «respiremos», «tengo ansiedad»
+import { stories } from './stories.js'; // (1.18) Cuentos para dormir: «cuéntame un cuento para dormir»
 import { moments } from './moments.js'; // (1.18) special dates, days together and the album: «guarda este momento» (kept on this phone)
 import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
 import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
@@ -2666,6 +2670,10 @@ ready.then(() => {
     on('battery:update', (b) => { if (b && typeof b.percent === 'number') window.dev.automations?.fire({ type: 'battery', percent: b.percent, charging: b.charging === true }); });
     on('audio:headphones', (e) => { if (e) window.dev.automations?.fire({ type: e.connected ? 'headphones' : 'headphones_off', name: e.name }); }); // Kotlin: on transitions only
     window.dev.habits = habits({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) your habits and streaks (habits.html)
+    window.dev.journal = journal({ lang: () => resolveLang(cfg.lang), openPage: () => send('page:open', { page: 'journal' }) }); // (1.18) your voice diary (journal.html), only on this phone
+    window.dev.mood = mood({ lang: () => resolveLang(cfg.lang) }); // (1.18) your mood, a tap a day (mood.html)
+    window.dev.breathe = breathe({ lang: () => resolveLang(cfg.lang), openPage: () => send('page:open', { page: 'breathe' }) }); // (1.18) breathing together (breathe.html)
+    window.dev.stories = stories({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) bedtime stories that switch themselves off (stories.html)
     window.dev.moments = moments({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) special dates, days together and the album (moments.html)
     window.dev.lists = initLists({ readMemory, saveMemory, lang: () => resolveLang(cfg.lang), call, on, openPage: () => send('page:open', { page: 'lists' }) }); // (1.17) your lists: window.dev.lists.openItems() is sync
     window.dev.bills = bills({

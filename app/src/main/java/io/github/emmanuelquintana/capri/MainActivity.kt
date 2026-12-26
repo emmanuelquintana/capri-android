@@ -2076,6 +2076,10 @@ class MainActivity : Activity() {
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
             addView(entry("spark", Hud.RED, R.string.moments_title, R.string.p_moments_how) { PageActivity.open(this@MainActivity, "moments") }, ui.block(10)) // (1.18.0) special dates and the album of memories
+            addView(entry("chat", Hud.CYAN, R.string.journal_title, R.string.p_journal_how) { PageActivity.open(this@MainActivity, "journal") }, ui.block(10)) // (1.18) voice diary
+            addView(entry("spark", Hud.YELLOW, R.string.mood_title, R.string.p_mood_how) { PageActivity.open(this@MainActivity, "mood") }, ui.block(10)) // (1.18) your mood
+            addView(entry("spark", Hud.GREEN, R.string.breathe_title, R.string.p_breathe_how) { PageActivity.open(this@MainActivity, "breathe") }, ui.block(10)) // (1.18) breathing together
+            addView(entry("eye", Hud.RED, R.string.stories_title, R.string.p_stories_how) { PageActivity.open(this@MainActivity, "stories") }, ui.block(10)) // (1.18) bedtime stories
             addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name
             addView(entry("spark", Hud.GREEN, R.string.automations_title, R.string.p_automations_how) { PageActivity.open(this@MainActivity, "automations") }, ui.block(10)) // (1.18.0) «cuando X, haz Y»
             addView(ui.label(getString(R.string.you_g_things)), ui.block(6))

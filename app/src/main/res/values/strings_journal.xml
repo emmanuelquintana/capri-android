@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">Diary</string>
+    <string name="p_journal_how">Your diary: say “Capri, dear diary, today I felt good” and it is kept on this phone only. Say “my diary” to read or edit it.</string>
+</resources>
