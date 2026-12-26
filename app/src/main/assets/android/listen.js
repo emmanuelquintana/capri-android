@@ -20,6 +20,7 @@ import { askedPhone, phoneLine, splitPhoneChain } from './phone-orders-core.js';
 import { sizeResult, sizeLine } from './size-order-core.js'; // (1.17) «hazte más grande»: her own size, set by the same setConfig Settings uses
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
+import { offlineGate } from './offline-core.js'; // (1.18) «modo sin internet»: said out loud when there is no internet and no local AI
 // (1.12.0) answering a chat from its notification, without opening the app
 const REPLY_ASK = /^(?:resp[oó]nde(?:le)?|contesta(?:le)?|reply|answer|r[ée]ponds|responda|responde|ответь|trả lời|返信して|antworte|rispondi)\s+(?:a |à |to |para |an |ae? )?(.{1,40}?)\s*(?:que |that |qu['’]|:|,)\s*(.+)$/iu;
 const REPLIED = {
@@ -995,6 +996,9 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // anything else: a question for her AI, answered short, to be said out loud
   const status = await window.host.chatStatus().catch(() => ({ ok: false }));
   if (!current()) return;
+  // (1.18) no internet and no local AI: said out loud, what she can't do now and what still works (offline-core.js)
+  const gate = offlineGate({ text, lang, local: status.local });
+  if (gate) return answer(gate.line, 'aside');
   if (!status.ok) return chat.start(); // nothing to talk with yet: her setup
   panel.say({ kind: 'info', face: 'aside', line: t.thinking, quote: text, hold: null });
   const id = Date.now();
