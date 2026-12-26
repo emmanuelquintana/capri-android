@@ -11,12 +11,12 @@ class SettingsLayoutTest {
     }
 
     @Test fun nothingRemoved() {
-        val original = listOf("voice", "ai", "persona", "her", "screen", "modes", "perms", "phone", "player", "news", "home", "guides", "report")
+        val original = listOf("voice", "ai", "persona", "her", "screen", "modes", "perms", "phone", "player", "news", "home", "watch", "guides", "report")
         assertEquals(original.sorted(), all.sorted())
     }
 
     @Test fun advancedHoldsTheRarelyUsedRows() {
-        assertTrue(SettingsLayout.advanced.containsAll(listOf("persona", "modes", "phone", "player", "news", "home")))
-        assertEquals(6, SettingsLayout.advanced.size)
+        assertTrue(SettingsLayout.advanced.containsAll(listOf("persona", "modes", "phone", "player", "news", "home", "watch")))
+        assertEquals(7, SettingsLayout.advanced.size)
     }
 }

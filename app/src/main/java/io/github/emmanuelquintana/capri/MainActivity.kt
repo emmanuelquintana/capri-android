@@ -404,6 +404,7 @@ class MainActivity : Activity() {
         }
         UpdateJob.schedule(this)
         Agenda.plan(this)
+        Threads.make { WatchTalk.refresh(applicationContext) }.start() // (1.18) her ongoing «Habla con Capri» for the watch, if you turned it on
         Weekly.plan(this) // (Weekly.kt) the Sunday note's alarm, set again
         wantsUpdate = intent?.getBooleanExtra(EXTRA_UPDATE, false) == true
         wantsBell = intent?.getBooleanExtra(EXTRA_BELL, false) == true
@@ -459,6 +460,7 @@ class MainActivity : Activity() {
         groups += Group("news", "globe", Hud.YELLOW, R.string.g_news, R.string.g_news_how, foldAll(newsPrefsPage())) // (1.16.0) the topics and sources of her news
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
         groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
+        groups += Group("watch", "bell", Hud.CYAN, R.string.g_watch, R.string.g_watch_short, foldAll(watchPage())) // (1.18) her notifications and a chat from any paired watch (WatchTalk.kt)
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, foldAll(reportPage()))
         groups += Group("guides", "spark", Hud.CYAN, R.string.guides_row, R.string.guides_row_how, guidesPage()) // (1.17) Ayuda: the setup guides, started by a tap only
         music = MusicTab(this)
@@ -518,6 +520,7 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER_HORIZONTAL
             })
             bar.addView(btn, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            if (i !in Easy.barSlots(ui.easy)) btn.visibility = View.GONE // (1.18) «Modo fácil»: only Chat, Inicio and Ajustes
             barBtns.add(BarBtn(icon, text, btn))
         }
         for (page in pages) {
@@ -667,6 +670,20 @@ class MainActivity : Activity() {
         intent?.getStringExtra("guide")?.let { g -> root.postDelayed({ if (!isFinishing) guideTour(g) }, 600) }
         // (Weekly.kt) the Sunday note's tap: Funciones, «Tu semana» open
         if (intent?.getBooleanExtra(EXTRA_WEEKLY, false) == true) root.postDelayed({ if (!isFinishing) openWeekly() }, 400)
+        // (1.18) «Reportar con un toque» from a failed answer or the ears (HostBridge report:quick)
+        quickReportAsked(intent)
+        // (1.18) the app closed unexpectedly since last time: asked once per crash, once the screen is quiet (no other popup has the focus)
+        root.postDelayed({ if (!isFinishing && !wantsUpdate && window.decorView.hasWindowFocus()) QuickReport.askCrash(this) }, 9000)
+    }
+
+    /** (1.18) The report dialog, opened from the page's «Reportar con un toque» (QuickReport.open): once per intent. */
+    private fun quickReportAsked(intent: Intent?) {
+        val i = intent ?: return
+        val kind = i.getStringExtra(QuickReport.EXTRA_KIND) ?: return
+        val code = i.getStringExtra(QuickReport.EXTRA_CODE).orEmpty()
+        i.removeExtra(QuickReport.EXTRA_KIND)
+        i.removeExtra(QuickReport.EXTRA_CODE)
+        window.decorView.postDelayed({ if (!isFinishing) QuickReport.show(this, kind, code) }, 500)
     }
 
     /** Spotify's or TIDAL's page sent you back here with its code: hand it on (the tab then shows it connecting). */
@@ -894,6 +911,7 @@ class MainActivity : Activity() {
         var bestD = Float.MAX_VALUE
         for (k in 0 until bar.childCount) {
             val b = bar.getChildAt(k)
+            if (b.visibility == View.GONE) continue // (1.18) a button hidden by «Modo fácil» has no place under the finger
             val d = if (x < b.left) b.left - x else if (x > b.right) x - b.right else 0f
             if (d < bestD) { bestD = d; best = b }
         }
@@ -1064,6 +1082,8 @@ class MainActivity : Activity() {
             wantVoice = false
             wantChat = false
         }
+        // (1.18) the notification permission just allowed from Ajustes › Reloj: her notification for the watch goes up
+        if (requestCode == WatchTalk.ASK) Threads.make { WatchTalk.refresh(applicationContext) }.start()
         // your calendar just allowed from «Tú»: her reminders from it go on with it
         if (requestCode == Permissions.CALENDAR) {
             Agenda.setCalendar(this, Agenda.calendarAllowed(this))
@@ -1181,6 +1201,7 @@ class MainActivity : Activity() {
         } else tabAsked(intent)?.let { if (::ui.isInitialized) show(it) }
         if (::ui.isInitialized) intent.getStringExtra(EXTRA_SUB)?.let { k -> groups.firstOrNull { it.key == k }?.let { openSub(it.page) } }
         if (::ui.isInitialized && intent.getBooleanExtra(EXTRA_WEEKLY, false)) openWeekly() // (Weekly.kt) the Sunday note's tap
+        quickReportAsked(intent) // (1.18) «Reportar con un toque» while the app was already open
     }
 
     private fun toggleVoice() {
@@ -1278,7 +1299,7 @@ class MainActivity : Activity() {
         }, ui.block(16))
 
         // (1.17) the community in ONE folded card, at the very top (Emma: «súbelo al principio»): Discord, Donar, TikTok, X
-        addView(fold(ui.card(Hud.RED).apply {
+        if (Easy.homeKeeps("community", ui.easy)) addView(fold(ui.card(Hud.RED).apply {
             addView(ui.label(getString(R.string.community_title), Hud.RED))
             addView(ui.text(getString(R.string.community_how_short), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
             addView(ui.button(getString(R.string.community_discord) + " ↗", Ui.Kind.LINE) { openLink(DISCORD) }, ui.block(10))
@@ -1321,18 +1342,20 @@ class MainActivity : Activity() {
         addView(startBtn, ui.block(14))
         // (1.17) Tu recap, right under the Start button
         // (one main button per screen: Iniciar is it; her recap is the second voice, an outline)
-        addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.LINE) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
+        if (Easy.homeKeeps("recap", ui.easy)) addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.LINE) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
         // (1.17) Te falta: what is still not set up (her ears, her own AI), each one a tap away; gone when there is nothing
         todoBox = ui.card(Hud.YELLOW)
-        addView(todoBox, ui.block(14))
-        drawTodo()
+        if (Easy.homeKeeps("todo", ui.easy)) addView(todoBox, ui.block(14))
+        if (Easy.homeKeeps("todo", ui.easy)) drawTodo()
         // (1.17) Descubre: the things she can do, so people find the options they already have
-        addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
+        if (Easy.homeKeeps("discover", ui.easy)) addView(discoverCard().also { spots["news:store"] = it }, ui.block(14))
+        // (1.18) «Modo fácil»: three big buttons instead of all of the above
+        if (ui.easy) easyHome()
 
         // (1.17.0) «Capri, revísate»: she looks at her mic, ears, permissions, internet and AI, says what fails and offers the fix
-        addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) { runSelfTest() }, ui.block(14))
+        if (Easy.homeKeeps("selfcheck", ui.easy)) addView(ui.button(getString(R.string.selfcheck_button), Ui.Kind.LINE) { runSelfTest() }, ui.block(14))
         // (1.17) Comandos and the voice tutorial: one row of two quiet buttons instead of a card and a paragraph
-        addView(ui.row().apply {
+        if (Easy.homeKeeps("commands", ui.easy)) addView(ui.row().apply {
             addView(ui.button(getString(R.string.tab_cmds) + " ›", Ui.Kind.LINE) { show(TAB_CMDS) }.also { spots["news:cmds"] = it },
                 LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { rightMargin = ui.dpi(6) })
             addView(ui.button(getString(R.string.vt_open_short), Ui.Kind.LINE) { voiceTutorial() },
@@ -1373,10 +1396,65 @@ class MainActivity : Activity() {
         }
         return ui.card(Hud.CYAN).apply {
             addView(ui.label(getString(R.string.discover_title), Hud.CYAN))
+            addView(weekBlock(), ui.block(8)) // (1.18) the one thing of the week
             addView(tipList, ui.block(6))
             toggle = ui.button(getString(R.string.discover_more), Ui.Kind.LINE) { showAll = !showAll; redraw() }
             addView(toggle, ui.block(8))
         }.also { redraw() }
+    }
+
+    /** (1.18) One thing Capri can do, for «Descubre a Capri»: its title, one line, icon, colour and what opens. */
+    private class DiscItem(val title: Int, val how: Int, val icon: String, val color: Int, val go: () -> Unit)
+
+    /** (1.18) The catalog of «Descubre a Capri» (ids in Discover.ORDER). A new feature = its id there + a case here. */
+    private fun discoverItem(id: String): DiscItem? = when (id) {
+        "agenda" -> DiscItem(R.string.calendar_title, R.string.p_calendar_how, "spark", Hud.CYAN) { PageActivity.open(this, "calendar") }
+        "lists" -> DiscItem(R.string.lists_title, R.string.p_lists_how, "chat", Hud.CYAN) { PageActivity.open(this, "lists") }
+        "habits" -> DiscItem(R.string.habits_title, R.string.p_habits_how, "spark", Hud.GREEN) { PageActivity.open(this, "habits") }
+        "bills" -> DiscItem(R.string.bills_title, R.string.p_bills_how, "spark", Hud.YELLOW) { PageActivity.open(this, "bills") }
+        "routines" -> DiscItem(R.string.routines_title, R.string.p_routines_how, "spark", Hud.GREEN) { PageActivity.open(this, "routines") }
+        "automations" -> DiscItem(R.string.automations_title, R.string.p_automations_how, "spark", Hud.GREEN) { PageActivity.open(this, "automations") }
+        "widgets" -> DiscItem(R.string.widgets_title, R.string.p_widgets_how, "chat", Hud.CYAN) { PageActivity.open(this, "widgets") }
+        "meetings" -> DiscItem(R.string.meetings_title, R.string.p_meetings_how, "chat", Hud.GREEN) { PageActivity.open(this, "meetings") }
+        "places" -> DiscItem(R.string.places_title, R.string.p_places_how, "spark", Hud.YELLOW) { PageActivity.open(this, "places") }
+        "moments" -> DiscItem(R.string.moments_title, R.string.p_moments_how, "spark", Hud.RED) { PageActivity.open(this, "moments") }
+        "selfcheck" -> DiscItem(R.string.selfcheck_button, R.string.disc_selfcheck_how, "shield", Hud.GREEN) { runSelfTest() }
+        "easy" -> DiscItem(R.string.easy_title, R.string.easy_how, "person", Hud.MANE) { Easy.set(this, true); recreate() }
+        "cook" -> DiscItem(R.string.cook_title, R.string.p_cook_how, "spark", Hud.YELLOW) { PageActivity.open(this, "cook") }
+        "mood" -> DiscItem(R.string.mood_title, R.string.p_mood_how, "spark", Hud.GREEN) { PageActivity.open(this, "mood") }
+        "journal" -> DiscItem(R.string.journal_title, R.string.p_journal_how, "spark", Hud.CYAN) { PageActivity.open(this, "journal") }
+        "breathe" -> DiscItem(R.string.breathe_title, R.string.p_breathe_how, "spark", Hud.GREEN) { PageActivity.open(this, "breathe") }
+        "stories" -> DiscItem(R.string.stories_title, R.string.p_stories_how, "spark", Hud.MANE) { PageActivity.open(this, "stories") }
+        "room" -> DiscItem(R.string.room_title, R.string.p_room_how, "spark", Hud.CYAN) { PageActivity.open(this, "room") }
+        "recap" -> DiscItem(R.string.disc_recap, R.string.disc_recap_how, "spark", Hud.MANE) { PageActivity.open(this, "recap") }
+        else -> null
+    }
+
+    /** (1.18) «Descubre a Capri»: this week's one thing, with a button that opens it and «Ya la uso». Never a notification. */
+    private fun weekBlock(): LinearLayout {
+        val box = ui.col()
+        fun redraw() {
+            box.removeAllViews()
+            val id = Discover.current(this@MainActivity, { it != "easy" || !Easy.on(this@MainActivity) })
+            val item = id?.let { discoverItem(it) }
+            if (id == null || item == null) {
+                if (Discover.tried(this@MainActivity).isNotEmpty()) box.addView(ui.text(getString(R.string.disc_done), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) })
+                return
+            }
+            box.addView(ui.text(getString(R.string.disc_week).uppercase(), 11f, Hud.YELLOW, ui.mono).apply { letterSpacing = 0.12f })
+            box.addView(discoverRow(item.title, item.how, { Discover.markTried(this@MainActivity, id); item.go(); redraw() }, icon = item.icon, color = item.color), ui.block(4))
+            box.addView(ui.button(getString(R.string.disc_known), Ui.Kind.LINE) { Discover.markTried(this@MainActivity, id); redraw() }, ui.block(6))
+            box.addView(ui.text(getString(R.string.disc_count, Discover.triedCount(Discover.tried(this@MainActivity)), Discover.ORDER.size), 11f, Hud.PAPER_3, ui.mono), ui.block(6))
+        }
+        redraw()
+        return box
+    }
+
+    /** (1.18) «Modo fácil»: Inicio keeps «Iniciar», the update card and these three big buttons. */
+    private fun LinearLayout.easyHome() {
+        addView(ui.button(getString(R.string.easy_talk), Ui.Kind.MAIN) { show(TAB_CHAT) }, ui.block(14))
+        addView(ui.button(getString(R.string.easy_help), Ui.Kind.LINE) { openGroup("guides") }, ui.block(14))
+        addView(ui.button(getString(R.string.easy_off), Ui.Kind.LINE) { Easy.set(this@MainActivity, false); recreate() }, ui.block(14))
     }
 
     private lateinit var todoBox: LinearLayout
@@ -2052,9 +2130,25 @@ class MainActivity : Activity() {
             addView(ui.label(getString(R.string.you_g_day)), ui.block(6))
             addView(entry("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how) { PageActivity.open(this@MainActivity, "calendar") }, ui.block(10)) // (1.17.0) Mi agenda: tus eventos y tu calendario por día
             addView(entry("chat", Hud.CYAN, R.string.lists_title, R.string.p_lists_how) { PageActivity.open(this@MainActivity, "lists") }, ui.block(10)) // (1.17.0) your voice lists
+            addView(entry("chat", Hud.CYAN, R.string.widgets_title, R.string.p_widgets_how) { PageActivity.open(this@MainActivity, "widgets") }, ui.block(10)) // (1.18) Mis widgets: the ones you described to Capri
+            addView(entry("chat", Hud.GREEN, R.string.meetings_title, R.string.p_meetings_how) { PageActivity.open(this@MainActivity, "meetings") }, ui.block(10)) // (1.18) your class and meeting notes (meetings.html)
+            addView(entry("spark", Hud.YELLOW, R.string.cook_title, R.string.p_cook_how) { PageActivity.open(this@MainActivity, "cook") }, ui.block(10)) // (1.18) cook together, «¿qué cocino?» (cook.html)
+            addView(entry("spark", Hud.CYAN, R.string.school_title, R.string.p_school_how) { PageActivity.open(this@MainActivity, "school") }, ui.block(10)) // (1.18) Escuela: tarjetas, ensayos, entrevista y proyectos (school.html)
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
+            addView(entry("spark", Hud.GREEN, R.string.money_care_title, R.string.p_money_care_how) { PageActivity.open(this@MainActivity, "care") }, ui.block(10)) // (1.18) savings goals, warranties and subscriptions (care.html)
+            addView(entry("spark", Hud.RED, R.string.meds_title, R.string.p_meds_how) { PageActivity.open(this@MainActivity, "meds") }, ui.block(10)) // (1.18) medicines: schedules, pills left
+            addView(entry("spark", Hud.CYAN, R.string.leave_title, R.string.p_leave_how) { PageActivity.open(this@MainActivity, "leave") }, ui.block(10)) // (1.18) when to leave for your appointment
+            addView(entry("spark", Hud.GREEN, R.string.breaks_title, R.string.p_breaks_how) { PageActivity.open(this@MainActivity, "breaks") }, ui.block(10)) // (1.18) active breaks
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
+            addView(entry("spark", Hud.RED, R.string.moments_title, R.string.p_moments_how) { PageActivity.open(this@MainActivity, "moments") }, ui.block(10)) // (1.18.0) special dates and the album of memories
+            addView(entry("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how) { PageActivity.open(this@MainActivity, "room") }, ui.block(10)) // (1.18.0) her room: decoration, weather and what the days together open
+            addView(entry("chat", Hud.CYAN, R.string.journal_title, R.string.p_journal_how) { PageActivity.open(this@MainActivity, "journal") }, ui.block(10)) // (1.18) voice diary
+            addView(entry("spark", Hud.YELLOW, R.string.mood_title, R.string.p_mood_how) { PageActivity.open(this@MainActivity, "mood") }, ui.block(10)) // (1.18) your mood
+            addView(entry("spark", Hud.GREEN, R.string.breathe_title, R.string.p_breathe_how) { PageActivity.open(this@MainActivity, "breathe") }, ui.block(10)) // (1.18) breathing together
+            addView(entry("eye", Hud.RED, R.string.stories_title, R.string.p_stories_how) { PageActivity.open(this@MainActivity, "stories") }, ui.block(10)) // (1.18) bedtime stories
+            addView(entry("spark", Hud.CYAN, R.string.friends_title, R.string.p_friends_how) { PageActivity.open(this@MainActivity, "friends") }, ui.block(10)) // (1.18) visits and challenges with friends, by code (no server)
             addView(entry("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how) { PageActivity.open(this@MainActivity, "routines") }, ui.block(10)) // (1.17.0) your own routines by name
+            addView(entry("spark", Hud.GREEN, R.string.automations_title, R.string.p_automations_how) { PageActivity.open(this@MainActivity, "automations") }, ui.block(10)) // (1.18.0) «cuando X, haz Y»
             addView(ui.label(getString(R.string.you_g_things)), ui.block(6))
             addView(entry("eye", Hud.CYAN, R.string.places_title, R.string.p_places_how) { PageActivity.open(this@MainActivity, "places") }, ui.block(10)) // (1.17.0) where you left things
             addView(entry("spark", Hud.MANE, R.string.neuro_title, R.string.p_neuro_how) { openSub(neuroPage) }, ui.block(10))
@@ -2370,6 +2464,122 @@ class MainActivity : Activity() {
             }.start()
         }
         draw()
+    }
+
+    // ---------- (1.18) Foto con Capri (PhotoCapri.kt) and her stickers for WhatsApp (StickerPack.kt) ----------
+
+    private fun photoCapriCard() = ui.card(Hud.MANE).apply {
+        addView(ui.label(getString(R.string.photo_title), Hud.MANE))
+        addView(ui.text(getString(R.string.photo_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        addView(ui.button(getString(R.string.photo_take), Ui.Kind.GREEN) { takeWithCapri() }, ui.block(10))
+        addView(ui.button(getString(R.string.photo_pick), Ui.Kind.LINE) {
+            runCatching {
+                @Suppress("DEPRECATION")
+                startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), PHOTO_PICK)
+            }.onFailure { say(R.string.photo_fail) }
+        }, ui.block(8))
+        addView(ui.text(getString(R.string.photo_skin_note), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+    }
+
+    /** The phone's own camera app takes the picture into our private provider: no camera permission is asked. */
+    private fun takeWithCapri() {
+        runCatching {
+            val uri = ApkProvider.photo(this)
+            java.io.File(java.io.File(cacheDir, "inbox"), "photo.jpg").delete()
+            val shot = Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
+                .putExtra(android.provider.MediaStore.EXTRA_OUTPUT, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            shot.clipData = android.content.ClipData.newRawUri("", uri)
+            @Suppress("DEPRECATION")
+            startActivityForResult(shot, PHOTO_SHOT)
+        }.onFailure { say(R.string.photo_fail) }
+    }
+
+    /** The photo with her in it, to place (left, center, right; smaller, bigger; mirrored), then share or save. */
+    private fun openPhotoEditor(uri: android.net.Uri) {
+        Threads.make {
+            val photo = PhotoCapri.load(this, uri)
+            runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                if (photo == null) { say(R.string.photo_fail); return@runOnUiThread }
+                var pos = 2
+                var size = 2
+                var flip = false
+                val preview = ImageView(this).apply { adjustViewBounds = true; scaleType = ImageView.ScaleType.FIT_CENTER }
+                val small = android.graphics.Bitmap.createScaledBitmap(photo, 720, maxOf(1, photo.height * 720 / photo.width), true)
+                fun redraw() {
+                    val b = PhotoCapri.compose(this, small, pos, size, flip)
+                    preview.setImageBitmap(b)
+                }
+                val box = ui.col(16).apply { setBackgroundColor(Hud.INK) }
+                box.addView(preview, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, ui.dpi(360)))
+                fun pair(a: Int, aTap: () -> Unit, b: Int, bTap: () -> Unit, c: Int, cTap: () -> Unit) {
+                    val r = ui.row()
+                    for ((t, f) in listOf(a to aTap, b to bTap, c to cTap)) {
+                        r.addView(ui.button(getString(t), Ui.Kind.LINE) { f(); redraw() }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = ui.dpi(6) })
+                    }
+                    box.addView(r, ui.block(10))
+                }
+                pair(R.string.photo_left, { pos = 0 }, R.string.photo_center, { pos = 1 }, R.string.photo_right, { pos = 2 })
+                pair(R.string.photo_smaller, { size = maxOf(0, size - 1) }, R.string.photo_bigger, { size = minOf(PhotoLayout.SIZES - 1, size + 1) }, R.string.photo_flip, { flip = !flip })
+                if (CapriArt.body(this).community) box.addView(ui.text(getString(R.string.photo_community_used), 12f, Hud.YELLOW, ui.body), ui.block(8))
+                val dlg = android.app.AlertDialog.Builder(this).setView(ScrollView(this).apply { setBackgroundColor(Hud.INK); addView(box) }).create()
+                fun full(then: (android.graphics.Bitmap) -> Boolean, done: (Boolean) -> Unit) = weekWork({
+                    val b = PhotoCapri.compose(this, photo, pos, size, flip)
+                    try { then(b) } finally { b.recycle() }
+                }, done)
+                box.addView(ui.button(getString(R.string.photo_share), Ui.Kind.GREEN) {
+                    full({ Recap.share(this, "more", imageBytes(it, false), getString(R.string.photo_text)) }) { ok -> if (!ok) say(R.string.photo_fail) }
+                }, ui.block(12))
+                box.addView(ui.button(getString(R.string.photo_save), Ui.Kind.LINE) {
+                    full({ Recap.saveImage(this, imageBytes(it, false), "capri-foto-" + System.currentTimeMillis() + ".png") }) { ok -> say(if (ok) R.string.photo_saved else R.string.photo_fail) }
+                }, ui.block(8))
+                redraw()
+                dlg.show()
+            }
+        }.start()
+    }
+
+    private fun imageBytes(b: android.graphics.Bitmap, jpeg: Boolean): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        b.compress(if (jpeg) android.graphics.Bitmap.CompressFormat.JPEG else android.graphics.Bitmap.CompressFormat.PNG, if (jpeg) 92 else 100, out)
+        return out.toByteArray()
+    }
+
+    private fun stickersCard() = ui.card(Hud.GREEN).apply {
+        addView(ui.label(getString(R.string.sticker_title), Hud.GREEN))
+        addView(ui.text(getString(R.string.sticker_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        val preview = ui.row()
+        addView(preview, ui.block(10))
+        addView(ui.text(getString(R.string.photo_skin_note), 12f, Hud.PAPER_3, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+        addView(ui.button(getString(R.string.sticker_add), Ui.Kind.GREEN) {
+            weekWork({ StickerPack.build(this@MainActivity) }) { ok ->
+                if (!ok) { say(R.string.sticker_fail); return@weekWork }
+                val intent = Intent("com.whatsapp.intent.action.ENABLE_STICKER_PACK")
+                    .putExtra("sticker_pack_id", StickerSpec.PACK_ID)
+                    .putExtra("sticker_pack_authority", StickerProvider.authority(this@MainActivity))
+                    .putExtra("sticker_pack_name", getString(R.string.sticker_pack_name))
+                val sent = listOf("com.whatsapp", "com.whatsapp.w4b").any { pkg ->
+                    runCatching {
+                        @Suppress("DEPRECATION")
+                        startActivityForResult(Intent(intent).setPackage(pkg), STICKERS_ADD)
+                    }.isSuccess
+                }
+                if (!sent) say(R.string.sticker_no_wa)
+            }
+        }, ui.block(10))
+        // a few of them, so you see what you're adding
+        Threads.make {
+            val c = this@MainActivity
+            val shots = runCatching {
+                val body = CapriArt.body(c).bitmap
+                StickerSpec.ITEMS.take(4).map { StickerPack.render(c, body, it).let { b -> android.graphics.Bitmap.createScaledBitmap(b, 160, 160, true).also { b.recycle() } } }
+            }.getOrNull()
+            runOnUiThread {
+                if (isFinishing || shots == null) return@runOnUiThread
+                for (b in shots) preview.addView(ImageView(c).apply { setImageBitmap(b) }, LinearLayout.LayoutParams(0, ui.dpi(72), 1f))
+            }
+        }.start()
     }
 
     /** (1.17) the weekly picture's work (drawing, saving, sharing) off the main thread; [then] runs back on it with the result. */
@@ -3273,6 +3483,126 @@ class MainActivity : Activity() {
             }
             callGate()
             choices.add(callGate)
+            // (1.18, «Modo coche») she reads your messages and you answer by voice while the car's Bluetooth is connected (CarMode.kt);
+            // the car's Bluetooth is picked here, from the devices seen connected. Greyed out until the notification access above is given.
+            addView(ui.text(getString(R.string.car_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.car_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carHint = ui.text(getString(R.string.car_need_access), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(carHint, ui.block(4))
+            val carRow = switchRow(true, false, { CarMode.enabled(this@MainActivity) }) { CarMode.setEnabled(this@MainActivity, it) }
+            addView(carRow, ui.block(6))
+            addView(ui.text(getString(R.string.car_devices), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_pick_hint), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carChosen = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(carChosen, ui.block(4))
+            fun carShow() {
+                val names = (BluetoothWatch.connected(this@MainActivity) + BluetoothWatch.seen(this@MainActivity)).toMap()
+                val keys = CarMode.devices(this@MainActivity)
+                carChosen.text = if (keys.isEmpty()) getString(R.string.car_devices_none)
+                else keys.joinToString(", ") { names[it] ?: it.removePrefix("bt:") }
+            }
+            carShow()
+            val carPick = ui.button(getString(R.string.car_pick), Ui.Kind.LINE) {}
+            carPick.setOnClickListener {
+                val options = (BluetoothWatch.connected(this@MainActivity) + BluetoothWatch.seen(this@MainActivity))
+                    .distinctBy { it.first }.sortedBy { it.second.lowercase() }
+                if (options.isEmpty()) {
+                    android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.car_pick_title).setMessage(R.string.car_pick_hint)
+                        .setPositiveButton(android.R.string.ok, null).show()
+                    return@setOnClickListener
+                }
+                val chosen = CarMode.devices(this@MainActivity).toMutableSet()
+                val checked = options.map { it.first in chosen }.toBooleanArray()
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.car_pick_title)
+                    .setMultiChoiceItems(options.map { it.second }.toTypedArray(), checked) { _, i, on ->
+                        if (on) chosen.add(options[i].first) else chosen.remove(options[i].first)
+                    }.setPositiveButton(android.R.string.ok) { _, _ -> CarMode.setDevices(this@MainActivity, chosen); carShow() }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(carPick, ui.block(8))
+            addView(ui.text(getString(R.string.car_full), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_full_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carFullRow = switchRow(true, false, { CarMode.full(this@MainActivity) }) { CarMode.setFull(this@MainActivity, it) }
+            addView(carFullRow, ui.block(6))
+            // (1.18, «Contestar hablando») the same reading and answering by voice, any time, without the car's Bluetooth
+            addView(ui.text(getString(R.string.anywhere_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.anywhere_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val anywhereRow = switchRow(true, false, { CarMode.anywhere(this@MainActivity) }) { CarMode.setAnywhere(this@MainActivity, it) }
+            addView(anywhereRow, ui.block(6))
+            // (a test without the car) turns the mode on by hand, until it is pressed again
+            addView(ui.text(getString(R.string.car_now), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.car_now_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val carNow = ui.button("", Ui.Kind.LINE) {}
+            fun carNowDraw() { carNow.text = getString(if (CarMode.manual) R.string.car_now_stop else R.string.car_now).uppercase() }
+            carNowDraw()
+            carNow.setOnClickListener {
+                CarMode.setManual(this@MainActivity, !CarMode.manual)
+                carNowDraw()
+            }
+            addView(carNow, ui.block(6))
+            val carGate = {
+                val access = CapriNotifications.allowed(this@MainActivity)
+                for (row in listOf(carRow, carFullRow, carPick, carNow, anywhereRow)) {
+                    row.isEnabled = access
+                    row.alpha = if (access) 1f else 0.4f
+                }
+                carHint.visibility = if (access) View.GONE else View.VISIBLE
+            }
+            carGate()
+            choices.add(carGate)
+            // (1.18, «Llegué bien») back on your home Wi-Fi after being away, she OFFERS to tell someone you arrived (ArriveWatch.kt).
+            // No location and no new permission: the home is the Wi-Fi you save here. She never sends by herself.
+            addView(ui.text(getString(R.string.arrive_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.arrive_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val arriveRow = switchRow(true, false, { ArriveWatch.enabled(this@MainActivity) }) { ArriveWatch.setEnabled(this@MainActivity, it) }
+            addView(arriveRow, ui.block(6))
+            val arriveState = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(arriveState, ui.block(6))
+            fun arriveShow() {
+                val home = if (ArriveWatch.hasHome(this@MainActivity)) getString(R.string.arrive_home_saved) else getString(R.string.arrive_home_none)
+                val who = ArriveWatch.who(this@MainActivity).ifEmpty { getString(R.string.arrive_who_none) }
+                arriveState.text = home + "\n" + getString(R.string.arrive_who_is, who)
+            }
+            arriveShow()
+            val arriveHome = ui.button(getString(R.string.arrive_save_home), Ui.Kind.LINE) {}
+            arriveHome.setOnClickListener {
+                val ok = ArriveWatch.saveHome(this@MainActivity) == "ok"
+                if (ok) ArriveWatch.refresh(this@MainActivity)
+                Toast.makeText(this@MainActivity, getString(if (ok) R.string.arrive_saved else R.string.arrive_no_wifi), Toast.LENGTH_LONG).show()
+                arriveShow()
+            }
+            addView(arriveHome, ui.block(8))
+            val arriveWho = ui.button(getString(R.string.arrive_pick_who), Ui.Kind.LINE) {}
+            arriveWho.setOnClickListener {
+                val input = android.widget.EditText(this@MainActivity).apply {
+                    setText(ArriveWatch.who(this@MainActivity))
+                    hint = getString(R.string.arrive_who_hint)
+                    setSingleLine()
+                }
+                val wa = android.widget.RadioButton(this@MainActivity).apply { text = "WhatsApp"; id = View.generateViewId() }
+                val sms = android.widget.RadioButton(this@MainActivity).apply { text = "SMS"; id = View.generateViewId() }
+                val group = android.widget.RadioGroup(this@MainActivity).apply { addView(wa); addView(sms) }
+                group.check(if (ArriveWatch.app(this@MainActivity) == "sms") sms.id else wa.id)
+                val box = LinearLayout(this@MainActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0)
+                    addView(input)
+                    addView(group)
+                }
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.arrive_pick_who).setView(box)
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        ArriveWatch.setContact(this@MainActivity, input.text.toString(), if (group.checkedRadioButtonId == sms.id) "sms" else "whatsapp")
+                        arriveShow()
+                    }.setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(arriveWho, ui.block(8))
+            val arriveForget = ui.button(getString(R.string.arrive_forget), Ui.Kind.LINE) {}
+            arriveForget.setOnClickListener {
+                ArriveWatch.forgetHome(this@MainActivity)
+                ArriveWatch.refresh(this@MainActivity)
+                arriveShow()
+            }
+            addView(arriveForget, ui.block(8))
             // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
             addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -3285,6 +3615,51 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.missed_ai_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { NoticePolicy(this@MainActivity).missedAi }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).missedAi = it }, ui.block(6))
+            // (1.18, «Personas importantes») with it on she announces only the messages of the people you choose; the others are held
+            // for «qué me perdí». Off unless you choose; needs the notification access above.
+            addView(ui.text(getString(R.string.vip_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.vip_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val vipHint = ui.text(getString(R.string.vip_needs_access), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(vipHint, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { ImportantPeople.on(this@MainActivity) }, { a, b -> a == b }) {
+                ImportantPeople.setOn(this@MainActivity, it)
+                if (!it) {
+                    ImportantPeople.clearHeld()
+                    if (!NoticePolicy(this@MainActivity).missed) CapriNotifications.instance?.clearMissed()
+                }
+            }, ui.block(6))
+            val vipPeople = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(vipPeople, ui.block(6))
+            fun vipShow() {
+                val names = ImportantPeople.names(this@MainActivity)
+                vipPeople.text = getString(R.string.vip_people, if (names.isEmpty()) getString(R.string.vip_none) else names.joinToString(", "))
+            }
+            vipShow()
+            val vipEdit = ui.button(getString(R.string.vip_edit), Ui.Kind.LINE) {}
+            vipEdit.setOnClickListener {
+                val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+                val field = ui.field(getString(R.string.vip_hint))
+                field.setText(ImportantPeople.names(this@MainActivity).joinToString(", "))
+                box.addView(field, ui.block(8))
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.vip_edit).setView(box)
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        ImportantPeople.setNames(this@MainActivity, field.text.toString().split(','))
+                        vipShow()
+                    }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(vipEdit, ui.block(6))
+            val vipGate = {
+                vipHint.visibility = if (CapriNotifications.allowed(this@MainActivity)) View.GONE else View.VISIBLE
+            }
+            vipGate()
+            choices.add(vipGate)
+            // (1.18) «Seguir mis paquetes»: the shipping notices kept on the phone as a status list. Off unless you choose
+            addView(ui.text(getString(R.string.parcels_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.parcels_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).parcels }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).parcels = it }, ui.block(6))
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,
@@ -3542,6 +3917,20 @@ class MainActivity : Activity() {
                 Ears.setConversation(this@MainActivity, on)
                 if (on && !Ears.conversation) Toast.makeText(this@MainActivity, R.string.talk_need, Toast.LENGTH_LONG).show()
             }, ui.block(6))
+            // (1.18) conversación seguida: after a voice answer, her ears stay awake a few seconds (FollowUp.kt)
+            addView(secHead(getString(R.string.followup_title)), ui.block(16))
+            addView(ui.text(getString(R.string.followup_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to "off", R.string.followup_short to "short", R.string.followup_normal to "normal", R.string.followup_long to "long"),
+                { Store(this@MainActivity).configString("followUp") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "followUp", it) }, ui.block(6))
+            // (1.18) interrumpirla hablando: a STOP or CHANGE phrase of yours while she talks (BargeIn.kt; needs the echo cancellation)
+            addView(ui.row().apply {
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.bargein_title), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { Store(this@MainActivity).configFlag("bargeIn", true) }) { on ->
+                    CapriSettings.set(this@MainActivity, "bargeIn", on)
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            }, ui.block(14))
+            addView(ui.text(getString(R.string.bargein_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(0))
 
             // the noise around you, how you talk, how she sounds (Ears.kt reads these each time)
             val store = Store(this@MainActivity)
@@ -3552,6 +3941,8 @@ class MainActivity : Activity() {
                 { store.configString("voiceFilter") ?: "normal" }, { a, b -> a == b }) { CapriSettings.set(this@MainActivity, "voiceFilter", it) }, ui.block(6))
             addView(ui.button(getString(R.string.voice_restore_recommended), Ui.Kind.LINE) {
                 CapriSettings.set(this@MainActivity, "voiceFilter", "normal")
+                CapriSettings.set(this@MainActivity, "followUp", "normal") // (1.18)
+                CapriSettings.set(this@MainActivity, "bargeIn", true)
                 VoiceId.setEnabled(this@MainActivity, false)
                 showOnly()
                 choices.forEach { it() }
@@ -4104,6 +4495,8 @@ class MainActivity : Activity() {
                 .putExtra(Intent.EXTRA_STREAM, photo).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
             return
         }
+        if (requestCode == PHOTO_SHOT) { openPhotoEditor(ApkProvider.photo(this)); return }
+        if (requestCode == PHOTO_PICK) { data?.data?.let { openPhotoEditor(it) }; return }
         val uri = data?.data ?: return
         when (requestCode) {
             PICK_SCAN -> scanPicked(uri)
@@ -5103,6 +5496,11 @@ class MainActivity : Activity() {
         quick.addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
         quick.addView(quickSwitch(getString(R.string.voice_speak), switchRow(true, false, { Store(this@MainActivity).configFlag("speak", true) }) {
             CapriSettings.set(this@MainActivity, "speak", it)
+        }))
+        quick.addView(View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }, LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
+        // (1.18) «Modo fácil»: bigger letters and only the buttons you need; the screen restarts to apply it
+        quick.addView(quickSwitch(getString(R.string.easy_title), switchRow(true, false, { Easy.on(this@MainActivity) }) { want ->
+            if (want != Easy.on(this@MainActivity)) { Easy.set(this@MainActivity, want); recreate() }
         }))
         addView(quick, ui.block(12))
         // (1.12.0, Emma: "íconos de perfil, fotos de perfil, nombres… ahí lo presionas en lugar de ajustes personales")
@@ -6279,6 +6677,29 @@ class MainActivity : Activity() {
         }, ui.block(16))
     }
 
+    // (1.18, Emma: «que funcione con cualquier reloj») Capri en tu reloj: her notifications and a chat from any watch paired
+    // to the phone, off until you turn it on (WatchTalk.kt)
+    private fun watchPage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_watch)))
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.watch_switch), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { WatchTalk.enabled(this@MainActivity) }) { on ->
+                    WatchTalk.setEnabled(this@MainActivity, on)
+                    if (on && Build.VERSION.SDK_INT >= 33) Permissions.ask(this@MainActivity, android.Manifest.permission.POST_NOTIFICATIONS, WatchTalk.ASK)
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            })
+            addView(ui.text(getString(R.string.watch_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.button(getString(R.string.watch_test_btn) + " ▶", Ui.Kind.LINE) {
+                Threads.make { WatchTalk.test(this@MainActivity.applicationContext) }.start()
+                Toast.makeText(this@MainActivity, R.string.watch_test_ok, Toast.LENGTH_LONG).show()
+            }, ui.block(10))
+        }, ui.block(8))
+    }
+
     private fun phonePage() = page {
         addView(backRow())
         addView(ui.label(getString(R.string.g_phone)))
@@ -6356,6 +6777,8 @@ class MainActivity : Activity() {
     private fun reportCard() = ui.card(Hud.RED).apply {
         addView(ui.label(getString(R.string.settings_report), Hud.RED))
         addView(ui.text(getString(R.string.settings_report_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+        // (1.18) one tap: QuickReport's popup shows exactly what goes, and sends it only when you press Enviar
+        addView(ui.button(getString(R.string.quick_report_button) + " ›", Ui.Kind.GREEN) { QuickReport.show(this@MainActivity, "manual") }, ui.block(10))
         val field = ui.field(getString(R.string.settings_report_hint)).apply {
             filters = arrayOf(android.text.InputFilter.LengthFilter(Report.MAX_TEXT))
             minLines = 3
@@ -6831,6 +7254,11 @@ class MainActivity : Activity() {
             addView(foldCalm(zenCard(), Hud.GREEN, icon = "heart")) // (Zen.kt) her focus mode: your unlocks, and the apps you leave alone
             addView(foldCalm(agendaCard(), Hud.CYAN, icon = "pin"))
         }, ui.block(6))
+        addView(groupTitle(getString(R.string.photo_group)), ui.block(22))
+        addView(groupPanel {
+            addView(foldCalm(photoCapriCard(), Hud.MANE, icon = "spark").also { spots["funcs:photo"] = it }) // (PhotoCapri.kt) Foto con Capri
+            addView(foldCalm(stickersCard(), Hud.GREEN, icon = "heart").also { spots["funcs:stickers"] = it }) // (StickerPack.kt) stickers
+        }, ui.block(6))
         addView(groupTitle(getString(R.string.funcs_group_care)), ui.block(22))
         addView(groupPanel {
             addView(foldCalm(scanCard(), Hud.GREEN, icon = "shield").also { spots["funcs:scan"] = it })
@@ -7020,6 +7448,9 @@ class MainActivity : Activity() {
         private const val SAVE_TEMPLATE = 4716 // (1.12.0) her skin template, saved where you choose
         private const val PICK_SKIN = 4715 // (1.12.0) a community skin, to Emma
         private const val PICK_PHOTO = 4719 // (a picture taken for her; it was 4715, the same as PICK_SKIN)
+        private const val PHOTO_SHOT = 4740 // (1.18) «Foto con Capri»: the phone's camera app took it
+        private const val PHOTO_PICK = 4741 // (1.18) «Foto con Capri»: one from your gallery
+        private const val STICKERS_ADD = 4742 // (1.18) the stickers handed to WhatsApp
         private const val PICK_SCAN = 4720 // (1.13.0) a file for the scanner
         private const val PICK_FOR_HER = 4714 // (1.12.0) a file for her, from the Chat tab
         private const val ZIP_SAVE = 4721 // (1.16.2) Tu cuenta: the copy saved as a ZIP, where you choose

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mood_title">Tâm trạng của bạn</string>
+    <string name="p_mood_how">Tâm trạng của bạn, chỉ lưu trên điện thoại này: mỗi ngày chọn một gương mặt thể hiện bạn thế nào và xem cả tháng dưới dạng lịch. Nói «Capri, hôm nay mình cảm thấy tốt».</string>
+</resources>

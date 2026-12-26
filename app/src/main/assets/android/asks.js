@@ -21,13 +21,15 @@ import { listAsk } from './lists.js'; // (1.17) «agrega leche al súper», «¿
 import { calendarAsk } from './calendar.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana», «planea mi día»: tu agenda, solo en este aparato
 import { askedFolder, folderLine } from './folders-core.js'; // (1.17.0) «abre mis descargas / fotos / archivos»
 import { lookupAsk } from './lookup.js'; // (1.17.0) «busca en Wikipedia…»: reads the answer
+import { askedLookup } from './lookup-core.js'; // (1.18) the offline check before the lookup: «busca en Wikipedia…» needs the net
+import { askedOffline, capabilitiesLine, offlineLine, isOffline } from './offline-core.js'; // (1.18) «modo sin internet»: what works with no internet
 import { quick } from './utility-core.js'; // (1.17.0) cuentas, conversiones, dado y moneda al momento
 import { slowAsk } from './slow.js'; // (1.17.0) «¿por qué va lenta mi compu / mi celular?»
 import { docAsk } from './docsum.js'; // (1.17.0) «resume el último PDF que bajé» (PC)
 import './selection.js'; // (1.17.0) texto seleccionado en cualquier programa: corregir, traducir, resumir, contestar
 import { pilotAsk } from './pilot.js'; // (1.17.0) Pilot: she uses your phone step by step (APK only)
 import { linkAsk } from './link.js'; // (1.17.0) «manda esto a mi compu» / «vincula mi compu»: phone ↔ PC over your Wi-Fi
-import { parseMessage } from './phone-act-core.js';
+import { parseMessage, searchParse } from './phone-act-core.js';
 
 const GAMES_ASK = /juguemos|jugar (?:algo|contigo|conmigo|ajedrez|buscaminas|cartas|al? (?:21|gato|ajedrez|buscaminas|blackjack|tres en raya|ping ?pong|piedra,? papel))|jugar (?:ping ?pong|piedra,? papel)|juega(?:s)? conmigo|quiero jugar (?:contigo|algo|ajedrez|buscaminas|cartas)|tus juegos|let'?s play|play (?:a game|with me|chess|minesweeper|cards|blackjack|tic.?tac.?toe|ping ?pong|rock,? paper)|your games|jouons|on joue|joue avec moi|jouer aux? (?:échecs|cartes|démineur|morpion)|vamos jogar|bora jogar|joga comigo|jogar (?:xadrez|cartas|campo minado|jogo da velha)|давай (?:сыграем|поиграем)|поиграй со мной|сыграем в/iu;
 const HISTORY_ASK = /(?:mi|el|nuestro|tu) historial|historial (?:de|del) chat|chat history|our (?:chat|history)|historique|hist[oó]rico (?:do|de) chat|meu hist[oó]rico|история (?:чата|переписки)/iu;
@@ -185,12 +187,22 @@ function extraAskInner(text, lang) {
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
   const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
+  // (1.18) «querido diario» waits for the next thing you say (journal.js): first, so that sentence is never read as a command
+  const diaryWait = window.dev?.journal?.pendingAsk(said);
+  if (diaryWait) return diaryWait;
+  // (1.18) before the agenda, which also reads a bare «borra»: «hazme un widget con la hora en rosa», «ponlo en mi pantalla», «sí» to that: your own widgets (widgets.js; the caller waits for `later`)
+  const widget = window.dev?.widgets?.ask(said);
+  if (widget) return widget;
+  // (1.18) «¿qué puedes hacer sin internet?», «modo sin internet»: what works with no internet, and what needs it (offline-core.js)
+  if (askedOffline(said)) return { line: capabilitiesLine(lang, isOffline()), face: 'smug' };
   // (1.17.0) «contesta ese correo»: your «sí» / «no» / «más corto» / «cámbialo: …» after her draft (mail-reply.js); null otherwise
   const replied = window.dev?.mailReply?.answer(said);
   if (replied) return replied;
   // (1.17.0) «dicta un mensaje» / «dicta: …»: she writes it well (dictate.js); what you dictate is never a command nor her memory
   const dictated = window.dev?.dictate?.ask(said);
   if (dictated) return dictated;
+  const noted = window.dev?.meeting?.ask(said); // (1.18) «toma notas de la clase»
+  if (noted) return noted;
   // (1.17.0) a receipt photo waits for your «sí», or a fix («son 115», «es de comida», «fue ayer»), or you ask how to send one
   const receipt = receiptAsk(said, lang);
   if (receipt) return receipt;
@@ -200,6 +212,9 @@ function extraAskInner(text, lang) {
   // (1.17.0) «Netflix cobra 199 cada mes el día 5», «qué pagos fijos tengo»: fixed payments (bills.js), before the expenses: they answer only what is theirs
   const fixed = window.dev?.bills?.ask(said);
   if (fixed) return fixed;
+  // (1.18) «quiero juntar 3000 para marzo», «la garantía de la lavadora vence el…», «¿qué suscripciones tengo?», «ahorré 200» (care.js): on the device only
+  const cared = window.dev?.care?.ask(said);
+  if (cared) return cared;
   // (1.17.0) «gasté 120 en comida», «¿cuánto llevo este mes?», «pon mi límite en 3000»: understood here, never sent to an AI
   const spent = expenseAsk(said, lang);
   if (spent) return spent;
@@ -207,6 +222,16 @@ function extraAskInner(text, lang) {
   // (calendar.js; el mismo archivo en la PC). Va antes que las rutinas; la casa, la hora y la linterna se preguntan antes (listen.js)
   const agenda = calendarAsk(said, lang);
   if (agenda) return agenda;
+  // (1.18) «prepárame para mañana»: she gathers your day, proposes the steps and waits for your «sí» (errand.js); its yes/no is read
+  // before the routines (below), so «sí» is never taken by them
+  // (1.18) «Capri, practiquemos inglés»: a practice session (practice.js); its lines are shown by listen.js (quiet)
+  const practiced = window.dev?.practice?.ask(said);
+  if (practiced) return practiced;
+  // (1.18) «hazme tarjetas de mis apuntes», «ensayemos mi exposición», «entrevista de práctica», «divide mi proyecto…» (school.js; quiet)
+  const schooled = window.dev?.school?.ask(said);
+  if (schooled) return schooled;
+  const errand = window.dev?.errands?.ask(said);
+  if (errand) return errand;
   // (1.17.0) "guardé el pasaporte en el cajón", "¿dónde dejé el pasaporte?": where things are (place.js), before her memory's "recuerda que…" (memory.js)
   const placed = placeAsk(said, lang);
   if (placed) return placed;
@@ -225,6 +250,8 @@ function extraAskInner(text, lang) {
       .catch(() => window.dev?.panel?.say({ kind: 'info', face: 'aside', line: folderLine(lang, false), hold: 6000 }));
     return { line: folderLine(lang, true), face: 'smug' };
   }
+  // (1.18) offline: the lookup needs the net, so she says so (and what she can do) instead of trying
+  if (isOffline() && askedLookup(said)) return { line: offlineLine(lang, 'web'), face: 'aside' };
   const looked = lookupAsk(said, lang);
   if (looked) return looked;
   const fast = quick(said, lang);
@@ -233,15 +260,50 @@ function extraAskInner(text, lang) {
   if (slow) return slow;
   const doc = docAsk(said, lang);
   if (doc) return doc;
+  // (1.18.0, Emma: «automatizaciones con tu voz») «cuando conecte los audífonos, pon mi música»: a rule (automations.js), before routines
+  if (words <= 40) {
+    const auto = window.dev?.automations?.ask(said);
+    if (auto) return auto;
+  }
   // (1.17.0) your own routines by name: "crea la rutina modo estudio: …", "modo estudio", "mis rutinas", "para" (routines.js)
   if (words <= 40) {
     const routine = window.dev?.routines?.ask(said);
     if (routine) return routine;
   }
+  // (1.18) medicines first («tomé mi pastilla con agua» is a medicine, not the water habit), then «a qué hora salgo» and active breaks
+  if (words <= 30) {
+    const care = window.dev?.meds?.ask(said) || window.dev?.breaks?.ask(said) || window.dev?.leave?.ask(said);
+    if (care) return care;
+  }
   // (1.17.0) «tomé un vaso de agua», «hice ejercicio», «mis hábitos», «deshaz el hábito»: your habits and streaks (habits.js, private)
   if (words <= 30) {
     const habit = window.dev?.habits?.ask(said);
     if (habit) return habit;
+  }
+  // (1.18) «querido diario, hoy…», «mi diario», «hoy me siento bien», «respiremos», «cuéntame un cuento para dormir» (journal.js, mood.js, breathe.js, stories.js; all private)
+  if (words <= 40) {
+    const care = window.dev?.mood?.ask(said) || window.dev?.journal?.ask(said) || window.dev?.breathe?.ask(said) || window.dev?.stories?.ask(said);
+    if (care) return care;
+  }
+  // (1.18) «cocinemos tacos», «¿qué cocino?», and the cooking words while she cooks with you (cook.js; the caller waits for `later`)
+  if (words <= 40) {
+    const cooked = window.dev?.cook?.ask(said);
+    if (cooked) return cooked;
+  }
+  // (1.18) «guarda este momento», «apunta una fecha especial», «mi álbum», «¿cuándo es nuestro aniversario?» (moments.js, private)
+  if (words <= 30) {
+    const moment = window.dev?.moments?.ask(said);
+    if (moment) return moment;
+  }
+  // (1.18) «muéstrame tu cuarto», «¿qué me falta por desbloquear?», «vístete según el clima» (room.js)
+  if (words <= 18) {
+    const roomAsk = window.dev?.room?.ask(said);
+    if (roomAsk) return roomAsk;
+  }
+  // (1.18) a friend's code («CAPRI-AMIGOS-…») pasted in the chat, or «abre mis amigos / los retos»: the Amigos screen (friends.js, private)
+  if (words <= 40) {
+    const friend = window.dev?.friends?.ask(said);
+    if (friend) return friend;
   }
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)
   const twin = window.dev?.twin;
@@ -283,6 +345,31 @@ function extraAskInner(text, lang) {
     const missed = window.dev?.missed?.ask(said);
     if (missed) return missed;
   }
+  // (1.18) "avísame solo si escribe mi mamá", "quiénes son mis personas importantes": the people whose messages she announces (vip.js; the caller waits for `later`)
+  if (words <= 16) {
+    const vip = window.dev?.vip?.ask(said);
+    if (vip) return vip;
+  }
+  // (1.18) "dame ideas para un video de Minecraft", "hazme un guion de 1 minuto", "mi canal es de…": ideas for your videos in your style (creator.js; the caller waits for `later`)
+  if (words <= 70) {
+    const creator = window.dev?.creator?.ask(said);
+    if (creator) return creator;
+  }
+  // (1.18) "ponle subtítulos a un video": you pick it, she listens to its sound and saves .srt and .vtt (subtitles.js)
+  if (words <= 16) {
+    const subs = window.dev?.subtitles?.ask(said);
+    if (subs) return subs;
+  }
+  // (1.18) "resumen de mi partida", "¿cuánto jugué esta semana?", "¿puedes ver mis FPS?": her gamer-mode recap (gamesession.js)
+  if (words <= 14) {
+    const played = window.dev?.gameSession?.ask(said);
+    if (played) return played;
+  }
+  // (1.18) "¿qué paquetes me llegan?": the shipping notices kept on the phone, as a status list (parcels.js; the caller waits for `later`)
+  if (words <= 12) {
+    const parcels = window.dev?.parcels?.ask(said);
+    if (parcels) return parcels;
+  }
   // (1.17.0) "contesta ese correo", "responde al correo de Ana que sí": she drafts it and leaves it in your mail app (mail-reply.js; the caller waits for `later`)
   if (words <= 14) {
     const mailAsk = window.dev?.mailReply?.ask(said);
@@ -292,6 +379,8 @@ function extraAskInner(text, lang) {
   const acted = controlAsk(said, lang);
   if (acted) return acted;
   // (1.14.0) "busca zapatos en Amazon", "cómo llego a…": the phone's own search engines (phone-act.js)
+  // (1.18) offline: opening a search engine needs the net; searchParse is the same pure parser searchAsk uses
+  if (isOffline() && searchParse(said)) return { line: offlineLine(lang, 'web'), face: 'aside' };
   const searched = searchAsk(said, lang);
   if (searched) return searched;
   if (LIVE_ASK.test(said) && words <= 8) {

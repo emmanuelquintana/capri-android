@@ -717,7 +717,7 @@
     <string name="cv_neural_download_profile">Baixar perfis</string>
     <string name="cv_get_title">A voz dela</string>
     <string name="cv_get">Baixar a voz dela (8 MB)</string>
-    <string name="cv_get_how">As 202 frases gravadas dela (espanhol e inglês) e o perfil de voz, do canal da Capri no GitHub, verificados byte a byte. Opcional: sem eles ela fala com a voz do celular. Para as respostas novas na voz dela, adicione abaixo um dos motores.</string>
+    <string name="cv_get_how">As frases gravadas dela (espanhol e inglês) e o perfil de voz, do canal da Capri no GitHub, verificados byte a byte. Opcional: sem eles ela fala com a voz do celular. Para as respostas novas na voz dela, adicione abaixo um dos motores.</string>
     <string name="cv_get_state">Frases: %1$d de %2$d idiomas · perfil: %3$s · motor para respostas novas: %4$s</string>
     <string name="cv_get_yes">sim</string>
     <string name="cv_get_no">não</string>
@@ -1388,10 +1388,35 @@
     <string name="mail_reply_ai_title">Deixar uma IA redigir a resposta</string>
     <string name="mail_reply_ai_sub">Só se você ativar, uma cópia limpa (quem escreve, o assunto e um texto curto sem números longos) vai para a IA que você já usa para redigir a resposta. Desligado: nada sai do seu celular.</string>
     <string name="mail_reply_need_alerts">Primeiro ligue os avisos de e-mail acima.</string>
+    <string name="car_title">Modo carro</string>
+    <string name="car_how">Quando o Bluetooth do seu carro conectar, a Capri entra no modo carro: ela lê suas mensagens novas em voz alta e você responde falando. Para ler as mensagens, precisa do acesso às notificações acima. Nada fica guardado, e ela nunca envia nada sem o seu sim.</string>
+    <string name="car_need_access">Isto precisa do acesso às notificações acima.</string>
+    <string name="car_devices">Bluetooth do carro</string>
+    <string name="car_pick_hint">Conecte-se ao carro e ligue-o; só aparecem os dispositivos que você já viu conectados.</string>
+    <string name="car_devices_none">Nenhum escolhido</string>
+    <string name="car_pick">Escolher Bluetooth</string>
+    <string name="car_pick_title">Qual é o Bluetooth do seu carro?</string>
+    <string name="car_full">Ler a mensagem inteira</string>
+    <string name="car_full_how">Desligado: ela só diz quem escreveu, não o que foi escrito.</string>
+    <string name="car_now">Testar agora</string>
+    <string name="car_now_stop">Parar o teste</string>
+    <string name="car_now_how">Liga o modo carro na hora, para testar sem estar no carro. Toque no botão de novo para desligar.</string>
+    <string name="anywhere_title">Responder falando</string>
+    <string name="anywhere_how">A Capri lê as mensagens que chegam e você responde falando, a qualquer hora, não só no carro. Ela sempre repete sua resposta e pergunta antes de enviar: nada sai sem o seu sim. Precisa do acesso às notificações acima. Vem desligado.</string>
     <string name="missed_title">O que perdi?</string>
     <string name="missed_how">A Capri guarda os avisos que chegam (só na memória, nunca no disco, nunca os de bancos) para você dizer «o que perdi?» ou ouvir um resumo ao sair de um jogo, da prova ou do sono. Ela escreve no seu celular e diz quais importam. Precisa do acesso às notificações.</string>
     <string name="missed_ai">Deixar uma IA redigir</string>
     <string name="missed_ai_how">Só se você ativar, uma cópia limpa (app, quem escreve e um texto curto sem números longos) vai para a IA que você já usa. Desligado: nada sai do seu celular.</string>
+    <string name="vip_title">Pessoas importantes</string>
+    <string name="vip_how">Com isto ligado, a Capri só avisa sobre as mensagens das pessoas que você escolher. As dos outros ficam guardadas só na memória, nunca no disco, nunca as de bancos, e você as ouve com «o que perdi?». Ela nunca lê o texto da mensagem, a não ser que você escolha. Precisa do acesso às notificações.</string>
+    <string name="vip_people">Pessoas: %1$s</string>
+    <string name="vip_none">ninguém ainda</string>
+    <string name="vip_edit">Escolher pessoas</string>
+    <string name="vip_hint">Mãe, Juan, Ana</string>
+    <string name="vip_needs_access">Isto precisa do acesso às notificações acima.</string>
+    <string name="notice_vip">%1$s escreveu para você pelo %2$s.</string>
+    <string name="parcels_title">Acompanhar meus pacotes</string>
+    <string name="parcels_how">A Capri lê só os avisos de envio que chegam (os apps das transportadoras e lojas, e os e-mails que falam de um pedido), guarda uma lista curta de status no celular (nunca o código de rastreio, nunca seu endereço) e diz qual pacote chega hoje quando você pergunta. Nada sai do seu celular. Precisa do acesso às notificações.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Link com seu PC</string>
     <string name="link_got_file">%1$s te mandou um arquivo</string>
@@ -1491,4 +1516,13 @@
     <string name="chat_call_starting">Ligando a Capri para a chamada…</string>
     <string name="chat_hide_title">Sem a Capri no chat</string>
     <string name="chat_hide_how">Enquanto você usa o chat, ela não aparece na tela (nem sentada ao lado da caixa de texto, nem em tela cheia). Ela responde por escrito, e em voz alta se a voz dela estiver ativada. Fora do chat, tudo igual.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Reportar com um toque</string>
+    <string name="quick_report_title">Relatório para a Emma</string>
+    <string name="quick_report_includes">Vai isto no relatório:\n• Capri %1$s\n• Celular %2$s, Android %3$s\n• Memória: %4$s\n• Meus ouvidos: %5$s\n• Últimas linhas do registro da Capri:\n%6$s</string>
+    <string name="quick_report_excludes">Não inclui suas conversas, suas chaves, seu nome nem seu e-mail.</string>
+    <string name="quick_report_send">Enviar</string>
+    <string name="quick_report_sending">Enviando…</string>
+    <string name="quick_report_ears_on">ligados</string>
+    <string name="quick_report_ears_off">desligados</string>
 </resources>

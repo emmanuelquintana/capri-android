@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_group">Fotos und Sticker</string>
+    <string name="photo_title">Foto mit Capri</string>
+    <string name="photo_how">Mach ein Foto oder wähle eins aus deiner Galerie, und Capri erscheint darin. Die Kamera ist die deines Handys, deshalb braucht Capri keine Kameraberechtigung. Nichts verlässt dein Handy, bis du es teilst.</string>
+    <string name="photo_take">Foto aufnehmen</string>
+    <string name="photo_pick">Foto auswählen</string>
+    <string name="photo_skin_note">In geteilte Bilder kommen nur ihre eigenen Outfits: Ein Community-Skin wurde von jemand anderem gezeichnet, deshalb wird ihr gewohntes Aussehen verwendet.</string>
+    <string name="photo_left">Links</string>
+    <string name="photo_center">Mitte</string>
+    <string name="photo_right">Rechts</string>
+    <string name="photo_smaller">Kleiner</string>
+    <string name="photo_bigger">Größer</string>
+    <string name="photo_flip">Spiegeln</string>
+    <string name="photo_share">Teilen</string>
+    <string name="photo_save">Bild speichern</string>
+    <string name="photo_saved">In Downloads/Capri gespeichert</string>
+    <string name="photo_fail">Das Bild konnte nicht erstellt werden</string>
+    <string name="photo_text">Ich und Capri</string>
+    <string name="photo_community_used">Du trägst einen Community-Skin: In diesem Bild trägt sie ihr gewohntes Aussehen.</string>
+    <string name="sticker_title">Sticker für WhatsApp</string>
+    <string name="sticker_how">Acht Sticker von Capri im aktuellen Outfit, mit Sprüchen in deiner Sprache. Sie werden auf deinem Handy erstellt und an WhatsApp übergeben.</string>
+    <string name="sticker_add">Zu WhatsApp hinzufügen</string>
+    <string name="sticker_fail">Die Sticker konnten nicht erstellt werden</string>
+    <string name="sticker_no_wa">WhatsApp ist auf diesem Handy nicht installiert</string>
+    <string name="sticker_pack_name">Capri</string>
+    <string name="sticker_alt">Capri-Sticker: %1$s</string>
+    <string name="sticker_t1">Hallo!</string>
+    <string name="sticker_t2">Danke</string>
+    <string name="sticker_t3">Hahaha</string>
+    <string name="sticker_t4">Hab dich lieb</string>
+    <string name="sticker_t5">Okay</string>
+    <string name="sticker_t6">Gute Nacht</string>
+    <string name="sticker_t7">Bin unterwegs</string>
+    <string name="sticker_t8">Du schaffst das!</string>
+</resources>

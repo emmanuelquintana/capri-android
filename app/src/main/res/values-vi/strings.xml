@@ -702,7 +702,7 @@
     <string name="cv_neural_download_profile">Tải hồ sơ</string>
     <string name="cv_get_title">Giọng của cô ấy</string>
     <string name="cv_get">Tải giọng cô ấy (8 MB)</string>
-    <string name="cv_get_how">202 câu thu âm của cô ấy (tiếng Tây Ban Nha và tiếng Anh) và hồ sơ giọng, từ kênh của Capri trên GitHub, kiểm tra từng byte. Tùy chọn: không có chúng cô ấy nói bằng giọng điện thoại. Để câu trả lời mới bằng giọng cô ấy, hãy thêm một công cụ bên dưới.</string>
+    <string name="cv_get_how">Các câu thu âm của cô ấy (tiếng Tây Ban Nha và tiếng Anh) và hồ sơ giọng, từ kênh của Capri trên GitHub, kiểm tra từng byte. Tùy chọn: không có chúng cô ấy nói bằng giọng điện thoại. Để câu trả lời mới bằng giọng cô ấy, hãy thêm một công cụ bên dưới.</string>
     <string name="cv_get_state">Câu nói: %1$d / %2$d ngôn ngữ · hồ sơ: %3$s · công cụ cho câu trả lời mới: %4$s</string>
     <string name="cv_get_yes">có</string>
     <string name="cv_get_no">không</string>
@@ -1373,10 +1373,35 @@
     <string name="mail_reply_ai_title">Để AI soạn câu trả lời</string>
     <string name="mail_reply_ai_sub">Chỉ khi bạn bật, một bản đã làm sạch (người gửi, tiêu đề và đoạn ngắn không có số dài) được gửi cho AI bạn đang dùng để soạn câu trả lời. Tắt: không gì rời khỏi điện thoại.</string>
     <string name="mail_reply_need_alerts">Hãy bật báo thư email ở trên trước.</string>
+    <string name="car_title">Chế độ xe hơi</string>
+    <string name="car_how">Khi Bluetooth trên xe của bạn kết nối, Capri chuyển sang chế độ xe hơi: cô ấy đọc to các tin nhắn mới, và bạn trả lời bằng giọng nói. Đọc tin nhắn cần quyền truy cập thông báo ở trên. Không lưu gì cả, và cô ấy không bao giờ gửi nếu bạn chưa đồng ý.</string>
+    <string name="car_need_access">Cần quyền truy cập thông báo ở trên.</string>
+    <string name="car_devices">Bluetooth của xe</string>
+    <string name="car_pick_hint">Kết nối với xe và bật xe lên; chỉ hiện các thiết bị bạn đã từng thấy kết nối.</string>
+    <string name="car_devices_none">Chưa chọn</string>
+    <string name="car_pick">Chọn Bluetooth</string>
+    <string name="car_pick_title">Bluetooth nào là của xe bạn?</string>
+    <string name="car_full">Đọc toàn bộ tin nhắn</string>
+    <string name="car_full_how">Tắt: cô ấy chỉ nói ai đã nhắn, không đọc nội dung.</string>
+    <string name="car_now">Thử ngay</string>
+    <string name="car_now_stop">Dừng thử</string>
+    <string name="car_now_how">Bật chế độ xe hơi ngay, để thử mà không cần ở trong xe. Nhấn nút lần nữa để tắt.</string>
+    <string name="anywhere_title">Trả lời bằng giọng nói</string>
+    <string name="anywhere_how">Capri đọc các tin nhắn mới đến và bạn trả lời bằng giọng nói, lúc nào cũng được, không chỉ trên xe. Capri luôn nhắc lại câu trả lời và hỏi trước khi gửi: không có gì được gửi nếu bạn chưa nói có. Cần quyền truy cập thông báo ở trên. Mặc định tắt.</string>
     <string name="missed_title">Mình đã bỏ lỡ gì?</string>
     <string name="missed_how">Capri giữ các thông báo đến (chỉ trong bộ nhớ, không bao giờ lên ổ đĩa, không bao giờ của ngân hàng) để bạn nói «mình đã bỏ lỡ gì?» hoặc nghe tóm tắt khi rời trò chơi, bài kiểm tra hay giấc ngủ. Cô viết ngay trên điện thoại và nói cái nào quan trọng. Cần quyền truy cập thông báo.</string>
     <string name="missed_ai">Để AI viết tóm tắt</string>
     <string name="missed_ai_how">Chỉ khi bạn bật, một bản đã làm sạch (ứng dụng, người gửi và đoạn ngắn không có số dài) được gửi cho AI bạn đang dùng. Tắt: không gì rời khỏi điện thoại.</string>
+    <string name="vip_title">Những người quan trọng</string>
+    <string name="vip_how">Khi bật, Capri chỉ báo cho bạn về tin nhắn của những người bạn chọn. Tin của người khác chỉ giữ trong bộ nhớ, không bao giờ lên ổ đĩa, không bao giờ của ngân hàng, và bạn nghe được bằng câu «mình đã bỏ lỡ gì?». Cô không bao giờ đọc nội dung tin nhắn trừ khi bạn chọn. Cần quyền truy cập thông báo.</string>
+    <string name="vip_people">Người: %1$s</string>
+    <string name="vip_none">chưa có ai</string>
+    <string name="vip_edit">Chọn người</string>
+    <string name="vip_hint">Mẹ, Juan, Ana</string>
+    <string name="vip_needs_access">Cần quyền truy cập thông báo ở trên.</string>
+    <string name="notice_vip">%1$s đã nhắn cho bạn qua %2$s.</string>
+    <string name="parcels_title">Theo dõi bưu kiện của tôi</string>
+    <string name="parcels_how">Capri chỉ đọc các thông báo giao hàng đến (ứng dụng của đơn vị vận chuyển và cửa hàng, và thư nói về một đơn hàng), giữ một danh sách trạng thái ngắn trên điện thoại (không bao giờ giữ mã vận đơn, không bao giờ giữ địa chỉ của bạn) và cho bạn biết bưu kiện nào đến hôm nay khi bạn hỏi. Không gì rời khỏi điện thoại của bạn. Cần quyền truy cập thông báo.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Liên kết với máy tính</string>
     <string name="link_got_file">%1$s đã gửi một tệp</string>
@@ -1476,4 +1501,13 @@
     <string name="chat_call_starting">Đang bật Capri cho cuộc gọi…</string>
     <string name="chat_hide_title">Không có Capri trong chat</string>
     <string name="chat_hide_how">Khi bạn dùng chat, cô ấy không hiện trên màn hình (không ngồi cạnh ô nhập, không toàn màn hình). Cô ấy vẫn trả lời bằng chữ, và bằng giọng nói nếu đã bật. Ngoài chat mọi thứ vẫn như cũ.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Báo lỗi bằng một chạm</string>
+    <string name="quick_report_title">Báo cáo cho Emma</string>
+    <string name="quick_report_includes">Trong báo cáo sẽ có:\n• Capri %1$s\n• Điện thoại %2$s, Android %3$s\n• Bộ nhớ: %4$s\n• Tai của mình: %5$s\n• Những dòng cuối trong nhật ký của Capri:\n%6$s</string>
+    <string name="quick_report_excludes">Không có đoạn chat, khóa, tên và email của bạn.</string>
+    <string name="quick_report_send">Gửi</string>
+    <string name="quick_report_sending">Đang gửi…</string>
+    <string name="quick_report_ears_on">đang bật</string>
+    <string name="quick_report_ears_off">đang tắt</string>
 </resources>

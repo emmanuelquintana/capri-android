@@ -4,8 +4,11 @@ import android.app.AppOpsManager
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.media.AudioManager
+import android.os.BatteryManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -84,6 +87,33 @@ class GameWatch(private val service: CapriService) {
             told = now
             service.overlay?.emit("phone:activity", now)
         }
+    }
+
+    /**
+     * (1.18, «Resumen de partida») what the phone itself says while you play, asked by her page (gamesession.js) about once a
+     * minute: the battery's temperature and level, Android's thermal state and, with "Acceso de uso" already given, the name of
+     * the game in front. All of it comes from Android's own battery and power services. Nothing is read from the game, no
+     * overlay is drawn over it and nothing is hooked into it, so an anti-cheat has nothing to see. FPS is not here: Android
+     * only gives them to the app that draws them, so the page says "not available" and never invents a number.
+     */
+    fun vitals(): JSONObject {
+        val out = JSONObject()
+        runCatching {
+            val i = service.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            val tenths = i?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE) ?: Int.MIN_VALUE
+            if (tenths != Int.MIN_VALUE && tenths in 1..1200) out.put("temp", tenths / 10.0)
+            val level = i?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
+            val scale = i?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
+            if (level >= 0 && scale > 0) out.put("percent", level * 100 / scale)
+            val plug = i?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
+            out.put("charging", plug != 0)
+        }
+        out.put("thermal", if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) service.thermal else -1)
+        val app = lastApp
+        out.put("game", if (app.isNotEmpty() && isGame(app)) runCatching {
+            service.packageManager.getApplicationLabel(service.packageManager.getApplicationInfo(app, 0)).toString().take(60)
+        }.getOrDefault("") else "")
+        return out
     }
 
     private fun gamerCheck(app: String) {

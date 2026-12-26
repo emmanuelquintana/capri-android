@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Watch</string>
+    <string name="g_watch_short">Notifications and chat with Capri on your watch</string>
+    <string name="watch_switch">Notifications and chat on your watch</string>
+    <string name="watch_how">Works with any watch paired to the phone: Android mirrors the phone\'s notifications to it. The app doesn\'t need to be installed on the watch. Capri keeps one notification, «Talk to Capri», with a reply button: your reply travels as a notification, what you say goes to Capri\'s chat, and her answer comes back to the watch. With the app lock on, the text is hidden on the locked screen.</string>
+    <string name="watch_test_btn">Test</string>
+    <string name="watch_test_ok">Look at your watch or the notification panel</string>
+    <string name="watch_channel">Capri on your watch</string>
+    <string name="watch_reply_channel">Capri\'s answers on your watch</string>
+    <string name="watch_title">Talk to Capri</string>
+    <string name="watch_text">Reply to her from your watch</string>
+    <string name="watch_action">Say something to Capri</string>
+    <string name="watch_reply_action">Reply</string>
+    <string name="watch_reply_title">Capri</string>
+    <string name="watch_hidden">Capri answered you</string>
+    <string name="watch_test_text">Hi, it\'s Capri on your wrist</string>
+</resources>

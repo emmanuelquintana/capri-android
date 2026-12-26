@@ -37,6 +37,11 @@ const BANK = [
   ['es', 'sube más el volumen', 'media:volup'], ['es', 'bájale a la música', 'media:voldown'], ['es', 'baja más el volumen', 'media:voldown'], ['es', 'cambia de canción', 'media:next'],
   ['es', 'otra canción', 'media:next'], ['es', 'regresa la canción', 'media:previous'], ['es', 'quita el sonido', 'media:mute'], ['es', 'pon un cronómetro de tres minutos', 'clock'],
   ['en', 'whats the whether', 'weather'],
+  // ---- estudiar y preparar trabajos (1.18)
+  ['es', 'hazme tarjetas de mis apuntes', 'school'], ['es', 'repasa mis tarjetas', 'school'], ['es', 'ensayemos mi exposición', 'school'], ['es', 'hazme una entrevista de práctica', 'school'], ['es', 'divide mi proyecto de historia para el viernes', 'school'], ['es', 'ayúdame con mi tarea paso a paso', 'school'],
+  ['en', 'review my flashcards', 'school'], ['en', 'rehearse my presentation', 'school'], ['en', 'practice interview for a nurse', 'school'], ['en', 'break down my thesis project for friday', 'school'],
+  ['fr', 'fais des fiches de mes notes', 'school'], ['de', 'erstelle karteikarten aus meinen notizen', 'school'], ['pt', 'ensaiar minha apresentação', 'school'],
+  ['es', 'paga con tarjeta de crédito', 'ai'], ['es', 'toca la canción del proyecto', 'play'],
   // ---- English
   ['en', 'play dulce soledad', 'play'], ['en', 'play some bad bunny', 'play'], ['en', 'plei bad bunny', 'play'], ['en', 'can you play hotel california', 'play'], ['en', 'put on some queen', 'play'], ['en', 'so play shape of you', 'play'],
   ['en', 'pause the music', 'media:pause'], ['en', 'pause', 'media:pause'], ['en', 'next song', 'media:next'], ['en', 'skip', 'media:next'], ['en', 'previous song', 'media:previous'], ['en', 'resume', 'media:play'],
@@ -91,6 +96,15 @@ const BANK = [
   ['it', 'chiama Giulia', 'call'], ['it', 'apri youtube', 'open'], ['it', 'svegliami alle 6', 'clock'], ['it', 'spegni la tv', 'home'],
   ['vi', 'bài tiếp theo', 'media:next'], ['vi', 'tạm dừng', 'media:pause'], ['vi', 'tăng âm lượng', 'media:volup'], ['vi', 'giảm âm lượng', 'media:voldown'], ['vi', 'gọi Lan', 'call'], ['vi', 'đặt hẹn giờ 5 phút', 'clock'],
   ['ja', '次の曲', 'media:next'], ['ja', '一時停止', 'media:pause'], ['ja', '音量を上げて', 'media:volup'], ['ja', '音量を下げて', 'media:voldown'], ['ja', '田中さんに電話', 'call'], ['ja', 'エアコンをつけて', 'home'], ['ja', 'テレビを消して', 'home'],
+  // ---- encargos completos (1.18): «prepárame para mañana» → errand, y lo parecido NO (agenda, resumen del día, la IA)
+  ['es', 'prepárame para mañana', 'errand'], ['es', 'prepárame para el lunes', 'errand'], ['es', 'prepara mi día', 'errand'], ['es', 'prepara mi mañana', 'errand'],
+  ['es', 'encárgate de mañana', 'errand'], ['es', 'déjame listo para mañana', 'errand'], ['es', 'oye prepárame para hoy', 'errand'],
+  ['en', 'get me ready for tomorrow', 'errand'], ['en', 'prepare my day', 'errand'], ['en', 'set me up for tomorrow', 'errand'],
+  ['fr', 'prépare-moi pour demain', 'errand'], ['pt', 'prepara-me para amanhã', 'errand'], ['ru', 'подготовь меня к завтра', 'errand'], ['vi', 'chuẩn bị cho ngày mai', 'errand'],
+  ['ja', '明日の準備をして', 'errand'], ['de', 'bereite mich auf morgen vor', 'errand'], ['it', 'preparami per domani', 'errand'],
+  ['es', 'planea mi día', 'agenda'], ['es', 'resumen del día', 'brief'], ['es', 'cómo viene mi día', 'brief'], ['es', 'qué tengo mañana', 'agenda'],
+  ['es', 'prepara un café', 'ai'], ['es', 'prepárame un mensaje', 'ai'],
+  ['en', 'prepare a coffee', 'ai'], ['fr', 'prépare un café', 'ai'], ['it', 'preparami un caffè', 'ai'],
   // ---- no son órdenes: van a la IA
   ['es', 'cuéntame un chiste', 'ai'], ['es', 'cómo estás hoy', 'ai'], ['es', 'quién ganó el mundial de 2022', 'ai'], ['es', 'explícame qué es un agujero negro', 'ai'], ['es', 'me siento un poco triste', 'ai'],
   ['en', 'tell me a joke', 'ai'], ['en', 'how are you feeling', 'ai'], ['en', 'who won the world cup in 2022', 'ai'], ['en', 'explain what a black hole is', 'ai'],

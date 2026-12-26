@@ -4,7 +4,8 @@
 (() => {
   const root = document.documentElement;
   let lang = '';
-  try { lang = String(JSON.parse(window.CapriPage.info()).lang || ''); } catch (e) { /* no bridge here */ }
+  let easy = false;
+  try { const info = JSON.parse(window.CapriPage.info()); lang = String(info.lang || ''); easy = info.easy === true; } catch (e) { /* no bridge here */ }
   if (lang) root.lang = lang;
   const BACK = { es: 'Volver', en: 'Back', fr: 'Retour', pt: 'Voltar', ru: 'Назад', vi: 'Quay lại', ja: '戻る', de: 'Zurück', it: 'Indietro' };
   const back = BACK[(lang || root.lang || 'es').slice(0, 2).toLowerCase()] || BACK.en;
@@ -16,6 +17,8 @@
     });
   };
   let css = ':focus-visible{outline:2px solid #fcee0a;outline-offset:2px}';
+  // (1.18) «Modo fácil»: the whole page a quarter bigger (Easy.PAGE_ZOOM on the phone)
+  if (easy) css += 'html{zoom:1.25}';
   if (root.hasAttribute('data-a11y-motion')) {
     css += '@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}';
   }

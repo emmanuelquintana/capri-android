@@ -108,6 +108,11 @@ export function reconcile(now = Date.now()) {
   try { localStorage.setItem(SNAP_KEY, JSON.stringify(snapshotOf(rem.list))); } catch { /* sin guardar */ }
 }
 
+/** Los eventos propios (no los del teléfono) que tocan [from, to): para «prepárame para mañana» (errand.js). */
+export function ownEvents(from, to) {
+  return eventsBetween(load().events, from, to);
+}
+
 /** Cuántos eventos tienes hoy (los tuyos y los del teléfono): para el resumen del día (briefing.js). */
 export async function agendaToday(now = Date.now()) {
   const from = startOfDay(now);
@@ -191,7 +196,7 @@ async function run(want, lang, locale) {
     const dev = await deviceEvents(from, to);
     const rem = reminders();
     const list = rem ? rem.list : loadSnap();
-    const reminderList = list.filter((r) => r && !r.timer && !r.ev && r.at >= from && r.at < to);
+    const reminderList = list.filter((r) => r && !r.timer && !r.ev && !r.leave && r.at >= from && r.at < to);
     const p = plan({ now, day: from, events: [...own, ...dev], reminders: reminderList, tasks: openTasks() });
     const chat = planLines(lang, locale, p, { today: startOfDay(now) === from });
     return { chat: chat + (await hintOnce(lang)), say: planSpeech(lang, locale, p) };

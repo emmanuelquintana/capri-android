@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- (1.18) Widgets a tu medida (CustomWidgets.kt, WidgetPickActivity.kt) and Mi Capri › Mis widgets -->
+    <string name="widget_custom_s_label">Widget theo ý bạn · nhỏ</string>
+    <string name="widget_custom_m_label">Widget theo ý bạn · vừa</string>
+    <string name="widget_custom_l_label">Widget theo ý bạn · lớn</string>
+    <string name="widget_custom_desc">Widget theo ý bạn: mô tả cho Capri, cô ấy sẽ làm ra.</string>
+    <string name="widget_custom_empty">Nói với Capri: làm cho tôi một widget…</string>
+    <string name="widget_custom_deleted">Mẫu đã bị xóa, chạm để chọn</string>
+    <string name="widget_custom_pick">Chọn một mẫu</string>
+    <string name="widgets_title">Widget của tôi</string>
+    <string name="p_widgets_how">Mô tả cho Capri, cô ấy sẽ làm widget cho bạn</string>
+</resources>

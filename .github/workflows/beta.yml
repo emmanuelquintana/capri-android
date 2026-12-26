@@ -80,7 +80,7 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           case "$REF" in
-            next|claude/project-thread-vjzuc9|claude/project-thread-1eqif1) CHANNEL=next ;;
+            next|claude/project-thread-vjzuc9|claude/project-thread-1eqif1|claude/project-thread-l4y08i) CHANNEL=next ;;
             codex/voz-musica-ajustes) CHANNEL=codex ;;
             codex/chromebook-voz-musica) CHANNEL=chromebook ;;
             *) exit 1 ;;
@@ -105,7 +105,7 @@ jobs:
           REF: ${{ github.ref_name }}
         run: |
           case "$REF" in
-            next|claude/project-thread-vjzuc9|claude/project-thread-1eqif1) TAG=beta ;;
+            next|claude/project-thread-vjzuc9|claude/project-thread-1eqif1|claude/project-thread-l4y08i) TAG=beta ;;
             codex/voz-musica-ajustes) TAG=beta-codex ;;
             codex/chromebook-voz-musica) TAG=beta-chromebook ;;
             *) echo "::error::Rama sin canal beta"; exit 1 ;;

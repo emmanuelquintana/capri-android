@@ -251,3 +251,25 @@ jobs:
           make_latest: true
           body_path: ${{ steps.notes.outputs.file }}
           files: Capri-Android-*.apk
+
+  # (1.18, layer 2) the watch app (module :wear): its own job, so the phone's build never waits for it or depends on it.
+  # Debug APK only, unsigned for release: install it on the watch with adb (docs/reloj-1-18.md)
+  wear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the watch app (debug)
+        run: ./gradlew --no-daemon :wear:assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capri-wear-debug
+          path: wear/build/outputs/apk/debug/*.apk

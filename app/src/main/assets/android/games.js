@@ -10,6 +10,9 @@ import { rival, record } from './brain.js';
 import { rpgGame } from './rpg.js';
 import { RPG_TEXT } from './rpg-text.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
+import { CHALLENGE_GAMES, cleanResult, seeded, makeChallengeCode, makeReplyCode, putChallenge, markSeen, standing } from './friends-core.js'; // (1.18) retos con amigos
+import { ui as friendsUi } from './friends-words.js';
+import { takePlay, loadBook as loadFriends, saveBook as saveFriends } from './friends-store.js';
 
 applyPageMotion();
 const stillMotion = () => document.documentElement.dataset.motion === 'off';
@@ -926,12 +929,67 @@ function stamp(result) {
   document.body.append(s);
   setTimeout(() => s.remove(), 2600);
 }
-const played = (game, result) => {
+const played = (game, result, count = 0) => {
   brain?.end(result);
   pose(result);
   stamp(result);
   try { bridge?.played?.(JSON.stringify({ game, result, at: Date.now() })); } catch {}
+  chalEnd(game, result, count);
 };
+
+// ---------- (1.18) a challenge with a friend: the same game for both (friends-core.js), no server ----------
+// The Amigos screen sets what to play (friends-store.js takePlay) and opens this page; the game is dealt with a seeded dice
+// (only while it is being set up, so what the friend sees is the same secret code, the same lit cells, the same grid), and at the
+// end the result becomes a short code to send back by any chat. Nothing is uploaded.
+let chal = null; // { game, level, seed, nonce, mode:'make'|'accept', who?, theirs?, start, done }
+let chalLevelBefore = null;
+const copyText = (t) => { try { if (bridge?.friendsShare?.(t)) return true; } catch {} try { return bridge?.recapCopy?.(t) === true; } catch { return false; } };
+function chalEnd(game, result, count) {
+  const c = chal;
+  if (!c || c.game !== game || c.done) return;
+  c.done = true;
+  const mine = cleanResult({ win: result === 'you', count, secs: (Date.now() - c.start) / 1000 });
+  let book = loadFriends();
+  const nonceNum = parseInt(c.nonce, 16) >>> 0;
+  let code, text, theirs = c.theirs || null, verdict = null;
+  if (c.mode === 'make') {
+    book = putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'me', who: '', at: Date.now(), mine, theirs: null });
+    code = makeChallengeCode({ game, level: c.level, seed: c.seed, result: mine, me: book.me, nonce: nonceNum });
+    text = friendsUi(lang, 'msgChallenge', { game: W[game], code });
+  } else {
+    book = markSeen(putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'them', who: c.who || '', at: Date.now(), mine, theirs }), c.nonce);
+    code = makeReplyCode({ nonce: nonceNum, result: mine, me: book.me });
+    text = friendsUi(lang, 'msgReply', { code });
+    verdict = standing({ mine, theirs });
+  }
+  saveFriends(book);
+  setTimeout(() => showChalPanel({ mine, theirs, verdict, text, mode: c.mode }), stillMotion() ? 0 : 1400);
+}
+function showChalPanel({ mine, theirs, verdict, text, mode }) {
+  if (!chal || !stage.isConnected) return;
+  $('.chal')?.remove();
+  const u = (k, v) => friendsUi(lang, k, v);
+  const row = (who, r) => {
+    const d = el('div', 'chal__row');
+    d.append(el('span', 'chal__who', who), el('span', `chal__res${r.win ? ' is-win' : ''}`, `${r.win ? u('won') : u('lost')} · ${u('detail', { n: r.count, s: r.secs })}`));
+    return d;
+  };
+  const box2 = el('section', 'chal cut');
+  box2.append(el('p', 'tag', `// ${u('title')}`), row(u('you'), mine));
+  if (theirs) box2.append(row(u('them'), theirs));
+  box2.append(el('p', 'chal__verdict', mode === 'make' ? u('waiting') : verdict === 'me' ? u('wonMe') : verdict === 'them' ? u('wonThem') : u('drawn')));
+  const acts = el('div', 'bar');
+  const send = el('button', 'pill', mode === 'make' ? u('shareChallenge') : u('shareReply'));
+  send.addEventListener('click', () => { buzz(); const ok = copyText(text) || false; send.textContent = ok ? u('copied') : (mode === 'make' ? u('shareChallenge') : u('shareReply')); });
+  const copy = el('button', 'pill', u('copy'));
+  copy.addEventListener('click', async () => { buzz(); let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = (() => { try { return bridge?.recapCopy?.(text) === true; } catch { return false; } })(); } copy.textContent = ok ? u('copied') : u('copy'); });
+  const back = el('button', 'pill', u('seeFriends'));
+  back.addEventListener('click', () => { buzz(); if (bridge?.done) bridge.done(); else menu(); });
+  acts.append(send, copy, back);
+  box2.append(acts);
+  stage.append(box2);
+  box2.scrollIntoView?.({ block: 'center', behavior: stillMotion() ? 'auto' : 'smooth' });
+}
 
 // ---------- the menu ----------
 const stage = $('#stage');
@@ -979,7 +1037,7 @@ let chessLevel = (() => { try { return Math.max(1, Math.min(6, Number(localStora
 let current = null;
 let stopGame = null; // a game with its own loop leaves this to stop it
 let brain = null; // her, as your rival in the game that's open (brain.js)
-const halt = () => { try { stopGame?.(); } catch {} stopGame = null; brain?.stop(); brain = null; };
+const halt = () => { try { stopGame?.(); } catch {} stopGame = null; brain?.stop(); brain = null; if (chalLevelBefore) { level = chalLevelBefore; chalLevelBefore = null; } chal = null; };
 
 // (1.17) what Cobalto (rpg.js) borrows from this page
 const rpgHelpers = () => ({
@@ -1036,6 +1094,15 @@ function menu() {
     grid.append(minecraft);
     stage.append(grid);
   }
+  // (1.18) challenges and visits with friends: their own screen (friends.html)
+  if (bridge?.openPage) {
+    const grid = el('div', 'menu');
+    const friendsTile = el('button', 'game');
+    friendsTile.append(iconSpan('heart', 30, 'game__icon'), el('span', 'game__name', friendsUi(lang, 'title')), el('span', 'game__how', friendsUi(lang, 'seeFriends')));
+    friendsTile.addEventListener('click', () => { buzz(); bridge.openPage('friends'); });
+    grid.append(friendsTile);
+    stage.append(grid);
+  }
   const lv = el('div', 'levels');
   lv.append(el('span', 'tag', `// ${W.level}`));
   for (const id of ['easy', 'normal', 'hard']) {
@@ -1061,9 +1128,10 @@ function menu() {
   pose('menu');
 }
 
-function open(g) {
+function open(g, c = null) {
   halt();
   current = g;
+  if (c) { chal = { ...c, start: Date.now(), done: false }; chalLevelBefore = level; level = c.level; }
   stage.innerHTML = '';
   $('#title').textContent = W[g.id];
   const bar = el('div', 'bar');
@@ -1085,13 +1153,17 @@ function open(g) {
     try { localStorage.setItem('capri.games.level', level); } catch {}
     open(g);
   });
-  bar.append(back, lvl, again);
+  if (chal) bar.append(back); else bar.append(back, lvl, again); // (1.18) a challenge is played once, at the level it was made
   const box = el('div', 'box');
   stage.append(bar, box);
   brain = rival({ game: g.id, level, lang, talk: (text, mood, key) => { say(text, mood); if (LINE_ACTS[key]) act(LINE_ACTS[key], 2600); } });
   brain.start();
   pose(g.id === 'pong' ? 'pong' : 'play');
-  g.run(box);
+  if (chal) { // the same deal as your friend's: the dice is seeded only while the game is being set up
+    const real = Math.random;
+    Math.random = seeded(chal.seed);
+    try { g.run(box); } finally { Math.random = real; }
+  } else g.run(box);
 }
 
 window.capriBack = () => {
@@ -2400,7 +2472,7 @@ function guessNumber(box) {
     if (n === secret) {
       over = true;
       say('gotIt', 'surprised');
-      return played('guess', 'you');
+      return played('guess', 'you', tries);
     }
     if (n < secret) lo = Math.max(lo, n + 1); else hi = Math.min(hi, n - 1);
     range.textContent = `${lo} – ${hi}`;
@@ -2408,7 +2480,7 @@ function guessNumber(box) {
       over = true;
       shown.textContent = String(secret);
       say(fillN(pickOne(W.gaveUp), secret), 'smug');
-      return played('guess', 'her');
+      return played('guess', 'her', tries);
     }
     say(Math.abs(n - secret) <= 3 ? 'hot' : n < secret ? 'up' : 'down', Math.abs(n - secret) <= 3 ? 'surprised' : 'smug');
     act(Math.abs(n - secret) <= 3 ? 'shock' : 'smug', 1800);
@@ -3091,14 +3163,14 @@ function hackGame(box) {
     if (fb.exact === 4) {
       over = true; paint();
       say('youWin', 'surprised');
-      return played('hack', 'you');
+      return played('hack', 'you', tries);
     }
     if (tries >= cfg.tries) {
       over = true;
       cur = secret.slice(); // the code shows in the slots too
       paint();
       say(fillN(pickOne(W.hackLose), codeText), 'smug');
-      return played('hack', 'her');
+      return played('hack', 'her', tries);
     }
     paint();
     if (fb.exact >= 2 && Math.random() < 0.5) say('hackClose', 'look');
@@ -3325,12 +3397,12 @@ function lightsGame(box) {
     if (n === 0) {
       over = true; paint();
       say('youWin', 'surprised');
-      return played('lights', 'you');
+      return played('lights', 'you', moves);
     }
     if (moves >= lim) {
       over = true; paint();
       say(fillN(pickOne(W.lightsLose), n), 'smug');
-      return played('lights', 'her');
+      return played('lights', 'her', moves);
     }
     paint();
     if (n <= 3 && Math.random() < 0.5) say('lightsNear', 'look');
@@ -3749,7 +3821,7 @@ function sudokuGame(box) {
   const grid = puzzle.slice();
   const notes = new Array(36).fill(0); // bit v set = the digit v is a candidate
   const wrong = new Set();
-  let sel = -1, noteMode = false, over = false;
+  let sel = -1, noteMode = false, over = false, hints = 0; // (1.18) hints taken: what a sudoku challenge counts
   let solvedTotal = Number(localStorage.getItem('capri.sudoku.solved') || 0);
   const info = el('div', 'mines__info');
   const pointsS = el('span', '', `${W.points} ${solvedTotal}`);
@@ -3805,7 +3877,7 @@ function sudokuGame(box) {
     solvedTotal += 1;
     localStorage.setItem('capri.sudoku.solved', String(solvedTotal));
     say('sdWon', 'grin');
-    played('sudoku', 'you');
+    played('sudoku', 'you', hints);
     paint();
   };
   function put(v) {
@@ -3832,6 +3904,7 @@ function sudokuGame(box) {
     if (over) return;
     let i = sel >= 0 && grid[sel] !== solution[sel] ? sel : grid.findIndex((v, j) => v !== solution[j]);
     if (i < 0) return;
+    hints += 1;
     grid[i] = solution[i];
     notes[i] = 0;
     wrong.delete(i);
@@ -3860,4 +3933,6 @@ function sudokuGame(box) {
 
 // (1.11.0) opened from the app's Juegos tab: straight into that game
 const asked = GAMES.find((g) => g.id === info.game);
-if (asked) open(asked); else menu();
+const play = takePlay(); // (1.18) the Amigos screen sent you here to play a friend's challenge, or to make one
+const playGame = play && CHALLENGE_GAMES.includes(play.game) ? GAMES.find((g) => g.id === play.game) : null;
+if (playGame) open(playGame, play); else if (asked) open(asked); else menu();

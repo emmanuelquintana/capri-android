@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_title">Về nhà an toàn</string>
+    <string name="arrive_how">Khi bạn quay lại Wi-Fi ở nhà sau khi đi ra ngoài, Capri hỏi có báo cho ai đó là bạn đã về không. Không dùng vị trí hay quyền mới, và cô ấy không bao giờ gửi gì nếu bạn chưa đồng ý. Hãy kết nối Wi-Fi ở nhà rồi chạm «Lưu Wi-Fi này làm nhà».</string>
+    <string name="arrive_home_saved">Wi-Fi nhà: đã lưu</string>
+    <string name="arrive_home_none">Wi-Fi nhà: chưa lưu</string>
+    <string name="arrive_who_none">chưa có ai</string>
+    <string name="arrive_who_is">Báo cho: %1$s</string>
+    <string name="arrive_save_home">Lưu Wi-Fi này làm nhà</string>
+    <string name="arrive_saved">Xong. Mình sẽ nhận ra khi bạn quay lại Wi-Fi này.</string>
+    <string name="arrive_no_wifi">Mình không phân biệt được mạng này. Hãy kết nối Wi-Fi ở nhà trước.</string>
+    <string name="arrive_pick_who">Mình báo cho ai?</string>
+    <string name="arrive_who_hint">Tên trong danh bạ, như Mẹ</string>
+    <string name="arrive_forget">Quên Wi-Fi nhà</string>
+</resources>

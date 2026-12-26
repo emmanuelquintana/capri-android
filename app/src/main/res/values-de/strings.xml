@@ -706,7 +706,7 @@
     <string name="cv_neural_download_profile">Profile herunterladen</string>
     <string name="cv_get_title">Ihre Stimme</string>
     <string name="cv_get">Ihre Stimme herunterladen (8 MB)</string>
-    <string name="cv_get_how">Ihre 202 aufgenommenen Sätze (Spanisch und Englisch) und ihr Stimmprofil, aus Capris Kanal auf GitHub, Byte für Byte geprüft. Optional: Ohne sie spricht sie mit der Stimme des Handys. Für ihre neuen Antworten mit ihrer Stimme füge unten eine ihrer Engines hinzu.</string>
+    <string name="cv_get_how">Ihre aufgenommenen Sätze (Spanisch und Englisch) und ihr Stimmprofil, aus Capris Kanal auf GitHub, Byte für Byte geprüft. Optional: Ohne sie spricht sie mit der Stimme des Handys. Für ihre neuen Antworten mit ihrer Stimme füge unten eine ihrer Engines hinzu.</string>
     <string name="cv_get_state">Sätze: %1$d von %2$d Sprachen · Profil: %3$s · Engine für neue Antworten: %4$s</string>
     <string name="cv_get_yes">ja</string>
     <string name="cv_get_no">nein</string>
@@ -1377,10 +1377,35 @@
     <string name="mail_reply_ai_title">Eine KI die Antwort formulieren lassen</string>
     <string name="mail_reply_ai_sub">Nur wenn du das einschaltest, geht eine bereinigte Kopie (Absender, Betreff und kurzer Text ohne lange Zahlen) an die KI, die du schon nutzt, um die Antwort zu formulieren. Aus: nichts verlässt dein Handy.</string>
     <string name="mail_reply_need_alerts">Schalte zuerst die Mail-Hinweise oben ein.</string>
+    <string name="car_title">Automodus</string>
+    <string name="car_how">Wenn sich das Bluetooth deines Autos verbindet, geht Capri in den Automodus: sie liest dir neue Nachrichten laut vor, und du antwortest mit der Stimme. Zum Lesen der Nachrichten braucht sie den Benachrichtigungszugriff oben. Es wird nichts gespeichert, und sie sendet nie etwas ohne dein Ja.</string>
+    <string name="car_need_access">Dafür braucht es den Benachrichtigungszugriff oben.</string>
+    <string name="car_devices">Bluetooth des Autos</string>
+    <string name="car_pick_hint">Verbinde dich mit dem Auto und schalte es ein; es erscheinen nur Geräte, die du schon einmal verbunden gesehen hast.</string>
+    <string name="car_devices_none">Keins gewählt</string>
+    <string name="car_pick">Bluetooth wählen</string>
+    <string name="car_pick_title">Welches Bluetooth gehört zu deinem Auto?</string>
+    <string name="car_full">Ganze Nachricht vorlesen</string>
+    <string name="car_full_how">Aus: sie sagt nur, von wem die Nachricht ist, nicht, was drinsteht.</string>
+    <string name="car_now">Jetzt testen</string>
+    <string name="car_now_stop">Test beenden</string>
+    <string name="car_now_how">Schaltet den Automodus sofort ein, damit du ihn ohne Auto ausprobieren kannst. Tippe noch einmal, um ihn auszuschalten.</string>
+    <string name="anywhere_title">Per Sprache antworten</string>
+    <string name="anywhere_how">Capri liest eingehende Nachrichten vor und du antwortest laut, jederzeit und nicht nur im Auto. Sie wiederholt deine Antwort immer und fragt vor dem Senden: ohne dein Ja wird nichts gesendet. Braucht den Benachrichtigungszugriff oben. Standardmäßig aus.</string>
     <string name="missed_title">Was habe ich verpasst?</string>
     <string name="missed_how">Capri behält eingehende Meldungen (nur im Speicher, nie auf dem Datenträger, nie von Banken), damit du „Was habe ich verpasst?“ sagen kannst oder nach einem Spiel, der Prüfung oder dem Schlaf eine Zusammenfassung bekommst. Sie entsteht auf deinem Handy und sagt, welche wichtig sind. Braucht Zugriff auf Benachrichtigungen.</string>
     <string name="missed_ai">Eine KI formulieren lassen</string>
     <string name="missed_ai_how">Nur wenn du das einschaltest, geht eine bereinigte Kopie (App, Absender und kurzer Text ohne lange Zahlen) an die KI, die du schon nutzt. Aus: nichts verlässt dein Handy.</string>
+    <string name="vip_title">Wichtige Personen</string>
+    <string name="vip_how">Wenn das an ist, sagt Capri dir nur etwas zu Nachrichten von den Personen, die du auswählst. Die Nachrichten der anderen bleiben nur im Speicher, nie auf dem Datenträger, nie von Banken, und du hörst sie mit „Was habe ich verpasst?“. Den Nachrichtentext liest sie nie, außer du wählst das. Braucht Zugriff auf Benachrichtigungen.</string>
+    <string name="vip_people">Personen: %1$s</string>
+    <string name="vip_none">noch niemand</string>
+    <string name="vip_edit">Personen wählen</string>
+    <string name="vip_hint">Mama, Juan, Ana</string>
+    <string name="vip_needs_access">Dafür brauchst du den Zugriff auf Benachrichtigungen oben.</string>
+    <string name="notice_vip">%1$s hat dir über %2$s geschrieben.</string>
+    <string name="parcels_title">Meine Pakete verfolgen</string>
+    <string name="parcels_how">Capri liest nur die Versandmeldungen, die ankommen (die Apps deiner Versanddienste und Shops und Mails über eine Bestellung), führt eine kurze Statusliste auf dem Handy (nie die Sendungsnummer, nie deine Adresse) und sagt dir, welches Paket heute kommt, wenn du fragst. Nichts verlässt dein Handy. Braucht Zugriff auf Benachrichtigungen.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Verbindung zum PC</string>
     <string name="link_got_file">%1$s hat dir eine Datei geschickt</string>
@@ -1480,4 +1505,13 @@
     <string name="chat_call_starting">Capri wird für den Anruf gestartet…</string>
     <string name="chat_hide_title">Keine Capri im Chat</string>
     <string name="chat_hide_how">Solange du den Chat benutzt, erscheint sie nicht auf dem Bildschirm (weder neben dem Textfeld sitzend noch im Vollbild). Sie antwortet schriftlich und, wenn ihre Stimme an ist, auch laut. Außerhalb des Chats bleibt alles wie gewohnt.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Mit einem Tipp melden</string>
+    <string name="quick_report_title">Bericht für Emma</string>
+    <string name="quick_report_includes">Das kommt in den Bericht:\n• Capri %1$s\n• Telefon %2$s, Android %3$s\n• Speicher: %4$s\n• Meine Ohren: %5$s\n• Letzte Zeilen von Capris Protokoll:\n%6$s</string>
+    <string name="quick_report_excludes">Er enthält nicht deine Chats, deine Schlüssel, deinen Namen oder deine E-Mail.</string>
+    <string name="quick_report_send">Senden</string>
+    <string name="quick_report_sending">Wird gesendet…</string>
+    <string name="quick_report_ears_on">an</string>
+    <string name="quick_report_ears_off">aus</string>
 </resources>

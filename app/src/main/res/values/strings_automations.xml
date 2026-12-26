@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="automations_title">Automations</string>
+    <string name="p_automations_how">When something happens (headphones, charger, battery, a time), Capri does what you chose.</string>
+</resources>

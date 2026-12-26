@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_title">Дома, всё хорошо</string>
+    <string name="arrive_how">Когда ты возвращаешься к домашнему Wi-Fi после отсутствия, Капри спрашивает, сообщить ли кому-нибудь, что ты дома. Без геолокации и новых разрешений, и она никогда ничего не отправляет без твоего «да». Подключись к домашнему Wi-Fi и нажми «Сохранить этот Wi-Fi как дом».</string>
+    <string name="arrive_home_saved">Домашний Wi-Fi: сохранён</string>
+    <string name="arrive_home_none">Домашний Wi-Fi: ещё не сохранён</string>
+    <string name="arrive_who_none">пока никого</string>
+    <string name="arrive_who_is">Сообщить: %1$s</string>
+    <string name="arrive_save_home">Сохранить этот Wi-Fi как дом</string>
+    <string name="arrive_saved">Готово. Я замечу, когда ты вернёшься к этому Wi-Fi.</string>
+    <string name="arrive_no_wifi">Не получилось отличить эту сеть. Сначала подключись к домашнему Wi-Fi.</string>
+    <string name="arrive_pick_who">Кому сообщить?</string>
+    <string name="arrive_who_hint">Имя в контактах, например Мама</string>
+    <string name="arrive_forget">Забыть домашний Wi-Fi</string>
+</resources>
