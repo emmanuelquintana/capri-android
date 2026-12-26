@@ -37,6 +37,7 @@ export const T = {
     noAi: 'No pude traducirlo, mi IA no respondió.',
     garbled: 'No te entendí bien. ¿Me lo repites?',
     locked: 'La app está bloqueada: no puedo traducir ahora.',
+    noEars: 'No puedo oír ese idioma en este aparato. Termino el modo intérprete.',
     mineTurn: 'Turno de {mine}.',
     otherTurn: 'Turno de {other}.',
   },
@@ -50,6 +51,7 @@ export const T = {
     noAi: 'I couldn’t translate that, my AI didn’t answer.',
     garbled: 'I didn’t catch that well. Can you say it again?',
     locked: 'The app is locked: I can’t translate right now.',
+    noEars: 'I can’t hear that language on this device. I’m ending interpreter mode.',
     mineTurn: 'Turn: {mine}.',
     otherTurn: 'Turn: {other}.',
   },
@@ -63,6 +65,7 @@ export const T = {
     noAi: 'Je n’ai pas pu traduire, mon IA n’a pas répondu.',
     garbled: 'Je n’ai pas bien compris. Tu peux répéter ?',
     locked: 'L’app est verrouillée : je ne peux pas traduire maintenant.',
+    noEars: 'Je ne peux pas entendre cette langue ici. Je termine le mode interprète.',
     mineTurn: 'Tour de {mine}.',
     otherTurn: 'Tour de {other}.',
   },
@@ -76,6 +79,7 @@ export const T = {
     noAi: 'Não consegui traduzir, minha IA não respondeu.',
     garbled: 'Não entendi direito. Pode repetir?',
     locked: 'O app está bloqueado: não consigo traduzir agora.',
+    noEars: 'Não consigo ouvir esse idioma neste aparelho. Encerro o modo intérprete.',
     mineTurn: 'Vez de {mine}.',
     otherTurn: 'Vez de {other}.',
   },
@@ -89,6 +93,7 @@ export const T = {
     noAi: 'Не смогла перевести, мой ИИ не ответил.',
     garbled: 'Не разобрала. Повтори, пожалуйста?',
     locked: 'Приложение заблокировано: сейчас я не могу переводить.',
+    noEars: 'На этом устройстве я не слышу этот язык. Завершаю режим переводчика.',
     mineTurn: 'Очередь: {mine}.',
     otherTurn: 'Очередь: {other}.',
   },
@@ -102,6 +107,7 @@ export const T = {
     noAi: 'Mình không dịch được, AI của mình không trả lời.',
     garbled: 'Mình nghe chưa rõ. Bạn nhắc lại giúp mình nhé?',
     locked: 'Ứng dụng đang khóa: lúc này mình không dịch được.',
+    noEars: 'Thiết bị này mình không nghe được ngôn ngữ đó. Mình tắt chế độ phiên dịch.',
     mineTurn: 'Lượt của {mine}.',
     otherTurn: 'Lượt của {other}.',
   },
@@ -115,6 +121,7 @@ export const T = {
     noAi: '訳せなかった。AIが返事をくれなかったよ。',
     garbled: 'よく聞き取れなかった。もう一度言ってくれる？',
     locked: 'アプリがロックされているから、今は訳せないよ。',
+    noEars: 'この端末ではその言語は聞き取れないよ。通訳モードを終わるね。',
     mineTurn: '{mine}の番だよ。',
     otherTurn: '{other}の番だよ。',
   },
@@ -128,6 +135,7 @@ export const T = {
     noAi: 'Ich konnte es nicht übersetzen, meine KI hat nicht geantwortet.',
     garbled: 'Das habe ich nicht richtig verstanden. Kannst du es wiederholen?',
     locked: 'Die App ist gesperrt: Ich kann jetzt nicht übersetzen.',
+    noEars: 'Diese Sprache kann ich auf diesem Gerät nicht hören. Ich beende den Dolmetscher.',
     mineTurn: 'Jetzt {mine}.',
     otherTurn: 'Jetzt {other}.',
   },
@@ -141,6 +149,7 @@ export const T = {
     noAi: 'Non sono riuscita a tradurlo, la mia IA non ha risposto.',
     garbled: 'Non ho capito bene. Puoi ripeterlo?',
     locked: 'L’app è bloccata: ora non posso tradurre.',
+    noEars: 'Su questo dispositivo non posso ascoltare quella lingua. Chiudo la modalità interprete.',
     mineTurn: 'Tocca a {mine}.',
     otherTurn: 'Tocca a {other}.',
   },
@@ -224,6 +233,7 @@ const begin = (parsed, ui, now) => {
  * The one state step. Events:
  *  { type: 'heard', text, lang, locked }  what the mic heard: a start (idle), a language (asking), a command or speech (on)
  *  { type: 'start', parsed, lang }        a start already parsed (parseStart) – same as a start heard
+ *  { type: 'noears' }                     the device could not open the ears in the turn's language: she ends it
  *  { type: 'tick' }                       every second: the 7 s turn flip and the 120 s end
  *  { type: 'translated', ok, text }       the AI's answer to the speech that was asked to be translated
  * Returns { state, say?, face?, translate?, translation?, listenTag?, ended?, started?, taken }.
@@ -243,6 +253,8 @@ export function next(state, event = {}, now = 0) {
     }
     return ret(s);
   }
+
+  if (event.type === 'noears') return s.phase === 'on' ? stop(s, 'noEars', ui, 'aside') : ret(s); // this device can't listen in that language
 
   if (event.type === 'start') {
     if (s.phase !== 'idle' || !event.parsed) return ret(s);

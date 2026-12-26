@@ -263,3 +263,13 @@ test('a translated answer that is itself a command is only said, never acted on'
   assert.equal(out.state.phase, 'on');
   assert.equal(out.translation.text, 'Stop interpreter');
 });
+
+test('the device cannot listen in that language: she ends the mode with her line', () => {
+  const on = I.next(I.idle(), { type: 'heard', text: 'sé mi intérprete de español a coreano', lang: 'es', locked: false }, 0).state;
+  assert.equal(on.phase, 'on');
+  const out = I.next(on, { type: 'noears', lang: 'es' }, 10);
+  assert.equal(out.state.phase, 'idle');
+  assert.equal(out.say, I.line('es', 'noEars'));
+  assert.equal(out.listenTag, '');
+  assert.deepEqual(I.next(I.idle(), { type: 'noears' }, 0).state, I.idle());
+});

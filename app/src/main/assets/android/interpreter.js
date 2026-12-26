@@ -21,7 +21,12 @@ export function interpreter({ lang }) {
   // one step's result: the mic's language, her lines, the translation, and the one-second tick while on
   function apply(out) {
     st = out.state;
-    if (out.listenTag !== undefined) call('interp:lang', { tag: out.listenTag }).catch(() => {});
+    if (out.listenTag !== undefined) {
+      const tag = out.listenTag;
+      call('interp:lang', { tag })
+        .then((ok) => { if (tag && ok === false && st.phase === 'on') apply(K.next(st, { type: 'noears', lang: ui() }, Date.now())); })
+        .catch(() => {});
+    }
     if (out.say) say(out.say, out.face || 'smug', '', K.localeFor(ui()));
     if (out.translation) say(out.translation.text, 'smug', out.translation.quote, out.translation.toLocale);
     const on = st.phase !== 'idle';
