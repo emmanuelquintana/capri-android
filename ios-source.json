@@ -3,7 +3,7 @@
   "identifier": "io.github.emmanuelquintana.capri.ios",
   "subtitle": "Capri para iPhone y iPad, versiones de prueba",
   "description": "Capri para iPhone y iPad. Se instala con SideStore o AltStore usando tu propio Apple ID. Gratis, nunca a la venta (PolyForm Noncommercial 1.0.0).",
-  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/a9c46a89a1c3af9ef74f1161e99d6d50515053a8/app/src/main/assets/capri/assets/icons/capri.png",
+  "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/2300039dada0496e4c8933e868aebf7447e4d569/app/src/main/assets/capri/assets/icons/capri.png",
   "website": "https://github.com/emmanuelquintana/capri-android",
   "sourceURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json",
   "apps": [
@@ -20,6 +20,16 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "1.17.3",
+          "buildVersion": "17",
+          "date": "2026-12-26T04:20:50Z",
+          "localizedDescription": "Capri para iPhone y iPad, versión 1.17.3.\n- **🛠️ Errores corregidos**\n- **Ajustes en tu idioma:** las pantallas de Ajustes de iPhone ya salen completas en el idioma de la app (los 9 idiomas), no solo en español; los textos largos se ajustan sin cortarse.\n- **Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+          "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.17.3/Capri-iOS-Sideload.ipa",
+          "size": 60328668,
+          "sha256": "a89b1273370dadfd82a9dd4a8fe21605e37ca67301f488d80a9728ee77633565",
+          "minOSVersion": "17.0"
+        },
         {
           "version": "1.17.2",
           "buildVersion": "16",
@@ -181,12 +191,12 @@
           "minOSVersion": "17.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/a9c46a89a1c3af9ef74f1161e99d6d50515053a8/app/src/main/assets/capri/assets/icons/capri.png",
-      "version": "1.17.2",
-      "versionDate": "2026-12-24T20:19:52Z",
-      "versionDescription": "Capri para iPhone y iPad, versión 1.17.2.\n- **🛠️ Errores corregidos**\n- **Ajustes en tu idioma:** las pantallas de Ajustes de iPhone ya salen completas en el idioma de la app (los 9 idiomas), no solo en español; los textos largos se ajustan sin cortarse.\n- **Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
-      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.17.2/Capri-iOS-Sideload.ipa",
-      "size": 60327998
+      "iconURL": "https://raw.githubusercontent.com/emmanuelquintana/capri-android/2300039dada0496e4c8933e868aebf7447e4d569/app/src/main/assets/capri/assets/icons/capri.png",
+      "version": "1.17.3",
+      "versionDate": "2026-12-26T04:20:50Z",
+      "versionDescription": "Capri para iPhone y iPad, versión 1.17.3.\n- **🛠️ Errores corregidos**\n- **Ajustes en tu idioma:** las pantallas de Ajustes de iPhone ya salen completas en el idioma de la app (los 9 idiomas), no solo en español; los textos largos se ajustan sin cortarse.\n- **Activado y Desactivado en tu idioma:** los interruptores de Ajustes y de los ajustes recomendados ya salen en el idioma de la app.\n\n**Instalar:** descarga `Capri-iOS-Sideload.ipa` e instálalo con SideStore o AltStore.\nGuía completa: `distribution/ios/README.md`.\n\nCompilación sin firmar: no está probada en dispositivo hasta que se firme e instale.\nGratis, nunca a la venta (PolyForm Noncommercial 1.0.0, ver LICENSE).",
+      "downloadURL": "https://github.com/emmanuelquintana/capri-android/releases/download/ios-v1.17.3/Capri-iOS-Sideload.ipa",
+      "size": 60328668
     }
   ],
   "news": []
