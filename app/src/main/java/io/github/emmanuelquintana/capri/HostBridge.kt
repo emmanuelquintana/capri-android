@@ -386,6 +386,15 @@ class HostBridge(private val service: CapriService) {
             if (a.has("now")) CarMode.setManual(service, a.optBoolean("now"))
             CarMode.status(service)
         }
+        // (1.18, «Llegué bien») the home Wi-Fi and who to tell (ArriveWatch.kt); arrive.js asks for this when the phone gets home
+        "arrive:status" -> ArriveWatch.status(service)
+        "arrive:set" -> obj(args).let { a ->
+            if (a.has("who")) ArriveWatch.setContact(service, a.optString("who"), a.optString("app", ArriveWatch.app(service)))
+            if (a.optBoolean("saveHome")) ArriveWatch.saveHome(service)
+            if (a.optBoolean("forgetHome")) ArriveWatch.forgetHome(service)
+            if (a.has("enabled")) ArriveWatch.setEnabled(service, a.optBoolean("enabled")) else ArriveWatch.refresh(service)
+            ArriveWatch.status(service)
+        }
         "car:inbox" -> if (AppLock.isLocked(service)) JSONArray() else CarMode.inbox(service)
         "car:listen" -> obj(args).let { a -> CarMode.listenFor(service, a.optLong("ms", 0L).coerceIn(0L, 60_000L)); true }
 

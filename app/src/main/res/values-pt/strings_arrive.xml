@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_title">Cheguei bem</string>
+    <string name="arrive_how">Quando você volta ao Wi-Fi de casa depois de ficar fora, a Capri pergunta se avisa alguém que você chegou. Não usa localização nem permissões novas, e nunca envia nada sem o seu sim. Conecte-se ao Wi-Fi de casa e toque em «Salvar este Wi-Fi como casa».</string>
+    <string name="arrive_home_saved">Wi-Fi de casa: salvo</string>
+    <string name="arrive_home_none">Wi-Fi de casa: ainda não salvo</string>
+    <string name="arrive_who_none">ninguém ainda</string>
+    <string name="arrive_who_is">Avisar: %1$s</string>
+    <string name="arrive_save_home">Salvar este Wi-Fi como casa</string>
+    <string name="arrive_saved">Pronto. Vou perceber quando você voltar a este Wi-Fi.</string>
+    <string name="arrive_no_wifi">Não consegui distinguir esta rede. Conecte-se primeiro ao Wi-Fi de casa.</string>
+    <string name="arrive_pick_who">Quem eu aviso?</string>
+    <string name="arrive_who_hint">Nome nos seus contatos, como Mãe</string>
+    <string name="arrive_forget">Esquecer o Wi-Fi de casa</string>
+</resources>

@@ -3358,6 +3358,59 @@ class MainActivity : Activity() {
             }
             carGate()
             choices.add(carGate)
+            // (1.18, «Llegué bien») back on your home Wi-Fi after being away, she OFFERS to tell someone you arrived (ArriveWatch.kt).
+            // No location and no new permission: the home is the Wi-Fi you save here. She never sends by herself.
+            addView(ui.text(getString(R.string.arrive_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.arrive_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val arriveRow = switchRow(true, false, { ArriveWatch.enabled(this@MainActivity) }) { ArriveWatch.setEnabled(this@MainActivity, it) }
+            addView(arriveRow, ui.block(6))
+            val arriveState = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(arriveState, ui.block(6))
+            fun arriveShow() {
+                val home = if (ArriveWatch.hasHome(this@MainActivity)) getString(R.string.arrive_home_saved) else getString(R.string.arrive_home_none)
+                val who = ArriveWatch.who(this@MainActivity).ifEmpty { getString(R.string.arrive_who_none) }
+                arriveState.text = home + "\n" + getString(R.string.arrive_who_is, who)
+            }
+            arriveShow()
+            val arriveHome = ui.button(getString(R.string.arrive_save_home), Ui.Kind.LINE) {}
+            arriveHome.setOnClickListener {
+                val ok = ArriveWatch.saveHome(this@MainActivity) == "ok"
+                if (ok) ArriveWatch.refresh(this@MainActivity)
+                Toast.makeText(this@MainActivity, getString(if (ok) R.string.arrive_saved else R.string.arrive_no_wifi), Toast.LENGTH_LONG).show()
+                arriveShow()
+            }
+            addView(arriveHome, ui.block(8))
+            val arriveWho = ui.button(getString(R.string.arrive_pick_who), Ui.Kind.LINE) {}
+            arriveWho.setOnClickListener {
+                val input = android.widget.EditText(this@MainActivity).apply {
+                    setText(ArriveWatch.who(this@MainActivity))
+                    hint = getString(R.string.arrive_who_hint)
+                    setSingleLine()
+                }
+                val wa = android.widget.RadioButton(this@MainActivity).apply { text = "WhatsApp"; id = View.generateViewId() }
+                val sms = android.widget.RadioButton(this@MainActivity).apply { text = "SMS"; id = View.generateViewId() }
+                val group = android.widget.RadioGroup(this@MainActivity).apply { addView(wa); addView(sms) }
+                group.check(if (ArriveWatch.app(this@MainActivity) == "sms") sms.id else wa.id)
+                val box = LinearLayout(this@MainActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0)
+                    addView(input)
+                    addView(group)
+                }
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.arrive_pick_who).setView(box)
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        ArriveWatch.setContact(this@MainActivity, input.text.toString(), if (group.checkedRadioButtonId == sms.id) "sms" else "whatsapp")
+                        arriveShow()
+                    }.setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(arriveWho, ui.block(8))
+            val arriveForget = ui.button(getString(R.string.arrive_forget), Ui.Kind.LINE) {}
+            arriveForget.setOnClickListener {
+                ArriveWatch.forgetHome(this@MainActivity)
+                ArriveWatch.refresh(this@MainActivity)
+                arriveShow()
+            }
+            addView(arriveForget, ui.block(8))
             // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
             addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))

@@ -224,6 +224,8 @@ class CapriService : Service() {
             BluetoothWatch.start(this) { _, _, _ -> CarMode.refresh(this) }
             CarMode.attach(this)
         }.onFailure { Diag.add("W", "car: ${it.message}") }
+        // (1.18, «Llegué bien») the home Wi-Fi: when you get back, she offers to tell the person you chose (ArriveWatch.kt)
+        runCatching { ArriveWatch.refresh(this) }.onFailure { Diag.add("W", "arrive: ${it.message}") }
         // (1.12.0) a shake of the phone: she reacts (shake.js)
         shake = Shake(this) { overlay?.emit("phone:shaken", "{}") }.also { it.set(true) }
         games = GameWatch(this).also { it.start() }
@@ -394,6 +396,7 @@ class CapriService : Service() {
         GptLive.stopFor(this)
         runCatching { CarMode.detach(this) }
         runCatching { BluetoothWatch.stop(this) }
+        runCatching { ArriveWatch.stop(this) }
         runCatching { ears?.destroy() }
         ears = null
         runCatching { shake?.set(false) }
