@@ -261,6 +261,11 @@ function extraAskInner(text, lang) {
     const routine = window.dev?.routines?.ask(said);
     if (routine) return routine;
   }
+  // (1.18) medicines first («tomé mi pastilla con agua» is a medicine, not the water habit), then «a qué hora salgo» and active breaks
+  if (words <= 30) {
+    const care = window.dev?.meds?.ask(said) || window.dev?.breaks?.ask(said) || window.dev?.leave?.ask(said);
+    if (care) return care;
+  }
   // (1.17.0) «tomé un vaso de agua», «hice ejercicio», «mis hábitos», «deshaz el hábito»: your habits and streaks (habits.js, private)
   if (words <= 30) {
     const habit = window.dev?.habits?.ask(said);

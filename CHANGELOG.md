@@ -6,6 +6,9 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 ## 1.18.0
 
 - **✨ Novedades**
+- **Medicinas:** dile «agrega mi medicina ibuprofeno a las 8 y a las 20, tengo 30 pastillas» y Capri te recuerda cada toma (insiste hasta que dices «ya lo hice»), cuenta cuántas pastillas te quedan y te avisa cuándo comprar más. Di «tomé mi pastilla» para anotarla. Solo recuerda y cuenta: no da dosis ni consejos médicos, y no es un dispositivo médico. Todo se queda en tu teléfono.
+- **Hora de salir:** dile cuánto tardas («de aquí a la escuela son 40 minutos») y pregunta «¿a qué hora tengo que salir?»; Capri te avisa a tiempo para tus citas. Es un cálculo con tus tiempos (con un extra en hora pico): no ve el tráfico en vivo y siempre lo dice.
+- **Pausas activas:** actívalas en Mi Capri › Pausas activas o di «activa las pausas activas». Cada rato te propone estirarte, tomar agua, descansar la vista o enderezarte, sin molestar si estás en una llamada, jugando o en foco.
 - **Momentos especiales:** dile a Capri «apunta una fecha especial: el cumpleaños de mamá es el 3 de mayo» y la celebra contigo ese día. Tu aniversario con ella también se celebra (a los 7, 30 y 100 días, y cada año), y «guarda este momento: aprobé el examen» llena tu álbum de recuerdos. Di «mi álbum» para verlo. Todo se queda en tu teléfono.
 - **Sin internet, sin sustos:** si te quedas sin conexión, Capri te dice qué no puede hacer en ese momento y qué sí (recordatorios, listas, gastos, agenda, hábitos, hablar con ella). Pregúntale «¿qué puedes hacer sin internet?».
 - **Reporte con un toque:** si Capri falla o se cierra sola, aparece un botón para avisarnos. Ves exactamente qué se manda y solo se envía si tocas «Enviar»; nunca tus conversaciones. También está en Ajustes.
