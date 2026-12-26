@@ -51,3 +51,26 @@ test('subscriptions: she asks about the one that repeats and keeps your answer',
   assert.match(c.ask('cancelé Netflix').line, /cancelada/);
   assert.equal(rem.list.some((r) => r.mc === 's:netflix'), false);
 });
+
+test('warranty photo: offered after saving, kept only in the local store, shown back, removed with the warranty', async () => {
+  const photo = await import('../../app/src/main/assets/android/care-photo.js');
+  const kept = new Map();
+  photo.useStore({ get: async (id) => kept.get(id), put: async (id, v) => { kept.set(id, v); }, del: async (id) => { kept.delete(id); }, count: async () => kept.size });
+  photo.useShrink(async (img) => (img === 'bad' ? null : 'data:image/jpeg;base64,QUJD'));
+  const c = open();
+  const when = new Date(Date.now() + 200 * D);
+  const a = c.ask(`la garantía de la tele vence el ${when.getDate()}/${when.getMonth() + 1}/${when.getFullYear()}`);
+  assert.match(a.line, /mándame la foto/);
+  assert.equal(c.wantsPhoto('te mando algo'), true); // she just asked: the next picture is the warranty's
+  assert.match((await c.attachPhoto('bad')).line, /No pude guardar/);
+  assert.equal(kept.size, 0);
+  assert.match(c.ask('agrega la foto a la garantía de la tele').line, /mándame la foto/);
+  assert.match((await c.attachPhoto('xyz')).line, /guardé la foto de Tele/);
+  assert.equal(kept.size, 1);
+  assert.equal(JSON.parse(store['capri.care']).warr.find((w) => w.name === 'Tele').photo, true);
+  assert.equal(JSON.stringify(Object.values(store)).includes('QUJD'), false, 'the picture never goes in localStorage');
+  assert.equal(c.wantsPhoto('hola'), false);
+  assert.match(c.ask('borra la garantía de la tele').line, /Quité/);
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(kept.size, 0);
+});

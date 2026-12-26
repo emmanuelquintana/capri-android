@@ -113,3 +113,13 @@ test('every language has every line (nothing falls to English by accident)', () 
   const keys = Object.keys(c.T.en);
   for (const l of c.LANGS) assert.deepEqual(Object.keys(c.T[l]).filter((k) => !keys.includes(k)).concat(keys.filter((k) => !(k in c.T[l]))), [], l);
 });
+
+test('photo: «agrega la foto a la garantía de…» in every language', () => {
+  assert.equal(c.parsePhoto('agrega la foto a la garantía de la lavadora', 'es'), 'Lavadora');
+  assert.equal(c.parsePhoto('add the photo to the washer warranty', 'en'), 'Washer');
+  assert.equal(c.parsePhoto('ajoute la photo à la garantie du lave-linge', 'fr'), 'Lave-linge');
+  assert.equal(c.parsePhoto('洗濯機の保証に写真を追加して', 'ja'), '洗濯機');
+  assert.equal(c.parsePhoto('qué hora es', 'es'), null);
+  assert.equal(c.mentionsWarranty('esta es la garantía de la tele', 'es'), true);
+  assert.equal(c.mentionsWarranty('mi ticket del súper', 'es'), false);
+});

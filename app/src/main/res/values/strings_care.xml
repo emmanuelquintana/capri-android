@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="care_title">Care for your money</string>
-    <string name="p_care_how">Savings goals, warranties and subscriptions. Capri warns you before they expire.</string>
+    <string name="money_care_title">Care for your money</string>
+    <string name="p_money_care_how">Savings goals, warranties and subscriptions. Capri warns you before they expire.</string>
 </resources>

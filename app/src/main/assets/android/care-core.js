@@ -202,6 +202,29 @@ export function parseWarranty(text, lang = 'es', now = Date.now()) {
   return { kind: 'add', name, key, doc: kindDoc };
 }
 
+// «agrega la foto a la garantía de la lavadora»: the name of the warranty the next photo is for
+const PHOTO = {
+  es: /^(?:agrega|a[ñn]ade|pon|guarda|adjunta)\s+(?:la |una |esta )?foto\s+(?:a|en|de|para)\s+(?:la\s+)?garant[ií]a\s+(?:de |del |de la )?(.+)$/iu,
+  en: /^(?:add|attach|save)\s+(?:a |the |this )?(?:photo|picture)\s+(?:to|for)\s+(?:the\s+)?(.+?)\s+warranty$/iu,
+  fr: /^(?:ajoute|joins)\s+(?:la |une )?photo\s+(?:à|a|pour)\s+la garantie\s+(?:de |du |de la )?(.+)$/iu,
+  pt: /^(?:adiciona|adicione|anexa)\s+(?:a |uma )?foto\s+(?:à|a|para)\s+(?:a\s+)?garantia\s+(?:de |do |da )?(.+)$/iu,
+  de: /^(?:f[üu]ge|speichere)\s+(?:das |ein )?foto\s+(?:zur|f[üu]r die)\s+garantie\s+(?:von |der |des )?(.+?)(?:\s+hinzu)?$/iu,
+  it: /^(?:aggiungi|allega)\s+(?:la |una )?foto\s+(?:alla|per la)\s+garanzia\s+(?:di |del |della )?(.+)$/iu,
+  ru: /^(?:добавь|прикрепи)\s+фото\s+(?:к|для)\s+гарантии\s+(?:на |для )?(.+)$/iu,
+  ja: /^(.+?)の保証に写真を(?:追加|保存|付け)(?:して)?$/u,
+  vi: /^(?:th[êe]m|l[ưu]u)\s+[ảa]nh\s+(?:cho|v[àa]o)\s+b[ảa]o h[àa]nh\s+(?:c[ủu]a\s+)?(.+)$/iu,
+};
+/** «agrega la foto a la garantía de la lavadora» → the warranty's name, or null. */
+export function parsePhoto(text, lang = 'es') {
+  const s = String(text || '').trim().replace(/[¿?¡!.]+$/gu, '').replace(/\s+/g, ' ');
+  if (!s || s.length > 140) return null;
+  const m = (PHOTO[lang] || PHOTO.en).exec(s);
+  const name = m ? cleanName(m[1]) : '';
+  return name || null;
+}
+/** A sentence that says it is about a warranty (to link a photo to a warranty named in its words). */
+export const mentionsWarranty = (text, lang = 'es') => (W[lang] || W.en).warr.test(String(text || ''));
+
 // ---- subscriptions
 const S_WORD = {
   es: /suscripci[oó]n(?:es)?/iu, en: /subscriptions?/iu, fr: /abonnements?/iu, pt: /assinaturas?/iu, de: /abos?(?![\p{L}])|abonnements?/iu,
@@ -392,7 +415,7 @@ export function readBook(raw) {
         hist: (Array.isArray(x.hist) ? x.hist : []).filter((h) => h && Number.isFinite(h.t) && Number.isFinite(h.a)).slice(-60),
       })).slice(0, MAX_GOALS);
     const warr = (Array.isArray(b.warr) ? b.warr : []).filter((x) => x && okId(x.id) && typeof x.name === 'string' && x.name.trim() && isKey(x.exp))
-      .map((x) => ({ id: x.id, name: String(x.name).trim().slice(0, 40), exp: x.exp, doc: Boolean(x.doc), since: Number.isFinite(x.since) ? x.since : 0 })).slice(0, MAX_WARR);
+      .map((x) => ({ id: x.id, name: String(x.name).trim().slice(0, 40), exp: x.exp, doc: Boolean(x.doc), photo: Boolean(x.photo), since: Number.isFinite(x.since) ? x.since : 0 })).slice(0, MAX_WARR);
     const subs = {};
     if (b.subs && typeof b.subs === 'object') for (const [k, v] of Object.entries(b.subs)) if (/^[\p{L}\p{N}]{1,40}$/u.test(k) && v && ['keep', 'stop', 'cancelled'].includes(v.state)) subs[k] = { state: v.state, t: Number.isFinite(v.t) ? v.t : 0 };
     const asked = {};
@@ -409,7 +432,7 @@ export function addWarranty(book, { name, key, doc }, now = Date.now()) {
   if (!nm || !isKey(key) || book.warr.length >= MAX_WARR) return { book, item: null };
   const same = book.warr.find((x) => nameKey(x.name) === nameKey(nm));
   if (same) { const item = { ...same, exp: key, doc: Boolean(doc) }; return { book: { ...book, warr: book.warr.map((x) => (x === same ? item : x)) }, item, updated: true }; }
-  const item = { id: newId(now), name: nm, exp: key, doc: Boolean(doc), since: now };
+  const item = { id: newId(now), name: nm, exp: key, doc: Boolean(doc), photo: false, since: now };
   return { book: { ...book, warr: [...book.warr, item] }, item };
 }
 export function findByName(list, query) {
@@ -510,6 +533,7 @@ export const T = {
   es: {
     goalDefault: 'Ahorro', title: 'Cuidar tu dinero', wAdded: 'Listo, guardé {name}: {kind} {date} ({left}). Te aviso antes.', wKindW: 'la garantía vence el', wKindD: 'vence el', wUpdated: 'Cambié la fecha de {name}: vence el {date}.',
     wNeedDate: 'Me falta la fecha: dime «{name} vence el 15 de marzo» o «dura 2 años».', wNeedName: '¿De qué es? Dime por ejemplo «la garantía de la lavadora vence el 15 de marzo de 2028».',
+    wPhotoAsk: 'Si quieres, mándame la foto del ticket o la factura (con el clip del chat) y la guardo solo en tu aparato.', wPhotoSaved: 'Listo, guardé la foto de {name}. Se queda solo en este aparato.', wPhotoFail: 'No pude guardar esa foto. Prueba con otra o libera espacio.', wPhotoWhich: '¿De qué garantía es la foto? Dime «agrega la foto a la garantía de la lavadora».', wPhotoNone: 'No encuentro «{name}» entre tus garantías.', wPhotoGone: 'Quité la foto de {name}.',
     wNone: 'Todavía no tengo garantías ni vencimientos guardados. Dime «la garantía de la lavadora vence el 15 de marzo de 2028».', wNoneSoon: 'No vence nada en los próximos 60 días.',
     wHeader: 'Esto es lo que tengo:', wHeaderSoon: 'Lo que vence pronto:', wRemoved: 'Quité {name}.', wUnknown: 'No encuentro «{name}» entre tus garantías.', wFull: 'Ya son demasiadas garantías ({n}); quita alguna.',
     left0: 'es hoy', left1: 'mañana', leftN: 'en {n} días', leftOver: 'ya venció hace {n} días', leftMonths: 'en unos {n} meses',
@@ -526,6 +550,7 @@ export const T = {
   en: {
     goalDefault: 'Savings', title: 'Care for your money', wAdded: 'Done, I saved {name}: {kind} {date} ({left}). I’ll warn you before.', wKindW: 'the warranty ends on', wKindD: 'expires on', wUpdated: 'I changed the date for {name}: it expires on {date}.',
     wNeedDate: 'I need the date: say “{name} expires on March 15” or “lasts 2 years”.', wNeedName: 'What is it for? For example “the washer warranty expires on March 15, 2028”.',
+    wPhotoAsk: 'If you like, send me the photo of the receipt or invoice (with the chat’s paperclip) and I’ll keep it on this device only.', wPhotoSaved: 'Done, I saved the photo for {name}. It stays on this device only.', wPhotoFail: 'I couldn’t save that photo. Try another one or free some space.', wPhotoWhich: 'Which warranty is the photo for? Say “add the photo to the washer warranty”.', wPhotoNone: 'I can’t find “{name}” in your warranties.', wPhotoGone: 'I removed the photo of {name}.',
     wNone: 'I have no warranties or expiry dates yet. Say “the washer warranty expires on March 15, 2028”.', wNoneSoon: 'Nothing expires in the next 60 days.',
     wHeader: 'Here is what I have:', wHeaderSoon: 'What expires soon:', wRemoved: 'I removed {name}.', wUnknown: 'I can’t find “{name}” in your warranties.', wFull: 'That is too many warranties ({n}); remove one.',
     left0: 'is today', left1: 'tomorrow', leftN: 'in {n} days', leftOver: 'it ended {n} days ago', leftMonths: 'in about {n} months',
@@ -542,6 +567,7 @@ export const T = {
   fr: {
     goalDefault: 'Épargne', title: 'Prendre soin de ton argent', wAdded: 'C’est noté : {name}, {kind} {date} ({left}). Je te préviens avant.', wKindW: 'la garantie se termine le', wKindD: 'expire le', wUpdated: 'J’ai changé la date de {name} : elle expire le {date}.',
     wNeedDate: 'Il me manque la date : dis « {name} expire le 15 mars » ou « dure 2 ans ».', wNeedName: 'C’est pour quoi ? Par exemple « la garantie du lave-linge expire le 15 mars 2028 ».',
+    wPhotoAsk: 'Si tu veux, envoie-moi la photo du ticket ou de la facture (avec le trombone du chat) et je la garde uniquement sur cet appareil.', wPhotoSaved: 'C’est fait, j’ai gardé la photo de {name}. Elle reste uniquement sur cet appareil.', wPhotoFail: 'Je n’ai pas pu garder cette photo. Essaie-en une autre ou libère de la place.', wPhotoWhich: 'La photo est pour quelle garantie ? Dis « ajoute la photo à la garantie du lave-linge ».', wPhotoNone: 'Je ne trouve pas « {name} » parmi tes garanties.', wPhotoGone: 'J’ai retiré la photo de {name}.',
     wNone: 'Je n’ai encore aucune garantie ni échéance. Dis « la garantie du lave-linge expire le 15 mars 2028 ».', wNoneSoon: 'Rien n’expire dans les 60 prochains jours.',
     wHeader: 'Voici ce que j’ai :', wHeaderSoon: 'Ce qui expire bientôt :', wRemoved: 'J’ai retiré {name}.', wUnknown: 'Je ne trouve pas « {name} » parmi tes garanties.', wFull: 'Il y a trop de garanties ({n}) ; retires-en une.',
     left0: 'c’est aujourd’hui', left1: 'demain', leftN: 'dans {n} jours', leftOver: 'c’est fini depuis {n} jours', leftMonths: 'dans environ {n} mois',
@@ -558,6 +584,7 @@ export const T = {
   pt: {
     goalDefault: 'Poupança', title: 'Cuidar do seu dinheiro', wAdded: 'Pronto, guardei {name}: {kind} {date} ({left}). Aviso antes.', wKindW: 'a garantia vence em', wKindD: 'vence em', wUpdated: 'Mudei a data de {name}: vence em {date}.',
     wNeedDate: 'Falta a data: diga «{name} vence em 15 de março» ou «dura 2 anos».', wNeedName: 'É de quê? Por exemplo «a garantia da máquina de lavar vence em 15 de março de 2028».',
+    wPhotoAsk: 'Se quiser, mande a foto do recibo ou da nota (com o clipe do chat) e eu guardo só neste aparelho.', wPhotoSaved: 'Pronto, guardei a foto de {name}. Fica só neste aparelho.', wPhotoFail: 'Não consegui guardar essa foto. Tente outra ou libere espaço.', wPhotoWhich: 'A foto é de qual garantia? Diga «adiciona a foto à garantia da máquina de lavar».', wPhotoNone: 'Não encontro «{name}» entre suas garantias.', wPhotoGone: 'Tirei a foto de {name}.',
     wNone: 'Ainda não tenho garantias nem vencimentos. Diga «a garantia da máquina de lavar vence em 15 de março de 2028».', wNoneSoon: 'Nada vence nos próximos 60 dias.',
     wHeader: 'Isto é o que tenho:', wHeaderSoon: 'O que vence logo:', wRemoved: 'Tirei {name}.', wUnknown: 'Não encontro «{name}» entre suas garantias.', wFull: 'São garantias demais ({n}); tire alguma.',
     left0: 'é hoje', left1: 'amanhã', leftN: 'em {n} dias', leftOver: 'venceu há {n} dias', leftMonths: 'em uns {n} meses',
@@ -574,6 +601,7 @@ export const T = {
   de: {
     goalDefault: 'Sparziel', title: 'Dein Geld im Blick', wAdded: 'Erledigt, ich habe {name} gespeichert: {kind} {date} ({left}). Ich sage vorher Bescheid.', wKindW: 'die Garantie endet am', wKindD: 'läuft ab am', wUpdated: 'Ich habe das Datum von {name} geändert: läuft am {date} ab.',
     wNeedDate: 'Mir fehlt das Datum: sag „{name} läuft am 15. März ab“ oder „dauert 2 Jahre“.', wNeedName: 'Wofür ist es? Zum Beispiel „die Garantie der Waschmaschine läuft am 15. März 2028 ab“.',
+    wPhotoAsk: 'Wenn du magst, schick mir das Foto vom Beleg oder der Rechnung (mit der Büroklammer im Chat), ich speichere es nur auf diesem Gerät.', wPhotoSaved: 'Erledigt, ich habe das Foto für {name} gespeichert. Es bleibt nur auf diesem Gerät.', wPhotoFail: 'Ich konnte das Foto nicht speichern. Versuch ein anderes oder schaffe Platz.', wPhotoWhich: 'Für welche Garantie ist das Foto? Sag „füge das Foto zur Garantie der Waschmaschine hinzu“.', wPhotoNone: 'Ich finde „{name}“ nicht bei deinen Garantien.', wPhotoGone: 'Ich habe das Foto von {name} entfernt.',
     wNone: 'Ich habe noch keine Garantien oder Ablaufdaten. Sag „die Garantie der Waschmaschine läuft am 15. März 2028 ab“.', wNoneSoon: 'In den nächsten 60 Tagen läuft nichts ab.',
     wHeader: 'Das habe ich:', wHeaderSoon: 'Was bald abläuft:', wRemoved: 'Ich habe {name} entfernt.', wUnknown: 'Ich finde „{name}“ nicht bei deinen Garantien.', wFull: 'Das sind zu viele Garantien ({n}); entferne eine.',
     left0: 'ist heute', left1: 'morgen', leftN: 'in {n} Tagen', leftOver: 'schon vor {n} Tagen abgelaufen', leftMonths: 'in etwa {n} Monaten',
@@ -590,6 +618,7 @@ export const T = {
   it: {
     goalDefault: 'Risparmio', title: 'Prenditi cura dei tuoi soldi', wAdded: 'Fatto, ho salvato {name}: {kind} {date} ({left}). Ti avviso prima.', wKindW: 'la garanzia scade il', wKindD: 'scade il', wUpdated: 'Ho cambiato la data di {name}: scade il {date}.',
     wNeedDate: 'Mi manca la data: di’ «{name} scade il 15 marzo» o «dura 2 anni».', wNeedName: 'Di che cosa è? Per esempio «la garanzia della lavatrice scade il 15 marzo 2028».',
+    wPhotoAsk: 'Se vuoi, mandami la foto dello scontrino o della fattura (con la graffetta della chat) e la tengo solo su questo dispositivo.', wPhotoSaved: 'Fatto, ho salvato la foto di {name}. Resta solo su questo dispositivo.', wPhotoFail: 'Non sono riuscita a salvare la foto. Prova con un’altra o libera spazio.', wPhotoWhich: 'Di quale garanzia è la foto? Di’ «aggiungi la foto alla garanzia della lavatrice».', wPhotoNone: 'Non trovo «{name}» tra le tue garanzie.', wPhotoGone: 'Ho tolto la foto di {name}.',
     wNone: 'Non ho ancora garanzie né scadenze. Di’ «la garanzia della lavatrice scade il 15 marzo 2028».', wNoneSoon: 'Non scade niente nei prossimi 60 giorni.',
     wHeader: 'Ecco cosa ho:', wHeaderSoon: 'Cosa scade presto:', wRemoved: 'Ho tolto {name}.', wUnknown: 'Non trovo «{name}» tra le tue garanzie.', wFull: 'Troppe garanzie ({n}); toglinene una.',
     left0: 'è oggi', left1: 'domani', leftN: 'tra {n} giorni', leftOver: 'è scaduta {n} giorni fa', leftMonths: 'tra circa {n} mesi',
@@ -606,6 +635,7 @@ export const T = {
   ru: {
     goalDefault: 'Накопления', title: 'Забота о деньгах', wAdded: 'Готово, сохранила {name}: {kind} {date} ({left}). Предупрежу заранее.', wKindW: 'гарантия заканчивается', wKindD: 'истекает', wUpdated: 'Изменила дату для {name}: истекает {date}.',
     wNeedDate: 'Нужна дата: скажи «{name} истекает 15 марта» или «действует 2 года».', wNeedName: 'Для чего это? Например: «гарантия на стиральную машину истекает 15 марта 2028».',
+    wPhotoAsk: 'Если хочешь, пришли фото чека или накладной (скрепкой в чате), и я сохраню его только на этом устройстве.', wPhotoSaved: 'Готово, сохранила фото для {name}. Оно останется только на этом устройстве.', wPhotoFail: 'Не получилось сохранить это фото. Попробуй другое или освободи место.', wPhotoWhich: 'Для какой гарантии фото? Скажи «добавь фото к гарантии на стиральную машину».', wPhotoNone: 'Не нахожу «{name}» среди твоих гарантий.', wPhotoGone: 'Убрала фото для {name}.',
     wNone: 'У меня пока нет гарантий и сроков. Скажи «гарантия на стиральную машину истекает 15 марта 2028».', wNoneSoon: 'В ближайшие 60 дней ничего не истекает.',
     wHeader: 'Вот что у меня есть:', wHeaderSoon: 'Что скоро истекает:', wRemoved: 'Убрала {name}.', wUnknown: 'Не нахожу «{name}» среди твоих гарантий.', wFull: 'Слишком много гарантий ({n}); убери какую-нибудь.',
     left0: 'это сегодня', left1: 'завтра', leftN: 'через {n} дн.', leftOver: 'истекла {n} дн. назад', leftMonths: 'примерно через {n} мес.',
@@ -622,6 +652,7 @@ export const T = {
   ja: {
     goalDefault: '貯金', title: 'お金のお世話', wAdded: 'うん、{name}を保存したよ：{kind}{date}（{left}）。前もって知らせるね。', wKindW: '保証は次の日まで：', wKindD: '期限は', wUpdated: '{name}の日付を変えたよ：{date}までだよ。',
     wNeedDate: '日付がほしいな。「{name}の期限は3月15日」か「2年もつ」って言ってね。', wNeedName: '何のこと？たとえば「洗濯機の保証は2028年3月15日まで」って言ってね。',
+    wPhotoAsk: 'よかったら、レシートか領収書の写真をチャットのクリップで送ってね。このスマホだけに保存するよ。', wPhotoSaved: '{name}の写真を保存したよ。このスマホだけに残るよ。', wPhotoFail: 'その写真は保存できなかったよ。別の写真を試すか、空き容量を作ってね。', wPhotoWhich: 'どの保証の写真？「洗濯機の保証に写真を追加して」って言ってね。', wPhotoNone: '保証の中に「{name}」が見つからないよ。', wPhotoGone: '{name}の写真を消したよ。',
     wNone: 'まだ保証や期限は保存してないよ。「洗濯機の保証は2028年3月15日まで」って言ってね。', wNoneSoon: '60日以内に切れるものはないよ。',
     wHeader: '今あるのはこれだよ：', wHeaderSoon: 'もうすぐ切れるもの：', wRemoved: '{name}を消したよ。', wUnknown: '保証の中に「{name}」が見つからないよ。', wFull: '保証が多すぎるよ（{n}件）。どれか消してね。',
     left0: '今日', left1: '明日', leftN: 'あと{n}日', leftOver: '{n}日前に切れたよ', leftMonths: 'あと約{n}か月',
@@ -638,6 +669,7 @@ export const T = {
   vi: {
     goalDefault: 'Tiết kiệm', title: 'Chăm sóc tiền của bạn', wAdded: 'Xong, mình đã lưu {name}: {kind} {date} ({left}). Mình sẽ báo trước.', wKindW: 'bảo hành hết vào', wKindD: 'hết hạn vào', wUpdated: 'Mình đã đổi ngày của {name}: hết hạn vào {date}.',
     wNeedDate: 'Mình cần ngày: hãy nói «{name} hết hạn ngày 15 tháng 3» hoặc «kéo dài 2 năm».', wNeedName: 'Cái gì vậy? Ví dụ «bảo hành máy giặt hết hạn ngày 15 tháng 3 năm 2028».',
+    wPhotoAsk: 'Nếu muốn, hãy gửi ảnh hóa đơn (bằng cái kẹp giấy trong chat), mình chỉ lưu trên thiết bị này.', wPhotoSaved: 'Xong, mình đã lưu ảnh của {name}. Ảnh chỉ nằm trên thiết bị này.', wPhotoFail: 'Mình không lưu được ảnh đó. Hãy thử ảnh khác hoặc giải phóng dung lượng.', wPhotoWhich: 'Ảnh này cho bảo hành nào? Hãy nói «thêm ảnh cho bảo hành máy giặt».', wPhotoNone: 'Mình không thấy «{name}» trong bảo hành của bạn.', wPhotoGone: 'Mình đã xóa ảnh của {name}.',
     wNone: 'Mình chưa có bảo hành hay hạn nào. Hãy nói «bảo hành máy giặt hết hạn ngày 15 tháng 3 năm 2028».', wNoneSoon: '60 ngày tới không có gì hết hạn.',
     wHeader: 'Đây là những gì mình có:', wHeaderSoon: 'Những gì sắp hết hạn:', wRemoved: 'Mình đã bỏ {name}.', wUnknown: 'Mình không thấy «{name}» trong bảo hành của bạn.', wFull: 'Quá nhiều bảo hành ({n}); hãy bỏ bớt.',
     left0: 'là hôm nay', left1: 'ngày mai', leftN: 'còn {n} ngày', leftOver: 'đã hết hạn {n} ngày trước', leftMonths: 'khoảng {n} tháng nữa',

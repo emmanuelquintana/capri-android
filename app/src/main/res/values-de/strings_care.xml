@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="care_title">Mein Geld im Blick</string>
-    <string name="p_care_how">Sparziele, Garantien und Abos. Capri warnt dich vor dem Ablauf.</string>
+    <string name="money_care_title">Mein Geld im Blick</string>
+    <string name="p_money_care_how">Sparziele, Garantien und Abos. Capri warnt dich vor dem Ablauf.</string>
 </resources>

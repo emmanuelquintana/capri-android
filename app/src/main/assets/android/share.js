@@ -9,6 +9,7 @@ import { call, on, send } from './native.js';
 import { listenSeconds, videoLink } from './video-core.js'; // (1.14.0) how long a video's sound, and the links to videos
 import { receiptPhoto } from './receipt.js'; // (1.17.0) «foto del ticket»: read on the device, proposed, saved only after your yes
 import { wantsReceipt } from './receipt-core.js';
+// (1.18) the picture of a warranty's ticket: kept on this device only (care.js, care-photo.js)
 import { LIMITS, clip, decodeText } from './longtext.js'; // (1.16.x) a text file's bytes, decoded; a long one kept to DOC_MAX
 import { reader } from './reader.js'; // (1.17.0) a link's page and a voice note, read and told in a few lines
 import { sharedLink } from './page-core.js';
@@ -213,6 +214,22 @@ export function sharing() {
     if (got.kind === 'image' && got.image && (scamArmed() || asksScam(text))) return void await read.scam({ text, image: got.image }, app);
     // (1.17.0) a receipt: the photo is read on the device and she proposes the expense; nothing is saved without your yes, and the
     // photo goes nowhere (unless her AI must read it and you say so, each time). All of it stays private (not her AI's context, not the account copy)
+    if (got.kind === 'image' && got.image && dev.care?.wantsPhoto?.(text)) {
+      const quote = [SAID[lang].image, text].filter(Boolean).join(': ');
+      const first = await dev.care.attachPhoto(got.image);
+      if (app) {
+        send('appchat:reply', { id: app, text: first.line, face: first.face, ok: true });
+        dev.chatVoice?.say?.(first.line, `app-${app}`);
+      } else {
+        panel.setActions?.([]);
+        panel.chatTurn({ quote, face: 'surprised' });
+        panel.setChatBusy(false);
+        panel.setFace(first.face);
+        panel.stream(first.line, { done: true });
+      }
+      send('chatlog:add', { q: quote, a: first.line, at: Date.now(), c: window.capriConv, p: true });
+      return;
+    }
     if (got.kind === 'image' && got.image && wantsReceipt(text)) {
       const quote = [SAID[lang].image, text].filter(Boolean).join(': ');
       const first = await receiptPhoto({ image: got.image, lang });

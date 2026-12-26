@@ -9,9 +9,10 @@ import { lockedLine } from './lock.js';
 import { loadBook as loadExpenses, bookFacts } from './expenses.js';
 import { loadBills } from './bills.js';
 import { money } from './expenses-core.js';
+import { getPhoto, putPhoto, delPhoto, shrink } from './care-photo.js'; // (1.18) the photo of a warranty: this device only
 import { dayKey, keyToDate, keyAdd, daysUntil } from './bills-core.js';
 import {
-  parseWarranty, parseGoal, parseSubs, readBook, emptyBook, addWarranty, addGoal, moveGoal, findByName, openGoals, detectSubs, nextToAsk, nameKey,
+  parseWarranty, parseGoal, parseSubs, parsePhoto, mentionsWarranty, readBook, emptyBook, addWarranty, addGoal, moveGoal, findByName, openGoals, detectSubs, nextToAsk, nameKey,
   lines, fill, addedLine, warnLine, listWarrantyLines, subsList, subAsk, subStopLine, goalAddedLine, goalSavedLine, goalTookLine, goalListLine, goalWeeklyLine,
   MAX_WARR, MAX_GOALS,
 } from './care-core.js';
@@ -54,6 +55,7 @@ export function nextMonday(now) {
 export function care({ lang, say, openPage }) {
   const L = () => { const x = lang?.(); return LANG_LIST.includes(x) ? x : 'en'; };
   let pending = null; // { key (the subscription), until }
+  let photoFor = null; // { id (the warranty), until }: the next picture she is sent is its photo
   const reminders = () => (window.dev?.reminders && Array.isArray(window.dev.reminders.list) ? window.dev.reminders : null);
   const tell = (line, face = 'smug') => { try { say?.(line, face); } catch { /* her bubble is optional */ } };
   const done = (line, face = 'smug') => ({ line, face, private: true });
@@ -153,6 +155,7 @@ export function care({ lang, say, openPage }) {
         const x = findByName(book.warr, p.name);
         if (!x) return done(fill(t.wUnknown, { name: p.name }), 'aside');
         saveCare({ ...book, warr: book.warr.filter((y) => y.id !== x.id) });
+        if (x.photo) delPhoto(x.id);
         reconcile(now);
         return done(fill(t.wRemoved, { name: x.name }), 'smug');
       }
@@ -162,7 +165,8 @@ export function care({ lang, say, openPage }) {
         if (!r.item) return null;
         saveCare(r.book);
         reconcile(now);
-        return done(addedLine(r.item, r.updated, l, locale, now), 'laugh');
+        photoFor = { id: r.item.id, until: now + 3 * 60000 };
+        return done(`${addedLine(r.item, r.updated, l, locale, now)}${r.item.photo ? '' : ` ${t.wPhotoAsk}`}`, 'laugh');
       }
       default: return null;
     }
@@ -235,6 +239,14 @@ export function care({ lang, say, openPage }) {
           if (s) return answerYesNo(yn, s, now);
         }
       }
+      const pn = parsePhoto(said, l);
+      if (pn) {
+        const t = lines(l);
+        const x = findByName(loadCare().warr, pn);
+        if (!x) return done(fill(t.wPhotoNone, { name: pn }), 'aside');
+        photoFor = { id: x.id, until: now + 10 * 60000 };
+        return done(t.wPhotoAsk, 'look');
+      }
       if (OPEN.test(said)) { this.open(); return done(lines(l).title, 'smug'); }
       const sub = parseSubs(said, l);
       if (sub) { const r = lockedLine() ? done(lockedLine(), 'aside') : subAsks(sub, now); if (r) return r; }
@@ -249,6 +261,32 @@ export function care({ lang, say, openPage }) {
       return null;
     },
     reconcile,
+    /** true when a picture that arrives now is a warranty's photo: she just asked for it, or the words name a warranty. */
+    wantsPhoto(text = '') {
+      const now = Date.now();
+      if (photoFor && now > photoFor.until) photoFor = null;
+      if (photoFor) return true;
+      if (!mentionsWarranty(text, L())) return false;
+      const book = loadCare();
+      const x = book.warr.find((w) => nameKey(text).includes(nameKey(w.name)));
+      if (x) { photoFor = { id: x.id, until: now + 10 * 60000 }; return true; }
+      return false;
+    },
+    /** The picture (base64 or data URL) goes with the warranty it is for: { line, face, private: true }. */
+    async attachPhoto(image) {
+      const t = lines(L());
+      const target = photoFor;
+      photoFor = null;
+      if (lockedLine()) return done(lockedLine(), 'aside');
+      if (!target) return done(t.wPhotoWhich, 'aside');
+      const book = loadCare();
+      const x = book.warr.find((w) => w.id === target.id);
+      if (!x) return done(t.wPhotoWhich, 'aside');
+      const data = await shrink(image);
+      if (!data || !(await putPhoto(x.id, data))) return done(t.wPhotoFail, 'aside');
+      saveCare({ ...book, warr: book.warr.map((w) => (w.id === x.id ? { ...w, photo: true } : w)) });
+      return done(fill(t.wPhotoSaved, { name: x.name }), 'laugh');
+    },
     open() { try { openPage?.(); } catch { /* optional */ } },
   };
 

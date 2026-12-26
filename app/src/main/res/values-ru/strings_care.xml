@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="care_title">Забота о деньгах</string>
-    <string name="p_care_how">Цели накоплений, гарантии и подписки. Capri предупредит до окончания срока.</string>
+    <string name="money_care_title">Забота о деньгах</string>
+    <string name="p_money_care_how">Цели накоплений, гарантии и подписки. Capri предупредит до окончания срока.</string>
 </resources>
