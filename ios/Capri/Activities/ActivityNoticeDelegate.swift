@@ -18,4 +18,22 @@ final class ActivityNoticeDelegate: NSObject, UNUserNotificationCenterDelegate {
         }
         completionHandler([.banner, .list, .sound])
     }
+
+    /// Un recordatorio (ReminderScheduler): al tocar el aviso o «Ya lo hice», se quitan sus avisos de insistencia pendientes.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let info = response.notification.request.content.userInfo
+        guard let reminderId = info["capri.rem"] as? String, !reminderId.isEmpty else {
+            completionHandler()
+            return
+        }
+        let prefix = "capri.rem.\(reminderId)."
+        center.getPendingNotificationRequests { requests in
+            let ids = requests.map { $0.identifier }.filter { $0.hasPrefix(prefix) && $0.hasSuffix(".nag") }
+            if !ids.isEmpty {
+                center.removePendingNotificationRequests(withIdentifiers: ids)
+            }
+            completionHandler()
+        }
+    }
 }

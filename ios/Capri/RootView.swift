@@ -240,6 +240,9 @@ struct RootView: View {
             // (1.18) «Reportar con un toque»: la marca de sesión, para notar un cierre inesperado (Report/QuickReport.swift)
             if phase == .active { QuickReport.shared.opened() }
             if phase == .background { QuickReport.shared.leftApp() }
+            // (1.18) recordatorios con la app cerrada: al salir se programan los avisos; al abrir, se quitan (la página suena)
+            if phase == .active { ReminderScheduler.shared.clearForForeground() }
+            if phase == .background { Task { await ReminderScheduler.shared.syncForBackground() } }
             guard phase == .active else { return }
             Task {
                 await ActivityStore.shared.refresh()
