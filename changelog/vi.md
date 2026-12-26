@@ -2,6 +2,50 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.18.0
+
+- **✨ Có gì mới**
+- **Học và chuẩn bị bài:** “làm thẻ từ ghi chú của mình” rồi ôn bằng giọng nói (thẻ sai sẽ quay lại sớm hơn), “làm gia sư của mình” hướng dẫn từng bước mà không đưa đáp án (cả với ảnh bài tập), “luyện bài thuyết trình” cho bạn biết thời gian, nhịp độ và từ đệm, “phỏng vấn thử” và “chia dự án đến ngày 20 tháng 1” tạo các bước có ngày, chỉ vào lịch khi bạn nói có. Mọi thứ nằm trên điện thoại; xem ở Bạn › Học tập.
+- **Thuốc:** nói «thêm thuốc ibuprofen lúc 8 giờ và 20 giờ, mình có 30 viên» và Capri sẽ nhắc từng lần uống (nhắc đến khi bạn nói «xong rồi»), đếm số viên còn lại và báo khi nên mua thêm. Nói «mình uống thuốc rồi» để ghi lại. Cô ấy chỉ nhắc và đếm: không đưa liều lượng hay lời khuyên y tế, và đây không phải thiết bị y tế. Mọi thứ nằm trên điện thoại của bạn.
+- **Giờ xuất phát:** hãy nói đi mất bao lâu («từ đây đến trường mất 40 phút») rồi hỏi «mấy giờ mình phải đi?»; Capri báo kịp giờ cho các cuộc hẹn. Đây là phép tính theo thời gian của bạn (cộng thêm giờ cao điểm): cô ấy không thấy giao thông trực tiếp và luôn nói rõ.
+- **Nghỉ vận động:** bật trong Capri của tôi › Nghỉ vận động hoặc nói «bật nghỉ vận động». Thỉnh thoảng cô ấy gợi ý vươn vai, uống nước, nghỉ mắt hoặc ngồi thẳng lưng, không làm phiền khi bạn đang gọi, chơi game hay tập trung.
+- **Cửa hàng quy trình:** trong Capri của tôi › Quy trình, mở «Cửa hàng cộng đồng» và thêm các quy trình do mọi người làm và Emma đã duyệt (chế độ học, nghỉ ngơi, quy trình game…). Bạn thấy mọi bước trước khi thêm, chúng không bao giờ tự chạy, và không có bước nào gửi, gọi, xoá, mua hay trả tiền. Bạn cũng có thể chia sẻ quy trình của mình bằng «Chia sẻ lên cửa hàng».
+- **Đây có phải lừa đảo không?** hãy chia sẻ tin nhắn, dán vào khung chat hoặc gửi ảnh chụp màn hình rồi hỏi «đây có phải lừa đảo không?». Capri sẽ nói những dấu hiệu đáng ngờ cô ấy thấy (thúc giục, đòi mã hoặc tiền, liên kết giả ngân hàng) và nên làm gì. Cô ấy không bao giờ mở liên kết, ẩn số dài và mật khẩu trước khi hỏi, và không bao giờ nói điều gì đó là an toàn: chỉ chỉ ra các dấu hiệu. Khi không có mạng, cô ấy vẫn đánh dấu những gì thấy trong văn bản.
+- **Khoảnh khắc đặc biệt:** nói với Capri «ghi một ngày đặc biệt: sinh nhật mẹ là ngày 3 tháng 5», và cô ấy sẽ cùng bạn kỷ niệm ngày đó. Ngày kỷ niệm của hai bạn cũng được đón mừng (vào 7, 30, 100 ngày và mỗi năm), còn «lưu khoảnh khắc này: mình đã đậu kỳ thi» sẽ lấp đầy album kỷ niệm của bạn. Nói «album của tôi» để xem. Tất cả chỉ nằm trên điện thoại của bạn.
+- **Không có mạng cũng không lo:** nếu mất kết nối, Capri cho bạn biết lúc đó cô ấy không làm được gì và vẫn làm được gì (nhắc việc, danh sách, chi tiêu, lịch, thói quen, trò chuyện với cô ấy). Hãy hỏi «không có internet bạn làm được gì?».
+- **Báo lỗi bằng một chạm:** nếu Capri gặp lỗi hoặc tự đóng, sẽ có nút để báo cho chúng tôi. Bạn thấy chính xác nội dung được gửi và chỉ gửi khi bạn chạm «Gửi»; không bao giờ gửi cuộc trò chuyện của bạn. Nút này cũng có trong Cài đặt.
+- **Capri nhớ kế hoạch của bạn:** hãy nói «mai tôi có bài thi lúc 9 giờ», cô ấy sẽ chúc bạn may mắn vào ngày đó rồi hỏi bạn làm bài thế nào. Tắt cùng với trí nhớ dài trong Cài đặt.
+- **Widget theo ý bạn:** hãy mô tả widget bạn muốn («đồng hồ lớn màu hồng kèm pin») và Capri sẽ tạo nó cho màn hình chính của bạn.
+- **Capri trên đồng hồ của bạn:** với bất kỳ đồng hồ nào đã ghép đôi, Capri báo ngay trên cổ tay và bạn có thể trả lời từ đó. Bật trong Cài đặt › Nâng cao › Đồng hồ.
+- **Chế độ xe hơi:** chọn Bluetooth của xe trong Cài đặt › Thông báo. Khi kết nối, Capri đọc tin nhắn mới và lắng nghe mà bạn không cần nói «Này Capri»; bạn trả lời bằng giọng nói («nhắn là tôi đang đến») và chỉ gửi khi bạn nói «có».
+- **Nói chuyện không cần gọi tên cô ấy:** khi trả lời bằng giọng nói, Capri tiếp tục lắng nghe vài giây và những gì bạn nói là dành cho cô ấy; chỉnh trong Cài đặt › Giọng nói › Trò chuyện liên tục. Bạn cũng có thể ngắt lời cô ấy khi đang nói bằng «dừng lại» hoặc «thôi bỏ đi».
+- **Tự động hóa bằng giọng nói:** hãy nói «khi tôi cắm tai nghe, phát nhạc của tôi» hoặc «khi tôi sạc vào ban đêm, bật không làm phiền». Bạn xem, tạm dừng và xóa chúng trong Capri của tôi › Tự động hóa. Việc gì gửi, gọi hay thanh toán đều luôn hỏi bạn «có».
+- **Ghi chú buổi học và cuộc họp:** hãy nói «ghi chú buổi học» và Capri ghi âm với thông báo hiển thị rõ, chép lời ngay trên thiết bị của bạn, không lưu âm thanh và khi kết thúc đưa cho bạn bản tóm tắt, các quyết định và việc cần làm.
+- **Giao việc trọn gói:** hãy nói «chuẩn bị cho tôi ngày mai», Capri sẽ xem lịch, thời tiết, các khoản thanh toán và báo thức của bạn, đề xuất một kế hoạch và chỉ làm khi bạn nói «có».
+- **Người quan trọng:** nói «chỉ báo khi mẹ nhắn» và Capri chỉ báo tin nhắn của những người bạn chọn; phần còn lại được giữ trong bộ nhớ điện thoại và bạn nghe lại bằng «mình đã bỏ lỡ gì». Chỉnh trong Cài đặt › Thông báo.
+- **Trả lời tin nhắn bằng giọng nói ở bất cứ đâu:** một công tắc mới cạnh chế độ xe hơi (ban đầu tắt): Capri đọc các tin nhắn mới đến và bạn trả lời bằng giọng nói bất cứ lúc nào, không cần Bluetooth của xe. Không gì được gửi nếu bạn chưa nói «có».
+- **«Tôi đến nơi an toàn»:** khi bạn quay lại Wi-Fi đã lưu làm nhà, Capri đề nghị báo cho người bạn chọn. Cô ấy không bao giờ tự gửi, không dùng vị trí của bạn và mặc định tắt.
+- **Theo dõi bưu kiện:** Capri đọc các thông báo vận chuyển, chỉ lưu trên điện thoại một danh sách trạng thái và trả lời «bưu kiện nào sắp đến?» hoặc «hôm nay có gì đến không?». Bật trong Cài đặt › Thông báo.
+- **Xem cùng nhau:** khi bạn xem video cùng cô ấy, Capri cũng nghe những gì được nói và phản ứng. Chọn mức độ bình luận («bình luận thường xuyên hơn», «im lặng một lúc»).
+- **Luyện ngoại ngữ:** hãy nói «mình luyện tiếng Anh nhé» và hai bạn trò chuyện bằng giọng nói ở trình độ bạn chọn; cô ấy sửa mỗi lượt một điều, nhẹ nhàng, và nhớ bạn hay sai ở đâu để quay lại.
+- **Phòng của cô ấy, thời tiết và những gì mở ra theo thời gian:** Capri có phòng riêng (Capri của tôi › Phòng của cô ấy, hoặc nói «cho mình xem phòng của bạn»): trang trí bằng áp phích, thảm, đèn, kệ và cảnh ngoài cửa sổ, rồi xem cô ấy làm đúng việc theo giờ (ngủ ban đêm, vẫy chào buổi sáng). Càng nhiều ngày bên nhau càng mở ra đồ mới và cô ấy sẽ báo; thứ bạn đã có không bao giờ bị khoá. Nếu bật, cô ấy xem thời tiết thành phố bạn: cửa sổ hiển thị và cô ấy mặc áo ấm khi lạnh hoặc mưa, rồi mặc lại đồ cũ. Mặc định tắt và chỉ gửi tên thành phố.
+- **Khám phá Capri:** mỗi tuần, ở màn hình chính, Capri giới thiệu một điều cô ấy làm được mà bạn chưa thử, kèm nút để mở. Không có thông báo: bạn tự quyết định thử hay chạm “Tôi đã dùng rồi”.
+- **Chế độ dễ dùng:** chữ to hơn và chỉ có những nút bạn cần (Nói chuyện với Capri, Trợ giúp và Cài đặt). Bật trong Cài đặt, và mọi thứ vẫn còn đó khi bạn tắt đi.
+- **Tiết kiệm, gói đăng ký và bảo hành:** trong Capri của tôi › Tiền, ghi mục tiêu tiết kiệm, các gói đăng ký và ngày hết bảo hành của đồ bạn mua. Capri báo trước khi có gì hết hạn.
+- **Nhật ký, tâm trạng, hít thở và truyện:** nói «nhật ký ơi, hôm nay mình thấy vui» và nó chỉ được lưu trên thiết bị này; đánh dấu tâm trạng mỗi ngày, cùng hít thở theo nhịp nhìn thấy được, và nhờ kể một câu chuyện nhẹ nhàng trước khi ngủ.
+- **Nấu ăn cùng nhau:** nói «Capri, mình nấu taco nhé» hoặc «nấu gì đây?» và cô ấy đọc từng bước rảnh tay, không cần gọi tên giữa các bước, và canh giờ giúp bạn.
+- **Ý tưởng cho video của bạn:** nhờ ý tưởng, kịch bản một phút, tiêu đề hay mô tả theo phong cách kênh của bạn; mọi thứ ở lại trên thiết bị này.
+- **Bạn bè:** Capri của bạn bè đến chơi một lúc và bạn có thể thách đấu họ ở các trò chơi nhỏ bằng một mã ngắn gửi qua bất kỳ cuộc trò chuyện nào. Không cần máy chủ.
+- **Capri trong ảnh của bạn và nhãn dán:** chụp hoặc chọn một ảnh và Capri xuất hiện trong đó; cũng có thể tạo nhãn dán Capri với câu nói bằng ngôn ngữ của bạn cho các cuộc trò chuyện.
+- **Chế độ thông dịch:** nói «Capri, làm thông dịch viên của mình từ tiếng Tây Ban Nha sang tiếng Anh» và cô ấy nghe từng người, dịch rồi nói to lên.
+
+## 1.17.1
+
+- **🛠 Đã sửa lỗi**
+- **Giọng nói không còn lỗi «error 416»:** khi tải hoặc cập nhật các câu đã thu âm của cô ấy, quá trình tải có thể bị kẹt. Giờ nó tự phục hồi và tiếp tục từ chỗ đã dừng.
+- **Capri tự phục hồi nếu một hoạt ảnh bị lỗi:** nếu có gì đó hỏng khi vẽ hoạt ảnh hoặc khi di chuyển từ nơi này sang nơi khác, cô ấy có thể bị vô hình hoặc hoạt ảnh bị hỏng. Giờ cô ấy tự phục hồi.
+- **AI miễn phí không bắt bạn chờ quá lâu nữa:** nếu mọi mô hình của nó đều bị treo, cuộc trò chuyện có thể mất rất lâu. Giờ nó báo là đang quá bận trong chưa đầy một phút.
+
 ## 1.17.0
 
 - **✨ Có gì mới**

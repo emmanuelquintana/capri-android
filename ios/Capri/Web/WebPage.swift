@@ -19,6 +19,11 @@ enum WebPage: Equatable {
     case cast
     /// Tu recap (recap.html, 1.16): sus diapositivas y su tarjeta. Objeto: window.CapriPage (info, recapSnapshot, recapSay…).
     case recap
+    /// Las páginas propias de Android (android/<nombre>.html): Mi agenda (calendar), listas, pagos y presupuesto (bills),
+    /// hábitos, rutinas, «Dónde dejé…» (places), Momentos y Mis widgets (moments, widgets, con la 1.18) y Automatizaciones
+    /// (automations, con la 1.18: solo mientras Capri esté abierta). Objeto: window.CapriPage.
+    /// Lista y reglas en ToolPages.swift.
+    case tool(String)
 
     /// Nombre del objeto puente que la página espera en window; nil si no tiene (el personaje y la cara de Cast).
     var bridgeGlobal: String? {
@@ -27,7 +32,7 @@ enum WebPage: Equatable {
             return nil
         case .closet:
             return "CapriCloset"
-        case .games, .chatlog, .neuro, .music, .recap:
+        case .games, .chatlog, .neuro, .music, .recap, .tool:
             return "CapriPage"
         }
     }
@@ -51,6 +56,8 @@ enum WebPage: Equatable {
             path = "android/cast.html"
         case .recap:
             path = "android/recap.html"
+        case .tool(let name):
+            path = "android/\(name).html"
         }
         return URL(string: "\(AssetSchemeHandler.scheme)://assets/\(path)")!
     }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Đồng hồ</string>
+    <string name="g_watch_short">Thông báo và trò chuyện với Capri trên đồng hồ</string>
+    <string name="watch_switch">Thông báo và trò chuyện trên đồng hồ</string>
+    <string name="watch_how">Hoạt động với mọi đồng hồ đã ghép nối với điện thoại: Android gửi thông báo của điện thoại sang đồng hồ. Không cần cài ứng dụng trên đồng hồ. Capri giữ một thông báo cố định «Nói chuyện với Capri» có nút trả lời: câu trả lời của bạn đi dưới dạng thông báo, nội dung bạn nói được gửi vào trò chuyện với Capri và phản hồi của cô ấy quay lại đồng hồ. Khi bật khóa ứng dụng, nội dung được ẩn trên màn hình khóa.</string>
+    <string name="watch_test_btn">Thử</string>
+    <string name="watch_test_ok">Xem đồng hồ hoặc bảng thông báo</string>
+    <string name="watch_channel">Capri trên đồng hồ</string>
+    <string name="watch_reply_channel">Phản hồi của Capri trên đồng hồ</string>
+    <string name="watch_title">Nói chuyện với Capri</string>
+    <string name="watch_text">Trả lời cô ấy từ đồng hồ</string>
+    <string name="watch_action">Nói gì đó với Capri</string>
+    <string name="watch_reply_action">Trả lời</string>
+    <string name="watch_reply_title">Capri</string>
+    <string name="watch_hidden">Capri đã trả lời bạn</string>
+    <string name="watch_test_text">Xin chào, mình là Capri trên cổ tay bạn</string>
+</resources>

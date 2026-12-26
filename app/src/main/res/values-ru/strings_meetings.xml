@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meetings_title">Заметки уроков и встреч</string>
+    <string name="p_meetings_how">Заметки с уроков и встреч: скажи «Капри, веди заметки урока», и я запишу их на этом устройстве, а дела будут в конце. Ничего не уходит с устройства.</string>
+</resources>

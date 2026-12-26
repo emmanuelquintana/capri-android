@@ -76,6 +76,20 @@ enum UnsupportedHandlers {
         "look:circle": .null,
         "look:live": .bool(false),
         "look:snap": .null,
+        // (1.18) Modo coche (Bluetooth del auto, mensajes de otras apps): no existe en iPhone, la página lo ve apagado
+        "car:inbox": .list,
+        "car:listen": .bool(false),
+        "car:set": .bool(false),
+        "car:status": .dict(["on": false, "supported": false]),
+        // (1.18) Leen avisos de otras apps o el Wi-Fi de casa en segundo plano: iOS no lo permite, las páginas lo ven apagado
+        // (1.18) Las cifras de la máquina mientras juegas: en iPhone no hay un juego aparte que medir
+        "game:vitals": .object,
+        "arrive:set": .bool(false),
+        "arrive:status": .dict(["on": false, "supported": false]),
+        "parcels:state": .dict(["on": false, "allowed": false, "supported": false]),
+        "vip:clear": .bool(false),
+        "vip:set": .bool(false),
+        "vip:state": .dict(["supported": false]),
         "mail:compose": .text("none"),
         "mail:last": .list,
         "mail:state": .dict(["supported": false]),
@@ -146,6 +160,13 @@ enum UnsupportedHandlers {
             && !MoreHandlers.handled.contains(entry.key)
             && !DataHandlers.handled.contains(entry.key)
             && !DoctorHandlers.handled.contains(entry.key)
+            && !LinkHandlers.handled.contains(entry.key)
+            && !PageOpenHandlers.handled.contains(entry.key)
+            && !QuickReportHandlers.handled.contains(entry.key)
+            && !CustomWidgetHandlers.handled.contains(entry.key)
+            && !MeetingHandlers.handled.contains(entry.key)
+            && !InterpreterHandlers.handled.contains(entry.key)
+            && !SubtitlesHandlers.handled.contains(entry.key)
     }
 }
 

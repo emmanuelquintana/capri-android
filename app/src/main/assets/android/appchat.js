@@ -7,12 +7,14 @@
 import { on, send } from './native.js';
 import { extraAsk } from './asks.js';
 import { clean as cleanMarks, mood } from '../capri/src/renderer/js/chat.js';
+import { wants as scamWants } from './scam-core.js'; // (1.18) «¿esto es estafa?»: she looks for signs in what you paste, never opens it
 import { wantsLink } from './page-core.js'; // (1.17.0) a link pasted in the Chat tab: the phone opens the page and she tells it (reader.js)
 import { videoLink } from './video-core.js';
 import { LIMITS, storedText, fitHistory, parsePart, PartBuffer, RECEIVED, TOO_BIG, cleanKeepingCode } from './longtext.js';
 import { studyMode } from './study.js';
 import { selfAsk } from './selfcheck.js'; // (1.17.0) «revísate»: her mic, ears, permissions, internet and AI, with a fix on your «sí»
 import { imageMaker } from './image.js';
+import { offlineGate } from './offline-core.js'; // (1.18) «modo sin internet»: with no internet and no local AI, she says so instead of asking her AI
 
 // (1.16.x) her answer as she says it, but a code block in it stays as it was written (no `_`, `#` or `*` taken out of code)
 const clean = (text) => cleanKeepingCode(String(text).replace(/<think>[\s\S]*?(<\/think>|$)/g, ''), cleanMarks);
@@ -116,6 +118,15 @@ export function appChat({ lang }) {
     const short = !attach && text.length <= 400;
     // (1.17.0) a link alone, with a few words, or «resume esto: <link>»: the phone opens the page and she tells it in a few lines
     // (reader.js; a video's link goes on as before). Her AI is asked from there: nothing in the page can make her do anything
+    if (!attach && scamWants(text)) {
+      const taken = await Promise.resolve(dev?.share?.scam(text, id)).catch(() => false);
+      if (taken) return;
+    }
+    // (1.18) «cocinemos tacos», «¿qué cocino?», a recipe or its link while she waits for it, «siguiente» while she cooks (cook.js)
+    if (!attach && dev?.cook?.wants?.(text)) {
+      const cooked = await Promise.resolve(dev.cook.fromChat(text)).catch(() => null);
+      if (cooked?.line) return reply(cooked.line, cooked.face || 'smug', true);
+    }
     if (!attach && wantsLink(text) && !videoLink(text)) {
       const taken = await Promise.resolve(dev?.share?.link(text, id)).catch(() => false);
       if (taken) return;
@@ -149,6 +160,13 @@ export function appChat({ lang }) {
       if (checked) return reply(checked.line, checked.face);
       const did = short ? extraAsk(text, lang()) : null;
       if (did?.later) { did.line = await did.later; delete did.later; did.private = true; } // «¿qué me perdí?»: never in the account copy
+      if (did?.quiet) {
+        // (1.18) school.js / practice.js say it themselves: shown here, kept out of the chat's voice
+        send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
+        send('appchat:reply', { id, text: String(did.line || '…'), face: did.face || 'smug', ok: true });
+        dev?.chatVoice?.end?.(`app-${id}`);
+        return;
+      }
       if (did?.private) {
         // (1.17.0) expenses: in this phone's history (to read again), but never in the account copy
         send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
@@ -166,13 +184,20 @@ export function appChat({ lang }) {
         }
       }
       const status = await window.host.chatStatus().catch(() => ({ ok: false }));
+      // (1.18) no internet and no local AI: what she can't do now, and what still works (offline-core.js); online, nothing changes
+      const gate = offlineGate({ text, lang: lang(), local: status.local });
+      if (gate) {
+        chat.history.push({ role: 'user', content: storedText(text) });
+        dev.chatVoiceSkip = true; chat.remember({ role: 'assistant', content: gate.line }); dev.chatVoiceSkip = false;
+        return reply(gate.line, 'aside');
+      }
       if (!status.ok) return reply(NO_AI[lang()] || NO_AI.en, 'aside', false);
       dev.voicelines?.waiting?.(); // (1.12.0) her recorded voice while her AI thinks, now and then
       const messages = [
         { role: 'system', content: chat.persona() },
         // (1.16.x) the newest of the conversation that fit in her room (a long earlier message doesn't push the rest out)
         ...fitHistory(chat.history.slice(-30)),
-        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}${attachment.kind && attachment.kind !== 'text' ? ` (${attachment.kind})` : ''}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})` },
+        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}${attachment.kind && attachment.kind !== 'text' ? ` (${attachment.kind})` : ''}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})${dev?.school?.tutor?.(text) ? `\n(Note for you, never repeat it: ${dev.school.tutor(text)})` : ''}` },
       ];
       // (1.11.8) her voice starts on her answer's first sentence, while her AI is still writing the rest
       const sendId = Date.now();

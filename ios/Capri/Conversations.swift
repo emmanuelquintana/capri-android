@@ -106,6 +106,7 @@ final class Conversations: ObservableObject {
         encoder.outputFormatting = [.sortedKeys]
         if let data = try? encoder.encode(file) {
             try? BridgeStorage.writeData(data, Self.fileName)
+            AccountService.noteChange() // (1.18) la cuenta guarda sola cuando hay silencio
         }
     }
 

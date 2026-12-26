@@ -80,6 +80,8 @@ final class ChatViewModel: ObservableObject {
 
     /// Lo que oyó el oído neuronal («Capri, …»): se manda como si lo hubieras escrito. Vacío = solo dijo su nombre.
     func heard(_ text: String) {
+        // (1.18, modo llamada) «cuelga» y «llámame» se atienden aquí, antes que la IA (como listen.js en Android).
+        if CallModeController.shared.heard(text) { return }
         guard !isStreaming, !isListening else { return }
         let said = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !said.isEmpty else { return }
@@ -305,6 +307,28 @@ final class ChatViewModel: ObservableObject {
         case .error(let message):
             errorText = message
             isListening = false
+        }
+    }
+
+    /// Lo que pide Siri, un atajo o el botón de acción (SiriInbox). «Escúchame» abre el dictado; «pregúntale» espera a
+    /// que la página esté lista y manda el texto como si lo hubieras escrito.
+    func handleSiri(_ request: SiriRequest, language: String) async {
+        switch request {
+        case .listen:
+            if !isListening {
+                toggleDictation(language: language)
+            }
+        case .ask(let text):
+            await SiriInbox.waitForBrain()
+            if isStreaming {
+                showNotice("Espera su respuesta primero.")
+                return
+            }
+            if isListening {
+                stopListening()
+            }
+            draft = text
+            send()
         }
     }
 

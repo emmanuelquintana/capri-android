@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="automations_title">オートメーション</string>
+    <string name="p_automations_how">何かが起きたとき（イヤホン、充電、バッテリー、時刻）、Capriが選んだことをするよ。</string>
+</resources>

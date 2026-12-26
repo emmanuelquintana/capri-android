@@ -19,7 +19,7 @@ def build():
     table, by_es = ex.android()
     extra = json.load(open(EXTRA, encoding='utf-8')) if os.path.exists(EXTRA) else {}
     out, missing = {}, []
-    for es in sorted(cand):
+    for es in sorted(set(cand) | set(extra)):
         k = by_es.get(ex.norm(es))
         if es in extra:
             row = dict(extra[es]); row['es'] = es

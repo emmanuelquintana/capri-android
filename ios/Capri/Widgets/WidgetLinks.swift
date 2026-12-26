@@ -18,8 +18,12 @@ enum WidgetLinks {
             pomodoroStart(notice)
         case "pomodoro/stop":
             pomodoroStop(notice)
+        case "talk":
+            // (1.18) Widgets a tu medida: «Hablar» abre el chat. look y dress (y open) solo abren la app.
+            AppNavigator.shared.requestedTab = .chat
+            notice("Aquí estoy, choom")
         default:
-            break // capri://open: solo abrir
+            break // capri://open, capri://look, capri://dress: solo abrir
         }
     }
 

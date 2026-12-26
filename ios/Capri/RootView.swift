@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 
 /// Pestañas en píldora (ver docs/ios/ESTETICA.md), en el orden de MainActivity.kt: Chat, Novedades, Juegos, Sueño,
@@ -209,8 +210,13 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
-        // iOS: capri://… lo mandan los botones de los widgets (WidgetLinks.swift); no hay otro esquema de la app
+        // iOS: capri://… lo mandan los botones de los widgets (WidgetLinks.swift). capri://talk y capri://ask?text=…
+        // los usan Siri y los Atajos (SiriRequest.swift, Siri/CapriIntents.swift); no hay otro esquema de la app.
         .onOpenURL { url in
+            if let request = SiriRequest.parse(url) {
+                SiriInbox.shared.post(request)
+                return
+            }
             WidgetLinks.handle(url) { text in
                 showWidgetNotice(text)
             }
@@ -231,6 +237,12 @@ struct RootView: View {
         .onAppear { motionLevel = HudMotion.level(reduceMotion: reduceMotion) }
         .onChange(of: scenePhase) { old, phase in
             if phase == .active { motionLevel = HudMotion.level(reduceMotion: reduceMotion) }
+            // (1.18) «Reportar con un toque»: la marca de sesión, para notar un cierre inesperado (Report/QuickReport.swift)
+            if phase == .active { QuickReport.shared.opened() }
+            if phase == .background { QuickReport.shared.leftApp() }
+            // (1.18) recordatorios con la app cerrada: al salir se programan los avisos; al abrir, se quitan (la página suena)
+            if phase == .active { ReminderScheduler.shared.clearForForeground() }
+            if phase == .background { Task { await ReminderScheduler.shared.syncForBackground() } }
             guard phase == .active else { return }
             Task {
                 await ActivityStore.shared.refresh()
@@ -238,6 +250,8 @@ struct RootView: View {
             }
         }
         .task {
+            AutomationSignals.shared.start() // (1.18) audífonos y batería para las automatizaciones (solo con la app abierta)
+            QuickReport.shared.start() // (1.18) ¿la sesión anterior terminó mal? (una pregunta, tras unos segundos tranquilos)
             // al abrir la app: lo que terminó, el foco y el modo zen (si la sesión ya acabó)
             await ActivityStore.shared.refresh()
             await ZenStore.shared.didBecomeActive(fromBackground: false)
@@ -325,6 +339,8 @@ struct RootView: View {
             TourView(onClose: { AppNavigator.shared.sheet = nil })
         case .recommended:
             RecommendedView(onClose: { AppNavigator.shared.sheet = nil })
+        case .quickReport:
+            QuickReportSheet()
         }
     }
 

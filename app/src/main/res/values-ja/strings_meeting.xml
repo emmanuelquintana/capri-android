@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meeting_channel">授業と会議のメモ</string>
+    <string name="meeting_notify_title">Capriがメモを録音中です</string>
+    <string name="meeting_notify_text">この端末にだけ書き留めます。音声は保存しません。</string>
+    <string name="meeting_notify_paused">一時停止中：何も聞いていません。</string>
+    <string name="meeting_notify_stop">停止</string>
+</resources>

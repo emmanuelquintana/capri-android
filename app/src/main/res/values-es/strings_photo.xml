@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_group">Fotos y stickers</string>
+    <string name="photo_title">Foto con Capri</string>
+    <string name="photo_how">Toma una foto, o elige una de tu galería, y Capri aparece en ella. La cámara que se abre es la de tu teléfono, así que Capri no pide permiso de cámara. Nada sale de tu teléfono hasta que lo compartas.</string>
+    <string name="photo_take">Tomar una foto</string>
+    <string name="photo_pick">Elegir una foto</string>
+    <string name="photo_skin_note">Solo sus propios atuendos van en las imágenes que compartes: una skin de la comunidad la dibujó otra persona, así que se usa su look de siempre.</string>
+    <string name="photo_left">Izquierda</string>
+    <string name="photo_center">Centro</string>
+    <string name="photo_right">Derecha</string>
+    <string name="photo_smaller">Más chica</string>
+    <string name="photo_bigger">Más grande</string>
+    <string name="photo_flip">Voltear</string>
+    <string name="photo_share">Compartir</string>
+    <string name="photo_save">Guardar imagen</string>
+    <string name="photo_saved">Guardada en Descargas/Capri</string>
+    <string name="photo_fail">No se pudo hacer la imagen</string>
+    <string name="photo_text">Capri y yo</string>
+    <string name="photo_community_used">Llevas una skin de la comunidad: en esta imagen lleva su look de siempre.</string>
+    <string name="sticker_title">Stickers para WhatsApp</string>
+    <string name="sticker_how">Ocho stickers de Capri con el atuendo que lleva ahora, con frases en tu idioma. Se hacen en tu teléfono y se le pasan a WhatsApp.</string>
+    <string name="sticker_add">Agregar a WhatsApp</string>
+    <string name="sticker_fail">No se pudieron hacer los stickers</string>
+    <string name="sticker_no_wa">WhatsApp no está instalado en este teléfono</string>
+    <string name="sticker_pack_name">Capri</string>
+    <string name="sticker_alt">Sticker de Capri: %1$s</string>
+    <string name="sticker_t1">¡Hola!</string>
+    <string name="sticker_t2">Gracias</string>
+    <string name="sticker_t3">Jajaja</string>
+    <string name="sticker_t4">Te quiero</string>
+    <string name="sticker_t5">Va</string>
+    <string name="sticker_t6">Buenas noches</string>
+    <string name="sticker_t7">Ya voy</string>
+    <string name="sticker_t8">¡Tú puedes!</string>
+</resources>

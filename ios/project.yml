@@ -85,7 +85,7 @@ targets:
         EXECUTABLE_NAME: CapriApp
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        MARKETING_VERSION: 1.17.3
+        MARKETING_VERSION: 1.18.0
         CURRENT_PROJECT_VERSION: 1
         INFOPLIST_FILE: Capri/Info.plist
         GENERATE_INFOPLIST_FILE: NO
@@ -114,13 +114,15 @@ targets:
         buildPhase: resources
       # el estado compartido se compila también aquí (lo escribe la app, lo lee el widget)
       - path: Capri/Widgets/WidgetShared.swift
+      - path: Capri/Widgets/CustomDesignStore.swift
+      - path: Capri/Widgets/CustomDesignIntents.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.emmanuelquintana.capri.ios.widgets
         PRODUCT_NAME: CapriWidgets
         INFOPLIST_FILE: CapriWidgets/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        MARKETING_VERSION: 1.17.3
+        MARKETING_VERSION: 1.18.0
         CURRENT_PROJECT_VERSION: 1
         TARGETED_DEVICE_FAMILY: "1,2"
       configs:

@@ -2,6 +2,7 @@
 // by voice (routines.js, localStorage capri.routines). Each step is something she already does without her AI.
 import { fold, isRisky, reservedName, nameKey, MAX_ROUTINES, MAX_STEPS, MAX_NAME } from './routines-core.js';
 import { loadRoutines, saveRoutines } from './routines.js';
+import { routineStore, wordsFor, shareProblem, shareUrl } from './routine-store-page.js'; // (1.18) la tienda de la comunidad
 
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
@@ -79,6 +80,19 @@ function card(r) {
     saveRoutines(list); notice(W.deleted); render();
   });
   actions.append(save, del);
+  // (1.18) «Compartir en la tienda»: opens the site's form with this routine written in (nothing is sent from here; she reads it and sends it)
+  const SW = wordsFor(lang);
+  const share = document.createElement('button'); share.type = 'button'; share.className = 'btn'; share.textContent = SW.share;
+  share.addEventListener('click', () => {
+    const now = { name: name.value.trim().slice(0, MAX_NAME), steps: linesOf(steps.value) };
+    const why = shareProblem(now, lang);
+    if (why) return notice(`${SW.cant} ${why}.`);
+    const url = shareUrl(now, lang);
+    let opened = false;
+    try { opened = Boolean(bridge?.openUrl?.(url)); } catch { opened = false; }
+    notice(opened ? SW.shareHint : `${SW.cant} …`);
+  });
+  actions.append(share);
   box.append(lbl1, name, lbl2, steps, say, warn, actions);
   return box;
 }
@@ -103,6 +117,28 @@ for (const [name, steps] of EXAMPLES[lang]) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = `+ ${name}`;
   b.addEventListener('click', () => addRoutine(name, steps));
   $('#examples').append(b);
+}
+// (1.18) la tienda de la comunidad: se abre con un toque y se carga entonces (no antes)
+{
+  const SW = wordsFor(lang);
+  const host = $('#store'), btn = $('#storeOpen');
+  $('#storeTitle').textContent = SW.title; btn.textContent = SW.open;
+  let store = null;
+  btn.addEventListener('click', () => {
+    const open = host.hidden;
+    host.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? SW.close : SW.open;
+    if (open && !store) {
+      store = routineStore({ host, lang, bridge, load: () => list, add: (clean) => {
+        if (list.length >= MAX_ROUTINES) { notice(W.max); return null; }
+        const saved = { id: `r${Date.now().toString(36)}`, name: clean.name, steps: clean.steps, at: Date.now() };
+        list.push(saved); saveRoutines(list); render();
+        return saved;
+      }, say: notice });
+      store.open();
+    }
+  });
 }
 $('#back').addEventListener('click', () => { if (bridge?.done) bridge.done(); else history.back(); });
 render();

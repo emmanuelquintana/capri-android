@@ -6,6 +6,7 @@
 
 import { on, call, send } from './native.js';
 import { stageOf, waitLine, cancelLabel, cancelledLine, fixLabel, failLine, planFor, planFromProblem, isCancelSay, micKind } from './waiting-core.js';
+import { reportLabel } from './bugreport-core.js';
 import { look, run } from './selfcheck.js';
 
 const SYSTEM_PAGES = ['wifi', 'mic', 'overlay', 'battery', 'notify'];
@@ -22,9 +23,11 @@ function resend(text) {
   } catch {}
 }
 
-async function onPick(fix, text) {
+async function onPick(fix, text, report) {
   try {
     window.dev?.panel?.setActions([]);
+    // (1.18) «Reportar con un toque»: the one-tap report dialog (QuickReport.kt) opens; nothing else happens here
+    if (fix === 'report') return send('report:quick', { kind: report?.kind || 'other', code: String(report?.code || '').slice(0, 20) });
     if (fix === 'retry') return resend(text);
     const ok = await run(fix).catch(() => false);
     if (fix === 'ai_free' && ok) resend(text);
@@ -110,6 +113,10 @@ async function afterFailure(res, lang, args, text) {
     const failing = ['offline', 'mic', 'ears', 'key'].includes(plan.kind);
     const label = fixLabel(lang(), plan.fix);
     if (!label) return;
+    // (1.18) a failed answer the app can't fix by itself (key, busy, free AI busy, other) also offers the report (not on the PC)
+    const reportable = !window.capriDesktop && ['key', 'busy', 'freebusy', 'other'].includes(plan.kind);
+    const actions = [{ id: plan.fix, label, primary: true }];
+    if (reportable) actions.push({ id: 'report', label: reportLabel(lang()) });
     // after chat.js has printed its own failure text (it does so right after this returns)
     {
       try {
@@ -117,7 +124,7 @@ async function afterFailure(res, lang, args, text) {
         const panel = window.dev?.panel;
         if (!chat?.open || !panel || chat.turn) return; // a new message meanwhile: nothing to fix there
         if (failing) panel.stream(failLine(lang(), plan.kind), { done: true });
-        panel.setActions([{ id: plan.fix, label, primary: true }], (fix) => onPick(fix, text));
+        panel.setActions(actions, (fix) => onPick(fix, text, { kind: plan.kind, code: res.code }));
       } catch {}
     }
   } catch {}
@@ -203,11 +210,15 @@ async function micWatch() {
       send('notify:wink', { line, face: 'aside' });
       return;
     }
+    // (1.18) ears: the report button too (a second action, not primary)
+    const actions = [{ id: plan.fix, label: fixLabel(langOf(), plan.fix), primary: true }];
+    if (plan.kind === 'ears') actions.push({ id: 'report', label: reportLabel(langOf()) });
     dev?.panel?.say({
       kind: 'info', face: 'aside', line, quote: '', hold: 14000,
-      actions: [{ id: plan.fix, label: fixLabel(langOf(), plan.fix), primary: true }],
+      actions,
       onAction: (fix) => {
         window.dev?.panel?.setActions([]);
+        if (fix === 'report') return send('report:quick', { kind: 'ears', code: '' });
         run(fix).catch(() => {});
       },
     });

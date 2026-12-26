@@ -31,7 +31,8 @@ class CapriService : Service() {
     val onScreen get() = visible
     var ears: Ears? = null
         private set
-    private var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
+    var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
+    private var audioWatch: AudioWatch? = null // headphones plugged in or out, told to her page (AudioWatch.kt)
     val eyes by lazy { eyesMade = true; Eyes(this) } // her look at your screen, only when you ask (Eyes.kt)
     private var eyesMade = false
 
@@ -218,6 +219,13 @@ class CapriService : Service() {
             null
         }
         ears = Ears(this).also { it.update() }
+        // (1.18, «Modo coche») the car's Bluetooth: a chosen device connects → car mode (BluetoothWatch.kt, CarMode.kt)
+        runCatching {
+            BluetoothWatch.start(this) { _, _, _ -> CarMode.refresh(this) }
+            CarMode.attach(this)
+        }.onFailure { Diag.add("W", "car: ${it.message}") }
+        // (1.18, «Llegué bien») the home Wi-Fi: when you get back, she offers to tell the person you chose (ArriveWatch.kt)
+        runCatching { ArriveWatch.refresh(this) }.onFailure { Diag.add("W", "arrive: ${it.message}") }
         // (1.12.0) a shake of the phone: she reacts (shake.js)
         shake = Shake(this) { overlay?.emit("phone:shaken", "{}") }.also { it.set(true) }
         games = GameWatch(this).also { it.start() }
@@ -240,6 +248,8 @@ class CapriService : Service() {
         val gone = IntentFilter(Intent.ACTION_PACKAGE_REMOVED).apply { addDataScheme("package") }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) registerReceiver(removed, gone, RECEIVER_EXPORTED)
         else registerReceiver(removed, gone)
+        // (AudioWatch.kt) headphones plugged in or out: her page is told; nothing is said for those already there at start
+        audioWatch = AudioWatch(this) { json -> overlay?.emit("audio:headphones", json) }.also { it.start() }
         rebindNotes()
     }
 
@@ -380,8 +390,13 @@ class CapriService : Service() {
             getSystemService(android.os.PowerManager::class.java)!!.removeThermalStatusListener(thermalListener as android.os.PowerManager.OnThermalStatusChangedListener)
         }
         try { unregisterReceiver(removed) } catch (_: Exception) {}
+        runCatching { audioWatch?.stop() }
+        audioWatch = null
         runCatching { hooks?.stop() }
         GptLive.stopFor(this)
+        runCatching { CarMode.detach(this) }
+        runCatching { BluetoothWatch.stop(this) }
+        runCatching { ArriveWatch.stop(this) }
         runCatching { ears?.destroy() }
         ears = null
         runCatching { shake?.set(false) }

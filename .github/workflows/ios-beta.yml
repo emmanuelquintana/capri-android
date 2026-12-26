@@ -12,7 +12,7 @@ name: iOS beta (solo Emma)
 
 on:
   push:
-    branches: [claude/project-thread-9rtfpl]
+    branches: [claude/project-thread-9rtfpl, claude/project-thread-8m7qfy]
     paths:
       - 'ios/**'
       - 'app/src/main/assets/**'

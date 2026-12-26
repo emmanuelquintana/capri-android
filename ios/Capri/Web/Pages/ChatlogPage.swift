@@ -34,21 +34,42 @@ enum ReportClient {
     static let endpoint = URL(string: "https://capri-web-sdkn.vercel.app/api/report")!
     private static let emailPattern = "[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}"
 
-    /// Devuelve "ok", "rate", "off", "bad" o "net", como Report.send.
-    static func send(text: String) async -> String {
+    /// Claves, tokens y correos (los mismos patrones que Report.clean de Android).
+    private static let secretPatterns = [
+        "\\b(?:sk|gsk|xai|nvapi|hf|pk|rk)[-_][A-Za-z0-9_\\-]{8,}",
+        "AIza[0-9A-Za-z_\\-]{20,}",
+        "(?i)\\b(?:bearer|authorization|api[-_]?key|token|key)\\s*[:=]\\s*\\S+",
+        "(?i)([?&](?:key|token|api_key|access_token)=)[^&\\s]+",
+    ]
+
+    /// Quita claves, tokens y correos antes de salir; con [name] (tu nombre) también el nombre, si tiene 3 letras o más.
+    static func clean(_ text: String, name: String? = nil) -> String {
+        var t = text
+        for pattern in secretPatterns {
+            t = t.replacingOccurrences(of: pattern, with: "[clave]", options: .regularExpression)
+        }
+        t = t.replacingOccurrences(of: emailPattern, with: "[correo]", options: .regularExpression)
+        if let name, name.trimmingCharacters(in: .whitespaces).count >= 3 {
+            t = t.replacingOccurrences(of: name, with: "[nombre]", options: .caseInsensitive)
+        }
+        return t
+    }
+
+    /// Devuelve "ok", "rate", "off", "bad" o "net", como Report.send. [log] son las últimas líneas del registro
+    /// (solo «Reportar con un toque»); [device] el modelo del iPhone (si no, el que da UIDevice).
+    static func send(text: String, log: String = "", device: String? = nil) async -> String {
         let system = await MainActor.run { UIDevice.current.systemVersion }
         let model = await MainActor.run { UIDevice.current.model }
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
-        // Los correos se quitan antes de salir (Report.clean); las claves de API no llegan aquí.
-        let clean = text.replacingOccurrences(of: emailPattern, with: "[correo]", options: .regularExpression)
+        // Lo que sale se limpia otra vez (Report.clean): ni correos ni claves llegan al sitio.
         let body: [String: Any] = [
             "app": "ios",
             "v": version,
             "os": "iOS \(system)",
-            "device": model,
+            "device": device ?? model,
             "lang": BridgeLanguage.deviceLang,
-            "text": String(clean.trimmingCharacters(in: .whitespacesAndNewlines).prefix(1000)),
-            "log": "",
+            "text": String(clean(text).trimmingCharacters(in: .whitespacesAndNewlines).prefix(1000)),
+            "log": String(clean(log).prefix(12_000)),
         ]
         guard let payload = try? JSONSerialization.data(withJSONObject: body, options: []) else { return "bad" }
 

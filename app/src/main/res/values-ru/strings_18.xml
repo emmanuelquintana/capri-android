@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="followup_title">Продолжение разговора</string>
+    <string name="followup_how">После того как она ответит на то, что вы сказали вслух, она ещё несколько секунд слушает, так что следующую фразу можно сказать без её имени. «Спасибо» или «ничего» закрывают это.</string>
+    <string name="followup_short">Короткое</string>
+    <string name="followup_normal">Обычное</string>
+    <string name="followup_long">Долгое</string>
+    <string name="bargein_title">Перебивать её голосом</string>
+    <string name="bargein_how">Пока она говорит, скажите «стоп», «подожди» или «забудь», и она замолчит. Работает, если телефон умеет гасить её голос; иначе она слушает, когда закончит.</string>
+</resources>

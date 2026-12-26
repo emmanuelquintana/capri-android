@@ -13,6 +13,12 @@ struct ReportSettingsView: View {
 
     var body: some View {
         SettingsScreen(title: T("Reportar un fallo"), intro: T("Cuéntale a Emma qué pasó, directo a Discord.")) {
+            // (1.18) «Reportar con un toque»: lo que va se ve antes de enviarlo (Report/QuickReportSheet.swift)
+            Button(T("Reportar con un toque ›")) {
+                QuickReport.shared.request(kind: "manual", code: "")
+            }
+            .buttonStyle(HudButtonStyle(.main))
+
             SettingsCard(frame: Hud.mane, echo: Hud.cyan) {
                 SettingsTitle(text: T("Reportar un fallo"), color: Hud.mane)
                 SettingsBody(text: T("Cuéntanos qué pasó y le llega a Emma por Discord. Con el texto van la versión de la app, tu iPhone y tu versión de iOS. Los correos se quitan antes de enviarlo."))

@@ -2,6 +2,50 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.18.0
+
+- **✨ Novità**
+- **Studiare e preparare i lavori:** «fai le schede dai miei appunti» e ripassale a voce (quelle sbagliate tornano prima), «fai da tutor» ti guida passo dopo passo senza dare la risposta (anche con la foto dell’esercizio), «proviamo la mia esposizione» ti dice tempo, ritmo e intercalari, «fammi un colloquio di prova» e «scomponi il mio progetto per il 20 gennaio» crea passi con data che vanno in agenda solo se dici sì. Tutto resta sul telefono; lo trovi in Tu › Scuola.
+- **Medicine:** di’ «aggiungi la mia medicina ibuprofene alle 8 e alle 20, ho 30 pastiglie» e Capri ti ricorda ogni assunzione (insiste finché non dici «fatto»), conta quante pastiglie restano e ti avvisa quando comprarne altre. Di’ «ho preso la pastiglia» per segnarla. Ricorda e conta soltanto: niente dosi né consigli medici, e non è un dispositivo medico. Tutto resta sul tuo telefono.
+- **Ora di uscire:** dille quanto ci metti («da qui a scuola sono 40 minuti») e chiedi «a che ora devo uscire?»; Capri ti avvisa in tempo per i tuoi appuntamenti. È un calcolo con i tuoi tempi (più un margine nelle ore di punta): non vede il traffico in tempo reale e lo dice sempre.
+- **Pause attive:** attivale in Il mio Capri › Pause attive o di’ «attiva le pause attive». Ogni tanto ti propone di stirarti, bere acqua, riposare la vista o raddrizzarti, senza disturbarti in chiamata, durante un gioco o in concentrazione.
+- **Negozio di routine:** in Il mio Capri › Routine apri «Negozio della comunità» e aggiungi routine fatte dalla gente e controllate da Emma (modalità studio, pausa, routine gamer…). Vedi ogni passo prima di aggiungere, non partono mai da sole e non ci sono passi che inviano, chiamano, cancellano, comprano o pagano. Puoi condividere le tue con «Condividi nel negozio».
+- **È una truffa?** condividi un messaggio, incollalo nella chat o manda uno screenshot e chiedi «è una truffa?». Capri ti dice quali segnali sospetti vede (fretta, richiesta di un codice o di soldi, link che imitano una banca) e cosa fare. Non apre mai i link, nasconde numeri lunghi e password prima di chiedere e non ti dice mai che qualcosa è sicuro: indica solo gli indizi. Senza internet segnala comunque ciò che vede nel testo.
+- **Momenti speciali:** di’ a Capri «segna una data speciale: il compleanno di mamma è il 3 maggio» e lei la festeggia con te quel giorno. Anche il vostro anniversario viene festeggiato (a 7, 30 e 100 giorni, e ogni anno), e «salva questo momento: ho superato l’esame» riempie il tuo album di ricordi. Di’ «il mio album» per vederlo. Tutto resta sul tuo telefono.
+- **Niente internet, niente paura:** se perdi la connessione, Capri ti dice cosa non può fare in quel momento e cosa può ancora fare (promemoria, liste, spese, agenda, abitudini, parlare con lei). Chiedile «cosa puoi fare senza internet?».
+- **Segnalazione con un tocco:** se Capri si blocca o si chiude da sola, compare un pulsante per avvisarci. Vedi esattamente cosa viene inviato e parte solo se tocchi «Invia»; mai le tue conversazioni. C’è anche nelle Impostazioni.
+- **Capri ricorda i tuoi piani:** dille «domani ho un esame alle 9» e quel giorno ti augura buona fortuna, poi ti chiede com’è andata. Si spegne con la memoria lunga nelle Impostazioni.
+- **Widget su misura:** descrivi il widget che vuoi («ora grande in rosa con la batteria») e Capri lo crea per la tua schermata Home.
+- **Capri sul tuo orologio:** con qualsiasi orologio abbinato, Capri ti avvisa al polso e puoi risponderle da lì. Si attiva in Impostazioni › Avanzate › Orologio.
+- **Modalità auto:** scegli il Bluetooth della tua auto in Impostazioni › Notifiche. Quando ti connetti, Capri legge i nuovi messaggi e ti ascolta senza che tu dica «Ehi Capri»; rispondi a voce («dille che sto arrivando») e viene inviato solo quando dici «sì».
+- **Parlare senza ripetere il suo nome:** quando risponde a voce, Capri resta in ascolto per qualche secondo e ciò che dici è per lei; si regola in Impostazioni › Voce › Conversazione continua. E puoi interromperla mentre parla con «basta» o «lascia stare».
+- **Automazioni con la voce:** di’ «quando collego le cuffie, metti la mia musica» o «quando carico di notte, attiva non disturbare». Le vedi, metti in pausa ed elimini in Il mio Capri › Automazioni. Ciò che invia, chiama o paga chiede sempre un «sì».
+- **Appunti di lezioni e riunioni:** di’ «prendi appunti della lezione» e Capri registra con un avviso visibile, trascrive sul tuo dispositivo, non conserva mai l’audio e alla fine ti dà il riassunto, le decisioni e le cose da fare.
+- **Incarichi completi:** di’ «preparami per domani» e Capri controlla agenda, meteo, pagamenti e sveglie, ti propone un piano e lo esegue solo quando dici «sì».
+- **Persone importanti:** di’ «avvisami solo se scrive mia madre» e Capri ti avvisa solo dei messaggi delle persone che scegli; il resto resta nella memoria del telefono e lo senti con «cosa mi sono perso». Si cambia in Impostazioni › Notifiche.
+- **Rispondere ai messaggi a voce, ovunque:** un nuovo interruttore accanto alla modalità auto (all’inizio spento): Capri ti legge i messaggi in arrivo e tu rispondi a voce in qualsiasi momento, senza Bluetooth dell’auto. Niente viene inviato senza il tuo «sì».
+- **«Sono arrivato bene»:** quando torni al Wi-Fi salvato come casa, Capri si offre di avvisare chi scegli. Non invia mai da sola, non usa la tua posizione ed è spento all’inizio.
+- **Seguire i miei pacchi:** Capri legge gli avvisi delle spedizioni, conserva sul telefono solo un elenco di stati e risponde a «quali pacchi arrivano?» o «arriva qualcosa oggi?». Si attiva in Impostazioni › Notifiche.
+- **Guardare insieme:** mentre guardi un video con lei, Capri ascolta anche ciò che viene detto e reagisce. Scegli quanto spesso commenta («commenta più spesso», «stai zitta un po’»).
+- **Praticare le lingue:** di’ «pratichiamo l’inglese» e parlate a voce al livello che scegli; lei corregge una cosa per volta, con calma, e ricorda dove sbagli per riprenderlo.
+- **La sua stanza, il meteo e ciò che si apre con il tempo:** Capri ha la sua stanza (Il mio Capri › La sua stanza, oppure di’ «mostrami la tua stanza»): arredala con poster, tappeti, lampade, scaffali e viste dalla finestra e guarda cosa fa a ogni ora (dorme di notte, saluta al mattino). Con i giorni insieme si aprono cose nuove e te lo dice; ciò che avevi non viene mai bloccato. Se lo attivi, guarda il meteo della tua città: la finestra lo mostra e lei mette il cappotto con freddo o pioggia, poi torna ai suoi vestiti. Disattivato all’inizio, esce solo il nome della città.
+- **Scopri Capri:** ogni settimana, nella Home, Capri ti mostra una cosa che sa fare e che non hai ancora provato, con un pulsante per aprirla. Senza avvisi né notifiche: decidi tu se provarla o toccare «La uso già».
+- **Modalità facile:** lettere più grandi e solo i pulsanti che ti servono (Parla con Capri, Aiuto e Impostazioni). Si attiva in Impostazioni e tutto resta lì quando la spegni.
+- **Risparmi, abbonamenti e garanzie:** in Il mio Capri › Soldi annota i tuoi obiettivi di risparmio, i tuoi abbonamenti e quando scade la garanzia di ciò che compri. Capri ti avvisa prima che qualcosa scada.
+- **Diario, umore, respiro e storie:** di’ «caro diario, oggi mi sono sentita bene» e resta solo su questo dispositivo; segna come stai ogni giorno, respirate insieme con un ritmo visibile e chiedi una storia tranquilla per dormire.
+- **Cucinare insieme:** di’ «Capri, cuciniamo dei tacos» o «cosa cucino?» e lei ti legge ogni passaggio a mani libere, senza dire il suo nome tra un passaggio e l’altro, e tiene i tempi.
+- **Idee per i tuoi video:** chiedi idee, uno script di un minuto, un titolo o una descrizione nello stile del tuo canale; tutto resta su questo dispositivo.
+- **Amici:** le Capri dei tuoi amici vengono a trovarti per un po’ e puoi sfidarle a minigiochi con un breve codice inviato da qualsiasi chat. Senza server.
+- **Capri nella tua foto e sticker:** scatta o scegli una foto e Capri compare al suo interno; crea anche sticker di Capri con frasi nella tua lingua per le tue chat.
+- **Modalità interprete:** di’ «Capri, fai da interprete dallo spagnolo all’inglese» e lei ascolta ogni persona, traduce e lo dice ad alta voce.
+
+## 1.17.1
+
+- **🛠 Errori corretti**
+- **Le voci non falliscono più con «errore 416»:** scaricando o aggiornando le sue frasi registrate, il download poteva bloccarsi. Ora si riprende da solo e continua da dove si era fermato.
+- **Capri si riprende se un’animazione fallisce:** se qualcosa andava storto nel disegnare un’animazione o nello spostarsi da un posto all’altro, poteva restare invisibile o con l’animazione rotta. Ora si riprende da sola.
+- **L’IA gratuita non ti fa più aspettare troppo:** se tutti i suoi modelli erano bloccati, la chat poteva impiegare un’eternità. Ora dice che è troppo occupata in meno di un minuto.
+
 ## 1.17.0
 
 - **✨ Novità**

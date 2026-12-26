@@ -169,6 +169,7 @@ func registerCoreHandlers(_ bridge: CapriBridge) {
     bridge.register("config:save") { args in
         // La página guarda su copia completa: los cambios hechos en nativo que aún no conoce se reaplican.
         try BridgeStorage.writeConfig(AppConfig.shared.overlayPending(onto: BridgeArgs.object(args)))
+        await MainActor.run { ReminderScheduler.shared.askIfNeeded() } // (1.18) permiso de avisos al crear el primer recordatorio
         return NSNull()
     }
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meds_title">お薬</string>
+    <string name="p_meds_how">お薬の飲む時間を設定すると、Capriが時間になったら知らせて、残りの数も数えるよ。「Capri、薬Xを8時に追加して」と言ってみてね。医療上のアドバイスはしないよ。</string>
+</resources>

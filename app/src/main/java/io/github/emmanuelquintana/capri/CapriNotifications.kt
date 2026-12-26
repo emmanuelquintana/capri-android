@@ -55,6 +55,7 @@ class CapriNotifications : NotificationListenerService() {
     override fun onListenerDisconnected() {
         clearMissed()
         clearMailBox()
+        CarMode.clearInbox()
         sessions?.removeOnActiveSessionsChangedListener(changed)
         synchronized(lock) {
             controllers.forEach { it.unregisterCallback(callback) }
@@ -229,7 +230,24 @@ class CapriNotifications : NotificationListenerService() {
         posted[sbn.key] = sbn
         if (posted.size > 100) posted.remove(posted.keys.first())
         keepForMissed(sbn)
+        keepForParcels(sbn)
         if (mailAlert(sbn)) return
+        // (1.18, «Modo coche») in the car a new message is kept, read aloud, and the mic stays open for the answer
+        if (carMessage(sbn)) return
+        // (1.18, «Personas importantes») with people chosen: a message from one of them is announced (even from an app that is not
+        // selected, never in quiet), a message from anyone else is held for «qué me perdí» and said nothing
+        when (importantDecision(sbn)) {
+            ImportantRules.Decision.HOLD -> {
+                ImportantPeople.held++
+                keepForMissed(sbn, force = true)
+                return
+            }
+            ImportantRules.Decision.ANNOUNCE -> if (!NoticePolicy(this).quiet) {
+                announceImportant(sbn)
+                return
+            }
+            ImportantRules.Decision.PASS -> {}
+        }
         // Do not forward the title or trigger a spoken line for filtered notifications.
         // Retaining the notification above keeps an explicitly requested reply working.
         if (!NoticePolicy(this).permits(sbn.packageName)) return
@@ -248,9 +266,12 @@ class CapriNotifications : NotificationListenerService() {
 
     private val missedLog = ArrayList<JSONObject>()
 
-    /** Keeps one notice for the summary: never a bank's, never one that hides its content, text cut short. */
-    private fun keepForMissed(sbn: StatusBarNotification) {
-        if (!NoticePolicy(this).missed) return
+    /**
+     * Keeps one notice for the summary: never a bank's, never one that hides its content, text cut short.
+     * [force]: kept even when «¿qué me perdí?» is off (a held message of «Personas importantes»).
+     */
+    private fun keepForMissed(sbn: StatusBarNotification, force: Boolean = false) {
+        if (!force && !NoticePolicy(this).missed) return
         if (GameWatch.looksLikeBank(this, sbn.packageName)) return
         val n = sbn.notification
         val hidden = n.visibility == Notification.VISIBILITY_SECRET
@@ -279,6 +300,28 @@ class CapriNotifications : NotificationListenerService() {
     }
 
     fun clearMissed() = synchronized(missedLog) { missedLog.clear() }
+
+    // ---- (1.18, «Seguir mis paquetes») the shipping notices, so she can say what arrives today. Nothing is kept here: the page decides and keeps a status list ----
+
+    /** Hands one notice that may be about a parcel to the page (parcels.js). Never a bank's, never one that hides its content. */
+    private fun keepForParcels(sbn: StatusBarNotification) {
+        if (!NoticePolicy(this).parcels) return
+        if (sbn.packageName == packageName) return
+        if (GameWatch.looksLikeBank(this, sbn.packageName)) return
+        val n = sbn.notification
+        if (n.visibility == Notification.VISIBILITY_SECRET) return
+        val title = (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))?.toString().orEmpty().take(80)
+        val text = n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.replace(Regex("\\s+"), " ")?.take(200).orEmpty()
+        if (!ParcelApps.mayBeParcel(sbn.packageName, "$title $text")) return
+        val json = JSONObject()
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("title", title)
+            .put("text", text)
+            .put("category", n.category ?: "")
+            .put("at", System.currentTimeMillis())
+        CapriService.current?.overlay?.emit("parcel:notice", json.toString())
+    }
 
     // ---- (1.17, «Responder correos») the last mail notices, so she can draft a reply you ask for. Only in memory, 5 at most, gone after 6 hours ----
 
@@ -322,6 +365,98 @@ class CapriNotifications : NotificationListenerService() {
     }
 
     fun clearMailBox() = synchronized(mailLog) { mailLog.clear() }
+
+    /**
+     * (1.18, «Modo coche») with car mode on (CarMode.active): a message (a messaging app's, never a bank's) is kept for «léeme los
+     * mensajes», said aloud by her page («car:message»), and the mic stays open ~30 s for the answer. Nothing is said by the
+     * generic reader after it. Returns true when it took the notice.
+     */
+    private fun carMessage(sbn: StatusBarNotification): Boolean {
+        if (!CarModeRules.readsMessages(CarMode.active, CarMode.anywhere(this))) return false
+        val n = sbn.notification
+        val hasReply = n.actions?.any { a -> a.remoteInputs?.any { it.allowFreeFormInput } == true } == true
+        val isMessage = CarModeRules.isMessage(
+            n.category, hasReply, GameWatch.looksLikeBank(this, sbn.packageName), sbn.isOngoing,
+            n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION),
+            sbn.packageName, packageName,
+        )
+        if (!isMessage) return false
+        val hidden = n.visibility == Notification.VISIBILITY_SECRET
+        val who = (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))
+            ?.toString()?.replace(Regex("\\s+"), " ")?.trim()?.take(60).orEmpty()
+        val text = if (hidden || !CarMode.full(this)) ""
+        else n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.replace(Regex("\\s+"), " ")?.trim()?.take(300).orEmpty()
+        val item = JSONObject()
+            .put("key", sbn.key)
+            .put("who", who)
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("text", text)
+            .put("canReply", hasReply)
+            .put("at", System.currentTimeMillis())
+        CarMode.keep(item)
+        // not said when she is quiet (Do not disturb of Capri, or this app is not one she announces): kept only
+        if (!NoticePolicy(this).permits(sbn.packageName)) return true
+        CapriService.current?.overlay?.emit("car:message", item.toString())
+        CarMode.listenFor(this, 30_000L)
+        return true
+    }
+
+    /**
+     * (1.18, «Personas importantes») what to do with a notice, by the chosen people: only a message (never an email, a bank's,
+     * a call or media) from someone of the list is announced; the rest of the messages are held. Nothing without a chosen person.
+     */
+    private fun importantDecision(sbn: StatusBarNotification): ImportantRules.Decision {
+        if (!ImportantPeople.active(this)) return ImportantRules.Decision.PASS
+        val n = sbn.notification
+        val hasReply = n.actions?.any { a -> a.remoteInputs?.any { it.allowFreeFormInput } == true } == true
+        val isMessage = n.category != "email" && CarModeRules.isMessage(
+            n.category, hasReply, GameWatch.looksLikeBank(this, sbn.packageName), sbn.isOngoing,
+            n.flags and Notification.FLAG_GROUP_SUMMARY != 0, n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION),
+            sbn.packageName, packageName,
+        )
+        return ImportantRules.decide(true, isMessage, importantWho(sbn), ImportantPeople.names(this))
+    }
+
+    /** The names a message may be sent by: the conversation's (or the title), and each sender of a chat's messages. Never logged. */
+    private fun importantWho(sbn: StatusBarNotification): List<String> {
+        val n = sbn.notification
+        val out = mutableListOf<String>()
+        (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))
+            ?.toString()?.replace(Regex("\\s+"), " ")?.trim()?.take(60)?.takeIf { it.isNotEmpty() }?.let { out.add(it) }
+        runCatching {
+            n.extras.getParcelableArray(Notification.EXTRA_MESSAGES)?.forEach { m ->
+                (m as? android.os.Bundle)?.getCharSequence("sender")?.toString()?.trim()?.take(60)?.takeIf { it.isNotEmpty() }?.let { out.add(it) }
+            }
+        }
+        return out
+    }
+
+    /** A message from a chosen person: the card (marked «vip»), and the line («{who} te escribió por {app}.», or the text when you chose «completo»). */
+    private fun announceImportant(sbn: StatusBarNotification) {
+        val n = sbn.notification
+        val app = label(sbn.packageName)
+        val title = (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))
+            ?.toString().orEmpty()
+        val json = JSONObject()
+            .put("key", sbn.key)
+            .put("app", app)
+            .put("pkg", sbn.packageName)
+            .put("title", title.take(80))
+            .put("category", n.category ?: "")
+            .put("vip", true)
+        CapriService.current?.overlay?.emit("note:posted", json.toString())
+        if (NoticePolicy(this).read == "full") speak(sbn, app, title) else speakVip(title, app)
+    }
+
+    /** The short line for a chosen person's message (read «off» or «who»: who wrote, never the text). Same 6 s spacing as speak(). */
+    private fun speakVip(who: String, app: String) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - spokeAt < 6000) return
+        spokeAt = now
+        val line = if (who.isBlank()) getString(R.string.notice_read_app, app) else getString(R.string.notice_vip, who, app)
+        CapriService.current?.ears?.say(line, Lang.current(this), JSONObject().put("id", "vip-$now").put("kind", "answer"))
+    }
 
     private var spokeAt = 0L
     private var mailAt = 0L
@@ -407,7 +542,8 @@ class CapriNotifications : NotificationListenerService() {
     /** No alert now: Do not disturb, asleep, in focus, or she is hidden (or not running). */
     private fun callQuiet(): Boolean {
         val nm = getSystemService(android.app.NotificationManager::class.java)
-        val dnd = nm != null && nm.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL
+        // (1.18) in car mode the calls ignore Do not disturb (Android's «driving» one would mute them)
+        val dnd = nm != null && nm.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL && !CarMode.active
         val c = CapriService.current
         return dnd || Sleep.on(this) || Agenda.focusing(this) || c == null || c.ears == null || !c.onScreen
     }
