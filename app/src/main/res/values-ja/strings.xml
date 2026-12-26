@@ -702,7 +702,7 @@
     <string name="cv_neural_download_profile">プロフィールをダウンロード</string>
     <string name="cv_get_title">彼女の声</string>
     <string name="cv_get">彼女の声をダウンロード（8 MB）</string>
-    <string name="cv_get_how">録音された202のフレーズ（スペイン語と英語）と声のプロフィールを、GitHubのカプリのチャンネルから、1バイトずつ確認して。任意：なくてもスマホの声で話します。新しい返事も彼女の声にするには、下でエンジンを追加してください。</string>
+    <string name="cv_get_how">録音されたフレーズ（スペイン語と英語）と声のプロフィールを、GitHubのカプリのチャンネルから、1バイトずつ確認して。任意：なくてもスマホの声で話します。新しい返事も彼女の声にするには、下でエンジンを追加してください。</string>
     <string name="cv_get_state">フレーズ：%2$d言語中%1$d · プロフィール：%3$s · 新しい返事のエンジン：%4$s</string>
     <string name="cv_get_yes">あり</string>
     <string name="cv_get_no">なし</string>

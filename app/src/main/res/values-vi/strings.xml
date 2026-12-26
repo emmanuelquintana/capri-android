@@ -702,7 +702,7 @@
     <string name="cv_neural_download_profile">Tải hồ sơ</string>
     <string name="cv_get_title">Giọng của cô ấy</string>
     <string name="cv_get">Tải giọng cô ấy (8 MB)</string>
-    <string name="cv_get_how">202 câu thu âm của cô ấy (tiếng Tây Ban Nha và tiếng Anh) và hồ sơ giọng, từ kênh của Capri trên GitHub, kiểm tra từng byte. Tùy chọn: không có chúng cô ấy nói bằng giọng điện thoại. Để câu trả lời mới bằng giọng cô ấy, hãy thêm một công cụ bên dưới.</string>
+    <string name="cv_get_how">Các câu thu âm của cô ấy (tiếng Tây Ban Nha và tiếng Anh) và hồ sơ giọng, từ kênh của Capri trên GitHub, kiểm tra từng byte. Tùy chọn: không có chúng cô ấy nói bằng giọng điện thoại. Để câu trả lời mới bằng giọng cô ấy, hãy thêm một công cụ bên dưới.</string>
     <string name="cv_get_state">Câu nói: %1$d / %2$d ngôn ngữ · hồ sơ: %3$s · công cụ cho câu trả lời mới: %4$s</string>
     <string name="cv_get_yes">có</string>
     <string name="cv_get_no">không</string>

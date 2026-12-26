@@ -717,7 +717,7 @@
     <string name="cv_neural_download_profile">Bajar perfiles</string>
     <string name="cv_get_title">Su voz</string>
     <string name="cv_get">Bajar su voz (8 MB)</string>
-    <string name="cv_get_how">Sus 202 frases grabadas (español e inglés) y su perfil de voz, desde el canal de Capri en GitHub, comprobados byte a byte. Opcional: sin ellos habla con la voz del teléfono. Para que diga sus respuestas nuevas con su voz, añade abajo uno de sus motores.</string>
+    <string name="cv_get_how">Sus frases grabadas (español e inglés) y su perfil de voz, desde el canal de Capri en GitHub, comprobados byte a byte. Opcional: sin ellos habla con la voz del teléfono. Para que diga sus respuestas nuevas con su voz, añade abajo uno de sus motores.</string>
     <string name="cv_get_state">Frases: %1$d de %2$d idiomas · perfil: %3$s · motor para respuestas nuevas: %4$s</string>
     <string name="cv_get_yes">sí</string>
     <string name="cv_get_no">no</string>
