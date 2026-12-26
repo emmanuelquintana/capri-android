@@ -69,13 +69,26 @@ enum NewsChangelog {
             "de": "**Einstellungen in deiner Sprache:** Die Einstellungsbildschirme auf dem iPhone erscheinen jetzt vollständig in der Sprache der App (alle 9 Sprachen), nicht nur auf Spanisch.",
             "it": "**Impostazioni nella tua lingua:** le schermate delle Impostazioni su iPhone ora compaiono per intero nella lingua dell'app (tutte e 9 le lingue), non solo in spagnolo.",
         ]
+        let items3 = [
+            "es": "**Bajar su voz ya funciona:** a algunas personas la descarga de sus frases grabadas terminaba en error y no se instalaban. Ahora se instalan todas.",
+            "en": "**Downloading her voice works now:** for some people the download of her recorded phrases ended in an error and they were not installed. Now all of them install.",
+            "fr": "**Télécharger sa voix fonctionne :** pour certaines personnes, le téléchargement de ses phrases enregistrées se terminait par une erreur et elles ne s'installaient pas. Maintenant elles s'installent toutes.",
+            "pt": "**Baixar a voz dela funciona:** para algumas pessoas o download das frases gravadas terminava em erro e elas não eram instaladas. Agora todas são instaladas.",
+            "ru": "**Загрузка её голоса снова работает:** у некоторых людей загрузка её записанных фраз заканчивалась ошибкой, и они не устанавливались. Теперь устанавливаются все.",
+            "vi": "**Tải giọng cô ấy đã chạy được:** với một số người, việc tải các câu thu âm kết thúc bằng lỗi và không được cài đặt. Giờ tất cả đều được cài.",
+            "ja": "**彼女の声をダウンロードできるようになりました:** 一部の人では、録音フレーズのダウンロードがエラーで終わり、インストールされませんでした。すべてインストールされます。",
+            "de": "**Ihre Stimme herunterladen funktioniert:** Bei manchen Leuten endete der Download ihrer aufgenommenen Sätze mit einem Fehler und sie wurden nicht installiert. Jetzt werden alle installiert.",
+            "it": "**Scaricare la sua voce funziona:** per alcune persone il download delle sue frasi registrate finiva con un errore e non venivano installate. Ora si installano tutte.",
+        ]
         let head = heads[lang] ?? heads["en"] ?? ""
         let item = items[lang] ?? items["en"] ?? ""
         let item2 = items2[lang] ?? items2["en"] ?? ""
-        return NewsRelease(id: "1.17.2", lines: [
+        let item3 = items3[lang] ?? items3["en"] ?? ""
+        return NewsRelease(id: "1.17.3", lines: [
             NewsChange(id: 0, text: "**\(head)**", isHeading: true),
-            NewsChange(id: 1, text: item2, isHeading: false),
-            NewsChange(id: 2, text: item, isHeading: false),
+            NewsChange(id: 1, text: item3, isHeading: false),
+            NewsChange(id: 2, text: item2, isHeading: false),
+            NewsChange(id: 3, text: item, isHeading: false),
         ])
     }
 
