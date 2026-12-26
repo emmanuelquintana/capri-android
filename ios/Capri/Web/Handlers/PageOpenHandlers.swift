@@ -16,7 +16,8 @@ enum PageOpenHandlers {
             return .chatlog
         case "neuro":
             return .neuro
-        case "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings":
+        // (1.18) Las páginas nuevas de Android (breaks … stories) abren por su nombre, igual que las de siempre.
+        case "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings", "breaks", "breathe", "care", "cook", "friends", "journal", "leave", "meds", "mood", "room", "school", "stories":
             return ToolPages.isBundled(name) ? .tool(name) : nil
         default:
             return nil

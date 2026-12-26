@@ -61,8 +61,10 @@ final class AppNavigator: ObservableObject {
             // Ajustes › Idioma y su IA: igual que Ajustes › Voz, la pestaña de Ajustes y encima la pantalla.
             requestedTab = .settings
             sheet = .ai
-        case "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings":
+        case "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings", "breaks", "breathe", "care", "cook", "friends", "journal", "leave", "meds", "mood", "room", "school", "stories":
             // Las páginas propias de Android (ToolPages): Momentos y Mis widgets solo si su archivo está en el bundle.
+            // (1.18) Las 12 páginas nuevas (pausas, respirar, cuidar el dinero, cocinar, amigos, diario, hora de salir,
+            // medicinas, ánimo, su cuarto, escuela, cuentos) entran igual por su nombre.
             if ToolPages.isBundled(screen) {
                 sheet = .page(.tool(screen))
             } else {

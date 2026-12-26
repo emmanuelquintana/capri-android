@@ -1,4 +1,6 @@
 import SwiftUI
+import UIKit
+import UserNotifications
 
 /// Una página de la capa web en una pantalla de la app (Juegos, Vestuario, Música), con su objeto de puente.
 struct PageScreen: View {
@@ -17,6 +19,9 @@ struct PageScreen: View {
             .safeAreaInset(edge: .top) {
                 if page == .tool("automations") {
                     AutomationsNotice()
+                } else if page == .tool("meds") || page == .tool("leave") || page == .tool("breaks") {
+                    // (1.18) Medicinas, Hora de salir y Pausas activas avisan con la app cerrada: sin avisos, no suenan.
+                    NoticesOffNotice()
                 }
             }
             .onAppear {
@@ -25,6 +30,45 @@ struct PageScreen: View {
                     session.run("window.capriMusicShown && capriMusicShown()")
                 }
             }
+    }
+}
+
+/// (1.18) El aviso de que los avisos de Capri están apagados (Medicinas, Hora de salir, Pausas activas). Sin ellos,
+/// los recordatorios no suenan con la app cerrada. Solo aparece si iOS los tiene denegados; se mira al abrir la
+/// pantalla y cada vez que la app vuelve a primer plano (por si se cambió en Ajustes del iPhone).
+private struct NoticesOffNotice: View {
+    @State private var denied = false
+
+    var body: some View {
+        Group {
+            if denied {
+                HStack(spacing: 12) {
+                    Text(T("Los avisos de Capri están apagados: sin ellos esto no puede sonar con la app cerrada. Actívalos en Ajustes del iPhone."))
+                        .font(HudFont.mono(12))
+                        .foregroundStyle(Hud.yellow)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Button(T("Abrir Ajustes")) {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                    .font(HudFont.mono(12))
+                    .foregroundStyle(Hud.paper)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(Hud.ink)
+            }
+        }
+        .task { await refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            Task { await refresh() }
+        }
+    }
+
+    private func refresh() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        denied = settings.authorizationStatus == .denied
     }
 }
 

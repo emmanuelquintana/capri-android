@@ -4678,5 +4678,155 @@
 "ja": "授業や会議のメモ：「Capri、授業のメモを取って」と言ってね。この端末に書いて、やることは最後にまとめるよ。何も端末の外に出ないよ。",
 "de": "Deine Unterrichts- und Besprechungsnotizen: Sag „Capri, mach Notizen zum Unterricht“, und ich schreibe sie auf diesem Gerät mit, die Aufgaben am Ende. Nichts verlässt dein Gerät.",
 "it": "I tuoi appunti di lezione e riunioni: di’ «Capri, prendi appunti della lezione» e li scrivo su questo dispositivo, con le cose da fare alla fine. Niente lascia il dispositivo."
+},
+"Te recuerdo de vez en cuando estirarte, tomar agua o caminar un poco.": {
+"de": "Ich erinnere dich ab und zu daran, dich zu strecken, Wasser zu trinken oder ein paar Schritte zu gehen.",
+"en": "Now and then I remind you to stretch, drink water or take a short walk.",
+"fr": "De temps en temps, je te rappelle de t'étirer, de boire de l'eau ou de marcher un peu.",
+"it": "Ogni tanto ti ricordo di stirarti, bere un bicchiere d'acqua o fare due passi.",
+"ja": "ときどき、ストレッチや水分補給、少し歩くことを思い出させるね。",
+"pt": "De vez em quando, eu te lembro de se alongar, beber água ou dar uma caminhada curta.",
+"ru": "Время от времени напоминаю размяться, выпить воды или немного пройтись.",
+"vi": "Thỉnh thoảng mình nhắc bạn duỗi người, uống nước hoặc đi bộ một chút."
+},
+"Respiramos al ritmo de la pantalla. También di «respiremos».": {
+"de": "Wir atmen im Takt des Bildschirms. Sag auch „atmen wir“.",
+"en": "We breathe to the screen’s rhythm. You can also say “let’s breathe”.",
+"fr": "On respire au rythme de l’écran. Dis aussi « respirons ».",
+"it": "Respiriamo al ritmo dello schermo. Puoi anche dire «respiriamo».",
+"ja": "画面のリズムで呼吸するよ。「一緒に深呼吸しよう」と言ってもいいよ。",
+"pt": "Respiramos no ritmo da tela. Também diga «vamos respirar».",
+"ru": "Дышим в ритме экрана. Можно сказать «подышим».",
+"vi": "Mình thở theo nhịp màn hình. Cũng có thể nói «hãy thở»."
+},
+"Cocinar juntas": {
+"de": "Gemeinsam kochen",
+"en": "Cook together",
+"fr": "Cuisiner ensemble",
+"it": "Cuciniamo insieme",
+"ja": "一緒に料理",
+"pt": "Cozinhar juntas",
+"ru": "Готовим вместе",
+"vi": "Nấu ăn cùng nhau"
+},
+"Cocina contigo con las manos libres: paso a paso, según lo que tengas.": {
+"de": "Sie kocht mit dir, die Hände bleiben frei: Schritt für Schritt, mit dem, was du da hast.",
+"en": "She cooks with you, hands free: step by step, with what you have.",
+"fr": "Elle cuisine avec toi, les mains libres : étape par étape, avec ce que tu as.",
+"it": "Cucina con te, a mani libere: passo dopo passo, con quello che hai.",
+"ja": "手が空いたまま一緒に料理。あるものに合わせて一歩ずつ。",
+"pt": "Ela cozinha com você, de mãos livres: passo a passo, com o que você tiver.",
+"ru": "Готовит вместе с тобой, руки свободны: шаг за шагом, из того, что есть.",
+"vi": "Bạn ấy nấu cùng bạn, rảnh tay: từng bước một, với những gì bạn có."
+},
+"Dime tus trayectos y te digo a qué hora tienes que salir.": {
+"de": "Sag mir deine Wege, und ich sage dir, wann du losgehen musst.",
+"en": "Tell me your trips and I’ll tell you when you need to leave.",
+"fr": "Dis-moi tes trajets et je te dis à quelle heure partir.",
+"it": "Dimmi i tuoi tragitti e ti dico a che ora devi uscire.",
+"ja": "移動の予定を教えてくれたら、何時に出ればいいか伝えるね。",
+"pt": "Me diga seus trajetos e eu digo a que horas você precisa sair.",
+"ru": "Скажи, куда ездишь, и я подскажу, во сколько выходить.",
+"vi": "Kể cho mình các chuyến đi của bạn, mình sẽ cho bạn biết lúc nào cần xuất phát."
+},
+"Tus medicinas y sus horas. Solo te recuerdo y cuento lo que queda.": {
+"de": "Deine Medikamente und ihre Zeiten. Ich erinnere dich nur und zähle, was noch da ist.",
+"en": "Your medicines and their times. I only remind you and count what’s left.",
+"fr": "Tes médicaments et leurs horaires. Je te rappelle seulement et je compte ce qui reste.",
+"it": "Le tue medicine e i loro orari. Ti ricordo solo e conto quello che resta.",
+"ja": "お薬と飲む時間。思い出させて、残りを数えるだけだよ。",
+"pt": "Seus remédios e os horários. Eu só lembro e conto o que sobrou.",
+"ru": "Твои лекарства и время приёма. Я только напоминаю и считаю, что осталось.",
+"vi": "Thuốc của bạn và giờ uống. Mình chỉ nhắc và đếm số thuốc còn lại."
+},
+"Estudiar y preparar trabajos: tarjetas de repaso y tus apuntes.": {
+"de": "Lernen und Arbeiten vorbereiten: Lernkarten zum Wiederholen und deine Notizen.",
+"en": "Study and prepare assignments: review cards and your notes.",
+"fr": "Étudier et préparer les devoirs : fiches de révision et tes notes.",
+"it": "Studiare e preparare i lavori: schede di ripasso e i tuoi appunti.",
+"ja": "勉強と課題の準備：復習カードと、あなたのノート。",
+"pt": "Estudar e preparar trabalhos: cartões de revisão e suas anotações.",
+"ru": "Учёба и подготовка к работам: карточки для повторения и твои конспекты.",
+"vi": "Học và chuẩn bị bài tập: thẻ ôn tập và ghi chú của bạn."
+},
+"Tu diario por voz: di «querido diario, hoy…». Se queda en este teléfono.": {
+"de": "Dein Sprachtagebuch: sag „Liebes Tagebuch, heute …“. Es bleibt auf diesem Telefon.",
+"en": "Your voice diary: say “dear diary, today…”. It stays on this phone.",
+"fr": "Ton journal à la voix : dis « cher journal, aujourd’hui… ». Il reste sur ce téléphone.",
+"it": "Il tuo diario a voce: di’ «caro diario, oggi…». Resta su questo telefono.",
+"ja": "声で書く日記：「日記、今日は…」と話しかけてね。この端末にだけ残るよ。",
+"pt": "Seu diário por voz: diga «querido diário, hoje…». Fica neste telefone.",
+"ru": "Голосовой дневник: скажи «дорогой дневник, сегодня…». Он остаётся на этом телефоне.",
+"vi": "Nhật ký bằng giọng nói: bạn nói «nhật ký thân yêu, hôm nay…». Nội dung được giữ trên điện thoại này."
+},
+"Marca cómo estás hoy con una cara. El mes se ve como un calendario de colores.": {
+"de": "Markiere heute mit einem Gesicht, wie es dir geht. Der Monat sieht aus wie ein Farbkalender.",
+"en": "Mark how you are today with a face. The month shows up as a colour calendar.",
+"fr": "Marque comment tu vas aujourd’hui avec un visage. Le mois s’affiche comme un calendrier de couleurs.",
+"it": "Segna come stai oggi con una faccina. Il mese si vede come un calendario di colori.",
+"ja": "今日の気分を顔で選んでね。月は色のカレンダーで見られるよ。",
+"pt": "Marque como você está hoje com uma carinha. O mês aparece como um calendário de cores.",
+"ru": "Отметь, как ты сегодня, с помощью смайлика. Месяц выглядит как цветной календарь.",
+"vi": "Chọn khuôn mặt cho biết hôm nay bạn thế nào. Cả tháng hiện như một lịch màu."
+},
+"Su espacio: lo decoras, y el clima le pone paraguas o abrigo.": {
+"de": "Ihr Raum: du dekorierst ihn, und das Wetter bringt Regenschirm oder Mantel.",
+"en": "Her room: you decorate it, and the weather brings an umbrella or a coat.",
+"fr": "Sa chambre : tu la décores, et la météo lui apporte un parapluie ou un manteau.",
+"it": "La sua stanza: la decori tu, e il meteo le porta ombrello o cappotto.",
+"ja": "彼女の部屋。飾りつけができて、天気に合わせて傘やコートも。",
+"pt": "O quarto dela: você decora, e o clima traz guarda-chuva ou casaco.",
+"ru": "Её комната: ты украшаешь её, а погода приносит зонтик или пальто.",
+"vi": "Phòng của bạn ấy: bạn trang trí, và thời tiết mang ô hoặc áo khoác."
+},
+"Garantías, vencimientos, suscripciones y metas de ahorro.": {
+"de": "Garantien, Ablaufdaten, Abos und Sparziele.",
+"en": "Warranties, expiry dates, subscriptions and savings goals.",
+"fr": "Garanties, échéances, abonnements et objectifs d’épargne.",
+"it": "Garanzie, scadenze, abbonamenti e obiettivi di risparmio.",
+"ja": "保証、期限、サブスクリプション、貯金の目標。",
+"pt": "Garantias, vencimentos, assinaturas e metas de economia.",
+"ru": "Гарантии, сроки, подписки и цели накоплений.",
+"vi": "Bảo hành, hạn dùng, đăng ký dịch vụ và mục tiêu tiết kiệm."
+},
+"Visitas y retos con los amigos de tu Capri.": {
+"de": "Besuche und Herausforderungen mit den Freunden deiner Capri.",
+"en": "Visits and challenges with your friends’ Capris.",
+"fr": "Visites et défis avec les Capri de tes amis.",
+"it": "Visite e sfide con le Capri dei tuoi amici.",
+"ja": "友だちの Capri との訪問やチャレンジ。",
+"pt": "Visitas e desafios com as Capris dos seus amigos.",
+"ru": "Визиты и соревнования с Capri твоих друзей.",
+"vi": "Thăm và thử thách cùng Capri của bạn bè."
+},
+"Ella inventa un cuento y lo lee en voz alta hasta que te duermes.": {
+"de": "Sie erfindet eine Geschichte und liest sie laut vor, bis du einschläfst.",
+"en": "She makes up a story and reads it aloud until you fall asleep.",
+"fr": "Elle invente une histoire et la lit à voix haute jusqu’à ce que tu t’endormes.",
+"it": "Inventa una storia e la legge ad alta voce finché non ti addormenti.",
+"ja": "お話を作って声に出して読むよ。寝るまでね。",
+"pt": "Ela inventa uma história e lê em voz alta até você dormir.",
+"ru": "Она придумывает историю и читает её вслух, пока ты не уснёшь.",
+"vi": "Bạn ấy tự nghĩ ra một câu chuyện và đọc to cho đến khi bạn ngủ."
+},
+"Los avisos de Capri están apagados: sin ellos esto no puede sonar con la app cerrada. Actívalos en Ajustes del iPhone.": {
+"de": "Die Mitteilungen von Capri sind aus: ohne sie kann das bei geschlossener App nicht klingeln. Schalte sie in den iPhone-Einstellungen ein.",
+"en": "Capri’s notifications are off: without them this can’t ring with the app closed. Turn them on in iPhone Settings.",
+"fr": "Les notifications de Capri sont désactivées : sans elles, rien ne sonne quand l’app est fermée. Activez-les dans Réglages de l’iPhone.",
+"it": "Gli avvisi di Capri sono spenti: senza, questo non può suonare con l’app chiusa. Attivali in Impostazioni dell’iPhone.",
+"ja": "Capri の通知がオフです。オフのままだとアプリを閉じている間は鳴りません。iPhone の設定でオンにしてください。",
+"pt": "Os avisos da Capri estão desligados: sem eles, isto não toca com o app fechado. Ative-os nos Ajustes do iPhone.",
+"ru": "Уведомления Capri выключены: без них это не зазвучит, когда приложение закрыто. Включи их в Настройках iPhone.",
+"vi": "Thông báo của Capri đang tắt: không có thông báo thì việc này không reo khi app đóng. Hãy bật trong Cài đặt iPhone."
+},
+"Abrir Ajustes": {
+"de": "Einstellungen öffnen",
+"en": "Open Settings",
+"fr": "Ouvrir Réglages",
+"it": "Apri Impostazioni",
+"ja": "設定を開く",
+"pt": "Abrir Configurações",
+"ru": "Открыть настройки",
+"vi": "Mở Cài đặt"
 }
 }

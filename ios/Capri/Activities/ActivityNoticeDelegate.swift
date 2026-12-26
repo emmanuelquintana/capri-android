@@ -27,6 +27,10 @@ final class ActivityNoticeDelegate: NSObject, UNUserNotificationCenterDelegate {
             completionHandler()
             return
         }
+        // (1.18) «Ya lo hice» con la app cerrada: se anota la toma o el hábito antes de quitar las insistencias.
+        if response.actionIdentifier == "capri.rem.done" {
+            ReminderDone.record(reminderId: reminderId, ringIdentifier: response.notification.request.identifier)
+        }
         let prefix = "capri.rem.\(reminderId)."
         center.getPendingNotificationRequests { requests in
             let ids = requests.map { $0.identifier }.filter { $0.hasPrefix(prefix) && $0.hasSuffix(".nag") }

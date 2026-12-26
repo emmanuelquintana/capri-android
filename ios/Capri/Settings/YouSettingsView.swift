@@ -229,6 +229,25 @@ struct YouSettingsView: View {
             ToolPageEntry(page: "bills", title: T("Pagos y presupuesto"), how: T("Tus pagos fijos y tu presupuesto por categoría."))
             ToolPageEntry(page: "habits", title: T("Hábitos"), how: T("Tus hábitos con racha: cuenta lo que haces cada día (agua, ejercicio, lectura…) y di «Capri, tomé un vaso de agua»."))
             ToolPageEntry(page: "routines", title: T("Rutinas"), how: T("Tus propias rutinas: dices un nombre y ella hace varias cosas seguidas."))
+            // (1.18) Las páginas nuevas de Android: solo se muestran si su archivo está en el bundle.
+            if ToolPages.isBundled("breaks") {
+                ToolPageEntry(page: "breaks", title: T("Pausas activas"), how: T("Te recuerdo de vez en cuando estirarte, tomar agua o caminar un poco."))
+            }
+            if ToolPages.isBundled("breathe") {
+                ToolPageEntry(page: "breathe", title: T("Respirar juntas"), how: T("Respiramos al ritmo de la pantalla. También di «respiremos»."))
+            }
+            if ToolPages.isBundled("cook") {
+                ToolPageEntry(page: "cook", title: T("Cocinar juntas"), how: T("Cocina contigo con las manos libres: paso a paso, según lo que tengas."))
+            }
+            if ToolPages.isBundled("leave") {
+                ToolPageEntry(page: "leave", title: T("Hora de salir"), how: T("Dime tus trayectos y te digo a qué hora tienes que salir."))
+            }
+            if ToolPages.isBundled("meds") {
+                ToolPageEntry(page: "meds", title: T("Medicinas"), how: T("Tus medicinas y sus horas. Solo te recuerdo y cuento lo que queda."))
+            }
+            if ToolPages.isBundled("school") {
+                ToolPageEntry(page: "school", title: T("Escuela"), how: T("Estudiar y preparar trabajos: tarjetas de repaso y tus apuntes."))
+            }
             // (1.18) Automatizaciones: solo se muestra si su página está en el bundle (como Momentos y Mis widgets).
             if ToolPages.isBundled("automations") {
                 ToolPageEntry(page: "automations", title: T("Automatizaciones"), how: T("Cuando pase algo, Capri hace lo que elijas. En iPhone solo mientras Capri esté abierta."))
@@ -241,6 +260,24 @@ struct YouSettingsView: View {
 
             HudLabel(T("Lo que ella guarda"), color: Hud.paper2)
             ToolPageEntry(page: "places", title: T("Dónde dejé mis cosas"), how: T("Dónde dejas las cosas, como me lo dijiste. Se queda en este teléfono."))
+            if ToolPages.isBundled("journal") {
+                ToolPageEntry(page: "journal", title: T("Diario"), how: T("Tu diario por voz: di «querido diario, hoy…». Se queda en este teléfono."))
+            }
+            if ToolPages.isBundled("mood") {
+                ToolPageEntry(page: "mood", title: T("Tu ánimo"), how: T("Marca cómo estás hoy con una cara. El mes se ve como un calendario de colores."))
+            }
+            if ToolPages.isBundled("room") {
+                ToolPageEntry(page: "room", title: T("Su cuarto"), how: T("Su espacio: lo decoras, y el clima le pone paraguas o abrigo."))
+            }
+            if ToolPages.isBundled("care") {
+                ToolPageEntry(page: "care", title: T("Cuidar mi dinero"), how: T("Garantías, vencimientos, suscripciones y metas de ahorro."))
+            }
+            if ToolPages.isBundled("friends") {
+                ToolPageEntry(page: "friends", title: T("Amigos"), how: T("Visitas y retos con los amigos de tu Capri."))
+            }
+            if ToolPages.isBundled("stories") {
+                ToolPageEntry(page: "stories", title: T("Cuentos para dormir"), how: T("Ella inventa un cuento y lo lee en voz alta hasta que te duermes."))
+            }
             // (1.18) Momentos y Mis widgets llegan con la unión de la 1.18: solo se muestran si su página está en el bundle.
             if ToolPages.isBundled("moments") {
                 ToolPageEntry(page: "moments", title: T("Momentos"), how: T("Los momentos que guardas con ella."))

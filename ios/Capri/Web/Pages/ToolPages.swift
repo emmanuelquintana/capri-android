@@ -2,12 +2,17 @@ import EventKit
 import Foundation
 
 /// Las páginas propias de Android que iPhone abre como hoja (WebPage.tool): Mi agenda, listas, pagos y presupuesto,
-/// hábitos, rutinas y «Dónde dejé mis cosas». Son los archivos android/<nombre>.html, con el mismo objeto
-/// window.CapriPage que PageActivity.Bridge en Android. Momentos y Mis widgets llegan con la 1.18: solo se ofrecen
-/// si su archivo está en el bundle (isBundled).
+/// hábitos, rutinas, «Dónde dejé mis cosas», y (1.18) pausas activas, respirar juntas, cuidar mi dinero, cocinar,
+/// amigos, diario, hora de salir, medicinas, tu ánimo, su cuarto, escuela y cuentos para dormir. Son los archivos
+/// android/<nombre>.html, con el mismo objeto window.CapriPage que PageActivity.Bridge en Android. Momentos y Mis
+/// widgets llegan con la 1.18: solo se ofrecen si su archivo está en el bundle (isBundled).
 enum ToolPages {
     /// Los nombres que WebPage.tool acepta (los archivos android/<nombre>.html).
-    static let names: Set<String> = ["calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings"]
+    static let names: Set<String> = [
+        "calendar", "lists", "bills", "habits", "routines", "places", "moments", "widgets", "automations", "meetings",
+        // (1.18) las páginas nuevas de Android: breaks, breathe, care, cook, friends, journal, leave, meds, mood, room, school, stories.
+        "breaks", "breathe", "care", "cook", "friends", "journal", "leave", "meds", "mood", "room", "school", "stories",
+    ]
 
     /// Si la página existe en este bundle (assets/android). Momentos y Mis widgets, hasta unir la 1.18.
     static func isBundled(_ name: String) -> Bool {

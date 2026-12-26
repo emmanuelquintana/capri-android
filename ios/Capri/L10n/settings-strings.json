@@ -166,14 +166,14 @@
 },
 "Abrir Ajustes": {
 "de": "Einstellungen öffnen",
-"en": "Open settings",
+"en": "Open Settings",
 "es": "Abrir Ajustes",
-"fr": "Ouvrir les réglages",
-"it": "Apri impostazioni",
+"fr": "Ouvrir Réglages",
+"it": "Apri Impostazioni",
 "ja": "設定を開く",
-"pt": "Abrir ajustes",
+"pt": "Abrir Configurações",
 "ru": "Открыть настройки",
-"vi": "Mở cài đặt"
+"vi": "Mở Cài đặt"
 },
 "Abrir ajustes de voz ›": {
 "de": "Spracheinstellungen öffnen ›",
@@ -537,6 +537,17 @@
 "pt": "Amazon e Google não deixam outros apps controlarem seus aparelhos direto. O que funciona: suas lâmpadas, tomadas, ares e TVs (sejam quais forem) são adicionados ao Home Assistant, que fala com quase todas as marcas, e eu controlo de lá. Se você já tem Alexa ou Google Home, seus aparelhos geralmente também podem ser adicionados ao Home Assistant (Configurações › Dispositivos e serviços).",
 "ru": "Amazon и Google не дают другим приложениям управлять их устройствами напрямую. Что работает: твои лампы, розетки, кондиционеры и телевизоры (любые) добавляются в Home Assistant, который работает почти со всеми брендами, и я управляю ими оттуда. Если у тебя уже есть Alexa или Google Home, устройства обычно можно добавить и в Home Assistant (Настройки › Устройства и службы).",
 "vi": "Amazon và Google không cho ứng dụng khác điều khiển thiết bị của họ trực tiếp. Cách chạy được: đèn, ổ cắm, điều hòa và tivi của bạn (loại nào cũng được) thêm vào Home Assistant, nơi làm việc với hầu hết thương hiệu, và mình điều khiển từ đó. Nếu bạn đã có Alexa hay Google Home, thiết bị thường cũng thêm được vào Home Assistant (Cài đặt › Thiết bị & dịch vụ)."
+},
+"Amigos": {
+"de": "Freunde",
+"en": "Friends",
+"es": "Amigos",
+"fr": "Amis",
+"it": "Amici",
+"ja": "友達",
+"pt": "Amigos",
+"ru": "Друзья",
+"vi": "Bạn bè"
 },
 "Animaciones": {
 "de": "Animationen",
@@ -1286,6 +1297,28 @@
 "ru": "Client ID Spotify",
 "vi": "Client ID của Spotify"
 },
+"Cocina contigo con las manos libres: paso a paso, según lo que tengas.": {
+"de": "Sie kocht mit dir, die Hände bleiben frei: Schritt für Schritt, mit dem, was du da hast.",
+"en": "She cooks with you, hands free: step by step, with what you have.",
+"es": "Cocina contigo con las manos libres: paso a paso, según lo que tengas.",
+"fr": "Elle cuisine avec toi, les mains libres : étape par étape, avec ce que tu as.",
+"it": "Cucina con te, a mani libere: passo dopo passo, con quello che hai.",
+"ja": "手が空いたまま一緒に料理。あるものに合わせて一歩ずつ。",
+"pt": "Ela cozinha com você, de mãos livres: passo a passo, com o que você tiver.",
+"ru": "Готовит вместе с тобой, руки свободны: шаг за шагом, из того, что есть.",
+"vi": "Bạn ấy nấu cùng bạn, rảnh tay: từng bước một, với những gì bạn có."
+},
+"Cocinar juntas": {
+"de": "Gemeinsam kochen",
+"en": "Cook together",
+"es": "Cocinar juntas",
+"fr": "Cuisiner ensemble",
+"it": "Cuciniamo insieme",
+"ja": "一緒に料理",
+"pt": "Cozinhar juntas",
+"ru": "Готовим вместе",
+"vi": "Nấu ăn cùng nhau"
+},
 "Colgar": {
 "de": "Auflegen",
 "en": "Hang up",
@@ -1836,6 +1869,28 @@
 "ru": "Аккаунт готов. Копия этого iPhone сохранена в облаке.",
 "vi": "Tài khoản đã sẵn sàng. Tôi đã lưu bản sao của iPhone này lên đám mây."
 },
+"Cuentos para dormir": {
+"de": "Gute-Nacht-Geschichten",
+"en": "Bedtime stories",
+"es": "Cuentos para dormir",
+"fr": "Histoires pour dormir",
+"it": "Storie della buonanotte",
+"ja": "寝る前のお話",
+"pt": "Contos para dormir",
+"ru": "Сказки на ночь",
+"vi": "Chuyện ru ngủ"
+},
+"Cuidar mi dinero": {
+"de": "Mein Geld im Blick",
+"en": "Care for your money",
+"es": "Cuidar mi dinero",
+"fr": "Prendre soin de mon argent",
+"it": "Cura dei miei soldi",
+"ja": "お金のお世話",
+"pt": "Cuidar do meu dinheiro",
+"ru": "Забота о деньгах",
+"vi": "Chăm sóc tiền của tôi"
+},
 "Cuánto espera antes de tomar la imagen de tu pantalla (para verla o traducirla), así tu teclado y su globo se quitan antes.": {
 "de": "Wie lange sie wartet, bevor sie das Bild deines Bildschirms macht (zum Ansehen oder Übersetzen), damit Tastatur und ihre Blase verschwinden.",
 "en": "How long she waits before taking the picture of your screen (to look or translate), so your keyboard and her bubble get out of the way.",
@@ -2210,6 +2265,17 @@
 "ru": "После разговора Капри записывает важное (что тебе нравится, о ком ты рассказываешь, что у тебя происходит), чтобы помнить это в следующий раз. Это остаётся только на этом телефоне; чтобы записать, она один раз за разговор спрашивает свой ИИ.",
 "vi": "Sau mỗi lần chat, Capri ghi lại điều quan trọng (bạn thích gì, những người bạn nhắc đến, chuyện của bạn) để lần sau còn nhớ. Mọi thứ chỉ ở trên điện thoại này; để ghi lại, cô ấy hỏi AI của mình một lần mỗi cuộc chat."
 },
+"Diario": {
+"de": "Tagebuch",
+"en": "Diary",
+"es": "Diario",
+"fr": "Journal",
+"it": "Diario",
+"ja": "日記",
+"pt": "Diário",
+"ru": "Дневник",
+"vi": "Nhật ký"
+},
 "Dime qué días tienes clase y a qué hora: una hora antes te llega mi aviso. También puedes anotar estudio, trabajo, gym o concentración. Todo se queda en tu teléfono.": {
 "de": "Sag mir, an welchen Tagen und zu welcher Uhrzeit du Unterricht hast: Eine Stunde vorher bekommst du meinen Hinweis. Du kannst auch Lernen, Arbeit, Training oder Konzentration eintragen. Alles bleibt auf deinem Telefon.",
 "en": "Tell me which days you have class and at what time: an hour before, my reminder reaches you. You can also note study, work, gym or focus time. Everything stays on your phone.",
@@ -2220,6 +2286,17 @@
 "pt": "Me diga em quais dias você tem aula e em que horário: uma hora antes, meu aviso chega até você. Você também pode anotar estudo, trabalho, academia ou concentração. Tudo fica no seu celular.",
 "ru": "Скажи, в какие дни у тебя занятия и во сколько: за час до этого придёт моё напоминание. Также можно отметить учёбу, работу, зал или концентрацию. Всё остаётся на твоём телефоне.",
 "vi": "Hãy cho tôi biết những ngày nào bạn có lớp và vào giờ nào: trước một giờ, lời nhắc của tôi sẽ đến bạn. Bạn cũng có thể ghi chú việc học, làm việc, tập gym hoặc tập trung. Mọi thứ đều ở lại trên điện thoại của bạn."
+},
+"Dime tus trayectos y te digo a qué hora tienes que salir.": {
+"de": "Sag mir deine Wege, und ich sage dir, wann du losgehen musst.",
+"en": "Tell me your trips and I’ll tell you when you need to leave.",
+"es": "Dime tus trayectos y te digo a qué hora tienes que salir.",
+"fr": "Dis-moi tes trajets et je te dis à quelle heure partir.",
+"it": "Dimmi i tuoi tragitti e ti dico a che ora devi uscire.",
+"ja": "移動の予定を教えてくれたら、何時に出ればいいか伝えるね。",
+"pt": "Me diga seus trajetos e eu digo a que horas você precisa sair.",
+"ru": "Скажи, куда ездишь, и я подскажу, во сколько выходить.",
+"vi": "Kể cho mình các chuyến đi của bạn, mình sẽ cho bạn biết lúc nào cần xuất phát."
 },
 "Dirección de retorno (Redirect URI)": {
 "de": "Redirect-URI",
@@ -2572,6 +2649,17 @@
 "pt": "Ela",
 "ru": "Она",
 "vi": "Cô ấy"
+},
+"Ella inventa un cuento y lo lee en voz alta hasta que te duermes.": {
+"de": "Sie erfindet eine Geschichte und liest sie laut vor, bis du einschläfst.",
+"en": "She makes up a story and reads it aloud until you fall asleep.",
+"es": "Ella inventa un cuento y lo lee en voz alta hasta que te duermes.",
+"fr": "Elle invente une histoire et la lit à voix haute jusqu’à ce que tu t’endormes.",
+"it": "Inventa una storia e la legge ad alta voce finché non ti addormenti.",
+"ja": "お話を作って声に出して読むよ。寝るまでね。",
+"pt": "Ela inventa uma história e lê em voz alta até você dormir.",
+"ru": "Она придумывает историю и читает её вслух, пока ты не уснёшь.",
+"vi": "Bạn ấy tự nghĩ ra một câu chuyện và đọc to cho đến khi bạn ngủ."
 },
 "Elle": {
 "de": "Dey / neutral",
@@ -3068,6 +3156,17 @@
 "ru": "Слушать и выбрать ›",
 "vi": "Nghe và chọn ›"
 },
+"Escuela": {
+"de": "Schule",
+"en": "School",
+"es": "Escuela",
+"fr": "École",
+"it": "Scuola",
+"ja": "勉強",
+"pt": "Escola",
+"ru": "Учёба",
+"vi": "Học tập"
+},
 "Escáner de seguridad": {
 "de": "Sicherheitsscanner",
 "en": "Security scanner",
@@ -3321,6 +3420,17 @@
 "ru": "Строгий",
 "vi": "Nghiêm"
 },
+"Estudiar y preparar trabajos: tarjetas de repaso y tus apuntes.": {
+"de": "Lernen und Arbeiten vorbereiten: Lernkarten zum Wiederholen und deine Notizen.",
+"en": "Study and prepare assignments: review cards and your notes.",
+"es": "Estudiar y preparar trabajos: tarjetas de repaso y tus apuntes.",
+"fr": "Étudier et préparer les devoirs : fiches de révision et tes notes.",
+"it": "Studiare e preparare i lavori: schede di ripasso e i tuoi appunti.",
+"ja": "勉強と課題の準備：復習カードと、あなたのノート。",
+"pt": "Estudar e preparar trabalhos: cartões de revisão e suas anotações.",
+"ru": "Учёба и подготовка к работам: карточки для повторения и твои конспекты.",
+"vi": "Học và chuẩn bị bài tập: thẻ ôn tập và ghi chú của bạn."
+},
 "FANTASMA Y GRAVEDAD": {
 "de": "GEIST UND SCHWERKRAFT",
 "en": "GHOST AND GRAVITY",
@@ -3463,6 +3573,17 @@
 "pt": "Gamer, dicas enquanto você joga e streaming",
 "ru": "Геймер, советы во время игры и стриминг",
 "vi": "Gamer, mẹo khi chơi game và phát trực tiếp"
+},
+"Garantías, vencimientos, suscripciones y metas de ahorro.": {
+"de": "Garantien, Ablaufdaten, Abos und Sparziele.",
+"en": "Warranties, expiry dates, subscriptions and savings goals.",
+"es": "Garantías, vencimientos, suscripciones y metas de ahorro.",
+"fr": "Garanties, échéances, abonnements et objectifs d’épargne.",
+"it": "Garanzie, scadenze, abbonamenti e obiettivi di risparmio.",
+"ja": "保証、期限、サブスクリプション、貯金の目標。",
+"pt": "Garantias, vencimentos, assinaturas e metas de economia.",
+"ru": "Гарантии, сроки, подписки и цели накоплений.",
+"vi": "Bảo hành, hạn dùng, đăng ký dịch vụ và mục tiêu tiết kiệm."
 },
 "Gemini": {
 "de": "Gemini",
@@ -3683,6 +3804,17 @@
 "pt": "Home Assistant",
 "ru": "Home Assistant",
 "vi": "Home Assistant"
+},
+"Hora de salir": {
+"de": "Losgehzeit",
+"en": "Leave time",
+"es": "Hora de salir",
+"fr": "Heure de départ",
+"it": "Ora di uscire",
+"ja": "出発の時間",
+"pt": "Hora de sair",
+"ru": "Время выходить",
+"vi": "Giờ đi"
 },
 "Hora y fecha": {
 "de": "Uhrzeit und Datum",
@@ -4333,6 +4465,17 @@
 "ru": "Лор «Бегущих по краю»",
 "vi": "Lore Edgerunners"
 },
+"Los avisos de Capri están apagados: sin ellos esto no puede sonar con la app cerrada. Actívalos en Ajustes del iPhone.": {
+"de": "Die Mitteilungen von Capri sind aus: ohne sie kann das bei geschlossener App nicht klingeln. Schalte sie in den iPhone-Einstellungen ein.",
+"en": "Capri’s notifications are off: without them this can’t ring with the app closed. Turn them on in iPhone Settings.",
+"es": "Los avisos de Capri están apagados: sin ellos esto no puede sonar con la app cerrada. Actívalos en Ajustes del iPhone.",
+"fr": "Les notifications de Capri sont désactivées : sans elles, rien ne sonne quand l’app est fermée. Activez-les dans Réglages de l’iPhone.",
+"it": "Gli avvisi di Capri sono spenti: senza, questo non può suonare con l’app chiusa. Attivali in Impostazioni dell’iPhone.",
+"ja": "Capri の通知がオフです。オフのままだとアプリを閉じている間は鳴りません。iPhone の設定でオンにしてください。",
+"pt": "Os avisos da Capri estão desligados: sem eles, isto não toca com o app fechado. Ative-os nos Ajustes do iPhone.",
+"ru": "Уведомления Capri выключены: без них это не зазвучит, когда приложение закрыто. Включи их в Настройках iPhone.",
+"vi": "Thông báo của Capri đang tắt: không có thông báo thì việc này không reo khi app đóng. Hãy bật trong Cài đặt iPhone."
+},
 "Los momentos que guardas con ella.": {
 "de": "Die Momente, die du mit ihr festhältst.",
 "en": "The moments you keep with her.",
@@ -4432,6 +4575,17 @@
 "ru": "Властная",
 "vi": "Hống hách"
 },
+"Marca cómo estás hoy con una cara. El mes se ve como un calendario de colores.": {
+"de": "Markiere heute mit einem Gesicht, wie es dir geht. Der Monat sieht aus wie ein Farbkalender.",
+"en": "Mark how you are today with a face. The month shows up as a colour calendar.",
+"es": "Marca cómo estás hoy con una cara. El mes se ve como un calendario de colores.",
+"fr": "Marque comment tu vas aujourd’hui avec un visage. Le mois s’affiche comme un calendrier de couleurs.",
+"it": "Segna come stai oggi con una faccina. Il mese si vede come un calendario di colori.",
+"ja": "今日の気分を顔で選んでね。月は色のカレンダーで見られるよ。",
+"pt": "Marque como você está hoje com uma carinha. O mês aparece como um calendário de cores.",
+"ru": "Отметь, как ты сегодня, с помощью смайлика. Месяц выглядит как цветной календарь.",
+"vi": "Chọn khuôn mặt cho biết hôm nay bạn thế nào. Cả tháng hiện như một lịch màu."
+},
 "Marca todos los que quieras. Sin ninguno: lo más importante del día.": {
 "de": "Wähle so viele du willst. Keins: die Top-Meldungen des Tages.",
 "en": "Tick as many as you like. None: the day's top stories.",
@@ -4453,6 +4607,17 @@
 "pt": "Maior ou menor",
 "ru": "Больше или меньше",
 "vi": "Lớn hay nhỏ"
+},
+"Medicinas": {
+"de": "Medikamente",
+"en": "Medicines",
+"es": "Medicinas",
+"fr": "Médicaments",
+"it": "Medicine",
+"ja": "お薬",
+"pt": "Remédios",
+"ru": "Лекарства",
+"vi": "Thuốc"
 },
 "Medio": {
 "de": "Mittel",
@@ -5422,6 +5587,17 @@
 "ru": "Пауза",
 "vi": "Tạm dừng"
 },
+"Pausas activas": {
+"de": "Aktive Pausen",
+"en": "Active breaks",
+"es": "Pausas activas",
+"fr": "Pauses actives",
+"it": "Pause attive",
+"ja": "休憩のお知らせ",
+"pt": "Pausas ativas",
+"ru": "Активные паузы",
+"vi": "Nghỉ giải lao"
+},
 "Pedirlo al volver": {
 "de": "Beim Zurückkehren fragen",
 "en": "Ask when coming back",
@@ -5972,6 +6148,28 @@
 "ru": "Плеер",
 "vi": "Trình phát"
 },
+"Respiramos al ritmo de la pantalla. También di «respiremos».": {
+"de": "Wir atmen im Takt des Bildschirms. Sag auch „atmen wir“.",
+"en": "We breathe to the screen’s rhythm. You can also say “let’s breathe”.",
+"es": "Respiramos al ritmo de la pantalla. También di «respiremos».",
+"fr": "On respire au rythme de l’écran. Dis aussi « respirons ».",
+"it": "Respiriamo al ritmo dello schermo. Puoi anche dire «respiriamo».",
+"ja": "画面のリズムで呼吸するよ。「一緒に深呼吸しよう」と言ってもいいよ。",
+"pt": "Respiramos no ritmo da tela. Também diga «vamos respirar».",
+"ru": "Дышим в ритме экрана. Можно сказать «подышим».",
+"vi": "Mình thở theo nhịp màn hình. Cũng có thể nói «hãy thở»."
+},
+"Respirar juntas": {
+"de": "Gemeinsam atmen",
+"en": "Breathe together",
+"es": "Respirar juntas",
+"fr": "Respirer ensemble",
+"it": "Respiriamo insieme",
+"ja": "一緒に呼吸",
+"pt": "Respirar juntas",
+"ru": "Дышим вместе",
+"vi": "Thở cùng nhau"
+},
 "Revisa tus apps y archivos buscando señales de alerta.": {
 "de": "Prüft deine Apps und Dateien auf Warnsignale.",
 "en": "Checks your apps and files for warning signs.",
@@ -6489,6 +6687,17 @@
 "ru": "Её лицо крупно: по кабелю HDMI/USB-C или на беспроводной экран — на тот экран; если ТВ только дублирует телефон (Smart View, Chromecast), лицо занимает экран телефона, а ТВ его показывает. Капри должна быть включена.",
 "vi": "Khuôn mặt cô ấy thật lớn: qua cáp HDMI/USB-C hoặc màn hình không dây thì lên màn hình đó; nếu TV chỉ phản chiếu điện thoại (Smart View, Chromecast), nó chiếm màn hình điện thoại và TV hiển thị lại. Capri phải đang bật."
 },
+"Su cuarto": {
+"de": "Ihr Zimmer",
+"en": "Her room",
+"es": "Su cuarto",
+"fr": "Sa chambre",
+"it": "La sua stanza",
+"ja": "彼女の部屋",
+"pt": "O quarto dela",
+"ru": "Её комната",
+"vi": "Phòng của cô ấy"
+},
 "Su dirección, por ejemplo: tumedio.com": {
 "de": "Ihre Adresse, zum Beispiel: deineseite.de",
 "en": "Its address, for example: yoursite.com",
@@ -6499,6 +6708,17 @@
 "pt": "O endereço, por exemplo: seusite.com.br",
 "ru": "Адрес, например: mysite.ru",
 "vi": "Địa chỉ, ví dụ: trangcuaban.vn"
+},
+"Su espacio: lo decoras, y el clima le pone paraguas o abrigo.": {
+"de": "Ihr Raum: du dekorierst ihn, und das Wetter bringt Regenschirm oder Mantel.",
+"en": "Her room: you decorate it, and the weather brings an umbrella or a coat.",
+"es": "Su espacio: lo decoras, y el clima le pone paraguas o abrigo.",
+"fr": "Sa chambre : tu la décores, et la météo lui apporte un parapluie ou un manteau.",
+"it": "La sua stanza: la decori tu, e il meteo le porta ombrello o cappotto.",
+"ja": "彼女の部屋。飾りつけができて、天気に合わせて傘やコートも。",
+"pt": "O quarto dela: você decora, e o clima traz guarda-chuva ou casaco.",
+"ru": "Её комната: ты украшаешь её, а погода приносит зонтик или пальто.",
+"vi": "Phòng của bạn ấy: bạn trang trí, và thời tiết mang ô hoặc áo khoác."
 },
 "Su personalidad": {
 "de": "Ihre Persönlichkeit",
@@ -6851,6 +7071,17 @@
 "pt": "Mandamos um e-mail para criar uma senha nova. Confira também a pasta de spam.",
 "ru": "Мы отправили письмо для нового пароля. Проверьте также папку «Спам».",
 "vi": "Chúng tôi đã gửi email để đặt mật khẩu mới. Hãy kiểm tra cả thư mục spam."
+},
+"Te recuerdo de vez en cuando estirarte, tomar agua o caminar un poco.": {
+"de": "Ich erinnere dich ab und zu daran, dich zu strecken, Wasser zu trinken oder ein paar Schritte zu gehen.",
+"en": "Now and then I remind you to stretch, drink water or take a short walk.",
+"es": "Te recuerdo de vez en cuando estirarte, tomar agua o caminar un poco.",
+"fr": "De temps en temps, je te rappelle de t'étirer, de boire de l'eau ou de marcher un peu.",
+"it": "Ogni tanto ti ricordo di stirarti, bere un bicchiere d'acqua o fare due passi.",
+"ja": "ときどき、ストレッチや水分補給、少し歩くことを思い出させるね。",
+"pt": "De vez em quando, eu te lembro de se alongar, beber água ou dar uma caminhada curta.",
+"ru": "Время от времени напоминаю размяться, выпить воды или немного пройтись.",
+"vi": "Thỉnh thoảng mình nhắc bạn duỗi người, uống nước hoặc đi bộ một chút."
 },
 "Te sigo escuchando": {
 "de": "Ich höre noch zu",
@@ -7325,6 +7556,17 @@
 "ru": "Ваш код восстановления",
 "vi": "Mã khôi phục của bạn"
 },
+"Tu diario por voz: di «querido diario, hoy…». Se queda en este teléfono.": {
+"de": "Dein Sprachtagebuch: sag „Liebes Tagebuch, heute …“. Es bleibt auf diesem Telefon.",
+"en": "Your voice diary: say “dear diary, today…”. It stays on this phone.",
+"es": "Tu diario por voz: di «querido diario, hoy…». Se queda en este teléfono.",
+"fr": "Ton journal à la voix : dis « cher journal, aujourd’hui… ». Il reste sur ce téléphone.",
+"it": "Il tuo diario a voce: di’ «caro diario, oggi…». Resta su questo telefono.",
+"ja": "声で書く日記：「日記、今日は…」と話しかけてね。この端末にだけ残るよ。",
+"pt": "Seu diário por voz: diga «querido diário, hoje…». Fica neste telefone.",
+"ru": "Голосовой дневник: скажи «дорогой дневник, сегодня…». Он остаётся на этом телефоне.",
+"vi": "Nhật ký bằng giọng nói: bạn nói «nhật ký thân yêu, hôm nay…». Nội dung được giữ trên điện thoại này."
+},
 "Tu día": {
 "de": "Dein Tag",
 "en": "Your day",
@@ -7490,6 +7732,17 @@
 "ru": "Громкость мультимедиа на нуле: прибавь и попробуй ещё раз.",
 "vi": "Âm lượng phương tiện đang ở 0: tăng lên rồi thử lại."
 },
+"Tu ánimo": {
+"de": "Deine Stimmung",
+"en": "Your mood",
+"es": "Tu ánimo",
+"fr": "Ton humeur",
+"it": "Il tuo umore",
+"ja": "気分",
+"pt": "Seu ânimo",
+"ru": "Твоё настроение",
+"vi": "Tâm trạng của bạn"
+},
 "Tus actividades": {
 "de": "Deine Aktivitäten",
 "en": "Your activities",
@@ -7566,6 +7819,17 @@
 "pt": "Suas listas por voz: diga «adiciona leite na lista do mercado» e ela guarda, no seu celular e no seu PC.",
 "ru": "Голосовые списки: скажи «добавь молоко в список покупок», и она их сохранит, на телефоне и на ПК.",
 "vi": "Danh sách bằng giọng nói: nói «thêm sữa vào danh sách mua sắm», cô ấy sẽ giữ, trên điện thoại và trên PC."
+},
+"Tus medicinas y sus horas. Solo te recuerdo y cuento lo que queda.": {
+"de": "Deine Medikamente und ihre Zeiten. Ich erinnere dich nur und zähle, was noch da ist.",
+"en": "Your medicines and their times. I only remind you and count what’s left.",
+"es": "Tus medicinas y sus horas. Solo te recuerdo y cuento lo que queda.",
+"fr": "Tes médicaments et leurs horaires. Je te rappelle seulement et je compte ce qui reste.",
+"it": "Le tue medicine e i loro orari. Ti ricordo solo e conto quello che resta.",
+"ja": "お薬と飲む時間。思い出させて、残りを数えるだけだよ。",
+"pt": "Seus remédios e os horários. Eu só lembro e conto o que sobrou.",
+"ru": "Твои лекарства и время приёма. Я только напоминаю и считаю, что осталось.",
+"vi": "Thuốc của bạn và giờ uống. Mình chỉ nhắc và đếm số thuốc còn lại."
 },
 "Tus notas de clase y reuniones: di «Capri, toma notas de la clase» y las escribo en este aparato, con los pendientes al final. Nada sale de tu aparato.": {
 "de": "Deine Unterrichts- und Besprechungsnotizen: Sag „Capri, mach Notizen zum Unterricht“, und ich schreibe sie auf diesem Gerät mit, die Aufgaben am Ende. Nichts verlässt dein Gerät.",
@@ -7830,6 +8094,17 @@
 "pt": "Vincular um PC",
 "ru": "Связать с ПК",
 "vi": "Liên kết một PC"
+},
+"Visitas y retos con los amigos de tu Capri.": {
+"de": "Besuche und Herausforderungen mit den Freunden deiner Capri.",
+"en": "Visits and challenges with your friends’ Capris.",
+"es": "Visitas y retos con los amigos de tu Capri.",
+"fr": "Visites et défis avec les Capri de tes amis.",
+"it": "Visite e sfide con le Capri dei tuoi amici.",
+"ja": "友だちの Capri との訪問やチャレンジ。",
+"pt": "Visitas e desafios com as Capris dos seus amigos.",
+"ru": "Визиты и соревнования с Capri твоих друзей.",
+"vi": "Thăm và thử thách cùng Capri của bạn bè."
 },
 "Volumen de sus frases": {
 "de": "Lautstärke ihrer Sätze",
