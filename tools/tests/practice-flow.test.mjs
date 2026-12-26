@@ -48,7 +48,9 @@ const voices = () => sent.filter((s) => s.method === 'voice:say').map((s) => s.a
 const listens = () => sent.filter((s) => s.method === 'practice:listen').map((s) => s.args);
 
 /** Una práctica con sus dependencias falsas: la IA responde lo que le toca (cola), el reloj y los temporizadores son de la prueba. */
+const olds = []; // (cada práctica deja su oyente de practice:heard: las viejas se cierran para que no contesten)
 function harness({ ai = [], aiOk = true, locked = false } = {}) {
+  for (const o of olds.splice(0)) o.heard('terminar').catch(() => {});
   sent.length = 0;
   store.clear();
   const shown = [];
@@ -71,6 +73,7 @@ function harness({ ai = [], aiOk = true, locked = false } = {}) {
     clear: (h) => { if (h) h.dead = true; },
   };
   const p = practice({ lang: () => 'es', now: () => clock, deps: { timer, rand: () => 0 } });
+  olds.push(p);
   window.dev.practice = p; // (host.js: window.dev.practice = practice(...))
   return {
     p, shown, aiCalls, remembered,
@@ -234,4 +237,16 @@ test('mientras practica, el micrófono abierto no cuenta como llamada (callmode.
   } finally {
     window.__capri.emit('live:call', JSON.stringify({ on: false })); // (its timer stops)
   }
+});
+
+test('iPhone: el evento practice:heard del puente nativo lleva lo oído a la práctica y muestra su respuesta', async () => {
+  const h = harness({ ai: ['Nice! What is your favorite food?'] });
+  await h.p.ask('practiquemos inglés').later;
+  await until(() => voices().length >= 2);
+  h.shown.length = 0;
+  window.__capri.emit('practice:heard', JSON.stringify({ text: 'I like pizza', lang: 'en-US' }));
+  await until(() => h.shown.length > 0);
+  assert.match(h.shown.at(-1).line, /favorite food/);
+  assert.equal(h.remembered.n, 0);
+  await h.p.heard('terminar');
 });
