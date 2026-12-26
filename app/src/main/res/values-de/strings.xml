@@ -1404,6 +1404,8 @@
     <string name="vip_hint">Mama, Juan, Ana</string>
     <string name="vip_needs_access">Dafür brauchst du den Zugriff auf Benachrichtigungen oben.</string>
     <string name="notice_vip">%1$s hat dir über %2$s geschrieben.</string>
+    <string name="parcels_title">Meine Pakete verfolgen</string>
+    <string name="parcels_how">Capri liest nur die Versandmeldungen, die ankommen (die Apps deiner Versanddienste und Shops und Mails über eine Bestellung), führt eine kurze Statusliste auf dem Handy (nie die Sendungsnummer, nie deine Adresse) und sagt dir, welches Paket heute kommt, wenn du fragst. Nichts verlässt dein Handy. Braucht Zugriff auf Benachrichtigungen.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Verbindung zum PC</string>
     <string name="link_got_file">%1$s hat dir eine Datei geschickt</string>

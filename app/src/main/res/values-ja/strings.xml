@@ -1400,6 +1400,8 @@
     <string name="vip_hint">お母さん、フアン、アナ</string>
     <string name="vip_needs_access">これには上の通知へのアクセスが必要だよ。</string>
     <string name="notice_vip">%1$sから%2$sでメッセージが来たよ。</string>
+    <string name="parcels_title">荷物を追跡する</string>
+    <string name="parcels_how">Capriは届く配送の通知だけを読むよ（配送会社やショップのアプリ、注文について書いてあるメール）。追跡番号も住所も残さず、端末に短い状況の一覧を保存して、聞かれたら今日届く荷物を教えるよ。何も端末の外に出ない。通知へのアクセスが必要。</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">PCとのリンク</string>
     <string name="link_got_file">%1$sからファイルが届いたよ</string>

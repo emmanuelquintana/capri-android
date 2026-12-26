@@ -230,6 +230,7 @@ class CapriNotifications : NotificationListenerService() {
         posted[sbn.key] = sbn
         if (posted.size > 100) posted.remove(posted.keys.first())
         keepForMissed(sbn)
+        keepForParcels(sbn)
         if (mailAlert(sbn)) return
         // (1.18, «Modo coche») in the car a new message is kept, read aloud, and the mic stays open for the answer
         if (carMessage(sbn)) return
@@ -299,6 +300,28 @@ class CapriNotifications : NotificationListenerService() {
     }
 
     fun clearMissed() = synchronized(missedLog) { missedLog.clear() }
+
+    // ---- (1.18, «Seguir mis paquetes») the shipping notices, so she can say what arrives today. Nothing is kept here: the page decides and keeps a status list ----
+
+    /** Hands one notice that may be about a parcel to the page (parcels.js). Never a bank's, never one that hides its content. */
+    private fun keepForParcels(sbn: StatusBarNotification) {
+        if (!NoticePolicy(this).parcels) return
+        if (sbn.packageName == packageName) return
+        if (GameWatch.looksLikeBank(this, sbn.packageName)) return
+        val n = sbn.notification
+        if (n.visibility == Notification.VISIBILITY_SECRET) return
+        val title = (n.extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE) ?: n.extras.getCharSequence(Notification.EXTRA_TITLE))?.toString().orEmpty().take(80)
+        val text = n.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString()?.replace(Regex("\\s+"), " ")?.take(200).orEmpty()
+        if (!ParcelApps.mayBeParcel(sbn.packageName, "$title $text")) return
+        val json = JSONObject()
+            .put("app", label(sbn.packageName))
+            .put("pkg", sbn.packageName)
+            .put("title", title)
+            .put("text", text)
+            .put("category", n.category ?: "")
+            .put("at", System.currentTimeMillis())
+        CapriService.current?.overlay?.emit("parcel:notice", json.toString())
+    }
 
     // ---- (1.17, «Responder correos») the last mail notices, so she can draft a reply you ask for. Only in memory, 5 at most, gone after 6 hours ----
 

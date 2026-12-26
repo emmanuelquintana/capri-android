@@ -1426,6 +1426,8 @@
     <string name="vip_hint">Mom, Juan, Ana</string>
     <string name="vip_needs_access">This needs the notification access above.</string>
     <string name="notice_vip">%1$s messaged you on %2$s.</string>
+    <string name="parcels_title">Follow my parcels</string>
+    <string name="parcels_how">Capri reads only the shipping notices that arrive (your carriers’ and shops’ apps, and mails that talk about an order), keeps a short status list on the phone (never the tracking number, never your address), and tells you which parcel arrives today when you ask. Nothing leaves your phone. Needs notification access.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Capri link (PC)</string>
     <string name="link_got_file">%1$s sent you a file</string>

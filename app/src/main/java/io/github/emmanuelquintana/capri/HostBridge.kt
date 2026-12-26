@@ -394,6 +394,8 @@ class HostBridge(private val service: CapriService) {
             vipState()
         }
         "vip:clear" -> { clearHeldPeople(); true }
+        // (1.18, «Seguir mis paquetes») on/off and the notice access; the notices themselves come as «parcel:notice» (CapriNotifications)
+        "parcels:state" -> NoticePolicy(service).let { JSONObject().put("on", it.parcels).put("allowed", CapriNotifications.allowed(service)) }
         // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
         "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }
         "mail:last" -> if (AppLock.isLocked(service) || !NoticePolicy(service).mailReply) JSONArray() else CapriNotifications.instance?.mailBox() ?: JSONArray()

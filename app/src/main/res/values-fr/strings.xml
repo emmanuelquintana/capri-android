@@ -1415,6 +1415,8 @@
     <string name="vip_hint">Maman, Juan, Ana</string>
     <string name="vip_needs_access">Ceci nécessite l’accès aux notifications ci-dessus.</string>
     <string name="notice_vip">%1$s t’a écrit sur %2$s.</string>
+    <string name="parcels_title">Suivre mes colis</string>
+    <string name="parcels_how">Capri ne lit que les notifications d’envoi qui arrivent (les applis de tes transporteurs et boutiques, et les mails qui parlent d’une commande), garde une courte liste d’état sur le téléphone (jamais le numéro de suivi, jamais ton adresse) et te dit quel colis arrive aujourd’hui quand tu le demandes. Rien ne quitte ton téléphone. Nécessite l’accès aux notifications.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Lien avec ton PC</string>
     <string name="link_got_file">%1$s t’a envoyé un fichier</string>

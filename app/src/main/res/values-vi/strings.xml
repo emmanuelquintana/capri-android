@@ -1400,6 +1400,8 @@
     <string name="vip_hint">Mẹ, Juan, Ana</string>
     <string name="vip_needs_access">Cần quyền truy cập thông báo ở trên.</string>
     <string name="notice_vip">%1$s đã nhắn cho bạn qua %2$s.</string>
+    <string name="parcels_title">Theo dõi bưu kiện của tôi</string>
+    <string name="parcels_how">Capri chỉ đọc các thông báo giao hàng đến (ứng dụng của đơn vị vận chuyển và cửa hàng, và thư nói về một đơn hàng), giữ một danh sách trạng thái ngắn trên điện thoại (không bao giờ giữ mã vận đơn, không bao giờ giữ địa chỉ của bạn) và cho bạn biết bưu kiện nào đến hôm nay khi bạn hỏi. Không gì rời khỏi điện thoại của bạn. Cần quyền truy cập thông báo.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Liên kết với máy tính</string>
     <string name="link_got_file">%1$s đã gửi một tệp</string>

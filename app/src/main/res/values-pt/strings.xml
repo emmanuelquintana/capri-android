@@ -1415,6 +1415,8 @@
     <string name="vip_hint">Mãe, Juan, Ana</string>
     <string name="vip_needs_access">Isto precisa do acesso às notificações acima.</string>
     <string name="notice_vip">%1$s escreveu para você pelo %2$s.</string>
+    <string name="parcels_title">Acompanhar meus pacotes</string>
+    <string name="parcels_how">A Capri lê só os avisos de envio que chegam (os apps das transportadoras e lojas, e os e-mails que falam de um pedido), guarda uma lista curta de status no celular (nunca o código de rastreio, nunca seu endereço) e diz qual pacote chega hoje quando você pergunta. Nada sai do seu celular. Precisa do acesso às notificações.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Link com seu PC</string>
     <string name="link_got_file">%1$s te mandou um arquivo</string>
