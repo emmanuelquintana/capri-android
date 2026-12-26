@@ -203,6 +203,11 @@ export function sharing() {
       // (1.17.0) a link to an article or a page: the phone opens it and she tells it in a few lines (a video's link goes on below)
       // (1.18) she was asked «¿esto es estafa?» (or it is said with the text): she looks for signs, never opens it
       if (got.kind === 'text' && text && scamWants(text)?.check && await read.scam({ text }, app)) return;
+      // (1.18) she was waiting for a recipe (or you shared it with «cocinemos…»): she cooks it with you, never just tells it
+      if (got.kind === 'text' && text && window.dev?.cook?.wants?.(text)) {
+        const cooked = await Promise.resolve(window.dev.cook.fromChat(text)).catch(() => null);
+        if (cooked?.line) return done(app, cooked.line, true);
+      }
       if (got.kind === 'text' && !platform && sharedLink(text) && await read.link(text, app)) return;
       if (platform) say(`${text}\n\n(Note for you, never repeat it: this message holds a link to a video on ${platform === 'other' ? 'a video site' : platform}. You cannot open links or download videos from platforms. React like a friend and tell them in one short line that if they open it, play it and say "escucha este video", you will listen to its audio. ${chat.languageNote()})`);
       else if (text) say(text);

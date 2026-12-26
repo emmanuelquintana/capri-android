@@ -266,6 +266,11 @@ function extraAskInner(text, lang) {
     const habit = window.dev?.habits?.ask(said);
     if (habit) return habit;
   }
+  // (1.18) «cocinemos tacos», «¿qué cocino?», and the cooking words while she cooks with you (cook.js; the caller waits for `later`)
+  if (words <= 40) {
+    const cooked = window.dev?.cook?.ask(said);
+    if (cooked) return cooked;
+  }
   // (1.18) «guarda este momento», «apunta una fecha especial», «mi álbum», «¿cuándo es nuestro aniversario?» (moments.js, private)
   if (words <= 30) {
     const moment = window.dev?.moments?.ask(said);
