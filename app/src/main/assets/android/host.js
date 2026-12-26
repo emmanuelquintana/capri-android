@@ -101,6 +101,7 @@ import { callMode } from './callmode.js'; // (1.17) modo llamada
 import { arrive } from './arrive.js'; // (1.18) «Llegué bien»: back on your home Wi-Fi, she offers to tell someone
 import { carMode } from './carmode.js'; // (1.18) modo coche: the car's Bluetooth, her messages and replies
 import { initCook } from './cook.js'; // (1.18) «cocinemos tacos», «¿qué cocino?»: she cooks with you step by step, hands free
+import { interpreter } from './interpreter.js'; // (1.18) modo intérprete: she translates between you and another person, by turns
 import { followUp } from './followup.js'; // (1.18) conversación seguida: «Te sigo escuchando» while her ears wait for your next words
 import { sleepMode } from './sleep.js';
 import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
@@ -2633,6 +2634,7 @@ ready.then(() => {
     window.dev.car = carMode({ lang: () => resolveLang(cfg.lang) }); // (1.18) modo coche: reads your messages, takes your reply on «sí»
     window.dev.arrive = arrive({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.18) «Llegué bien»: only offers; sends nothing alone
     window.dev.cook = initCook({ lang: () => resolveLang(cfg.lang) }); // (1.18) cocinar juntas y «¿qué cocino?» (cook.js)
+    window.dev.interp = interpreter({ lang: () => resolveLang(cfg.lang) }); // (1.18) modo intérprete: your turns, her translations (listen.js asks it first)
     window.dev.followup = followUp({ lang: () => resolveLang(cfg.lang) }); // (1.18) the follow-up window's pill
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
     window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button

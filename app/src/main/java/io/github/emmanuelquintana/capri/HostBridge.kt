@@ -440,6 +440,8 @@ class HostBridge(private val service: CapriService) {
         "practice:listen" -> obj(args).let { a ->
             if (AppLock.isLocked(service) && a.optLong("ms", 0L) > 0L) false else { PracticeMic.listenFor(service, a.optLong("ms", 0L).coerceIn(0L, 60_000L), a.optString("lang")); true }
         }
+        // (1.18, «Modo intérprete») the language her ears listen in on each turn ('' ends it); the app lock ends it, like car:inbox
+        "interp:lang" -> if (AppLock.isLocked(service)) { Ears.setInterpreter(service, null); false } else obj(args).let { a -> Ears.setInterpreter(service, a.optString("tag").takeIf { it.isNotBlank() }); true }
 
         // Android never lets an app close another one: her "close Discord" answers with this
         "apps:list" -> JSONArray()

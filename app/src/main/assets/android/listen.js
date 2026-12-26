@@ -724,6 +724,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   const lang = WORDS[brain.lang] ? brain.lang : 'en';
   const t = WORDS[lang];
   const locale = LOCALES[lang];
+  if (await dev.interp?.heard(text, lang)) return; // (1.18) modo intérprete: first of all, so nothing else is triggered while she interprets
 
   // her answer: in her panel, and out loud. (1.11.0) Exactly as written (Ears.kt plays one of her recorded
   // phrases only when it's word for word the same), and never one that came too late: a newer request
