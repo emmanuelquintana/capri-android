@@ -38,7 +38,8 @@ import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «to
 import { room } from './room.js'; // (1.18) her room: decoration, weather clothes and what the days together open (room.html)
 import { moments } from './moments.js'; // (1.18) special dates, days together and the album: «guarda este momento» (kept on this phone)
 import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
-import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
+import { bills, saveBills } from './bills.js';
+import { care } from './care.js'; // (1.18) savings goals, warranties and subscriptions: all on the device // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
 import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
 import { calendarMode, restoreRaw as restoreCalendarRaw } from './calendar.js';
 import { practice } from './practice.js'; // (1.18) «practiquemos inglés»: a practice session with her, in the language you learn (practice.js)
@@ -2681,6 +2682,16 @@ ready.then(() => {
       billsCheck();
       setInterval(billsCheck, 30 * 60 * 1000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) billsCheck(); });
+    }
+    window.dev.care = care({
+      lang: () => resolveLang(cfg.lang), say: (line, face) => window.dev.panel?.say({ kind: 'info', face: face || 'smug', line, hold: 7000 }),
+      openPage: () => send('page:open', { page: 'care' }),
+    }); // (1.18) «quiero juntar 3000 para marzo», «la garantía de la lavadora vence…», «¿qué suscripciones tengo?»: reminders before they end
+    {
+      const careCheck = () => window.dev.care.reconcile(Date.now());
+      setTimeout(careCheck, 20000); // after the reminders are loaded
+      setInterval(careCheck, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) careCheck(); });
     }
     window.dev.calendar = calendarMode({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) tu agenda: los recordatorios de tus eventos con hora, «qué tengo mañana» (calendar.js)
     // (1.17) «Deshacer»: what she saved by voice or in her chat, taken back once (undo.js); each store is written through its module
