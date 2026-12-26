@@ -717,7 +717,7 @@
     <string name="cv_neural_download_profile">Baixar perfis</string>
     <string name="cv_get_title">A voz dela</string>
     <string name="cv_get">Baixar a voz dela (8 MB)</string>
-    <string name="cv_get_how">As 202 frases gravadas dela (espanhol e inglês) e o perfil de voz, do canal da Capri no GitHub, verificados byte a byte. Opcional: sem eles ela fala com a voz do celular. Para as respostas novas na voz dela, adicione abaixo um dos motores.</string>
+    <string name="cv_get_how">As frases gravadas dela (espanhol e inglês) e o perfil de voz, do canal da Capri no GitHub, verificados byte a byte. Opcional: sem eles ela fala com a voz do celular. Para as respostas novas na voz dela, adicione abaixo um dos motores.</string>
     <string name="cv_get_state">Frases: %1$d de %2$d idiomas · perfil: %3$s · motor para respostas novas: %4$s</string>
     <string name="cv_get_yes">sim</string>
     <string name="cv_get_no">não</string>

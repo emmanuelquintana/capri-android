@@ -40,7 +40,11 @@ object DownloadNote {
         runCatching { nm(c)?.notify(ID, n) }
     }
 
-    fun done(c: Context, title: String, error: String?) {
+    /** (1.17.2) «ya tienes la voz más reciente» is not a failure: the bar said «No se pudo: uptodate». */
+    fun realError(error: String?): String? = error?.takeUnless { it == "uptodate" }
+
+    fun done(c: Context, title: String, rawError: String?) {
+        val error = realError(rawError)
         last = -2
         val n = base(c, title).setAutoCancel(true)
             .setContentText(if (error == null) c.getString(R.string.dl_done) else c.getString(R.string.cv_err, error))

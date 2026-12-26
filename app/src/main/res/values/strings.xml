@@ -718,7 +718,7 @@
     <string name="cv_neural_download_profile">Download profiles</string>
     <string name="cv_get_title">Her voice</string>
     <string name="cv_get">Download her voice (8 MB)</string>
-    <string name="cv_get_how">Her 202 recorded phrases (Spanish and English) and her voice profile, from Capri\'s channel on GitHub, checked byte by byte. Optional: without them she speaks with the phone\'s voice. For her new answers in her voice, add one of her engines below.</string>
+    <string name="cv_get_how">Her recorded phrases (Spanish and English) and her voice profile, from Capri\'s channel on GitHub, checked byte by byte. Optional: without them she speaks with the phone\'s voice. For her new answers in her voice, add one of her engines below.</string>
     <string name="cv_get_state">Phrases: %1$d of %2$d languages · profile: %3$s · engine for new answers: %4$s</string>
     <string name="cv_get_yes">yes</string>
     <string name="cv_get_no">no</string>
