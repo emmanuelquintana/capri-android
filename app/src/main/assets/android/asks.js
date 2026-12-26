@@ -332,6 +332,21 @@ function extraAskInner(text, lang) {
     const vip = window.dev?.vip?.ask(said);
     if (vip) return vip;
   }
+  // (1.18) "dame ideas para un video de Minecraft", "hazme un guion de 1 minuto", "mi canal es de…": ideas for your videos in your style (creator.js; the caller waits for `later`)
+  if (words <= 70) {
+    const creator = window.dev?.creator?.ask(said);
+    if (creator) return creator;
+  }
+  // (1.18) "ponle subtítulos a un video": you pick it, she listens to its sound and saves .srt and .vtt (subtitles.js)
+  if (words <= 16) {
+    const subs = window.dev?.subtitles?.ask(said);
+    if (subs) return subs;
+  }
+  // (1.18) "resumen de mi partida", "¿cuánto jugué esta semana?", "¿puedes ver mis FPS?": her gamer-mode recap (gamesession.js)
+  if (words <= 14) {
+    const played = window.dev?.gameSession?.ask(said);
+    if (played) return played;
+  }
   // (1.18) "¿qué paquetes me llegan?": the shipping notices kept on the phone, as a status list (parcels.js; the caller waits for `later`)
   if (words <= 12) {
     const parcels = window.dev?.parcels?.ask(said);

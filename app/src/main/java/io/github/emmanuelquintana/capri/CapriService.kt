@@ -31,7 +31,7 @@ class CapriService : Service() {
     val onScreen get() = visible
     var ears: Ears? = null
         private set
-    private var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
+    var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
     private var audioWatch: AudioWatch? = null // headphones plugged in or out, told to her page (AudioWatch.kt)
     val eyes by lazy { eyesMade = true; Eyes(this) } // her look at your screen, only when you ask (Eyes.kt)
     private var eyesMade = false

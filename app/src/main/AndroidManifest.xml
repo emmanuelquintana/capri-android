@@ -178,6 +178,13 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
+        <!-- (1.18) «Subtítulos»: the system's file window for the video you pick (SubsPickActivity.kt; no permission) -->
+        <activity
+            android:name=".SubsPickActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <!-- (1.17.0) Select text in any app → Capri: fix, translate, summarize or answer it (ProcessTextActivity.kt; no permission) -->
         <activity
             android:name=".ProcessTextActivity"
