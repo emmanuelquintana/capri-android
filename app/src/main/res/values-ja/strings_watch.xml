@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">ウォッチ</string>
+    <string name="g_watch_short">ウォッチでの通知とカプリとのチャット</string>
+    <string name="watch_switch">ウォッチで通知とチャット</string>
+    <string name="watch_how">ペアリング中のスマートウォッチなら種類を問わず使えます。Androidが携帯の通知を時計に転送するので、時計にアプリを入れる必要はありません。カプリは「カプリと話す」という常駐通知を出し、そこから返信できます。返信は通知として届き、内容はカプリのチャットに送られ、彼女の返事も時計に届きます。アプリロックをかけている場合、ロック画面では本文を隠します。</string>
+    <string name="watch_test_btn">テスト</string>
+    <string name="watch_test_ok">時計か通知パネルを確認してね</string>
+    <string name="watch_channel">時計のカプリ</string>
+    <string name="watch_reply_channel">時計で届くカプリの返事</string>
+    <string name="watch_title">カプリと話す</string>
+    <string name="watch_text">時計から返事をしてね</string>
+    <string name="watch_action">カプリに話しかける</string>
+    <string name="watch_reply_action">返信</string>
+    <string name="watch_reply_title">カプリ</string>
+    <string name="watch_hidden">カプリから返事が来たよ</string>
+    <string name="watch_test_text">こんにちは、手首のカプリだよ</string>
+</resources>

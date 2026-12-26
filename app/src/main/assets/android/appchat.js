@@ -13,6 +13,7 @@ import { LIMITS, storedText, fitHistory, parsePart, PartBuffer, RECEIVED, TOO_BI
 import { studyMode } from './study.js';
 import { selfAsk } from './selfcheck.js'; // (1.17.0) «revísate»: her mic, ears, permissions, internet and AI, with a fix on your «sí»
 import { imageMaker } from './image.js';
+import { offlineGate } from './offline-core.js'; // (1.18) «modo sin internet»: with no internet and no local AI, she says so instead of asking her AI
 
 // (1.16.x) her answer as she says it, but a code block in it stays as it was written (no `_`, `#` or `*` taken out of code)
 const clean = (text) => cleanKeepingCode(String(text).replace(/<think>[\s\S]*?(<\/think>|$)/g, ''), cleanMarks);
@@ -166,6 +167,13 @@ export function appChat({ lang }) {
         }
       }
       const status = await window.host.chatStatus().catch(() => ({ ok: false }));
+      // (1.18) no internet and no local AI: what she can't do now, and what still works (offline-core.js); online, nothing changes
+      const gate = offlineGate({ text, lang: lang(), local: status.local });
+      if (gate) {
+        chat.history.push({ role: 'user', content: storedText(text) });
+        dev.chatVoiceSkip = true; chat.remember({ role: 'assistant', content: gate.line }); dev.chatVoiceSkip = false;
+        return reply(gate.line, 'aside');
+      }
       if (!status.ok) return reply(NO_AI[lang()] || NO_AI.en, 'aside', false);
       dev.voicelines?.waiting?.(); // (1.12.0) her recorded voice while her AI thinks, now and then
       const messages = [

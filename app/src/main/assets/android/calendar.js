@@ -108,6 +108,11 @@ export function reconcile(now = Date.now()) {
   try { localStorage.setItem(SNAP_KEY, JSON.stringify(snapshotOf(rem.list))); } catch { /* sin guardar */ }
 }
 
+/** Los eventos propios (no los del teléfono) que tocan [from, to): para «prepárame para mañana» (errand.js). */
+export function ownEvents(from, to) {
+  return eventsBetween(load().events, from, to);
+}
+
 /** Cuántos eventos tienes hoy (los tuyos y los del teléfono): para el resumen del día (briefing.js). */
 export async function agendaToday(now = Date.now()) {
   const from = startOfDay(now);

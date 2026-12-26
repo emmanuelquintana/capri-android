@@ -2,6 +2,21 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.18.0
+
+- **✨ Novità**
+- **Momenti speciali:** di’ a Capri «segna una data speciale: il compleanno di mamma è il 3 maggio» e lei la festeggia con te quel giorno. Anche il vostro anniversario viene festeggiato (a 7, 30 e 100 giorni, e ogni anno), e «salva questo momento: ho superato l’esame» riempie il tuo album di ricordi. Di’ «il mio album» per vederlo. Tutto resta sul tuo telefono.
+- **Niente internet, niente paura:** se perdi la connessione, Capri ti dice cosa non può fare in quel momento e cosa può ancora fare (promemoria, liste, spese, agenda, abitudini, parlare con lei). Chiedile «cosa puoi fare senza internet?».
+- **Segnalazione con un tocco:** se Capri si blocca o si chiude da sola, compare un pulsante per avvisarci. Vedi esattamente cosa viene inviato e parte solo se tocchi «Invia»; mai le tue conversazioni. C’è anche nelle Impostazioni.
+- **Capri ricorda i tuoi piani:** dille «domani ho un esame alle 9» e quel giorno ti augura buona fortuna, poi ti chiede com’è andata. Si spegne con la memoria lunga nelle Impostazioni.
+- **Widget su misura:** descrivi il widget che vuoi («ora grande in rosa con la batteria») e Capri lo crea per la tua schermata Home.
+- **Capri sul tuo orologio:** con qualsiasi orologio abbinato, Capri ti avvisa al polso e puoi risponderle da lì. Si attiva in Impostazioni › Avanzate › Orologio.
+- **Modalità auto:** scegli il Bluetooth della tua auto in Impostazioni › Notifiche. Quando ti connetti, Capri legge i nuovi messaggi e ti ascolta senza che tu dica «Ehi Capri»; rispondi a voce («dille che sto arrivando») e viene inviato solo quando dici «sì».
+- **Parlare senza ripetere il suo nome:** quando risponde a voce, Capri resta in ascolto per qualche secondo e ciò che dici è per lei; si regola in Impostazioni › Voce › Conversazione continua. E puoi interromperla mentre parla con «basta» o «lascia stare».
+- **Automazioni con la voce:** di’ «quando collego le cuffie, metti la mia musica» o «quando carico di notte, attiva non disturbare». Le vedi, metti in pausa ed elimini in Il mio Capri › Automazioni. Ciò che invia, chiama o paga chiede sempre un «sì».
+- **Appunti di lezioni e riunioni:** di’ «prendi appunti della lezione» e Capri registra con un avviso visibile, trascrive sul tuo dispositivo, non conserva mai l’audio e alla fine ti dà il riassunto, le decisioni e le cose da fare.
+- **Incarichi completi:** di’ «preparami per domani» e Capri controlla agenda, meteo, pagamenti e sveglie, ti propone un piano e lo esegue solo quando dici «sì».
+
 ## 1.17.1
 
 - **🛠 Errori corretti**

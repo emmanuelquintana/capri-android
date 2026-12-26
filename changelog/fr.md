@@ -2,6 +2,21 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.18.0
+
+- **✨ Nouveautés**
+- **Moments spéciaux :** dis à Capri « note une date spéciale : l’anniversaire de maman est le 3 mai », et elle la fête avec toi ce jour-là. Votre anniversaire est aussi célébré (à 7, 30 et 100 jours, puis chaque année), et « garde ce moment : j’ai réussi l’examen » remplit ton album de souvenirs. Dis « mon album » pour le voir. Tout reste sur ton téléphone.
+- **Sans internet, sans souci :** si tu perds la connexion, Capri te dit ce qu’elle ne peut pas faire à ce moment-là et ce qu’elle peut encore (rappels, listes, dépenses, agenda, habitudes, parler avec elle). Demande-lui « que peux-tu faire sans internet ? ».
+- **Signalement en un geste :** si Capri plante ou se ferme toute seule, un bouton apparaît pour nous prévenir. Tu vois exactement ce qui est envoyé et rien ne part si tu ne touches pas « Envoyer » ; jamais tes conversations. Il est aussi dans les Réglages.
+- **Capri se souvient de tes projets :** dis-lui « demain j’ai un examen à 9 h » et elle te souhaite bonne chance ce jour-là, puis te demande comment ça s’est passé. Cela se coupe avec la longue mémoire dans les Réglages.
+- **Des widgets sur mesure :** décris le widget que tu veux (« la grande heure en rose avec la batterie ») et Capri le crée pour ton écran d’accueil.
+- **Capri sur ta montre :** avec n’importe quelle montre associée, Capri te prévient au poignet et tu peux lui répondre depuis la montre. À activer dans Réglages › Avancé › Montre.
+- **Mode voiture :** choisis le Bluetooth de ta voiture dans Réglages › Notifications. Quand tu te connectes, Capri te lit les nouveaux messages et t’écoute sans que tu dises « Hey Capri » ; tu réponds à voix haute (« dis-lui que j’arrive ») et rien n’est envoyé tant que tu ne dis pas « oui ».
+- **Parler sans répéter son nom :** quand elle répond à voix haute, Capri reste à l’écoute quelques secondes et ce que tu dis lui est destiné ; à régler dans Réglages › Voix › Conversation suivie. Et tu peux l’interrompre pendant qu’elle parle avec « stop » ou « laisse tomber ».
+- **Automatisations à la voix :** dis « quand je branche mes écouteurs, lance ma musique » ou « quand je charge la nuit, active ne pas déranger ». Tu les vois, mets en pause et supprimes dans Mon Capri › Automatisations. Ce qui envoie, appelle ou paie demande toujours un « oui ».
+- **Notes de cours et de réunions :** dis « prends des notes du cours » et Capri enregistre avec un avis visible, transcrit sur ton appareil, ne garde jamais l’audio et, à la fin, te donne le résumé, les décisions et les tâches.
+- **Des missions complètes :** dis « prépare-moi pour demain » et Capri vérifie ton agenda, la météo, tes paiements et tes alarmes, te propose un plan et ne le fait que si tu dis « oui ».
+
 ## 1.17.1
 
 - **🛠 Bugs corrigés**

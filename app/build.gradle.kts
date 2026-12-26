@@ -14,8 +14,8 @@ android {
         targetSdk = 35
         // Capri Android's own numbering (MAJOR.MINOR.PATCH), not the desktop's;
         // versionCode = MAJOR*10000 + MINOR*100 + PATCH, always above the old 5xx builds
-        versionCode = 11701
-        versionName = "1.17.1"
+        versionCode = 11800
+        versionName = "1.18.0"
         // Emma's beta channel (.github/workflows/beta.yml, Beta.kt): -PcapriBeta=N makes "<version>-beta.N",
         // same versionCode, so the release of that version later installs over it
         (project.findProperty("capriBeta") as String?)?.let { versionName += "-beta.$it" }
@@ -150,4 +150,6 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     // (1.17.0) «foto del ticket» (Receipt.kt): the text reader of Google Play services (unbundled: the model is not in the app)
     implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
+    // (1.18, layer 2) the watch app (module :wear) talks to the phone over the Data Layer (WearBridge.kt)
+    implementation("com.google.android.gms:play-services-wearable:18.2.0")
 }

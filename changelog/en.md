@@ -2,6 +2,21 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.18.0
+
+- **✨ What's new**
+- **Special moments:** tell Capri “note a special date: Mom’s birthday is May 3” and she celebrates it with you that day. Your anniversary with her is celebrated too (at 7, 30 and 100 days, and every year), and “save this moment: I passed the exam” fills your album of memories. Say “my album” to see it. Everything stays on your phone.
+- **No internet, no worries:** if you lose your connection, Capri tells you what she can’t do right now and what she still can (reminders, lists, expenses, agenda, habits, talking with her). Ask “what can you do without internet?”.
+- **One-tap report:** if Capri fails or closes by herself, a button appears to let us know. You see exactly what is sent and it only goes if you tap “Send”; never your conversations. It is also in Settings.
+- **Capri remembers your plans:** tell her “tomorrow I have an exam at 9” and she wishes you luck that day, then asks how it went. It turns off with the long memory in Settings.
+- **Widgets made for you:** describe the widget you want (“big clock in pink with the battery”) and Capri builds it for your home screen.
+- **Capri on your watch:** with any paired watch, Capri alerts you on your wrist and you can answer her from there. Turn it on in Settings › Advanced › Watch.
+- **Car mode:** pick your car’s Bluetooth in Settings › Notifications. When you connect, Capri reads your new messages and listens without you saying “Hey Capri”; you answer by voice (“tell her I’m on my way”) and it only sends when you say “yes”.
+- **Talk without repeating her name:** when she answers out loud, Capri keeps listening for a few seconds and what you say goes to her; adjust it in Settings › Voice › Follow-up conversation. And you can interrupt her while she talks with “stop” or “never mind”.
+- **Voice automations:** say “when I plug in my headphones, play my music” or “when I charge at night, turn on do not disturb”. See, pause and delete them in My Capri › Automations. Anything that sends, calls or pays always asks for a “yes”.
+- **Class and meeting notes:** say “take notes of the class” and Capri records with a visible notice, transcribes on your device, never keeps the audio, and at the end gives you the summary, the decisions and the to-dos.
+- **Whole errands:** say “get me ready for tomorrow” and Capri checks your agenda, the weather, your payments and your alarms, proposes a plan and only does it when you say “yes”.
+
 ## 1.17.1
 
 - **🛠 Bugs fixed**

@@ -1398,6 +1398,19 @@
     <string name="mail_reply_ai_title">Que una IA redacte la respuesta</string>
     <string name="mail_reply_ai_sub">Solo si lo activas, una copia limpia (quién escribe, el asunto y un texto corto sin números largos) va a la IA que ya usas para redactar la respuesta. Apagado: nada sale de tu teléfono.</string>
     <string name="mail_reply_need_alerts">Primero enciende los avisos de correo de arriba.</string>
+    <string name="car_title">Modo coche</string>
+    <string name="car_how">Cuando se conecte el Bluetooth de tu coche, Capri entra en modo coche: te lee en voz alta los mensajes nuevos y le contestas hablando. Para leer los mensajes necesita el acceso a notificaciones de arriba. No guarda nada y nunca envía nada sin tu sí.</string>
+    <string name="car_need_access">Para esto hace falta el acceso a notificaciones de arriba.</string>
+    <string name="car_devices">Bluetooth del coche</string>
+    <string name="car_pick_hint">Conéctate al coche y enciéndelo; solo aparecen los dispositivos que ya viste conectados.</string>
+    <string name="car_devices_none">Ninguno elegido</string>
+    <string name="car_pick">Elegir Bluetooth</string>
+    <string name="car_pick_title">¿Cuál es el Bluetooth de tu coche?</string>
+    <string name="car_full">Leer el mensaje completo</string>
+    <string name="car_full_how">Apagado: solo dice quién te escribió, no lo que escribió.</string>
+    <string name="car_now">Probar ahora</string>
+    <string name="car_now_stop">Dejar de probar</string>
+    <string name="car_now_how">Activa el modo coche al momento, para probarlo sin estar en el coche. Vuelve a tocar el botón para apagarlo.</string>
     <string name="missed_title">¿Qué me perdí?</string>
     <string name="missed_how">Capri guarda los avisos que llegan (solo en memoria, nunca en disco, nunca los de bancos) para que digas «¿qué me perdí?» o te ofrezca un resumen al salir de un juego, del examen o de dormir. Lo redacta en tu teléfono y te dice cuáles importan. Necesita el acceso a notificaciones.</string>
     <string name="missed_ai">Que una IA lo redacte</string>
@@ -1501,4 +1514,13 @@
     <string name="chat_call_starting">Encendiendo a Capri para la llamada…</string>
     <string name="chat_hide_title">Sin Capri en el chat</string>
     <string name="chat_hide_how">Mientras usas el chat ella no aparece en pantalla (ni sentada junto a la caja de texto ni a pantalla completa). Te contesta por escrito, y con voz si la tienes activada. Fuera del chat sigue igual.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Reportar con un toque</string>
+    <string name="quick_report_title">Reporte para Emma</string>
+    <string name="quick_report_includes">Va esto en el reporte:\n• Capri %1$s\n• Teléfono %2$s, Android %3$s\n• Memoria: %4$s\n• Mis oídos: %5$s\n• Últimas líneas del registro de Capri:\n%6$s</string>
+    <string name="quick_report_excludes">No incluye tus chats, tus claves, tu nombre ni tu correo.</string>
+    <string name="quick_report_send">Enviar</string>
+    <string name="quick_report_sending">Enviando…</string>
+    <string name="quick_report_ears_on">encendidos</string>
+    <string name="quick_report_ears_off">apagados</string>
 </resources>

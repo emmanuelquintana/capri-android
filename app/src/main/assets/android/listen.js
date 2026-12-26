@@ -13,6 +13,7 @@ import { holdCall, confirmCallsOn } from './call-confirm.js'; // (1.17.0) «¿Ll
 import { SELF_ASK, TEST_ASK, selfAsk } from './selfcheck.js'; // (1.17.0) «revísate»: her mic, ears, permissions, internet and AI, with a fix on your «sí»
 import { BRIEF_ASK, briefLine } from './briefing.js'; // (1.17.0) «mi resumen del día»: greeting, date, weather and two headlines
 import { parse as parseAgenda } from './calendar-core.js'; // (1.17.0) «ponme dentista el jueves a las 5», «qué tengo mañana»: tu agenda (calendar.js)
+import { ERRAND_ASK } from './errand-core.js'; // (1.18) «prepárame para mañana»: a whole errand (errand.js)
 import { tidy, repair } from '../capri/src/renderer/js/speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { snap } from '../capri/src/renderer/js/command-snap.js'; // (1.14.0) a badly written command, brought to the one it was
 import { parseCall, decide } from './call-core.js';
@@ -20,6 +21,7 @@ import { askedPhone, phoneLine, splitPhoneChain } from './phone-orders-core.js';
 import { sizeResult, sizeLine } from './size-order-core.js'; // (1.17) «hazte más grande»: her own size, set by the same setConfig Settings uses
 import { parseClock, timeLabel, durationLabel } from './clock-core.js'; // (1.14.0) alarms and timers // (1.14.0) "llama a mamá": who, out of your contacts
 import { weatherLine, setCity } from './weather.js'; // (1.14.0) the weather, said (Open-Meteo)
+import { offlineGate } from './offline-core.js'; // (1.18) «modo sin internet»: said out loud when there is no internet and no local AI
 // (1.12.0) answering a chat from its notification, without opening the app
 const REPLY_ASK = /^(?:resp[oó]nde(?:le)?|contesta(?:le)?|reply|answer|r[ée]ponds|responda|responde|ответь|trả lời|返信して|antworte|rispondi)\s+(?:a |à |to |para |an |ae? )?(.{1,40}?)\s*(?:que |that |qu['’]|:|,)\s*(.+)$/iu;
 const REPLIED = {
@@ -492,6 +494,7 @@ export function listen({ toggleVisible, visible }) {
     if (String(heard?.text || '').replace(NAME, '').trim()) window.dev.hearing?.off(); // (heard you: she answers now)
     // (1.17) «Dictar y pulir»: while she's taking a dictation, what the mic hears is the message (or its edit words), never an order nor memory
     if (window.dev.dictate?.heard(heard.text)) return;
+    if (window.dev.meeting?.heard(heard.text)) return; // (1.18) while she takes notes, only the exact stop/pause phrases count
     if (window.dev.waiting?.heard(heard.text)) return; // (1.17) «cancela» while she is still thinking
     // (1.17) modo llamada: «llámame» starts it; in a call, «cuelga» ends it (she says bye)
     const cm = window.dev.callmode;
@@ -693,9 +696,10 @@ function pickHeard(heard) {
   const score = (t) => {
     if (!t) return 0;
     try {
-      if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
+      if (parseClock(t) || parseCall(t) || askedPhone(t) || dev?.home?.asked?.(t) || dev?.minecraft?.asked?.(t) || dev?.widgets?.asked?.(t) || dev?.chat?.asked?.(t)) return 3;
       if (TIME_ASK.test(t) || DATE_ASK.test(t) || WEATHER_ASK.test(t) || TORCH.test(t) || BRIEF_ASK.test(t) || SELF_ASK.test(t) || TEST_ASK.test(t)) return 3; // (1.14.0) her own quick answers
       if (t.split(/\s+/).length <= 12 && parseAgenda(t)) return 3; // (1.17.0) tu agenda («ponme dentista el jueves a las 5», «qué tengo mañana»): calendar-core.js
+      if (t.split(/\s+/).length <= 12 && ERRAND_ASK.test(t)) return 3; // (1.18) «prepárame para mañana»: errand-core.js
       return repair(t).verb ? 1 : 0;
     } catch { return 0; }
   };
@@ -714,6 +718,7 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   const lang = WORDS[brain.lang] ? brain.lang : 'en';
   const t = WORDS[lang];
   const locale = LOCALES[lang];
+  if (await dev.interp?.heard(text, lang)) return; // (1.18) modo intérprete: first of all, so nothing else is triggered while she interprets
 
   // her answer: in her panel, and out loud. (1.11.0) Exactly as written (Ears.kt plays one of her recorded
   // phrases only when it's word for word the same), and never one that came too late: a newer request
@@ -782,6 +787,8 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // (1.17.0) «Capri, revísate» and your «sí» to her offer to fix what she found (selfcheck.js)
   const checked = await selfAsk(text, lang);
   if (checked) return answer(checked.line, checked.face);
+  const car = await dev.car?.heard?.(text, lang); // (1.18) modo coche: a message's reply, «sí» to send it (carmode.js); null otherwise
+  if (car) return answer(car.line, car.face);
   const held = lockedLine(); // (1.17) the app is locked: no expenses, memory, notices, messages, calls, clipboard, screen or AI until it's opened
   const dozing = Boolean(capri.dormant);
   capri.wake?.();
@@ -847,6 +854,12 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   if (mc) {
     const made = await dev.minecraft.run(mc).catch(() => null);
     if (made?.line) return answer(made.line, made.face);
+  }
+  // (1.18) "hazme un widget con la hora en rosa", "ponlo en mi pantalla" (widgets.js)
+  const wd = dev.widgets?.asked?.(text);
+  if (wd) {
+    const widget = await dev.widgets.run(wd).catch(() => null);
+    if (widget?.line) return answer(widget.line, widget.face);
   }
   if (TORCH.test(text)) {
     const want = OFF.test(text) ? false : ON.test(text) ? true : null;
@@ -995,6 +1008,9 @@ async function handle(text, { toggleVisible, visible, live, conv }) {
   // anything else: a question for her AI, answered short, to be said out loud
   const status = await window.host.chatStatus().catch(() => ({ ok: false }));
   if (!current()) return;
+  // (1.18) no internet and no local AI: said out loud, what she can't do now and what still works (offline-core.js)
+  const gate = offlineGate({ text, lang, local: status.local });
+  if (gate) return answer(gate.line, 'aside');
   if (!status.ok) return chat.start(); // nothing to talk with yet: her setup
   panel.say({ kind: 'info', face: 'aside', line: t.thinking, quote: text, hold: null });
   const id = Date.now();

@@ -2,6 +2,21 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.18.0
+
+- **✨ Novidades**
+- **Momentos especiais:** diga à Capri «anote uma data especial: o aniversário da mamãe é 3 de maio» e ela comemora esse dia com você. O aniversário de vocês também é comemorado (aos 7, 30 e 100 dias, e todo ano), e «guarda este momento: passei na prova» enche seu álbum de lembranças. Diga «meu álbum» para vê-lo. Tudo fica no seu celular.
+- **Sem internet, sem susto:** se você ficar sem conexão, a Capri diz o que ela não consegue fazer naquele momento e o que ainda consegue (lembretes, listas, gastos, agenda, hábitos, conversar com ela). Pergunte «o que você faz sem internet?».
+- **Relatório com um toque:** se a Capri falhar ou fechar sozinha, aparece um botão para nos avisar. Você vê exatamente o que é enviado e só vai se você tocar em «Enviar»; nunca as suas conversas. Também está em Ajustes.
+- **A Capri lembra dos seus planos:** conte «amanhã tenho prova às 9» e ela te deseja sorte nesse dia e depois pergunta como foi. Desliga com a memória longa em Ajustes.
+- **Widgets sob medida:** descreva o widget que você quer («a hora grande em rosa com a bateria») e a Capri o monta para a sua tela inicial.
+- **A Capri no seu relógio:** com qualquer relógio pareado, a Capri avisa no seu pulso e você pode responder de lá. Ative em Ajustes › Avançado › Relógio.
+- **Modo carro:** escolha o Bluetooth do seu carro em Ajustes › Notificações. Ao conectar, a Capri lê as mensagens novas e te escuta sem você dizer «Ei Capri»; você responde falando («diz que já estou indo») e só é enviado quando você disser «sim».
+- **Falar sem repetir o nome dela:** quando ela responde em voz alta, a Capri fica ouvindo por alguns segundos e o que você disser vai para ela; ajuste em Ajustes › Voz › Conversa contínua. E você pode interrompê-la enquanto fala com «para» ou «deixa pra lá».
+- **Automações com a sua voz:** diga «quando eu conectar os fones, toque minha música» ou «quando eu carregar à noite, ative não perturbe». Você as vê, pausa e apaga em Minha Capri › Automações. O que envia, liga ou paga sempre pede um «sim».
+- **Anotações de aulas e reuniões:** diga «anota a aula» e a Capri grava com um aviso visível, transcreve no seu aparelho, nunca guarda o áudio e, ao terminar, entrega o resumo, as decisões e as pendências.
+- **Tarefas completas:** diga «me prepare para amanhã» e a Capri confere sua agenda, o clima, seus pagamentos e seus alarmes, propõe um plano e só o faz quando você disser «sim».
+
 ## 1.17.1
 
 - **🛠 Erros corrigidos**

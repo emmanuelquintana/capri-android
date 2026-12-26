@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.18, layer 2) the watch app's texts: Spanish only for now (the phone's i18n check does not cover :wear) -->
+<resources>
+    <string name="app_name">Capri</string>
+    <string name="talk">Hablar con Capri</string>
+    <string name="talk_prompt">Dile algo a Capri</string>
+    <string name="status_looking">Buscando a Capri en el celular…</string>
+    <string name="status_ready">Capri lista</string>
+    <string name="status_setup">Activa Ajustes › Reloj en Capri</string>
+    <string name="status_no_phone">Sin celular cerca</string>
+    <string name="status_thinking">Capri está pensando…</string>
+    <string name="status_timeout">Capri no contestó; ¿está encendida en el celular? (Ajustes › Reloj)</string>
+    <string name="status_no_speech">Este reloj no puede dictar</string>
+    <string name="channel_name">Capri</string>
+    <string name="notif_title">Capri</string>
+</resources>

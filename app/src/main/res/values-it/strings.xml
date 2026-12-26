@@ -1377,6 +1377,19 @@
     <string name="mail_reply_ai_title">Fai scrivere la risposta a un’IA</string>
     <string name="mail_reply_ai_sub">Solo se lo attivi, una copia ripulita (mittente, oggetto e un breve testo senza numeri lunghi) va all’IA che già usi per scrivere la risposta. Spento: niente lascia il telefono.</string>
     <string name="mail_reply_need_alerts">Prima attiva gli avvisi e-mail qui sopra.</string>
+    <string name="car_title">Modalità auto</string>
+    <string name="car_how">Quando si connette il Bluetooth della tua auto, Capri passa in modalità auto: ti legge ad alta voce i messaggi nuovi e tu rispondi a voce. Per leggere i messaggi serve l’accesso alle notifiche qui sopra. Non salva nulla e non invia mai niente senza il tuo sì.</string>
+    <string name="car_need_access">Serve l’accesso alle notifiche qui sopra.</string>
+    <string name="car_devices">Bluetooth dell’auto</string>
+    <string name="car_pick_hint">Connettiti all’auto e accendila; compaiono solo i dispositivi che hai già visto connessi.</string>
+    <string name="car_devices_none">Nessuno scelto</string>
+    <string name="car_pick">Scegli Bluetooth</string>
+    <string name="car_pick_title">Qual è il Bluetooth della tua auto?</string>
+    <string name="car_full">Leggi il messaggio intero</string>
+    <string name="car_full_how">Spento: dice solo chi ti ha scritto, non cosa ha scritto.</string>
+    <string name="car_now">Prova ora</string>
+    <string name="car_now_stop">Smetti di provare</string>
+    <string name="car_now_how">Attiva subito la modalità auto, per provarla senza essere in auto. Tocca di nuovo il pulsante per spegnerla.</string>
     <string name="missed_title">Cosa mi sono persa?</string>
     <string name="missed_how">Capri conserva le notifiche in arrivo (solo in memoria, mai su disco, mai quelle delle banche) per farti dire «cosa mi sono persa?» o darti un riassunto quando esci da un gioco, dall’esame o dal sonno. Lo scrive sul telefono e dice quali contano. Serve l’accesso alle notifiche.</string>
     <string name="missed_ai">Fallo scrivere a un’IA</string>
@@ -1480,4 +1493,13 @@
     <string name="chat_call_starting">Avvio Capri per la chiamata…</string>
     <string name="chat_hide_title">Niente Capri nella chat</string>
     <string name="chat_hide_how">Mentre usi la chat lei non appare sullo schermo (né seduta accanto al campo di testo, né a schermo intero). Risponde per iscritto, e a voce se la sua voce è attiva. Fuori dalla chat resta tutto come sempre.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Segnala con un tocco</string>
+    <string name="quick_report_title">Segnalazione per Emma</string>
+    <string name="quick_report_includes">Nella segnalazione va:\n• Capri %1$s\n• Telefono %2$s, Android %3$s\n• Memoria: %4$s\n• Le mie orecchie: %5$s\n• Ultime righe del registro di Capri:\n%6$s</string>
+    <string name="quick_report_excludes">Non include le tue chat, le tue chiavi, il tuo nome né la tua e-mail.</string>
+    <string name="quick_report_send">Invia</string>
+    <string name="quick_report_sending">Invio…</string>
+    <string name="quick_report_ears_on">accese</string>
+    <string name="quick_report_ears_off">spente</string>
 </resources>

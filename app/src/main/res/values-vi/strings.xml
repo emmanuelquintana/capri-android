@@ -1373,6 +1373,19 @@
     <string name="mail_reply_ai_title">Để AI soạn câu trả lời</string>
     <string name="mail_reply_ai_sub">Chỉ khi bạn bật, một bản đã làm sạch (người gửi, tiêu đề và đoạn ngắn không có số dài) được gửi cho AI bạn đang dùng để soạn câu trả lời. Tắt: không gì rời khỏi điện thoại.</string>
     <string name="mail_reply_need_alerts">Hãy bật báo thư email ở trên trước.</string>
+    <string name="car_title">Chế độ xe hơi</string>
+    <string name="car_how">Khi Bluetooth trên xe của bạn kết nối, Capri chuyển sang chế độ xe hơi: cô ấy đọc to các tin nhắn mới, và bạn trả lời bằng giọng nói. Đọc tin nhắn cần quyền truy cập thông báo ở trên. Không lưu gì cả, và cô ấy không bao giờ gửi nếu bạn chưa đồng ý.</string>
+    <string name="car_need_access">Cần quyền truy cập thông báo ở trên.</string>
+    <string name="car_devices">Bluetooth của xe</string>
+    <string name="car_pick_hint">Kết nối với xe và bật xe lên; chỉ hiện các thiết bị bạn đã từng thấy kết nối.</string>
+    <string name="car_devices_none">Chưa chọn</string>
+    <string name="car_pick">Chọn Bluetooth</string>
+    <string name="car_pick_title">Bluetooth nào là của xe bạn?</string>
+    <string name="car_full">Đọc toàn bộ tin nhắn</string>
+    <string name="car_full_how">Tắt: cô ấy chỉ nói ai đã nhắn, không đọc nội dung.</string>
+    <string name="car_now">Thử ngay</string>
+    <string name="car_now_stop">Dừng thử</string>
+    <string name="car_now_how">Bật chế độ xe hơi ngay, để thử mà không cần ở trong xe. Nhấn nút lần nữa để tắt.</string>
     <string name="missed_title">Mình đã bỏ lỡ gì?</string>
     <string name="missed_how">Capri giữ các thông báo đến (chỉ trong bộ nhớ, không bao giờ lên ổ đĩa, không bao giờ của ngân hàng) để bạn nói «mình đã bỏ lỡ gì?» hoặc nghe tóm tắt khi rời trò chơi, bài kiểm tra hay giấc ngủ. Cô viết ngay trên điện thoại và nói cái nào quan trọng. Cần quyền truy cập thông báo.</string>
     <string name="missed_ai">Để AI viết tóm tắt</string>
@@ -1476,4 +1489,13 @@
     <string name="chat_call_starting">Đang bật Capri cho cuộc gọi…</string>
     <string name="chat_hide_title">Không có Capri trong chat</string>
     <string name="chat_hide_how">Khi bạn dùng chat, cô ấy không hiện trên màn hình (không ngồi cạnh ô nhập, không toàn màn hình). Cô ấy vẫn trả lời bằng chữ, và bằng giọng nói nếu đã bật. Ngoài chat mọi thứ vẫn như cũ.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Báo lỗi bằng một chạm</string>
+    <string name="quick_report_title">Báo cáo cho Emma</string>
+    <string name="quick_report_includes">Trong báo cáo sẽ có:\n• Capri %1$s\n• Điện thoại %2$s, Android %3$s\n• Bộ nhớ: %4$s\n• Tai của mình: %5$s\n• Những dòng cuối trong nhật ký của Capri:\n%6$s</string>
+    <string name="quick_report_excludes">Không có đoạn chat, khóa, tên và email của bạn.</string>
+    <string name="quick_report_send">Gửi</string>
+    <string name="quick_report_sending">Đang gửi…</string>
+    <string name="quick_report_ears_on">đang bật</string>
+    <string name="quick_report_ears_off">đang tắt</string>
 </resources>

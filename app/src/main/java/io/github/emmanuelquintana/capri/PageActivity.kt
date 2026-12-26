@@ -33,9 +33,11 @@ import org.json.JSONObject
  * - "routines": your own routines by name (1.17.0, assets/android/routines.html), kept in localStorage capri.routines.
  * - "places": where you left things, as you told her (1.17.0, assets/android/places.html), kept in localStorage capri.places.
  * - "habits": your habits with streaks (1.17.0, assets/android/habits.html), kept in localStorage capri.habits.
+ * - "moments": special dates, days together and your album of memories (1.18.0, assets/android/moments.html), kept in localStorage capri.moments.
  * - "lists": your voice lists (1.17.0, assets/android/lists.html), kept in localStorage capri.lists.
  * - "bills": your fixed payments and budgets (1.17.0, assets/android/bills.html), kept in localStorage capri.bills and capri.expenses.
  * - "calendar": Mi agenda (1.17.0, assets/android/calendar.html): tus eventos, el calendario del teléfono (solo lectura) y el plan del día.
+ * - "widgets": Mis widgets (1.18, assets/android/widgets.html): los widgets a tu medida que le describiste, y cómo ponerlos en tu pantalla.
  * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
@@ -96,7 +98,7 @@ class PageActivity : Activity() {
     private var gameFrom = 0L
 
     // (1.17) the pages that show what you said to her or your year with her ask for the lock like the app does
-    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "lists", "bills", "calendar")
+    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "moments", "lists", "bills", "calendar", "meetings")
     private var counted = false
     override fun onStart() {
         super.onStart()
@@ -313,6 +315,12 @@ class PageActivity : Activity() {
     }
 
     private inner class Bridge {
+        /** (1.18) «Ponerlo en mi pantalla» on Mis widgets: asks the launcher to pin that design; false when it can't (the page then shows the manual steps). */
+        @JavascriptInterface
+        fun widgetPin(id: String): Boolean = runCatching {
+            CustomWidgets.pin(this@PageActivity, id).optBoolean("ok")
+        }.getOrDefault(false)
+
         /** The app's language and what she calls you. */
         @JavascriptInterface
         fun info(): String = JSONObject()
@@ -563,7 +571,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "places", "habits", "lists", "bills", "calendar")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

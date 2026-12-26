@@ -62,7 +62,7 @@ class CapriWidget : AppWidgetProvider() {
             val app = context.applicationContext
             val manager = AppWidgetManager.getInstance(app) ?: return
             val ids = runCatching { manager.getAppWidgetIds(ComponentName(app, CapriWidget::class.java)) }.getOrNull() ?: return
-            if (ids.isEmpty()) { CapriFaceWidget.update(app); CapriDayWidget.update(app); SleepWidget.update(app); return }
+            if (ids.isEmpty()) { CapriFaceWidget.update(app); CapriDayWidget.update(app); SleepWidget.update(app); CustomWidgets.updateAll(app); return }
             val ctx = Lang.wrap(app)
             val on = CapriService.running
             val v = RemoteViews(app.packageName, R.layout.widget_capri)
@@ -101,6 +101,7 @@ class CapriWidget : AppWidgetProvider() {
             CapriFaceWidget.update(app)
             CapriDayWidget.update(app)
             SleepWidget.update(app)
+            CustomWidgets.updateAll(app)
         }
     }
 }

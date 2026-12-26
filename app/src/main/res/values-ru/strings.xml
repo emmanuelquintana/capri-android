@@ -1395,6 +1395,19 @@
     <string name="mail_reply_ai_title">Пусть ИИ напишет ответ</string>
     <string name="mail_reply_ai_sub">Только если включишь: очищенная копия (от кого письмо, тема и короткий текст без длинных чисел) уйдёт ИИ, которым ты уже пользуешься, чтобы написать ответ. Выключено: ничего не покидает телефон.</string>
     <string name="mail_reply_need_alerts">Сначала включи уведомления о почте выше.</string>
+    <string name="car_title">Режим автомобиля</string>
+    <string name="car_how">Когда подключается Bluetooth твоего автомобиля, Capri переходит в режим автомобиля: она вслух читает новые сообщения, а ты отвечаешь голосом. Для чтения сообщений нужен доступ к уведомлениям выше. Ничего не сохраняется, и без твоего «да» она ничего не отправляет.</string>
+    <string name="car_need_access">Нужен доступ к уведомлениям выше.</string>
+    <string name="car_devices">Bluetooth автомобиля</string>
+    <string name="car_pick_hint">Подключись к автомобилю и включи его; появятся только устройства, которые ты уже видел подключёнными.</string>
+    <string name="car_devices_none">Не выбрано</string>
+    <string name="car_pick">Выбрать Bluetooth</string>
+    <string name="car_pick_title">Какой Bluetooth у твоего автомобиля?</string>
+    <string name="car_full">Читать сообщение целиком</string>
+    <string name="car_full_how">Выключено: она говорит только, от кого сообщение, но не что в нём написано.</string>
+    <string name="car_now">Попробовать сейчас</string>
+    <string name="car_now_stop">Остановить проверку</string>
+    <string name="car_now_how">Сразу включает режим автомобиля, чтобы попробовать его без машины. Нажми кнопку ещё раз, чтобы выключить.</string>
     <string name="missed_title">Что я пропустил?</string>
     <string name="missed_how">Capri хранит поступившие уведомления (только в памяти, никогда на диске и никогда от банков), чтобы ты мог спросить «что я пропустил?» или получить сводку после игры, экзамена или сна. Она пишется на телефоне и говорит, какие важны. Нужен доступ к уведомлениям.</string>
     <string name="missed_ai">Пусть ИИ напишет сводку</string>
@@ -1498,4 +1511,13 @@
     <string name="chat_call_starting">Запускаю Капри для звонка…</string>
     <string name="chat_hide_title">Без Капри в чате</string>
     <string name="chat_hide_how">Пока ты пользуешься чатом, её нет на экране (ни рядом с полем ввода, ни на весь экран). Она отвечает письменно, а если голос включён, то и вслух. Вне чата всё как обычно.</string>
+    <!-- (1.18) «Reportar con un toque» -->
+    <string name="quick_report_button">Сообщить в одно касание</string>
+    <string name="quick_report_title">Отчёт для Эммы</string>
+    <string name="quick_report_includes">В отчёт попадёт:\n• Capri %1$s\n• Телефон %2$s, Android %3$s\n• Память: %4$s\n• Мои уши: %5$s\n• Последние строки журнала Capri:\n%6$s</string>
+    <string name="quick_report_excludes">Не включает твои чаты, ключи, имя и почту.</string>
+    <string name="quick_report_send">Отправить</string>
+    <string name="quick_report_sending">Отправляю…</string>
+    <string name="quick_report_ears_on">включены</string>
+    <string name="quick_report_ears_off">выключены</string>
 </resources>
