@@ -18,6 +18,11 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Ghi chú buổi học và cuộc họp:** hãy nói «ghi chú buổi học» và Capri ghi âm với thông báo hiển thị rõ, chép lời ngay trên thiết bị của bạn, không lưu âm thanh và khi kết thúc đưa cho bạn bản tóm tắt, các quyết định và việc cần làm.
 - **Giao việc trọn gói:** hãy nói «chuẩn bị cho tôi ngày mai», Capri sẽ xem lịch, thời tiết, các khoản thanh toán và báo thức của bạn, đề xuất một kế hoạch và chỉ làm khi bạn nói «có».
 - **Người quan trọng:** nói «chỉ báo khi mẹ nhắn» và Capri chỉ báo tin nhắn của những người bạn chọn; phần còn lại được giữ trong bộ nhớ điện thoại và bạn nghe lại bằng «mình đã bỏ lỡ gì». Chỉnh trong Cài đặt › Thông báo.
+- **Trả lời tin nhắn bằng giọng nói ở bất cứ đâu:** một công tắc mới cạnh chế độ xe hơi (ban đầu tắt): Capri đọc các tin nhắn mới đến và bạn trả lời bằng giọng nói bất cứ lúc nào, không cần Bluetooth của xe. Không gì được gửi nếu bạn chưa nói «có».
+- **«Tôi đến nơi an toàn»:** khi bạn quay lại Wi-Fi đã lưu làm nhà, Capri đề nghị báo cho người bạn chọn. Cô ấy không bao giờ tự gửi, không dùng vị trí của bạn và mặc định tắt.
+- **Theo dõi bưu kiện:** Capri đọc các thông báo vận chuyển, chỉ lưu trên điện thoại một danh sách trạng thái và trả lời «bưu kiện nào sắp đến?» hoặc «hôm nay có gì đến không?». Bật trong Cài đặt › Thông báo.
+- **Xem cùng nhau:** khi bạn xem video cùng cô ấy, Capri cũng nghe những gì được nói và phản ứng. Chọn mức độ bình luận («bình luận thường xuyên hơn», «im lặng một lúc»).
+- **Luyện ngoại ngữ:** hãy nói «mình luyện tiếng Anh nhé» và hai bạn trò chuyện bằng giọng nói ở trình độ bạn chọn; cô ấy sửa mỗi lượt một điều, nhẹ nhàng, và nhớ bạn hay sai ở đâu để quay lại.
 
 ## 1.17.1
 

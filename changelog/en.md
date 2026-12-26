@@ -18,6 +18,11 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Class and meeting notes:** say “take notes of the class” and Capri records with a visible notice, transcribes on your device, never keeps the audio, and at the end gives you the summary, the decisions and the to-dos.
 - **Whole errands:** say “get me ready for tomorrow” and Capri checks your agenda, the weather, your payments and your alarms, proposes a plan and only does it when you say “yes”.
 - **Important people:** say “only tell me if my mom texts” and Capri only alerts you about messages from the people you choose; the rest is kept in the phone’s memory and you hear it with “what did I miss”. Change it in Settings › Notifications.
+- **Answer messages by voice, anywhere:** a new switch next to car mode (off at first): Capri reads you the messages that arrive and you answer by voice at any moment, with no car Bluetooth. Nothing is sent without your “yes”.
+- **“I got home safe”:** when you get back to the Wi-Fi you saved as home, Capri offers to let someone you choose know. She never sends on her own, never uses your location and it comes turned off.
+- **Follow my parcels:** Capri reads your shipping notices, keeps only a list of statuses on the phone and answers “which parcels are coming?” or “does anything arrive today?”. Turn it on in Settings › Notifications.
+- **Watch together:** while you watch a video with her, Capri also hears what is said and reacts. Choose how often she comments (“comment more often”, “be quiet for a while”).
+- **Practice languages:** say “let’s practice English” and you talk by voice at the level you choose; she corrects one thing per turn, calmly, and remembers where you slip to come back to it.
 
 ## 1.17.1
 

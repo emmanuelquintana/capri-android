@@ -315,6 +315,7 @@ function extraAskInner(text, lang) {
   if (words <= 16) {
     const vip = window.dev?.vip?.ask(said);
     if (vip) return vip;
+  }
   // (1.18) "¿qué paquetes me llegan?": the shipping notices kept on the phone, as a status list (parcels.js; the caller waits for `later`)
   if (words <= 12) {
     const parcels = window.dev?.parcels?.ask(said);

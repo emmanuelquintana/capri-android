@@ -19,6 +19,11 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Encargos completos:** di «prepárame para mañana» y Capri revisa tu agenda, el clima, tus pagos y tus alarmas, te propone un plan y solo lo hace cuando le dices «sí».
 - **Personas importantes:** di «avísame solo si escribe mi mamá» y Capri solo te avisa de los mensajes de quien elijas; lo demás lo guarda en la memoria del teléfono y lo oyes con «qué me perdí». Se cambia en Ajustes › Notificaciones.
 - **¿Esto es estafa?:** compárteme un mensaje, pégalo en el chat o mándame una captura y pregúntame «¿esto es estafa?». Capri te dice qué señales sospechosas ve (prisa, que te pidan un código o dinero, enlaces que imitan a un banco) y qué hacer. No abre enlaces, oculta números largos y contraseñas antes de consultar y nunca te asegura que algo es seguro: solo señala indicios. Sin internet también te marca lo que ve en el texto.
+- **Contestar mensajes hablando, donde sea:** un interruptor nuevo junto al modo coche (apagado de inicio): Capri te lee los mensajes que llegan y los contestas hablando en cualquier momento, sin Bluetooth del coche. Nada se envía sin tu «sí».
+- **«Llegué bien»:** al volver al Wi-Fi que guardaste como tu casa, Capri te ofrece avisarle a quien elijas. Nunca envía sola, no usa tu ubicación y viene apagado.
+- **Seguir mis paquetes:** Capri lee los avisos de tus envíos, guarda en el teléfono solo una lista de estados y te responde «¿qué paquetes me llegan?» o «¿llega algo hoy?». Se enciende en Ajustes › Notificaciones.
+- **Ver juntos:** mientras ves un video con ella, Capri también oye lo que se dice y reacciona. Elige qué tan seguido comenta («comenta más seguido», «cállate un rato»).
+- **Practicar idiomas:** di «practiquemos inglés» y conversan por voz al nivel que tú elijas; te corrige una cosa por turno, con calma, y recuerda en qué fallas para retomarlo.
 
 ## 1.17.1
 

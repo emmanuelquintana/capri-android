@@ -18,6 +18,11 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Notizen für Unterricht und Meetings:** Sag „mach Notizen vom Unterricht“ und Capri nimmt mit sichtbarem Hinweis auf, transkribiert auf deinem Gerät, speichert das Audio nie und gibt dir am Ende Zusammenfassung, Entscheidungen und Aufgaben.
 - **Komplette Aufträge:** Sag „bereite mich auf morgen vor“ und Capri prüft Kalender, Wetter, Zahlungen und Wecker, schlägt dir einen Plan vor und führt ihn nur aus, wenn du „ja“ sagst.
 - **Wichtige Personen:** Sag „sag mir nur Bescheid, wenn Mama schreibt“ und Capri meldet nur Nachrichten der Personen, die du wählst; der Rest bleibt im Speicher des Handys und du hörst ihn mit „was habe ich verpasst“. Einstellbar unter Einstellungen › Benachrichtigungen.
+- **Nachrichten überall per Sprache beantworten:** ein neuer Schalter neben dem Automodus (zunächst aus): Capri liest dir eingehende Nachrichten vor und du antwortest jederzeit per Sprache, ohne Auto-Bluetooth. Ohne dein „ja“ wird nichts gesendet.
+- **„Gut angekommen“:** Wenn du wieder im als Zuhause gespeicherten WLAN bist, bietet Capri an, jemandem Bescheid zu geben. Sie sendet nie von allein, nutzt keinen Standort und ist zunächst aus.
+- **Meine Pakete verfolgen:** Capri liest deine Versandbenachrichtigungen, speichert auf dem Handy nur eine Statusliste und antwortet auf „welche Pakete kommen?“ oder „kommt heute etwas an?“. Einschalten unter Einstellungen › Benachrichtigungen.
+- **Zusammen schauen:** Während du mit ihr ein Video schaust, hört Capri auch, was gesagt wird, und reagiert. Wähle, wie oft sie kommentiert („kommentiere öfter“, „sei kurz still“).
+- **Sprachen üben:** Sag „lass uns Englisch üben“ und ihr sprecht auf dem gewählten Niveau; sie korrigiert pro Runde nur eine Sache, ruhig, und merkt sich deine Schwächen, um darauf zurückzukommen.
 
 ## 1.17.1
 

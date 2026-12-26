@@ -18,6 +18,11 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Appunti di lezioni e riunioni:** di’ «prendi appunti della lezione» e Capri registra con un avviso visibile, trascrive sul tuo dispositivo, non conserva mai l’audio e alla fine ti dà il riassunto, le decisioni e le cose da fare.
 - **Incarichi completi:** di’ «preparami per domani» e Capri controlla agenda, meteo, pagamenti e sveglie, ti propone un piano e lo esegue solo quando dici «sì».
 - **Persone importanti:** di’ «avvisami solo se scrive mia madre» e Capri ti avvisa solo dei messaggi delle persone che scegli; il resto resta nella memoria del telefono e lo senti con «cosa mi sono perso». Si cambia in Impostazioni › Notifiche.
+- **Rispondere ai messaggi a voce, ovunque:** un nuovo interruttore accanto alla modalità auto (all’inizio spento): Capri ti legge i messaggi in arrivo e tu rispondi a voce in qualsiasi momento, senza Bluetooth dell’auto. Niente viene inviato senza il tuo «sì».
+- **«Sono arrivato bene»:** quando torni al Wi-Fi salvato come casa, Capri si offre di avvisare chi scegli. Non invia mai da sola, non usa la tua posizione ed è spento all’inizio.
+- **Seguire i miei pacchi:** Capri legge gli avvisi delle spedizioni, conserva sul telefono solo un elenco di stati e risponde a «quali pacchi arrivano?» o «arriva qualcosa oggi?». Si attiva in Impostazioni › Notifiche.
+- **Guardare insieme:** mentre guardi un video con lei, Capri ascolta anche ciò che viene detto e reagisce. Scegli quanto spesso commenta («commenta più spesso», «stai zitta un po’»).
+- **Praticare le lingue:** di’ «pratichiamo l’inglese» e parlate a voce al livello che scegli; lei corregge una cosa per volta, con calma, e ricorda dove sbagli per riprenderlo.
 
 ## 1.17.1
 
