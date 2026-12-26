@@ -15,6 +15,10 @@ const jw = await m('journal-words'); // (1.18) diary by voice
 const mdw = await m('mood-words'); // (1.18) mood log
 const bw = await m('breathe-words'); // (1.18) breathing
 const sw = await m('stories-words'); // (1.18) bedtime stories
+const mdw = await m('meds-words'); // (1.18) medicinas
+const lvw = await m('leave-words'); // (1.18) hora de salir
+const brw = await m('breaks-words'); // (1.18) pausas activas
+const MEDS = [{ id: 'm1', name: 'Ibuprofeno', dose: '1 pastilla', per: 1, times: [{ h: 8, m: 0 }], days: null, stock: 20, warnDays: 7, made: 0, rem: {}, log: {} }];
 const mw = await m('moments-words'); // (1.18) fechas especiales, momentos del álbum, «mis recuerdos», «¿cuándo es nuestro aniversario?»
 const uc = await m('undo-core'); // (1.17 «Deshacer») «deshacer» / «undo» in the 9 languages
 const lc = await m('lists-core');
@@ -52,6 +56,9 @@ const DETECT = {
   mood: (t) => mdw.parse(t),
   breathe: (t) => bw.parse(t),
   stories: (t) => sw.parse(t, 'es', false),
+  meds: (t) => mdw.parse(t, MEDS, 'es'),
+  leave: (t) => lvw.parse(t, 'es'),
+  breaks: (t) => brw.parse(t, 'es'),
   moments: (t) => mw.parse(t, { dates: [] }, 'es'),
   lists: (t) => lc.parse(t, 'es'),
   agenda: (t) => cal.parse(t, { now: FIXED_NOW, lang: 'es' }),
@@ -80,6 +87,8 @@ const ONE = [
   ['I left my keys under the plant', 'places'], ['qué cosas guardé', 'places'],
   ['contesta ese correo', 'mailReply'], ['reply to that email', 'mailReply'], ['responde el correo de Ana que sí', 'mailReply'], ['contesta mi último mail', 'mailReply'],
   ['tomé un vaso de agua', 'habits'], ['hice ejercicio', 'habits'], ['mis hábitos', 'habits'], ['i drank water', 'habits'],
+  ['tomé mi pastilla', 'meds'], ['mis medicinas', 'meds'], ['¿cuántas pastillas me quedan?', 'meds'],
+  ['¿a qué hora tengo que salir?', 'leave'], ['activa las pausas activas', 'breaks'], ['¿cuántas pausas llevo hoy?', 'breaks'],
   ['agrega leche al súper', 'lists'], ['¿qué me falta?', 'lists'], ['add milk to the shopping list', 'lists'], ['apunta tortillas', 'lists'],
   ['añade leche, huevos y pan a la lista', 'lists'], ['pon pan en mi lista de compras', 'lists'], ['ya compré la leche', 'lists'], ['tacha leche', 'lists'],
   ['quita leche de la lista', 'lists'], ['limpia lo comprado', 'lists'], ['crea una lista de regalos', 'lists'], ['qué listas tengo', 'lists'],

@@ -1,0 +1,164 @@
+<!doctype html>
+<html data-a11y-motion lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hora de salir</title>
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <style>
+    :root { --h-green:#36ff7a; --h-cyan:#00f0ff; --h-pink:#ff2052; --h-gold:#ffcf40; --h-ink:#07060a; --h-panel:rgba(17,16,22,.94); --h-mute:#c4c3bb; --h-line:rgba(0,240,255,.35); }
+    *,*::before,*::after { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--h-ink); color:var(--paper); }
+    body { padding:18px 14px 96px; font-family:var(--font-display); background:repeating-linear-gradient(0deg,rgba(242,241,232,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 70% at 50% 0,rgba(54,255,122,.08),transparent 60%); }
+    main { max-width:560px; margin:0 auto; }
+    button,input { font:inherit; color:inherit; }
+    button { cursor:pointer; }
+    h1,h2,p { margin:0; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    header h1 { flex:1; color:var(--h-green); font:700 20px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    .tag { color:var(--h-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+    .muted { color:var(--h-mute); line-height:1.45; }
+    .lead,.panel,.habit { position:relative; background:var(--h-panel); border:1px solid var(--h-line); padding:16px; margin:0 0 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+    .lead p { margin-top:8px; }
+    .note { margin-top:10px; padding-top:10px; border-top:1px dashed var(--h-line); color:var(--h-mute); font-size:13px; line-height:1.45; }
+    /* the buttons: at least 44px tall and wide */
+    .btn { min-height:44px; min-width:44px; border:1px solid var(--h-cyan); background:var(--h-panel); padding:10px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+    .btn.primary { color:var(--h-ink); border-color:var(--h-green); background:var(--h-green); font-weight:700; }
+    .btn.danger { border-color:var(--h-pink); color:var(--h-pink); }
+    .btn[aria-pressed="true"] { border-color:var(--h-green); color:var(--h-green); background:rgba(54,255,122,.12); }
+    .btn:disabled { opacity:.5; cursor:default; }
+    .btn.tplbtn { border-color:rgba(54,255,122,.55); background:rgba(54,255,122,.06); }
+    .btn.big { width:100%; min-height:56px; font:700 17px var(--font-mono); letter-spacing:.06em; border-color:var(--h-green); color:var(--h-green); background:rgba(54,255,122,.08); }
+    .btn.big.plus { color:var(--h-ink); background:var(--h-green); }
+    .btn.big.met { color:var(--h-ink); background:var(--h-green); }
+    .btn.big.todo { color:var(--h-green); background:rgba(54,255,122,.08); }
+    .btn.step { min-width:44px; font:700 18px var(--font-mono); padding:6px 10px; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    /* today */
+    .today { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .today .num { font:700 26px var(--font-mono); color:var(--h-green); }
+    .today .lbl { flex:1; min-width:140px; }
+    .segs { display:flex; gap:4px; margin-top:12px; }
+    .seg { flex:1; height:12px; border:1px solid rgba(54,255,122,.5); background:transparent; transition:background-color .18s ease-out; }
+    .seg.on { background:var(--h-green); border-color:var(--h-green); }
+    /* the form */
+    label { display:block; margin:12px 0 4px; color:var(--h-cyan); font:600 11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; }
+    input[type=text],input[type=number] { width:100%; min-height:44px; background:#0d0c12; color:var(--paper); border:1px solid var(--h-line); padding:10px; }
+    .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .toggle-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .stepper { display:flex; align-items:center; gap:10px; }
+    .stepper output { min-width:3ch; text-align:center; font:700 18px var(--font-mono); color:var(--paper); }
+    /* the card */
+    .hhead { display:flex; align-items:flex-start; gap:10px; }
+    .hname { flex:1; font:700 18px var(--font-display); color:var(--paper); overflow-wrap:anywhere; }
+    .streak { display:flex; align-items:baseline; gap:4px; color:var(--h-gold); font:700 16px var(--font-mono); white-space:nowrap; }
+    .streak small { color:var(--h-mute); font:600 11px var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
+    .meta { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; color:var(--h-mute); font:600 12px var(--font-mono); letter-spacing:.06em; }
+    .off-tag { color:var(--h-cyan); }
+    .prog { display:flex; gap:4px; margin-top:12px; }
+    .prog .seg { height:16px; }
+    .bar { height:14px; margin-top:12px; border:1px solid rgba(54,255,122,.5); }
+    .bar i { display:block; height:100%; background:var(--h-green); transition:width .18s ease-out; }
+    .count { margin-top:8px; font:600 13px var(--font-mono); letter-spacing:.06em; color:var(--paper); }
+    .habit .big { margin-top:12px; }
+    .week { display:flex; gap:6px; margin:14px 0 0; padding:0; list-style:none; }
+    .week li { flex:1; text-align:center; font:600 11px var(--font-mono); color:var(--h-mute); }
+    .dot { display:block; width:20px; height:20px; margin:0 auto 4px; border:1px solid var(--h-cyan); border-radius:50%; }
+    .dot.met { background:var(--h-green); border-color:var(--h-green); }
+    .dot.plan { border-color:var(--h-cyan); background:transparent; }
+    .dot.off { border-color:rgba(0,240,255,.25); border-style:dotted; }
+    .week li.today { color:var(--paper); }
+    .tools { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+    .editor { margin-top:12px; padding-top:12px; border-top:1px dashed var(--h-line); }
+    .editor[hidden] { display:none; }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .warn { color:var(--h-gold); font-size:13px; min-height:1.2em; }
+    #notice { min-height:1.4em; margin:0 0 12px; color:var(--h-green); line-height:1.4; }
+    .empty { text-align:center; padding:22px 16px; }
+    .empty p { margin-top:8px; }
+    .foot { margin-top:22px; color:var(--h-mute); font-size:13px; line-height:1.45; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+    }
+    html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion] *::after { animation:none !important; }
+      .lv-place { display:flex; flex-direction:column; gap:10px; }
+    .lv-mins { min-width:6ch; }
+    .lv-today { display:flex; flex-direction:column; gap:8px; }
+    .lv-row { display:flex; flex-wrap:wrap; gap:6px; align-items:baseline; }
+    .lv-row b { font:700 15px var(--font-mono); color:var(--h-green); }
+    .lv-undo { display:flex; align-items:center; gap:10px; }
+</style>
+</head>
+<body>
+  <main>
+    <header><button id="back" class="btn" type="button">‹</button><h1 id="title">Hora de salir</h1></header>
+    <section class="lead" aria-labelledby="title">
+      <div class="tag" id="kicker"></div>
+      <p id="intro"></p>
+      <p class="muted" id="how"></p>
+      <p class="note" id="estimate" role="note"></p>
+    </section>
+    <div id="notice" role="status"></div>
+    <div id="lockBox" class="panel" hidden></div>
+    <div id="body">
+      <section class="panel" aria-labelledby="switchTitle">
+        <div class="tag" id="switchTitle"></div>
+        <div class="toggle-row" style="margin-top:10px">
+          <button type="button" class="btn" id="onSwitch" aria-pressed="false"></button>
+        </div>
+        <div id="settings">
+          <label for="prepOut" id="prepLabel"></label>
+          <div class="stepper" id="prepBox">
+            <button type="button" class="btn step" data-set="prep" data-d="-1"></button>
+            <output id="prepOut">10</output>
+            <button type="button" class="btn step" data-set="prep" data-d="1"></button>
+          </div>
+          <label for="bufferOut" id="bufferLabel"></label>
+          <div class="stepper" id="bufferBox">
+            <button type="button" class="btn step" data-set="buffer" data-d="-1"></button>
+            <output id="bufferOut">5</output>
+            <button type="button" class="btn step" data-set="buffer" data-d="1"></button>
+          </div>
+          <label for="leadOut" id="leadLabel"></label>
+          <div class="stepper" id="leadBox">
+            <button type="button" class="btn step" data-set="lead" data-d="-1"></button>
+            <output id="leadOut">5</output>
+            <button type="button" class="btn step" data-set="lead" data-d="1"></button>
+          </div>
+          <label id="rushLabel"></label>
+          <div class="toggle-row">
+            <button type="button" class="btn" id="rushSwitch" aria-pressed="true"></button>
+          </div>
+          <label for="defaultMin" id="defaultLabel"></label>
+          <input type="number" id="defaultMin" min="1" max="600" inputmode="numeric" autocomplete="off">
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="todayTitle" style="margin-top:14px">
+        <div class="tag" id="todayTitle"></div>
+        <div class="lv-today" id="today" aria-live="polite" style="margin-top:10px"></div>
+      </section>
+      <section aria-labelledby="placesTitle" style="margin-top:18px">
+        <div class="actions" id="addRow"><button id="add" class="btn primary" type="button"></button></div>
+        <form class="panel" id="addForm" hidden>
+          <div class="tag" id="addTitle"></div>
+          <label for="addName" id="addNameLabel"></label>
+          <input type="text" id="addName" maxlength="40" autocomplete="off">
+          <label for="addMin" id="addMinLabel"></label>
+          <input type="number" id="addMin" min="1" max="600" inputmode="numeric" autocomplete="off">
+          <label id="addModeLabel"></label>
+          <div class="toggle-row" id="addModes"></div>
+          <div class="actions">
+            <button type="submit" class="btn primary" id="addSave"></button>
+            <button type="button" class="btn" id="addCancel"></button>
+          </div>
+        </form>
+        <div class="tag" id="placesTitle" style="margin:18px 0 10px"></div>
+        <section id="list" aria-live="polite"></section>
+        <section id="empty" class="panel empty" hidden></section>
+      </section>
+    </div>
+  </main>
+  <script src="a11y.js"></script>
+  <script type="module" src="leave-page.js"></script>
+</body>
+</html>

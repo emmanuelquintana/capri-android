@@ -2136,6 +2136,9 @@ class MainActivity : Activity() {
             addView(entry("spark", Hud.CYAN, R.string.school_title, R.string.p_school_how) { PageActivity.open(this@MainActivity, "school") }, ui.block(10)) // (1.18) Escuela: tarjetas, ensayos, entrevista y proyectos (school.html)
             addView(entry("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how) { PageActivity.open(this@MainActivity, "bills") }, ui.block(10)) // (1.17.0) fixed payments and budgets
             addView(entry("spark", Hud.GREEN, R.string.money_care_title, R.string.p_money_care_how) { PageActivity.open(this@MainActivity, "care") }, ui.block(10)) // (1.18) savings goals, warranties and subscriptions (care.html)
+            addView(entry("spark", Hud.RED, R.string.meds_title, R.string.p_meds_how) { PageActivity.open(this@MainActivity, "meds") }, ui.block(10)) // (1.18) medicines: schedules, pills left
+            addView(entry("spark", Hud.CYAN, R.string.leave_title, R.string.p_leave_how) { PageActivity.open(this@MainActivity, "leave") }, ui.block(10)) // (1.18) when to leave for your appointment
+            addView(entry("spark", Hud.GREEN, R.string.breaks_title, R.string.p_breaks_how) { PageActivity.open(this@MainActivity, "breaks") }, ui.block(10)) // (1.18) active breaks
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
             addView(entry("spark", Hud.RED, R.string.moments_title, R.string.p_moments_how) { PageActivity.open(this@MainActivity, "moments") }, ui.block(10)) // (1.18.0) special dates and the album of memories
             addView(entry("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how) { PageActivity.open(this@MainActivity, "room") }, ui.block(10)) // (1.18.0) her room: decoration, weather and what the days together open

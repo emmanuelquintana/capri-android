@@ -34,6 +34,9 @@ import { listen, callFromText, clockFromText, routineStep, routineKnows } from '
 import { routines, loadRoutines } from './routines.js'; // (1.17.0) your own routines by name
 import { automations } from './automations.js'; // (1.18.0, Emma: «automatizaciones con tu voz») «cuando conecte los audífonos, pon mi música»
 import { nameKey } from './routines-core.js';
+import { meds } from './meds.js'; // (1.18) your medicines: schedules, pills left, when to buy more (kept on this phone)
+import { leave } from './leave.js'; // (1.18) «¿a qué hora salgo?»: your trip times, an estimate with no live traffic
+import { breaks } from './breaks.js'; // (1.18) active breaks: stretch, water, rest your eyes (off until you switch it on)
 import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
 import { room } from './room.js'; // (1.18) her room: decoration, weather clothes and what the days together open (room.html)
 import { journal } from './journal.js'; // (1.18) Diario por voz: «querido diario, hoy…» (kept on this phone)
@@ -2682,6 +2685,9 @@ ready.then(() => {
     });
     on('battery:update', (b) => { if (b && typeof b.percent === 'number') window.dev.automations?.fire({ type: 'battery', percent: b.percent, charging: b.charging === true }); });
     on('audio:headphones', (e) => { if (e) window.dev.automations?.fire({ type: e.connected ? 'headphones' : 'headphones_off', name: e.name }); }); // Kotlin: on transitions only
+    window.dev.meds = meds({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) meds.html
+    window.dev.leave = leave({ lang: () => resolveLang(cfg.lang) }); // (1.18) leave.html
+    window.dev.breaks = breaks({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); window.dev.breaks.start(); // (1.18) breaks.html
     window.dev.habits = habits({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) your habits and streaks (habits.html)
     window.dev.journal = journal({ lang: () => resolveLang(cfg.lang), openPage: () => send('page:open', { page: 'journal' }) }); // (1.18) your voice diary (journal.html), only on this phone
     window.dev.mood = mood({ lang: () => resolveLang(cfg.lang) }); // (1.18) your mood, a tap a day (mood.html)

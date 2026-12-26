@@ -710,6 +710,12 @@ object Agenda {
                 val done = cfg.optJSONArray("habitsDone") ?: JSONArray().also { cfg.put("habitsDone", it) }
                 if ((0 until done.length()).none { done.optJSONObject(it)?.optString("k") == k }) done.put(JSONObject().put("h", h).put("k", k))
             }
+            // (1.18) a medicine's reminder: her page logs that dose once (meds.js drain)
+            r.optString("med").takeIf { it.isNotEmpty() }?.let { m ->
+                val k = "$id:${r.optLong("due0", r.optLong("at"))}"
+                val done = cfg.optJSONArray("medsDone") ?: JSONArray().also { cfg.put("medsDone", it) }
+                if ((0 until done.length()).none { done.optJSONObject(it)?.optString("k") == k }) done.put(JSONObject().put("m", m).put("s", r.optString("slot")).put("k", k))
+            }
             val rep = r.optJSONObject("rep") ?: continue // a one-time reminder: gone
             val next = repeatAfter(rep, r.optLong("due0", r.optLong("at")), now) ?: continue
             out.put(r.put("at", next).put("due0", next).put("nags", 0))
