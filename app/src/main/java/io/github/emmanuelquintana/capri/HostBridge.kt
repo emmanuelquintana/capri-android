@@ -151,7 +151,7 @@ class HostBridge(private val service: CapriService) {
         "control:settings" -> runCatching {
             service.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "automations" || it == "places" || it == "habits" || it == "moments" || it == "room" || it == "lists" || it == "bills" || it == "calendar" || it == "widgets" || it == "care" || it == "journal" || it == "mood" || it == "breathe" || it == "stories") PageActivity.open(service, it) }
+        "page:open" -> obj(args).optString("page").let { if (it == "games" || it == "chatlog" || it == "neuro" || it == "routines" || it == "automations" || it == "places" || it == "habits" || it == "moments" || it == "room" || it == "lists" || it == "bills" || it == "calendar" || it == "widgets" || it == "care" || it == "journal" || it == "mood" || it == "breathe" || it == "stories" || it == "friends") PageActivity.open(service, it) }
         // (1.18, «Widgets a tu medida») the designs she drew for the home screen (CustomWidgets.kt): kept here to draw without the page
         "widget:sync" -> CustomWidgets.sync(service, obj(args).optJSONArray("designs")?.toString() ?: "[]").let { true }
         "widget:pin" -> CustomWidgets.pin(service, obj(args).optString("id"))

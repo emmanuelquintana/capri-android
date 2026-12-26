@@ -41,6 +41,7 @@ import { mood } from './mood.js'; // (1.18) Tu ánimo: one mood tap a day, kept 
 import { breathe } from './breathe.js'; // (1.18) Respirar juntas: «respiremos», «tengo ansiedad»
 import { stories } from './stories.js'; // (1.18) Cuentos para dormir: «cuéntame un cuento para dormir»
 import { moments } from './moments.js'; // (1.18) special dates, days together and the album: «guarda este momento» (kept on this phone)
+import { friends } from './friends.js'; // (1.18) la Capri de un amigo te visita un rato y retos en los minijuegos, por código sin servidor (friends.html)
 import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
 import { bills, saveBills } from './bills.js';
 import { care } from './care.js'; // (1.18) savings goals, warranties and subscriptions: all on the device // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
@@ -2688,6 +2689,7 @@ ready.then(() => {
     window.dev.stories = stories({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) bedtime stories that switch themselves off (stories.html)
     window.dev.moments = moments({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) special dates, days together and the album (moments.html)
     window.dev.room = room({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) her room, the weather clothes and the unlock heads-ups
+    window.dev.friends = friends({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) visitas y retos con amigos (friends.html)
     window.dev.lists = initLists({ readMemory, saveMemory, lang: () => resolveLang(cfg.lang), call, on, openPage: () => send('page:open', { page: 'lists' }) }); // (1.17) your lists: window.dev.lists.openItems() is sync
     window.dev.bills = bills({
       lang: () => resolveLang(cfg.lang), notifyHere: false, sync: (list) => send('bills:sync', { list }),
