@@ -5,6 +5,7 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 ## 1.18.0
 
 - **✨ What's new**
+- **Is this a scam?:** share a message, paste it in the chat or send a screenshot and ask “is this a scam?”. Capri tells you which suspicious signs she sees (rush, being asked for a code or money, links imitating a bank) and what to do. She never opens links, hides long numbers and passwords before asking, and never tells you something is safe: she only points out signs. Without internet she still flags what she sees in the text.
 - **Special moments:** tell Capri “note a special date: Mom’s birthday is May 3” and she celebrates it with you that day. Your anniversary with her is celebrated too (at 7, 30 and 100 days, and every year), and “save this moment: I passed the exam” fills your album of memories. Say “my album” to see it. Everything stays on your phone.
 - **No internet, no worries:** if you lose your connection, Capri tells you what she can’t do right now and what she still can (reminders, lists, expenses, agenda, habits, talking with her). Ask “what can you do without internet?”.
 - **One-tap report:** if Capri fails or closes by herself, a button appears to let us know. You see exactly what is sent and it only goes if you tap “Send”; never your conversations. It is also in Settings.
@@ -16,6 +17,12 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Voice automations:** say “when I plug in my headphones, play my music” or “when I charge at night, turn on do not disturb”. See, pause and delete them in My Capri › Automations. Anything that sends, calls or pays always asks for a “yes”.
 - **Class and meeting notes:** say “take notes of the class” and Capri records with a visible notice, transcribes on your device, never keeps the audio, and at the end gives you the summary, the decisions and the to-dos.
 - **Whole errands:** say “get me ready for tomorrow” and Capri checks your agenda, the weather, your payments and your alarms, proposes a plan and only does it when you say “yes”.
+- **Important people:** say “only tell me if my mom texts” and Capri only alerts you about messages from the people you choose; the rest is kept in the phone’s memory and you hear it with “what did I miss”. Change it in Settings › Notifications.
+- **Answer messages by voice, anywhere:** a new switch next to car mode (off at first): Capri reads you the messages that arrive and you answer by voice at any moment, with no car Bluetooth. Nothing is sent without your “yes”.
+- **“I got home safe”:** when you get back to the Wi-Fi you saved as home, Capri offers to let someone you choose know. She never sends on her own, never uses your location and it comes turned off.
+- **Follow my parcels:** Capri reads your shipping notices, keeps only a list of statuses on the phone and answers “which parcels are coming?” or “does anything arrive today?”. Turn it on in Settings › Notifications.
+- **Watch together:** while you watch a video with her, Capri also hears what is said and reacts. Choose how often she comments (“comment more often”, “be quiet for a while”).
+- **Practice languages:** say “let’s practice English” and you talk by voice at the level you choose; she corrects one thing per turn, calmly, and remembers where you slip to come back to it.
 
 ## 1.17.1
 

@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.18.0
 
 - **✨ Có gì mới**
+- **Đây có phải lừa đảo không?** hãy chia sẻ tin nhắn, dán vào khung chat hoặc gửi ảnh chụp màn hình rồi hỏi «đây có phải lừa đảo không?». Capri sẽ nói những dấu hiệu đáng ngờ cô ấy thấy (thúc giục, đòi mã hoặc tiền, liên kết giả ngân hàng) và nên làm gì. Cô ấy không bao giờ mở liên kết, ẩn số dài và mật khẩu trước khi hỏi, và không bao giờ nói điều gì đó là an toàn: chỉ chỉ ra các dấu hiệu. Khi không có mạng, cô ấy vẫn đánh dấu những gì thấy trong văn bản.
 - **Khoảnh khắc đặc biệt:** nói với Capri «ghi một ngày đặc biệt: sinh nhật mẹ là ngày 3 tháng 5», và cô ấy sẽ cùng bạn kỷ niệm ngày đó. Ngày kỷ niệm của hai bạn cũng được đón mừng (vào 7, 30, 100 ngày và mỗi năm), còn «lưu khoảnh khắc này: mình đã đậu kỳ thi» sẽ lấp đầy album kỷ niệm của bạn. Nói «album của tôi» để xem. Tất cả chỉ nằm trên điện thoại của bạn.
 - **Không có mạng cũng không lo:** nếu mất kết nối, Capri cho bạn biết lúc đó cô ấy không làm được gì và vẫn làm được gì (nhắc việc, danh sách, chi tiêu, lịch, thói quen, trò chuyện với cô ấy). Hãy hỏi «không có internet bạn làm được gì?».
 - **Báo lỗi bằng một chạm:** nếu Capri gặp lỗi hoặc tự đóng, sẽ có nút để báo cho chúng tôi. Bạn thấy chính xác nội dung được gửi và chỉ gửi khi bạn chạm «Gửi»; không bao giờ gửi cuộc trò chuyện của bạn. Nút này cũng có trong Cài đặt.
@@ -16,6 +17,12 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tự động hóa bằng giọng nói:** hãy nói «khi tôi cắm tai nghe, phát nhạc của tôi» hoặc «khi tôi sạc vào ban đêm, bật không làm phiền». Bạn xem, tạm dừng và xóa chúng trong Capri của tôi › Tự động hóa. Việc gì gửi, gọi hay thanh toán đều luôn hỏi bạn «có».
 - **Ghi chú buổi học và cuộc họp:** hãy nói «ghi chú buổi học» và Capri ghi âm với thông báo hiển thị rõ, chép lời ngay trên thiết bị của bạn, không lưu âm thanh và khi kết thúc đưa cho bạn bản tóm tắt, các quyết định và việc cần làm.
 - **Giao việc trọn gói:** hãy nói «chuẩn bị cho tôi ngày mai», Capri sẽ xem lịch, thời tiết, các khoản thanh toán và báo thức của bạn, đề xuất một kế hoạch và chỉ làm khi bạn nói «có».
+- **Người quan trọng:** nói «chỉ báo khi mẹ nhắn» và Capri chỉ báo tin nhắn của những người bạn chọn; phần còn lại được giữ trong bộ nhớ điện thoại và bạn nghe lại bằng «mình đã bỏ lỡ gì». Chỉnh trong Cài đặt › Thông báo.
+- **Trả lời tin nhắn bằng giọng nói ở bất cứ đâu:** một công tắc mới cạnh chế độ xe hơi (ban đầu tắt): Capri đọc các tin nhắn mới đến và bạn trả lời bằng giọng nói bất cứ lúc nào, không cần Bluetooth của xe. Không gì được gửi nếu bạn chưa nói «có».
+- **«Tôi đến nơi an toàn»:** khi bạn quay lại Wi-Fi đã lưu làm nhà, Capri đề nghị báo cho người bạn chọn. Cô ấy không bao giờ tự gửi, không dùng vị trí của bạn và mặc định tắt.
+- **Theo dõi bưu kiện:** Capri đọc các thông báo vận chuyển, chỉ lưu trên điện thoại một danh sách trạng thái và trả lời «bưu kiện nào sắp đến?» hoặc «hôm nay có gì đến không?». Bật trong Cài đặt › Thông báo.
+- **Xem cùng nhau:** khi bạn xem video cùng cô ấy, Capri cũng nghe những gì được nói và phản ứng. Chọn mức độ bình luận («bình luận thường xuyên hơn», «im lặng một lúc»).
+- **Luyện ngoại ngữ:** hãy nói «mình luyện tiếng Anh nhé» và hai bạn trò chuyện bằng giọng nói ở trình độ bạn chọn; cô ấy sửa mỗi lượt một điều, nhẹ nhàng, và nhớ bạn hay sai ở đâu để quay lại.
 
 ## 1.17.1
 

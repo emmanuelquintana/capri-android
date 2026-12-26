@@ -3337,6 +3337,11 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.car_full_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             val carFullRow = switchRow(true, false, { CarMode.full(this@MainActivity) }) { CarMode.setFull(this@MainActivity, it) }
             addView(carFullRow, ui.block(6))
+            // (1.18, «Contestar hablando») the same reading and answering by voice, any time, without the car's Bluetooth
+            addView(ui.text(getString(R.string.anywhere_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.anywhere_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val anywhereRow = switchRow(true, false, { CarMode.anywhere(this@MainActivity) }) { CarMode.setAnywhere(this@MainActivity, it) }
+            addView(anywhereRow, ui.block(6))
             // (a test without the car) turns the mode on by hand, until it is pressed again
             addView(ui.text(getString(R.string.car_now), 14f, Hud.PAPER, ui.head), ui.block(10))
             addView(ui.text(getString(R.string.car_now_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -3350,7 +3355,7 @@ class MainActivity : Activity() {
             addView(carNow, ui.block(6))
             val carGate = {
                 val access = CapriNotifications.allowed(this@MainActivity)
-                for (row in listOf(carRow, carFullRow, carPick, carNow)) {
+                for (row in listOf(carRow, carFullRow, carPick, carNow, anywhereRow)) {
                     row.isEnabled = access
                     row.alpha = if (access) 1f else 0.4f
                 }
@@ -3358,6 +3363,59 @@ class MainActivity : Activity() {
             }
             carGate()
             choices.add(carGate)
+            // (1.18, «Llegué bien») back on your home Wi-Fi after being away, she OFFERS to tell someone you arrived (ArriveWatch.kt).
+            // No location and no new permission: the home is the Wi-Fi you save here. She never sends by herself.
+            addView(ui.text(getString(R.string.arrive_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.arrive_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val arriveRow = switchRow(true, false, { ArriveWatch.enabled(this@MainActivity) }) { ArriveWatch.setEnabled(this@MainActivity, it) }
+            addView(arriveRow, ui.block(6))
+            val arriveState = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(arriveState, ui.block(6))
+            fun arriveShow() {
+                val home = if (ArriveWatch.hasHome(this@MainActivity)) getString(R.string.arrive_home_saved) else getString(R.string.arrive_home_none)
+                val who = ArriveWatch.who(this@MainActivity).ifEmpty { getString(R.string.arrive_who_none) }
+                arriveState.text = home + "\n" + getString(R.string.arrive_who_is, who)
+            }
+            arriveShow()
+            val arriveHome = ui.button(getString(R.string.arrive_save_home), Ui.Kind.LINE) {}
+            arriveHome.setOnClickListener {
+                val ok = ArriveWatch.saveHome(this@MainActivity) == "ok"
+                if (ok) ArriveWatch.refresh(this@MainActivity)
+                Toast.makeText(this@MainActivity, getString(if (ok) R.string.arrive_saved else R.string.arrive_no_wifi), Toast.LENGTH_LONG).show()
+                arriveShow()
+            }
+            addView(arriveHome, ui.block(8))
+            val arriveWho = ui.button(getString(R.string.arrive_pick_who), Ui.Kind.LINE) {}
+            arriveWho.setOnClickListener {
+                val input = android.widget.EditText(this@MainActivity).apply {
+                    setText(ArriveWatch.who(this@MainActivity))
+                    hint = getString(R.string.arrive_who_hint)
+                    setSingleLine()
+                }
+                val wa = android.widget.RadioButton(this@MainActivity).apply { text = "WhatsApp"; id = View.generateViewId() }
+                val sms = android.widget.RadioButton(this@MainActivity).apply { text = "SMS"; id = View.generateViewId() }
+                val group = android.widget.RadioGroup(this@MainActivity).apply { addView(wa); addView(sms) }
+                group.check(if (ArriveWatch.app(this@MainActivity) == "sms") sms.id else wa.id)
+                val box = LinearLayout(this@MainActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0)
+                    addView(input)
+                    addView(group)
+                }
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.arrive_pick_who).setView(box)
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        ArriveWatch.setContact(this@MainActivity, input.text.toString(), if (group.checkedRadioButtonId == sms.id) "sms" else "whatsapp")
+                        arriveShow()
+                    }.setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(arriveWho, ui.block(8))
+            val arriveForget = ui.button(getString(R.string.arrive_forget), Ui.Kind.LINE) {}
+            arriveForget.setOnClickListener {
+                ArriveWatch.forgetHome(this@MainActivity)
+                ArriveWatch.refresh(this@MainActivity)
+                arriveShow()
+            }
+            addView(arriveForget, ui.block(8))
             // (1.17) «Capri, ¿qué me perdí?»: sums up what came in while you played, studied or slept. Off unless you choose; banks never kept
             addView(ui.text(getString(R.string.missed_title), 14f, Hud.PAPER, ui.head), ui.block(12))
             addView(ui.text(getString(R.string.missed_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
@@ -3370,6 +3428,51 @@ class MainActivity : Activity() {
             addView(ui.text(getString(R.string.missed_ai_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
             addView(choice(listOf(R.string.off to false, R.string.on to true),
                 { NoticePolicy(this@MainActivity).missedAi }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).missedAi = it }, ui.block(6))
+            // (1.18, «Personas importantes») with it on she announces only the messages of the people you choose; the others are held
+            // for «qué me perdí». Off unless you choose; needs the notification access above.
+            addView(ui.text(getString(R.string.vip_title), 14f, Hud.PAPER, ui.head), ui.block(12))
+            addView(ui.text(getString(R.string.vip_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            val vipHint = ui.text(getString(R.string.vip_needs_access), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(vipHint, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { ImportantPeople.on(this@MainActivity) }, { a, b -> a == b }) {
+                ImportantPeople.setOn(this@MainActivity, it)
+                if (!it) {
+                    ImportantPeople.clearHeld()
+                    if (!NoticePolicy(this@MainActivity).missed) CapriNotifications.instance?.clearMissed()
+                }
+            }, ui.block(6))
+            val vipPeople = ui.text("", 13f, Hud.PAPER, ui.mono)
+            addView(vipPeople, ui.block(6))
+            fun vipShow() {
+                val names = ImportantPeople.names(this@MainActivity)
+                vipPeople.text = getString(R.string.vip_people, if (names.isEmpty()) getString(R.string.vip_none) else names.joinToString(", "))
+            }
+            vipShow()
+            val vipEdit = ui.button(getString(R.string.vip_edit), Ui.Kind.LINE) {}
+            vipEdit.setOnClickListener {
+                val box = ui.col().apply { setPadding(ui.dpi(20), ui.dpi(8), ui.dpi(20), 0) }
+                val field = ui.field(getString(R.string.vip_hint))
+                field.setText(ImportantPeople.names(this@MainActivity).joinToString(", "))
+                box.addView(field, ui.block(8))
+                android.app.AlertDialog.Builder(this@MainActivity).setTitle(R.string.vip_edit).setView(box)
+                    .setPositiveButton(android.R.string.ok) { _, _ ->
+                        ImportantPeople.setNames(this@MainActivity, field.text.toString().split(','))
+                        vipShow()
+                    }
+                    .setNegativeButton(android.R.string.cancel, null).show()
+            }
+            addView(vipEdit, ui.block(6))
+            val vipGate = {
+                vipHint.visibility = if (CapriNotifications.allowed(this@MainActivity)) View.GONE else View.VISIBLE
+            }
+            vipGate()
+            choices.add(vipGate)
+            // (1.18) «Seguir mis paquetes»: the shipping notices kept on the phone as a status list. Off unless you choose
+            addView(ui.text(getString(R.string.parcels_title), 14f, Hud.PAPER, ui.head), ui.block(10))
+            addView(ui.text(getString(R.string.parcels_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+            addView(choice(listOf(R.string.off to false, R.string.on to true),
+                { NoticePolicy(this@MainActivity).parcels }, { a, b -> a == b }) { NoticePolicy(this@MainActivity).parcels = it }, ui.block(6))
         }, ui.block(16))
 
         // peeking in your notification panel (1.9.0, PeekService.kt): only with Android's Accessibility,

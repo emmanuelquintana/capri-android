@@ -1390,10 +1390,22 @@
     <string name="car_now">Jetzt testen</string>
     <string name="car_now_stop">Test beenden</string>
     <string name="car_now_how">Schaltet den Automodus sofort ein, damit du ihn ohne Auto ausprobieren kannst. Tippe noch einmal, um ihn auszuschalten.</string>
+    <string name="anywhere_title">Per Sprache antworten</string>
+    <string name="anywhere_how">Capri liest eingehende Nachrichten vor und du antwortest laut, jederzeit und nicht nur im Auto. Sie wiederholt deine Antwort immer und fragt vor dem Senden: ohne dein Ja wird nichts gesendet. Braucht den Benachrichtigungszugriff oben. Standardmäßig aus.</string>
     <string name="missed_title">Was habe ich verpasst?</string>
     <string name="missed_how">Capri behält eingehende Meldungen (nur im Speicher, nie auf dem Datenträger, nie von Banken), damit du „Was habe ich verpasst?“ sagen kannst oder nach einem Spiel, der Prüfung oder dem Schlaf eine Zusammenfassung bekommst. Sie entsteht auf deinem Handy und sagt, welche wichtig sind. Braucht Zugriff auf Benachrichtigungen.</string>
     <string name="missed_ai">Eine KI formulieren lassen</string>
     <string name="missed_ai_how">Nur wenn du das einschaltest, geht eine bereinigte Kopie (App, Absender und kurzer Text ohne lange Zahlen) an die KI, die du schon nutzt. Aus: nichts verlässt dein Handy.</string>
+    <string name="vip_title">Wichtige Personen</string>
+    <string name="vip_how">Wenn das an ist, sagt Capri dir nur etwas zu Nachrichten von den Personen, die du auswählst. Die Nachrichten der anderen bleiben nur im Speicher, nie auf dem Datenträger, nie von Banken, und du hörst sie mit „Was habe ich verpasst?“. Den Nachrichtentext liest sie nie, außer du wählst das. Braucht Zugriff auf Benachrichtigungen.</string>
+    <string name="vip_people">Personen: %1$s</string>
+    <string name="vip_none">noch niemand</string>
+    <string name="vip_edit">Personen wählen</string>
+    <string name="vip_hint">Mama, Juan, Ana</string>
+    <string name="vip_needs_access">Dafür brauchst du den Zugriff auf Benachrichtigungen oben.</string>
+    <string name="notice_vip">%1$s hat dir über %2$s geschrieben.</string>
+    <string name="parcels_title">Meine Pakete verfolgen</string>
+    <string name="parcels_how">Capri liest nur die Versandmeldungen, die ankommen (die Apps deiner Versanddienste und Shops und Mails über eine Bestellung), führt eine kurze Statusliste auf dem Handy (nie die Sendungsnummer, nie deine Adresse) und sagt dir, welches Paket heute kommt, wenn du fragst. Nichts verlässt dein Handy. Braucht Zugriff auf Benachrichtigungen.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Verbindung zum PC</string>
     <string name="link_got_file">%1$s hat dir eine Datei geschickt</string>

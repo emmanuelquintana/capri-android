@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_title">無事に着いたよ</string>
+    <string name="arrive_how">外出から家のWi-Fiに戻ると、着いたことを誰かに伝えるかどうかCapriが聞くよ。位置情報も新しい権限も使わないし、あなたの「うん」なしに何かを送ることは絶対にないよ。家のWi-Fiにつないで「このWi-Fiを家として保存」をタップしてね。</string>
+    <string name="arrive_home_saved">家のWi-Fi：保存済み</string>
+    <string name="arrive_home_none">家のWi-Fi：まだ保存していない</string>
+    <string name="arrive_who_none">まだ誰もいない</string>
+    <string name="arrive_who_is">伝える相手：%1$s</string>
+    <string name="arrive_save_home">このWi-Fiを家として保存</string>
+    <string name="arrive_saved">保存したよ。このWi-Fiに戻ったら気づくね。</string>
+    <string name="arrive_no_wifi">このネットワークを見分けられなかった。先に家のWi-Fiにつないでね。</string>
+    <string name="arrive_pick_who">誰に伝える？</string>
+    <string name="arrive_who_hint">連絡先の名前（例：お母さん）</string>
+    <string name="arrive_forget">家のWi-Fiを忘れる</string>
+</resources>

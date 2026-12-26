@@ -1411,10 +1411,22 @@
     <string name="car_now">Probar ahora</string>
     <string name="car_now_stop">Dejar de probar</string>
     <string name="car_now_how">Activa el modo coche al momento, para probarlo sin estar en el coche. Vuelve a tocar el botón para apagarlo.</string>
+    <string name="anywhere_title">Contestar hablando</string>
+    <string name="anywhere_how">Capri te lee los mensajes que llegan y los contestas hablando, en cualquier momento y no solo en el coche. Siempre repite tu respuesta y pregunta antes de enviar: nada sale sin tu sí. Necesita el acceso a notificaciones de arriba. Viene apagado.</string>
     <string name="missed_title">¿Qué me perdí?</string>
     <string name="missed_how">Capri guarda los avisos que llegan (solo en memoria, nunca en disco, nunca los de bancos) para que digas «¿qué me perdí?» o te ofrezca un resumen al salir de un juego, del examen o de dormir. Lo redacta en tu teléfono y te dice cuáles importan. Necesita el acceso a notificaciones.</string>
     <string name="missed_ai">Que una IA lo redacte</string>
     <string name="missed_ai_how">Solo si lo activas, una copia limpia (app, quién escribe y un texto corto sin números largos) va a la IA que ya usas para redactar el resumen. Apagado: nada sale de tu teléfono.</string>
+    <string name="vip_title">Personas importantes</string>
+    <string name="vip_how">Con esto activado, Capri solo te avisa de los mensajes de las personas que elijas. Los de los demás se guardan solo en memoria, nunca en disco, nunca los de bancos, y los oyes con «¿qué me perdí?». Nunca lee el texto del mensaje salvo que lo elijas. Necesita el acceso a notificaciones.</string>
+    <string name="vip_people">Personas: %1$s</string>
+    <string name="vip_none">nadie todavía</string>
+    <string name="vip_edit">Elegir personas</string>
+    <string name="vip_hint">Mamá, Juan, Ana</string>
+    <string name="vip_needs_access">Esto necesita el acceso a notificaciones de arriba.</string>
+    <string name="notice_vip">%1$s te escribió por %2$s.</string>
+    <string name="parcels_title">Seguir mis paquetes</string>
+    <string name="parcels_how">Capri lee solo los avisos de envíos que llegan (las apps de tus paqueterías y tiendas, y los correos que hablan de un pedido), guarda una lista corta del estado en el teléfono (nunca el número de rastreo, nunca tu dirección) y te dice qué paquete llega hoy cuando lo preguntas. Nada sale de tu teléfono. Necesita el acceso a notificaciones.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Enlace con tu compu</string>
     <string name="link_got_file">%1$s te mandó un archivo</string>

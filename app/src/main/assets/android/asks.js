@@ -218,6 +218,9 @@ function extraAskInner(text, lang) {
   if (agenda) return agenda;
   // (1.18) «prepárame para mañana»: she gathers your day, proposes the steps and waits for your «sí» (errand.js); its yes/no is read
   // before the routines (below), so «sí» is never taken by them
+  // (1.18) «Capri, practiquemos inglés»: a practice session (practice.js); its lines are shown by listen.js (quiet)
+  const practiced = window.dev?.practice?.ask(said);
+  if (practiced) return practiced;
   const errand = window.dev?.errands?.ask(said);
   if (errand) return errand;
   // (1.17.0) "guardé el pasaporte en el cajón", "¿dónde dejé el pasaporte?": where things are (place.js), before her memory's "recuerda que…" (memory.js)
@@ -307,6 +310,16 @@ function extraAskInner(text, lang) {
   if (words <= 12) {
     const missed = window.dev?.missed?.ask(said);
     if (missed) return missed;
+  }
+  // (1.18) "avísame solo si escribe mi mamá", "quiénes son mis personas importantes": the people whose messages she announces (vip.js; the caller waits for `later`)
+  if (words <= 16) {
+    const vip = window.dev?.vip?.ask(said);
+    if (vip) return vip;
+  }
+  // (1.18) "¿qué paquetes me llegan?": the shipping notices kept on the phone, as a status list (parcels.js; the caller waits for `later`)
+  if (words <= 12) {
+    const parcels = window.dev?.parcels?.ask(said);
+    if (parcels) return parcels;
   }
   // (1.17.0) "contesta ese correo", "responde al correo de Ana que sí": she drafts it and leaves it in your mail app (mail-reply.js; the caller waits for `later`)
   if (words <= 14) {

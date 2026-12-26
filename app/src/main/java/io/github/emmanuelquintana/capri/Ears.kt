@@ -1403,6 +1403,8 @@ class Ears(private val service: CapriService) {
     }
 
     private fun language(): String {
+        // (1.18, «Practicar idiomas») the language being practiced, while a session has the mic (PracticeMic.kt)
+        practiceLang?.let { p -> if (p.substringBefore('-') in PRACTICE_LANGS) return p }
         val lang = Lang.get(service).takeIf { it != "auto" } ?: Locale.getDefault().language
         return when (lang.substringBefore('-')) {
             "es" -> accent("es-MX")
@@ -1492,13 +1494,16 @@ class Ears(private val service: CapriService) {
         /** Session-only: never restored automatically after the service ends. */
         @Volatile var conversation = false
             private set
+        /** (1.18, «Practicar idiomas») the language her ears listen in while a practice session has the mic; null = the app's. */
+        @Volatile var practiceLang: String? = null
+        private val PRACTICE_LANGS = setOf("es", "en", "fr", "pt", "ru", "vi", "ja", "de", "it")
         fun setConversation(context: Context, on: Boolean) {
             val svc = CapriService.current
             val active = on && allowed(context) && svc?.ears?.held == false && !GptLive.running &&
                 !CapriService.gamer && !CapriService.saving && !MicGuard.busy(context)
             if (conversation == active) return
             conversation = active
-            if (!active) { dictating = false; dictatingOwnsConversation = false } // (the conversation ended: so did the dictation's mic)
+            if (!active) { dictating = false; dictatingOwnsConversation = false; practiceLang = null } // (the conversation ended: so did the dictation's mic and a practice's language)
             svc?.ears?.conversationChanged()
             svc?.voiceChanged()
         }

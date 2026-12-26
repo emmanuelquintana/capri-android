@@ -40,6 +40,7 @@ import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17)
 import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
 import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
 import { calendarMode, restoreRaw as restoreCalendarRaw } from './calendar.js';
+import { practice } from './practice.js'; // (1.18) «practiquemos inglés»: a practice session with her, in the language you learn (practice.js)
 import { errands } from './errand.js'; // (1.18) «prepárame para mañana»: your day gathered, the steps proposed, done after your «sí» (errand.js)
 import { createUndo } from './undo.js'; // (1.17 «Deshacer») takes back what she saved (expenses, lists, agenda, payments, habits, places, routines, reminders) // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
@@ -86,11 +87,14 @@ import { checkIn } from './checkin.js';
 import { typing } from './typing.js';
 import { appChat } from './appchat.js';
 import { callMode } from './callmode.js'; // (1.17) modo llamada
+import { arrive } from './arrive.js'; // (1.18) «Llegué bien»: back on your home Wi-Fi, she offers to tell someone
 import { carMode } from './carmode.js'; // (1.18) modo coche: the car's Bluetooth, her messages and replies
 import { followUp } from './followup.js'; // (1.18) conversación seguida: «Te sigo escuchando» while her ears wait for your next words
 import { sleepMode } from './sleep.js';
 import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 import { missedMode } from './missed.js';
+import { vipMode } from './vip.js'; // (1.18) «Personas importantes»
+import { parcelsMode } from './parcels.js'; // (1.18) «seguir mis paquetes»: shipping notices, a status list on the phone (optional)
 import { mailReplyMode } from './mail-reply.js'; // (1.17.0) «contesta ese correo»: a draft in your mail app, sent only with your yes
 import { initMeeting } from './meeting.js'; // (1.18) «toma notas de la clase»: local notes, always-visible recording bar
 import { dictateMode } from './dictate.js'; // (1.17.0) «dicta un mensaje»: she gives it back well written
@@ -135,7 +139,7 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], remindQuiet: 'wait', snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
+  jealous: true, closePages: true, reminders: [], remindQuiet: 'wait', snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, togetherPace: 'normal', togetherHear: true, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
   spontaneous: false, spontaneousEvery: 30, talk: 'normal', location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
@@ -2611,6 +2615,7 @@ ready.then(() => {
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
     window.dev.callmode = callMode({ lang: () => resolveLang(cfg.lang) }); // (1.17) modo llamada: initiative, no repeats, hang up
     window.dev.car = carMode({ lang: () => resolveLang(cfg.lang) }); // (1.18) modo coche: reads your messages, takes your reply on «sí»
+    window.dev.arrive = arrive({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.18) «Llegué bien»: only offers; sends nothing alone
     window.dev.followup = followUp({ lang: () => resolveLang(cfg.lang) }); // (1.18) the follow-up window's pill
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
     window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
@@ -2648,6 +2653,8 @@ ready.then(() => {
     window.dev.dictate = dictateMode({ lang: () => resolveLang(cfg.lang) }); // «Dictar y pulir» (1.17)
     window.dev.meeting = initMeeting({ lang: () => resolveLang(cfg.lang) }); // (1.18) notas de clases y reuniones
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
+    window.dev.vip = vipMode({ lang: () => resolveLang(cfg.lang) }); // «Personas importantes» (1.18, optional: Ajustes › Notificaciones)
+    window.dev.parcels = parcelsMode({ lang: () => resolveLang(cfg.lang) }); // «Seguir mis paquetes» (1.18, optional: Ajustes › Notificaciones)
     window.dev.mailReply = mailReplyMode({ lang: () => resolveLang(cfg.lang) }); // «Contestar correos» (1.17, optional: Ajustes › Notificaciones)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
@@ -2681,6 +2688,7 @@ ready.then(() => {
     });
     // (1.18) «prepárame para mañana»: after the undo (each step is one of her commands, run through routineStep)
     window.dev.errands = errands({ lang: () => resolveLang(cfg.lang), run: routineStep, now: () => Date.now() });
+    window.dev.practice = practice({ lang: () => resolveLang(cfg.lang) }); // (1.18) «practiquemos inglés» (practice.js)
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

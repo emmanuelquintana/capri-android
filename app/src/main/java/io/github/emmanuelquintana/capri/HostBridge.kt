@@ -76,6 +76,20 @@ class HostBridge(private val service: CapriService) {
 
     private fun obj(args: Any?) = args as? JSONObject ?: JSONObject()
 
+    /** (1.18, «Personas importantes») what her page shows: on, the names, how many held, and whether the notice access is given. */
+    private fun vipState(): JSONObject = JSONObject()
+        .put("supported", true)
+        .put("on", ImportantPeople.on(service))
+        .put("names", JSONArray(ImportantPeople.names(service)))
+        .put("held", ImportantPeople.held)
+        .put("allowed", CapriNotifications.allowed(service))
+
+    /** The held count starts again; what is kept for «qué me perdí» goes too, unless that summary is on by itself. */
+    private fun clearHeldPeople() {
+        ImportantPeople.clearHeld()
+        if (!NoticePolicy(service).missed) CapriNotifications.instance?.clearMissed()
+    }
+
     private fun clipboard(): String {
         val latch = java.util.concurrent.CountDownLatch(1)
         var text = ""
@@ -364,9 +378,24 @@ class HostBridge(private val service: CapriService) {
         }
         "media:open" -> CapriNotifications.instance?.openPlayer() ?: false
         // (1.17) «¿qué me perdí?»: the summary's notices (kept in memory only when you turned it on, never a bank's)
-        "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
-        "missed:get" -> if (NoticePolicy(service).missed) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
+        "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed || ImportantPeople.active(service)).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
+        "missed:get" -> if (NoticePolicy(service).missed || ImportantPeople.active(service)) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
         "missed:clear" -> { CapriNotifications.instance?.clearMissed(); true }
+        // (1.18, «Personas importantes») the people she announces (ImportantPeople.kt): on, the names, how many messages she held
+        "vip:state" -> vipState()
+        "vip:set" -> obj(args).let { a ->
+            if (a.has("on")) {
+                ImportantPeople.setOn(service, a.optBoolean("on"))
+                if (!a.optBoolean("on")) clearHeldPeople()
+            }
+            a.optJSONArray("names")?.let { arr -> ImportantPeople.setNames(service, (0 until arr.length()).map { arr.optString(it) }) }
+            if (a.has("add")) ImportantPeople.add(service, a.optString("add"))
+            if (a.has("remove")) ImportantPeople.remove(service, a.optString("remove"))
+            vipState()
+        }
+        "vip:clear" -> { clearHeldPeople(); true }
+        // (1.18, «Seguir mis paquetes») on/off and the notice access; the notices themselves come as «parcel:notice» (CapriNotifications)
+        "parcels:state" -> NoticePolicy(service).let { JSONObject().put("on", it.parcels).put("allowed", CapriNotifications.allowed(service)) }
         // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
         "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }
         "mail:last" -> if (AppLock.isLocked(service) || !NoticePolicy(service).mailReply) JSONArray() else CapriNotifications.instance?.mailBox() ?: JSONArray()
@@ -380,14 +409,28 @@ class HostBridge(private val service: CapriService) {
         "car:set" -> obj(args).let { a ->
             if (a.has("enabled")) CarMode.setEnabled(service, a.optBoolean("enabled"))
             if (a.has("full")) CarMode.setFull(service, a.optBoolean("full"))
+            if (a.has("anywhere")) CarMode.setAnywhere(service, a.optBoolean("anywhere"))
             a.optJSONArray("devices")?.let { arr ->
                 CarMode.setDevices(service, (0 until arr.length()).map { arr.optString(it) }.filter { it.isNotBlank() }.toSet())
             }
             if (a.has("now")) CarMode.setManual(service, a.optBoolean("now"))
             CarMode.status(service)
         }
+        // (1.18, «Llegué bien») the home Wi-Fi and who to tell (ArriveWatch.kt); arrive.js asks for this when the phone gets home
+        "arrive:status" -> ArriveWatch.status(service)
+        "arrive:set" -> obj(args).let { a ->
+            if (a.has("who")) ArriveWatch.setContact(service, a.optString("who"), a.optString("app", ArriveWatch.app(service)))
+            if (a.optBoolean("saveHome")) ArriveWatch.saveHome(service)
+            if (a.optBoolean("forgetHome")) ArriveWatch.forgetHome(service)
+            if (a.has("enabled")) ArriveWatch.setEnabled(service, a.optBoolean("enabled")) else ArriveWatch.refresh(service)
+            ArriveWatch.status(service)
+        }
         "car:inbox" -> if (AppLock.isLocked(service)) JSONArray() else CarMode.inbox(service)
         "car:listen" -> obj(args).let { a -> CarMode.listenFor(service, a.optLong("ms", 0L).coerceIn(0L, 60_000L)); true }
+        // (1.18, «Practicar idiomas») her ears in the language you practice (PracticeMic.kt); 0 lets go, even when locked
+        "practice:listen" -> obj(args).let { a ->
+            if (AppLock.isLocked(service) && a.optLong("ms", 0L) > 0L) false else { PracticeMic.listenFor(service, a.optLong("ms", 0L).coerceIn(0L, 60_000L), a.optString("lang")); true }
+        }
 
         // Android never lets an app close another one: her "close Discord" answers with this
         "apps:list" -> JSONArray()

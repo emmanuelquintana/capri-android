@@ -5,6 +5,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 ## 1.18.0
 
 - **✨ Nouveautés**
+- **C’est une arnaque ?** partage un message, colle-le dans le chat ou envoie une capture et demande « c’est une arnaque ? ». Capri te dit quels signes suspects elle voit (pression, demande de code ou d’argent, liens imitant une banque) et quoi faire. Elle n’ouvre jamais les liens, masque les longs numéros et mots de passe avant de demander, et ne te dit jamais que c’est sûr : elle signale seulement des indices. Sans internet, elle repère quand même ce qu’elle voit dans le texte.
 - **Moments spéciaux :** dis à Capri « note une date spéciale : l’anniversaire de maman est le 3 mai », et elle la fête avec toi ce jour-là. Votre anniversaire est aussi célébré (à 7, 30 et 100 jours, puis chaque année), et « garde ce moment : j’ai réussi l’examen » remplit ton album de souvenirs. Dis « mon album » pour le voir. Tout reste sur ton téléphone.
 - **Sans internet, sans souci :** si tu perds la connexion, Capri te dit ce qu’elle ne peut pas faire à ce moment-là et ce qu’elle peut encore (rappels, listes, dépenses, agenda, habitudes, parler avec elle). Demande-lui « que peux-tu faire sans internet ? ».
 - **Signalement en un geste :** si Capri plante ou se ferme toute seule, un bouton apparaît pour nous prévenir. Tu vois exactement ce qui est envoyé et rien ne part si tu ne touches pas « Envoyer » ; jamais tes conversations. Il est aussi dans les Réglages.
@@ -16,6 +17,12 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Automatisations à la voix :** dis « quand je branche mes écouteurs, lance ma musique » ou « quand je charge la nuit, active ne pas déranger ». Tu les vois, mets en pause et supprimes dans Mon Capri › Automatisations. Ce qui envoie, appelle ou paie demande toujours un « oui ».
 - **Notes de cours et de réunions :** dis « prends des notes du cours » et Capri enregistre avec un avis visible, transcrit sur ton appareil, ne garde jamais l’audio et, à la fin, te donne le résumé, les décisions et les tâches.
 - **Des missions complètes :** dis « prépare-moi pour demain » et Capri vérifie ton agenda, la météo, tes paiements et tes alarmes, te propose un plan et ne le fait que si tu dis « oui ».
+- **Personnes importantes :** dis « ne me préviens que si ma mère m’écrit » et Capri ne t’avertit que des messages des personnes choisies ; le reste est gardé dans la mémoire du téléphone et tu l’entends avec « qu’ai-je raté ». À régler dans Réglages › Notifications.
+- **Répondre aux messages à voix haute, partout :** un nouvel interrupteur à côté du mode voiture (désactivé au départ) : Capri te lit les messages qui arrivent et tu réponds à voix haute à tout moment, sans Bluetooth de voiture. Rien n’est envoyé sans ton « oui ».
+- **« Bien arrivé » :** quand tu retrouves le Wi-Fi enregistré comme ta maison, Capri te propose de prévenir la personne de ton choix. Elle n’envoie jamais seule, n’utilise pas ta position et c’est désactivé au départ.
+- **Suivre mes colis :** Capri lit les avis de tes envois, ne garde sur le téléphone qu’une liste d’états et répond à « quels colis j’attends ? » ou « quelque chose arrive aujourd’hui ? ». À activer dans Réglages › Notifications.
+- **Regarder ensemble :** pendant que tu regardes une vidéo avec elle, Capri entend aussi ce qui se dit et réagit. Choisis à quelle fréquence elle commente (« commente plus souvent », « tais-toi un moment »).
+- **S’entraîner aux langues :** dis « pratiquons l’anglais » et vous parlez à voix haute à ton niveau ; elle corrige une chose par tour, calmement, et retient tes points faibles pour y revenir.
 
 ## 1.17.1
 
