@@ -328,6 +328,7 @@ class PageActivity : Activity() {
             .put("lang", Lang.current(this@PageActivity))
             .put("motion", Store(this@PageActivity).configString("motion") ?: "auto")
             .put("name", CapriSettings.name(this@PageActivity))
+            .put("easy", Easy.on(this@PageActivity)) // (1.18) «Modo fácil»: a11y.js zooms the page in
             .put("game", intent.getStringExtra(EXTRA_GAME) ?: "")
             .toString()
 

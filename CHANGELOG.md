@@ -25,6 +25,8 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Ver juntos:** mientras ves un video con ella, Capri también oye lo que se dice y reacciona. Elige qué tan seguido comenta («comenta más seguido», «cállate un rato»).
 - **Practicar idiomas:** di «practiquemos inglés» y conversan por voz al nivel que tú elijas; te corrige una cosa por turno, con calma, y recuerda en qué fallas para retomarlo.
 - **Su cuarto, el clima y lo que se abre con el tiempo:** Capri tiene su propio cuarto (Mi Capri › Su cuarto, o di «muéstrame tu cuarto»): lo decoras con pósters, alfombras, lámparas, estantes y vistas de la ventana, y la ves hacer lo que toca a esa hora (dormir de noche, saludar en la mañana). Con los días juntas se abren cosas nuevas y te avisa; lo que ya tenías nunca se bloquea. Si lo prendes, mira el clima de tu ciudad: la ventana lo muestra y se pone abrigo si hace frío o llueve, y vuelve a su ropa cuando pasa. Viene apagado y solo sale el nombre de tu ciudad.
+- **Descubre a Capri:** cada semana, en Inicio, Capri te enseña una cosa que puede hacer y que aún no has probado, con un botón para abrirla. Sin avisos ni notificaciones: tú decides si la pruebas o tocas «Ya la uso».
+- **Modo fácil:** letra más grande y solo los botones que necesitas (Hablar con Capri, Ayuda y Ajustes). Se enciende en Ajustes y todo sigue ahí cuando lo apagas.
 
 ## 1.17.1
 

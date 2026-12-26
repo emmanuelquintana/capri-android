@@ -24,6 +24,8 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Assistir juntos:** enquanto você assiste a um vídeo com ela, a Capri também ouve o que é dito e reage. Escolha a frequência dos comentários («comenta mais seguido», «fica quieta um tempo»).
 - **Praticar idiomas:** diga «vamos praticar inglês» e vocês conversam por voz no nível que você escolher; ela corrige uma coisa por vez, com calma, e lembra onde você erra para retomar.
 - **O quarto dela, o clima e o que se abre com o tempo:** a Capri tem seu próprio quarto (Minha Capri › O quarto dela, ou diga «me mostra o seu quarto»): decore com pôsteres, tapetes, luminárias, estantes e vistas da janela, e veja o que ela faz em cada hora (dormir à noite, acenar de manhã). Coisas novas se abrem com os dias juntas e ela avisa; o que você já tinha nunca é bloqueado. Se ligar, ela olha o clima da sua cidade: a janela mostra e ela veste um casaco se estiver frio ou chovendo, depois volta à roupa dela. Vem desligado e só sai o nome da sua cidade.
+- **Descubra a Capri:** toda semana, no Início, a Capri mostra uma coisa que ela sabe fazer e que você ainda não experimentou, com um botão para abrir. Sem avisos nem notificações: você decide se experimenta ou toca em “Eu já uso”.
+- **Modo fácil:** letras maiores e só os botões de que você precisa (Falar com a Capri, Ajuda e Ajustes). Liga-se em Ajustes e tudo continua lá quando você desliga.
 
 ## 1.17.1
 

@@ -24,6 +24,8 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Zusammen schauen:** Während du mit ihr ein Video schaust, hört Capri auch, was gesagt wird, und reagiert. Wähle, wie oft sie kommentiert („kommentiere öfter“, „sei kurz still“).
 - **Sprachen üben:** Sag „lass uns Englisch üben“ und ihr sprecht auf dem gewählten Niveau; sie korrigiert pro Runde nur eine Sache, ruhig, und merkt sich deine Schwächen, um darauf zurückzukommen.
 - **Ihr Zimmer, das Wetter und was sich mit der Zeit öffnet:** Capri hat ihr eigenes Zimmer (Mein Capri › Ihr Zimmer, oder sag „zeig mir dein Zimmer“): richte es mit Postern, Teppichen, Lampen, Regalen und Fensterblicken ein und sieh, was sie zur jeweiligen Uhrzeit tut (nachts schlafen, morgens winken). Mit den gemeinsamen Tagen öffnen sich neue Dinge und sie sagt es dir; was du schon hattest, wird nie gesperrt. Wenn du es einschaltest, schaut sie nach dem Wetter deiner Stadt: das Fenster zeigt es und sie zieht bei Kälte oder Regen etwas Warmes an, danach wieder ihre Sachen. Standardmäßig aus; es geht nur der Name deiner Stadt raus.
+- **Entdecke Capri:** Jede Woche zeigt dir Capri auf der Startseite eine Sache, die sie kann und die du noch nicht probiert hast, mit einer Taste zum Öffnen. Ohne Benachrichtigungen: Du entscheidest, ob du es probierst oder „Nutze ich schon“ tippst.
+- **Einfacher Modus:** größere Schrift und nur die Tasten, die du brauchst (Mit Capri sprechen, Hilfe und Einstellungen). In den Einstellungen einschalten; wenn du ihn ausschaltest, ist alles wieder da.
 
 ## 1.17.1
 
