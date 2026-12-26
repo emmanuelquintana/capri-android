@@ -271,6 +271,11 @@ function extraAskInner(text, lang) {
     const moment = window.dev?.moments?.ask(said);
     if (moment) return moment;
   }
+  // (1.18) a friend's code («CAPRI-AMIGOS-…») pasted in the chat, or «abre mis amigos / los retos»: the Amigos screen (friends.js, private)
+  if (words <= 40) {
+    const friend = window.dev?.friends?.ask(said);
+    if (friend) return friend;
+  }
   // (1.10.0) "Capri, divídete" / "júntense": two of her, or one again (twin.js)
   const twin = window.dev?.twin;
   if (twin && words <= 8 && SPLIT_ASK.test(said)) {
