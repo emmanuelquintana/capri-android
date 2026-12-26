@@ -16,6 +16,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Automatisations à la voix :** dis « quand je branche mes écouteurs, lance ma musique » ou « quand je charge la nuit, active ne pas déranger ». Tu les vois, mets en pause et supprimes dans Mon Capri › Automatisations. Ce qui envoie, appelle ou paie demande toujours un « oui ».
 - **Notes de cours et de réunions :** dis « prends des notes du cours » et Capri enregistre avec un avis visible, transcrit sur ton appareil, ne garde jamais l’audio et, à la fin, te donne le résumé, les décisions et les tâches.
 - **Des missions complètes :** dis « prépare-moi pour demain » et Capri vérifie ton agenda, la météo, tes paiements et tes alarmes, te propose un plan et ne le fait que si tu dis « oui ».
+- **Personnes importantes :** dis « ne me préviens que si ma mère m’écrit » et Capri ne t’avertit que des messages des personnes choisies ; le reste est gardé dans la mémoire du téléphone et tu l’entends avec « qu’ai-je raté ». À régler dans Réglages › Notifications.
 
 ## 1.17.1
 

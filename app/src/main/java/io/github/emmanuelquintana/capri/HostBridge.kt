@@ -76,6 +76,20 @@ class HostBridge(private val service: CapriService) {
 
     private fun obj(args: Any?) = args as? JSONObject ?: JSONObject()
 
+    /** (1.18, «Personas importantes») what her page shows: on, the names, how many held, and whether the notice access is given. */
+    private fun vipState(): JSONObject = JSONObject()
+        .put("supported", true)
+        .put("on", ImportantPeople.on(service))
+        .put("names", JSONArray(ImportantPeople.names(service)))
+        .put("held", ImportantPeople.held)
+        .put("allowed", CapriNotifications.allowed(service))
+
+    /** The held count starts again; what is kept for «qué me perdí» goes too, unless that summary is on by itself. */
+    private fun clearHeldPeople() {
+        ImportantPeople.clearHeld()
+        if (!NoticePolicy(service).missed) CapriNotifications.instance?.clearMissed()
+    }
+
     private fun clipboard(): String {
         val latch = java.util.concurrent.CountDownLatch(1)
         var text = ""
@@ -364,9 +378,22 @@ class HostBridge(private val service: CapriService) {
         }
         "media:open" -> CapriNotifications.instance?.openPlayer() ?: false
         // (1.17) «¿qué me perdí?»: the summary's notices (kept in memory only when you turned it on, never a bank's)
-        "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
-        "missed:get" -> if (NoticePolicy(service).missed) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
+        "missed:state" -> NoticePolicy(service).let { JSONObject().put("on", it.missed || ImportantPeople.active(service)).put("ai", it.missed && it.missedAi).put("allowed", CapriNotifications.allowed(service)) }
+        "missed:get" -> if (NoticePolicy(service).missed || ImportantPeople.active(service)) CapriNotifications.instance?.missed(obj(args).optLong("since")) ?: JSONArray() else JSONArray()
         "missed:clear" -> { CapriNotifications.instance?.clearMissed(); true }
+        // (1.18, «Personas importantes») the people she announces (ImportantPeople.kt): on, the names, how many messages she held
+        "vip:state" -> vipState()
+        "vip:set" -> obj(args).let { a ->
+            if (a.has("on")) {
+                ImportantPeople.setOn(service, a.optBoolean("on"))
+                if (!a.optBoolean("on")) clearHeldPeople()
+            }
+            a.optJSONArray("names")?.let { arr -> ImportantPeople.setNames(service, (0 until arr.length()).map { arr.optString(it) }) }
+            if (a.has("add")) ImportantPeople.add(service, a.optString("add"))
+            if (a.has("remove")) ImportantPeople.remove(service, a.optString("remove"))
+            vipState()
+        }
+        "vip:clear" -> { clearHeldPeople(); true }
         // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
         "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }
         "mail:last" -> if (AppLock.isLocked(service) || !NoticePolicy(service).mailReply) JSONArray() else CapriNotifications.instance?.mailBox() ?: JSONArray()

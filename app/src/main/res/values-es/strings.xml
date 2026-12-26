@@ -1417,6 +1417,14 @@
     <string name="missed_how">Capri guarda los avisos que llegan (solo en memoria, nunca en disco, nunca los de bancos) para que digas «¿qué me perdí?» o te ofrezca un resumen al salir de un juego, del examen o de dormir. Lo redacta en tu teléfono y te dice cuáles importan. Necesita el acceso a notificaciones.</string>
     <string name="missed_ai">Que una IA lo redacte</string>
     <string name="missed_ai_how">Solo si lo activas, una copia limpia (app, quién escribe y un texto corto sin números largos) va a la IA que ya usas para redactar el resumen. Apagado: nada sale de tu teléfono.</string>
+    <string name="vip_title">Personas importantes</string>
+    <string name="vip_how">Con esto activado, Capri solo te avisa de los mensajes de las personas que elijas. Los de los demás se guardan solo en memoria, nunca en disco, nunca los de bancos, y los oyes con «¿qué me perdí?». Nunca lee el texto del mensaje salvo que lo elijas. Necesita el acceso a notificaciones.</string>
+    <string name="vip_people">Personas: %1$s</string>
+    <string name="vip_none">nadie todavía</string>
+    <string name="vip_edit">Elegir personas</string>
+    <string name="vip_hint">Mamá, Juan, Ana</string>
+    <string name="vip_needs_access">Esto necesita el acceso a notificaciones de arriba.</string>
+    <string name="notice_vip">%1$s te escribió por %2$s.</string>
     <!-- (1.17.0) celular ↔ PC (Link.kt) -->
     <string name="link_channel">Enlace con tu compu</string>
     <string name="link_got_file">%1$s te mandó un archivo</string>

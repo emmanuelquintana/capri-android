@@ -16,6 +16,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Tự động hóa bằng giọng nói:** hãy nói «khi tôi cắm tai nghe, phát nhạc của tôi» hoặc «khi tôi sạc vào ban đêm, bật không làm phiền». Bạn xem, tạm dừng và xóa chúng trong Capri của tôi › Tự động hóa. Việc gì gửi, gọi hay thanh toán đều luôn hỏi bạn «có».
 - **Ghi chú buổi học và cuộc họp:** hãy nói «ghi chú buổi học» và Capri ghi âm với thông báo hiển thị rõ, chép lời ngay trên thiết bị của bạn, không lưu âm thanh và khi kết thúc đưa cho bạn bản tóm tắt, các quyết định và việc cần làm.
 - **Giao việc trọn gói:** hãy nói «chuẩn bị cho tôi ngày mai», Capri sẽ xem lịch, thời tiết, các khoản thanh toán và báo thức của bạn, đề xuất một kế hoạch và chỉ làm khi bạn nói «có».
+- **Người quan trọng:** nói «chỉ báo khi mẹ nhắn» và Capri chỉ báo tin nhắn của những người bạn chọn; phần còn lại được giữ trong bộ nhớ điện thoại và bạn nghe lại bằng «mình đã bỏ lỡ gì». Chỉnh trong Cài đặt › Thông báo.
 
 ## 1.17.1
 
