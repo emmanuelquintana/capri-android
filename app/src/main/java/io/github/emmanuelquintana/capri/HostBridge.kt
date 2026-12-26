@@ -395,6 +395,15 @@ class HostBridge(private val service: CapriService) {
         }
         "vip:clear" -> { clearHeldPeople(); true }
         // (1.18, «Seguir mis paquetes») on/off and the notice access; the notices themselves come as «parcel:notice» (CapriNotifications)
+        // (1.18, «Resumen de partida») the phone's own temperature, battery and thermal state while you play (GameWatch.vitals); no FPS: Android doesn't give them
+        "game:vitals" -> service.games?.vitals() ?: JSONObject()
+        // (1.18, «Subtítulos») the video you pick: its sound cut in 60 s pieces (SubsAudio.kt); the answer to «subs:pick» comes as the event «subs:ready»
+        "subs:pick" -> {
+            service.startActivity(android.content.Intent(service, SubsPickActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            JSONObject().put("started", true)
+        }
+        "subs:chunk" -> SubsAudio.chunk(service, obj(args).optInt("i", -1)) ?: JSONObject.NULL
+        "subs:clear" -> { SubsAudio.clear(service); true }
         "parcels:state" -> NoticePolicy(service).let { JSONObject().put("on", it.parcels).put("allowed", CapriNotifications.allowed(service)) }
         // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
         "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }

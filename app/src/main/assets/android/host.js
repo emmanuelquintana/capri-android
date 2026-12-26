@@ -94,6 +94,9 @@ import { sleepMode } from './sleep.js';
 import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 import { missedMode } from './missed.js';
 import { vipMode } from './vip.js'; // (1.18) «Personas importantes»
+import { creatorMode } from './creator.js'; // (1.18) «Ideas para videos»: ideas, títulos y guiones con el estilo de tu canal
+import { subtitlesMode } from './subtitles.js'; // (1.18) «Subtítulos»: el sonido de un video que eliges, en .srt y .vtt
+import { gameSession } from './gamesession.js'; // (1.18) «Resumen de partida»: how long, how hot, how much battery, when gamer mode ends
 import { parcelsMode } from './parcels.js'; // (1.18) «seguir mis paquetes»: shipping notices, a status list on the phone (optional)
 import { mailReplyMode } from './mail-reply.js'; // (1.17.0) «contesta ese correo»: a draft in your mail app, sent only with your yes
 import { initMeeting } from './meeting.js'; // (1.18) «toma notas de la clase»: local notes, always-visible recording bar
@@ -2355,6 +2358,7 @@ const GAMER_LINES = {
   it: { on: ['Modalità gamer. Resto piccola qui, vai a vincere.', 'Modalità gamer attiva. Non ti disturbo, choom.'], off: ['Com’è andata la partita?', 'Modalità gamer disattivata. Hai vinto?'] },
 };
 function gamerMode(on) {
+  window.dev?.gameSession?.gamer(on); // (1.18) «Resumen de partida»
   const dev = window.dev;
   const capri = dev?.capri;
   if (!capri) return;
@@ -2654,6 +2658,9 @@ ready.then(() => {
     window.dev.meeting = initMeeting({ lang: () => resolveLang(cfg.lang) }); // (1.18) notas de clases y reuniones
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
     window.dev.vip = vipMode({ lang: () => resolveLang(cfg.lang) }); // «Personas importantes» (1.18, optional: Ajustes › Notificaciones)
+    window.dev.gameSession = gameSession({ lang: () => resolveLang(cfg.lang) }); // «Resumen de partida» (1.18)
+    window.dev.creator = creatorMode({ lang: () => resolveLang(cfg.lang) }); // «Ideas para videos» (1.18)
+    window.dev.subtitles = subtitlesMode({ lang: () => resolveLang(cfg.lang) }); // «Subtítulos» (1.18)
     window.dev.parcels = parcelsMode({ lang: () => resolveLang(cfg.lang) }); // «Seguir mis paquetes» (1.18, optional: Ajustes › Notificaciones)
     window.dev.mailReply = mailReplyMode({ lang: () => resolveLang(cfg.lang) }); // «Contestar correos» (1.17, optional: Ajustes › Notificaciones)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
