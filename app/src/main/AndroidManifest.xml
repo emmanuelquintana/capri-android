@@ -57,6 +57,9 @@
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
         <package android:name="com.termux" />
+        <!-- (1.18) WhatsApp: Capri's sticker pack is handed to it (StickerProvider.kt) -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
         <package android:name="moe.shizuku.privileged.api" />
         <!-- (1.14.0) the music apps (MusicSession.kt): a song goes to their app, and their player is read -->
         <package android:name="com.spotify.music" />
@@ -280,6 +283,14 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- (1.18) Capri's stickers: WhatsApp reads the pack from here (StickerProvider.kt), with its own permission; read-only -->
+        <provider
+            android:name=".StickerProvider"
+            android:authorities="${applicationId}.stickers"
+            android:enabled="true"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
 
         <!-- the downloaded update, for Android's installer screen only (ApkProvider.kt) -->
         <provider
