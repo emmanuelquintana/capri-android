@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stories_title">Bedtime stories</string>
+    <string name="p_stories_how">Capri invents a gentle bedtime story and reads it to you, then switches itself off. Say “Capri, tell me a bedtime story” or “read me a story about dragons”.</string>
+</resources>

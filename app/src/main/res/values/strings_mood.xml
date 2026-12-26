@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mood_title">Your mood</string>
+    <string name="p_mood_how">Your mood, kept on this phone only: mark how you feel each day with a face and see the month as a calendar. Say “Capri, I feel good today”.</string>
+</resources>

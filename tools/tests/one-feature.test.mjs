@@ -11,6 +11,10 @@ const [ex, ro, cm, sc, mi, li, im, br, di, re, pi, me, pg, rp, pl] = await Promi
   ['expenses-core', 'routines-core', 'callmode-core', 'selfcheck-core', 'missed-core', 'link-core', 'image-core', 'briefing-core', 'dictate-core', 'receipt-core', 'pilot-core', 'memory-core', 'page-core', 'reminders-plus-core', 'place-core'].map(m));
 const mr = await m('mail-reply-core');
 const ha = await m('habits-words');
+const jw = await m('journal-words'); // (1.18) diary by voice
+const mdw = await m('mood-words'); // (1.18) mood log
+const bw = await m('breathe-words'); // (1.18) breathing
+const sw = await m('stories-words'); // (1.18) bedtime stories
 const mw = await m('moments-words'); // (1.18) fechas especiales, momentos del álbum, «mis recuerdos», «¿cuándo es nuestro aniversario?»
 const uc = await m('undo-core'); // (1.17 «Deshacer») «deshacer» / «undo» in the 9 languages
 const lc = await m('lists-core');
@@ -44,6 +48,10 @@ const DETECT = {
   pageLink: (t) => pg.wantsLink(t),
   mailReply: (t) => mr.MAIL_REPLY_ASK.test(t),
   habits: (t) => ha.parse(t, HABITS, 'es'),
+  journal: (t) => jw.parse(t),
+  mood: (t) => mdw.parse(t),
+  breathe: (t) => bw.parse(t),
+  stories: (t) => sw.parse(t, 'es', false),
   moments: (t) => mw.parse(t, { dates: [] }, 'es'),
   lists: (t) => lc.parse(t, 'es'),
   agenda: (t) => cal.parse(t, { now: FIXED_NOW, lang: 'es' }),
@@ -93,6 +101,11 @@ const ONE = [
   // (1.18) momentos y recuerdos: fechas especiales, el álbum, los días juntas (moments-words.js)
   ['guarda este momento: aprobé el examen', 'moments'], ['apunta una fecha especial: el cumpleaños de mamá es el 3 de mayo', 'moments'], ['save this moment: I passed the exam', 'moments'],
   ['abre mi álbum', 'moments'], ['mis recuerdos', 'moments'], ['¿cuándo es nuestro aniversario?', 'moments'], ['how many days have we been together?', 'moments'], ['quita la fecha del cumpleaños de mamá', 'moments'],
+  // (1.18) bienestar: diario, ánimo, respirar, cuentos
+  ['querido diario, hoy me fue bien', 'journal'], ['mi diario', 'journal'], ['lee mi diario de ayer', 'journal'],
+  ['hoy me siento bien', 'mood'], ['mi ánimo hoy es 4', 'mood'], ['registra mi ánimo', 'mood'],
+  ['respiremos', 'breathe'], ['tengo ansiedad', 'breathe'], ['técnica 4-7-8', 'breathe'],
+  ['cuéntame un cuento para dormir', 'stories'], ['léeme un cuento de dragones', 'stories'], ['tell me a bedtime story', 'stories'],
   // (1.17 «Deshacer») the bare undo words, in the 9 languages (undo-core.js); no other feature takes them
   ['deshacer', 'undo'], ['deshaz eso', 'undo'], ['undo', 'undo'], ['undo that', 'undo'],
   ['défais ça', 'undo'], ['défais la dernière action', 'undo'], ['desfazer', 'undo'], ['desfaz isso', 'undo'],

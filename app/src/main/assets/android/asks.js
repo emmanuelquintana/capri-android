@@ -187,6 +187,9 @@ function extraAskInner(text, lang) {
   // (1.14.0) "sí" / "no" to "¿Lo envío?" (phone-act.js): first, so a yes is never read as anything else
   const confirmed = pilotAsk(said, lang) || confirmCall(said, lang) || confirmAsk(said, lang);
   if (confirmed) return confirmed;
+  // (1.18) «querido diario» waits for the next thing you say (journal.js): first, so that sentence is never read as a command
+  const diaryWait = window.dev?.journal?.pendingAsk(said);
+  if (diaryWait) return diaryWait;
   // (1.18) before the agenda, which also reads a bare «borra»: «hazme un widget con la hora en rosa», «ponlo en mi pantalla», «sí» to that: your own widgets (widgets.js; the caller waits for `later`)
   const widget = window.dev?.widgets?.ask(said);
   if (widget) return widget;
@@ -268,6 +271,11 @@ function extraAskInner(text, lang) {
   if (words <= 30) {
     const habit = window.dev?.habits?.ask(said);
     if (habit) return habit;
+  }
+  // (1.18) «querido diario, hoy…», «mi diario», «hoy me siento bien», «respiremos», «cuéntame un cuento para dormir» (journal.js, mood.js, breathe.js, stories.js; all private)
+  if (words <= 40) {
+    const care = window.dev?.mood?.ask(said) || window.dev?.journal?.ask(said) || window.dev?.breathe?.ask(said) || window.dev?.stories?.ask(said);
+    if (care) return care;
   }
   // (1.18) «guarda este momento», «apunta una fecha especial», «mi álbum», «¿cuándo es nuestro aniversario?» (moments.js, private)
   if (words <= 30) {

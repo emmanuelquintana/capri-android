@@ -1,0 +1,132 @@
+<!doctype html>
+<html data-a11y-motion lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <style>
+    :root { --b-green:#36ff7a; --b-cyan:#00f0ff; --b-pink:#ff2052; --b-gold:#ffcf40; --b-ink:#07060a; --b-panel:rgba(17,16,22,.94); --b-mute:#c4c3bb; --b-line:rgba(0,240,255,.35); }
+    *,*::before,*::after { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--b-ink); color:var(--paper); }
+    body { padding:18px 14px 96px; font-family:var(--font-display); background:repeating-linear-gradient(0deg,rgba(242,241,232,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 70% at 50% 0,rgba(0,240,255,.08),transparent 60%); }
+    main { max-width:560px; margin:0 auto; }
+    button { font:inherit; color:inherit; cursor:pointer; }
+    h1,h2,p { margin:0; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    header h1 { flex:1; color:var(--b-green); font:700 20px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    .tag { color:var(--b-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+    .muted { color:var(--b-mute); line-height:1.45; }
+    .lead,.panel { position:relative; background:var(--b-panel); border:1px solid var(--b-line); padding:16px; margin:0 0 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+    .lead p { margin-top:8px; }
+    .note { margin-top:10px; padding-top:10px; border-top:1px dashed var(--b-line); color:var(--b-mute); font-size:13px; line-height:1.45; }
+    /* buttons: at least 44px tall and wide, their own class (not .chip) */
+    .bbtn { min-height:44px; min-width:44px; border:1px solid var(--b-cyan); background:var(--b-panel); padding:10px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); transition:background-color .18s ease-out,border-color .18s ease-out; }
+    .bbtn.primary { color:var(--b-ink); border-color:var(--b-green); background:var(--b-green); font-weight:700; }
+    .bbtn[aria-pressed="true"] { border-color:var(--b-green); color:var(--b-green); background:rgba(54,255,122,.12); }
+    .bbtn.big { width:100%; min-height:56px; font:700 17px var(--font-mono); letter-spacing:.06em; }
+    .bbtn:disabled { opacity:.5; cursor:default; }
+    .bbtn:focus-visible,button:focus-visible { outline:2px solid #fcee0a; outline-offset:2px; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .actions .bbtn { flex:1; }
+    /* the exercise cards */
+    .cards { display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px; }
+    .card { text-align:left; display:block; width:100%; }
+    .card .cname { display:block; font:700 17px var(--font-display); color:var(--paper); }
+    .card .cwhy { display:block; margin-top:4px; color:var(--b-mute); font-size:13px; line-height:1.4; }
+    .card .cpat { display:block; margin-top:6px; color:var(--b-gold); font:600 12px var(--font-mono); letter-spacing:.08em; }
+    .mins { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .mins .bbtn { min-width:64px; font:700 16px var(--font-mono); }
+    #notice { min-height:1.4em; margin:0 0 12px; color:var(--b-green); line-height:1.4; }
+    .weekline { margin-top:12px; color:var(--b-gold); font:600 13px var(--font-mono); letter-spacing:.04em; }
+    /* the session */
+    #session { text-align:center; }
+    .stage { position:relative; display:grid; place-items:center; height:min(70vw,300px); margin:8px auto 0; }
+    .ring { position:absolute; width:min(62vw,240px); aspect-ratio:1; border-radius:50%; border:2px solid var(--b-cyan); background:radial-gradient(circle,rgba(0,240,255,.26),rgba(54,255,122,.06) 60%,transparent 72%); transform:scale(.55); opacity:.6; box-shadow:0 0 26px rgba(0,240,255,.25); will-change:transform,opacity; }
+    .face { position:relative; width:min(34vw,120px); aspect-ratio:1; object-fit:contain; pointer-events:none; }
+    .cue { min-height:1.6em; margin-top:12px; color:var(--b-green); font:700 22px var(--font-display); letter-spacing:.04em; }
+    .count { margin-top:4px; min-height:1.2em; color:var(--paper); font:700 26px var(--font-mono); }
+    .bar { height:14px; margin-top:14px; border:1px solid rgba(54,255,122,.5); }
+    .bar i { display:block; height:100%; width:0; background:var(--b-green); transition:width .2s ease-out; }
+    .phasebar { display:none; height:10px; margin-top:8px; border:1px solid rgba(0,240,255,.5); }
+    .phasebar i { display:block; height:100%; width:0; background:var(--b-cyan); }
+    .remain { margin-top:8px; color:var(--b-mute); font:600 12px var(--font-mono); letter-spacing:.06em; }
+    .toggles { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .toggles .bbtn { font-size:14px; }
+    /* reduced motion: the ring is replaced by a number and a bar that changes width */
+    .calm .ring,.calm .face { display:none; }
+    .calm .count { font-size:48px; margin-top:24px; }
+    .calm .phasebar { display:block; }
+    .done { text-align:center; }
+    .done .close { font:700 18px var(--font-display); color:var(--paper); line-height:1.4; }
+    .hidden { display:none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+    }
+    html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion] *::after { animation:none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><button id="back" class="bbtn" type="button">‹</button><h1 id="title"></h1></header>
+    <section class="lead" aria-labelledby="title">
+      <div class="tag" id="kicker"></div>
+      <p id="intro"></p>
+      <p class="muted" id="how"></p>
+      <p class="note" id="disclaimer" role="note"></p>
+    </section>
+    <div id="notice" role="status"></div>
+
+    <section id="choose" aria-live="off">
+      <section class="panel" aria-labelledby="pickTitle">
+        <div class="tag" id="pickTitle"></div>
+        <div class="cards" id="kinds"></div>
+      </section>
+      <section class="panel" aria-labelledby="minTitle">
+        <div class="tag" id="minTitle"></div>
+        <div class="mins" id="mins" role="group"></div>
+      </section>
+      <section class="panel" aria-labelledby="optTitle">
+        <div class="tag" id="optTitle"></div>
+        <div class="toggles">
+          <button id="hapticBtn" class="bbtn" type="button" aria-pressed="true"></button>
+          <button id="soundBtn" class="bbtn" type="button" aria-pressed="false"></button>
+        </div>
+      </section>
+      <div class="actions">
+        <button id="start" class="bbtn big primary" type="button"></button>
+      </div>
+      <p class="weekline" id="weekline"></p>
+    </section>
+
+    <section id="session" class="panel hidden" aria-labelledby="sessionTitle">
+      <div class="tag" id="sessionTitle"></div>
+      <div class="stage">
+        <div class="ring" id="ring" role="img" aria-label=""></div>
+        <img class="face" id="face" src="../capri/assets/capri/face-calm.png" alt="">
+      </div>
+      <p class="cue" id="cue" aria-live="polite"></p>
+      <p class="count" id="count" aria-hidden="true"></p>
+      <div class="phasebar" aria-hidden="true"><i id="phaseBar"></i></div>
+      <div class="bar" aria-hidden="true"><i id="totalBar"></i></div>
+      <p class="remain" id="remain"></p>
+      <div class="actions">
+        <button id="pauseBtn" class="bbtn" type="button"></button>
+        <button id="finishBtn" class="bbtn" type="button"></button>
+      </div>
+    </section>
+
+    <section id="done" class="panel done hidden" aria-live="polite">
+      <p class="close" id="closeLine"></p>
+      <p class="weekline" id="doneWeek"></p>
+      <div class="actions">
+        <button id="again" class="bbtn primary" type="button"></button>
+        <button id="home" class="bbtn" type="button"></button>
+      </div>
+    </section>
+
+  </main>
+  <script src="a11y.js"></script>
+  <script type="module" src="breathe-page.js"></script>
+</body>
+</html>
