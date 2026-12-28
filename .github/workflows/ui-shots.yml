@@ -27,6 +27,12 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew --no-daemon assembleGithubDebug
+      - name: La versión pública (main) para comparar
+        run: |
+          git fetch origin main --depth=1
+          git worktree add /tmp/base FETCH_HEAD
+          cd /tmp/base && ./gradlew --no-daemon assembleGithubDebug
+          cp /tmp/base/app/build/outputs/apk/github/debug/app-github-debug.apk /tmp/base-debug.apk
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -43,7 +49,7 @@ jobs:
           heap-size: 576M
           # (swiftshader_indirect made the emulator itself crash a few seconds after her overlay came up, 2026-11-10)
           emulator-options: -no-window -gpu ${{ inputs.gpu || 'swangle_indirect' }} -noaudio -no-boot-anim -camera-back none
-          script: bash tools/ci/pages-walk.sh
+          script: bash tools/ci/start-compare.sh /tmp/base-debug.apk publica && adb uninstall io.github.emmanuelquintana.capri && bash tools/ci/start-compare.sh app/build/outputs/apk/github/debug/app-github-debug.apk rama
       - uses: actions/upload-artifact@v4
         if: always()
         with:
