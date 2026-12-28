@@ -934,6 +934,15 @@
     <string name="funcs_group_wellbeing">Wellbeing</string>
     <string name="funcs_group_home_work">Home and work</string>
     <string name="funcs_group_yours">Yours</string>
+    <string name="funcs_group_voice">By voice and quick tools</string>
+    <string name="interp_title">Interpreter</string>
+    <string name="interp_how">Say “Capri, be my interpreter from Spanish to English”: she listens to each person, translates and says it out loud.</string>
+    <string name="practice_title">Practice a language</string>
+    <string name="practice_how">Say “Capri, let’s practice English”: she talks with you, hands-free, and corrects you gently.</string>
+    <string name="scam_title">Is this a scam?</string>
+    <string name="scam_how">Share a message or a link with Capri, or say “is this a scam?”, and she tells you what to look out for.</string>
+    <string name="gamesum_title">Game summary</string>
+    <string name="gamesum_how">When your gamer mode ends she tells you how long you played, how hot the phone got and how much battery it used. Turn gamer mode on in Settings.</string>
     <string name="g_screen">Screen</string>
     <string name="g_screen_how">What she sees on your screen, and her pill by the clock.</string>
     <string name="g_modes_only">Modes</string>

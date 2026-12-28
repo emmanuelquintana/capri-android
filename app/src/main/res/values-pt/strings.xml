@@ -933,6 +933,15 @@
     <string name="funcs_group_wellbeing">Bem-estar</string>
     <string name="funcs_group_home_work">Casa e trabalho</string>
     <string name="funcs_group_yours">Seu</string>
+    <string name="funcs_group_voice">Por voz e atalhos</string>
+    <string name="interp_title">Intérprete</string>
+    <string name="interp_how">Diga «Capri, seja minha intérprete de espanhol para inglês»: ela escuta cada pessoa, traduz e fala em voz alta.</string>
+    <string name="practice_title">Praticar um idioma</string>
+    <string name="practice_how">Diga «Capri, vamos praticar inglês»: ela conversa com você, de mãos livres, e corrige com carinho.</string>
+    <string name="scam_title">Isto é golpe?</string>
+    <string name="scam_how">Compartilhe uma mensagem ou um link com a Capri, ou diga «isto é golpe?», e ela diz no que prestar atenção.</string>
+    <string name="gamesum_title">Resumo da partida</string>
+    <string name="gamesum_how">Quando seu modo gamer termina, ela conta quanto você jogou, quanto o telefone esquentou e quanta bateria gastou. Ative o modo gamer em Ajustes.</string>
     <string name="g_screen">Tela</string>
     <string name="g_screen_how">O que ela vê na sua tela e a pílula dela perto do relógio.</string>
     <string name="g_modes_only">Modos</string>

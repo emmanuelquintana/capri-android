@@ -933,6 +933,15 @@
     <string name="funcs_group_wellbeing">Bien-être</string>
     <string name="funcs_group_home_work">Maison et travail</string>
     <string name="funcs_group_yours">À toi</string>
+    <string name="funcs_group_voice">À la voix et raccourcis</string>
+    <string name="interp_title">Interprète</string>
+    <string name="interp_how">Dis « Capri, sois mon interprète de l’espagnol à l’anglais » : elle écoute chacun, traduit et le dit à voix haute.</string>
+    <string name="practice_title">Pratiquer une langue</string>
+    <string name="practice_how">Dis « Capri, pratiquons l’anglais » : elle discute avec toi, mains libres, et te corrige avec douceur.</string>
+    <string name="scam_title">C’est une arnaque ?</string>
+    <string name="scam_how">Partage un message ou un lien avec Capri, ou dis « c’est une arnaque ? », et elle t’indique à quoi faire attention.</string>
+    <string name="gamesum_title">Résumé de partie</string>
+    <string name="gamesum_how">Quand ton mode gamer se termine, elle te dit combien de temps tu as joué, à quel point le téléphone a chauffé et la batterie utilisée. Active le mode gamer dans Réglages.</string>
     <string name="g_screen">Écran</string>
     <string name="g_screen_how">Ce qu’elle voit sur ton écran, et sa pilule près de l’heure.</string>
     <string name="g_modes_only">Modes</string>

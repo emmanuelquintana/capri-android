@@ -7268,6 +7268,15 @@ class MainActivity : Activity() {
             addView(foldCalm(scanCard(), Hud.GREEN, icon = "shield").also { spots["funcs:scan"] = it })
             funcsCare()
         }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_voice)), ui.block(22))
+        addView(groupPanel {
+            addView(actionRow("chat", Hud.CYAN, R.string.interp_title, R.string.interp_how) { show(TAB_CHAT) })
+            addView(actionRow("chat", Hud.GREEN, R.string.practice_title, R.string.practice_how) { show(TAB_CHAT) })
+            addView(actionRow("shield", Hud.RED, R.string.scam_title, R.string.scam_how) { show(TAB_CHAT) })
+            addView(actionRow("pad", Hud.YELLOW, R.string.gamesum_title, R.string.gamesum_how) { openGroup("modes") })
+            addView(actionRow("person", Hud.MANE, R.string.vip_title, R.string.vip_how) { openGroup("her") })
+            addView(actionRow("spark", Hud.CYAN, R.string.parcels_title, R.string.parcels_how) { openGroup("her") })
+        }, ui.block(6))
         addView(groupTitle(getString(R.string.funcs_group_capri)), ui.block(22))
         addView(groupPanel {
             addView(pageRow("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how, "room"))
@@ -7305,7 +7314,11 @@ class MainActivity : Activity() {
     }
 
     /** (1.18) A quiet row of Funciones that opens one of her own pages (the same screens Ajustes › Personal lists). */
-    private fun pageRow(icon: String, color: Int, title: Int, how: Int, page: String): LinearLayout {
+    private fun pageRow(icon: String, color: Int, title: Int, how: Int, page: String): LinearLayout =
+        actionRow(icon, color, title, how) { PageActivity.open(this, page) }
+
+    /** (1.18) The same row with any tap (an Ajustes screen, or her chat for what you ask by voice). */
+    private fun actionRow(icon: String, color: Int, title: Int, how: Int, tap: () -> Unit): LinearLayout {
         val r = ui.row().apply {
             minimumHeight = ui.dpi(56)
             setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), ui.dpi(8))
@@ -7320,7 +7333,7 @@ class MainActivity : Activity() {
         r.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         r.addView(ui.text("›", 22f, color, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
         ui.pressRow(r)
-        r.setOnClickListener { PageActivity.open(this, page) }
+        r.setOnClickListener { tap() }
         return r
     }
 

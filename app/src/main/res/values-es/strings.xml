@@ -933,6 +933,15 @@
     <string name="funcs_group_wellbeing">Bienestar</string>
     <string name="funcs_group_home_work">Casa y trabajo</string>
     <string name="funcs_group_yours">Lo tuyo</string>
+    <string name="funcs_group_voice">Por voz y atajos</string>
+    <string name="interp_title">Intérprete</string>
+    <string name="interp_how">Di «Capri, sé mi intérprete de español a inglés»: escucha a cada persona, traduce y lo dice en voz alta.</string>
+    <string name="practice_title">Practicar un idioma</string>
+    <string name="practice_how">Di «Capri, practiquemos inglés»: conversa contigo, con las manos libres, y te corrige con cariño.</string>
+    <string name="scam_title">¿Esto es estafa?</string>
+    <string name="scam_how">Comparte un mensaje o un enlace con Capri, o di «¿esto es estafa?», y te dice a qué ponerle ojo.</string>
+    <string name="gamesum_title">Resumen de partida</string>
+    <string name="gamesum_how">Cuando termina tu modo gamer te cuenta cuánto jugaste, cuánto se calentó el teléfono y cuánta batería gastó. Activa el modo gamer en Ajustes.</string>
     <string name="g_screen">Pantalla</string>
     <string name="g_screen_how">Lo que ve en tu pantalla y su píldora junto a la hora.</string>
     <string name="g_modes_only">Modos</string>
