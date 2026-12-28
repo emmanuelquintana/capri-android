@@ -927,6 +927,10 @@
     <string name="scam_how">メッセージやリンクをカプリに共有するか「これは詐欺？」と言うと、気をつけるポイントを教えてくれるよ。</string>
     <string name="gamesum_title">ゲームのまとめ</string>
     <string name="gamesum_how">ゲーマーモードが終わると、遊んだ時間、端末の熱さ、バッテリーの消費を教えてくれるよ。ゲーマーモードは設定でオンにしてね。</string>
+    <string name="vidideas_title">動画のアイデア</string>
+    <string name="vidideas_how">「カプリ、マイクラの動画のアイデアをちょうだい」や「1分の台本を書いて」と言うと、あなたのAIとチャンネルらしさで考えて、文章をダウンロード/Capriに保存するよ。</string>
+    <string name="subs_title">字幕</string>
+    <string name="subs_how">「カプリ、字幕を作って」と言って動画か音声を選ぶと、.srtと.vttで書き出すよ（最長15分）。</string>
     <string name="g_screen">画面</string>
     <string name="g_screen_how">画面で見るものと、時計の横のピル。</string>
     <string name="g_modes_only">モード</string>

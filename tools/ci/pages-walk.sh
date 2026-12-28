@@ -141,9 +141,45 @@ walk() { # id, title-in-the-app-language, tab, swipes, kind (page = a PageActivi
   adb shell input keyevent KEYCODE_BACK
   sleep 1
 }
-LOC=$(adb shell getprop persist.sys.locale | tr -d '\r'); echo "walk locale: $LOC"
-for entry in "widgets|Mis widgets|3" "moments|Momentos|3" "journal|Diario|3" "mood|Tu ánimo|3" "breathe|Respirar juntas|3" "stories|Cuentos para dormir|3" "cook|Cocina|3" "school|Escuela|3" "meetings|Notas de clase y reuniones|3" "care|Cuidar mi dinero|3" "bills|Pagos y presupuesto|3" "meds|Medicinas|3" "leave|Hora de salir|3" "breaks|Pausas activas|3" "calendar|Mi agenda|3" "lists|Listas|3" "habits|Hábitos|3" "routines|Rutinas|3" "automations|Automatizaciones|3" "places|Dónde dejé mis cosas|3" "interp|Intérprete|3" "practice|Practicar un idioma|3" "scam|¿Esto es estafa?|3" "gamesum|Resumen de partida|3" "vip|Personas importantes|3" "parcels|Seguir mis paquetes|3" "friends|Amigos|3" "room2|Su cuarto|3" "room|Su cuarto|4"; do
-  IFS='|' read -r id title tab <<< "$entry"
-  kind=page; case "$id" in interp|practice|scam|gamesum|vip|parcels) kind=tap;; esac
-  walk "$id" "$title" "$tab" 16 "$kind"
-done
+# (1.18) the rest of the 30: weather + unlocks (inside her room), photo, stickers, discover, easy mode, and what is only said by voice
+say() { echo "CHECK $1: $2"; }
+has() { dump; grep -aqi "$1" /tmp/ui.xml; }
+# 19/20 · her room shows the weather and what the days together open
+adb shell am start -n $PKG/.MainActivity --ei tab 3 >/dev/null; sleep 3
+tapdown "Su cuarto" 16; sleep 6
+if has "clima"; then say weather "ok the room page mentions the weather"; else say weather "NOT SEEN on the room page"; fi
+if has "desbloque"; then say unlocks "ok the room page mentions unlocks"; else say unlocks "NOT SEEN on the room page"; fi
+shot 31-room-content 2
+adb shell input keyevent KEYCODE_BACK; sleep 1
+# 21 · photo with Capri: open its row, tap «Tomar una foto», see which screen comes up (the emulator has no back camera)
+adb shell am start -n $PKG/.MainActivity --ei tab 3 >/dev/null; sleep 3
+tapdown "Foto con Capri" 16; sleep 2
+if has "Tomar una foto"; then say photo-row "ok opened, «Tomar una foto» is on screen"; else say photo-row "button NOT SEEN"; fi
+shot 32-photo-row 1
+tapdown "Tomar una foto" 4; sleep 5
+echo "after photo tap, top activity:"; adb shell dumpsys activity activities | grep -i "ResumedActivity" | head -2 | cut -c1-200
+shot 33-photo-take 2
+adb shell input keyevent KEYCODE_BACK; sleep 2
+# 22 · stickers
+adb shell am start -n $PKG/.MainActivity --ei tab 3 >/dev/null; sleep 3
+tapdown "Stickers para WhatsApp" 16; sleep 2
+if has "Agregar a WhatsApp"; then say stickers "ok opened, «Agregar a WhatsApp» is on screen"; else say stickers "button NOT SEEN"; fi
+shot 34-stickers 1
+# 28 · Descubre a Capri on Inicio
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null; sleep 4
+if has "Descubre"; then say discover "ok the card is on Inicio"; else say discover "NOT SEEN on Inicio"; fi
+shot 35-discover 1
+# 26/27 · ideas for videos and subtitles: their rows in Funciones
+adb shell am start -n $PKG/.MainActivity --ei tab 3 >/dev/null; sleep 3
+tapdown "Ideas para videos" 16; echo "WALK row vidideas"
+adb shell am start -n $PKG/.MainActivity --ei tab 3 >/dev/null; sleep 3
+tapdown "Subtítulos" 16; echo "WALK row subs"
+shot 36-subs 1
+# 29 · easy mode: switch it on in the app's own preferences (debug build), restart, look at Inicio and the bar
+adb shell am force-stop $PKG
+adb shell "run-as $PKG sh -c \"sed -i 's#</map>#<boolean name=\\\"easyMode\\\" value=\\\"true\\\" /></map>#' shared_prefs/app.xml\""
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null; sleep 6
+dump
+if grep -aq "Su cuarto" /tmp/ui.xml; then say easy-room "ok «Su cuarto» is on Inicio in easy mode"; else say easy-room "NOT SEEN in easy mode"; fi
+if grep -aqi "Mi Capri" /tmp/ui.xml; then say easy-bar "Mi Capri still in the bar"; else say easy-bar "ok the bar keeps only Chat, Inicio and Ajustes"; fi
+shot 37-easy 1

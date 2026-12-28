@@ -7273,6 +7273,8 @@ class MainActivity : Activity() {
             addView(actionRow("chat", Hud.CYAN, R.string.interp_title, R.string.interp_how) { show(TAB_CHAT) })
             addView(actionRow("chat", Hud.GREEN, R.string.practice_title, R.string.practice_how) { show(TAB_CHAT) })
             addView(actionRow("shield", Hud.RED, R.string.scam_title, R.string.scam_how) { show(TAB_CHAT) })
+            addView(actionRow("edit", Hud.MANE, R.string.vidideas_title, R.string.vidideas_how) { show(TAB_CHAT) })
+            addView(actionRow("sparkle", Hud.CYAN, R.string.subs_title, R.string.subs_how) { show(TAB_CHAT) })
             addView(actionRow("pad", Hud.YELLOW, R.string.gamesum_title, R.string.gamesum_how) { openGroup("modes") })
             addView(actionRow("person", Hud.MANE, R.string.vip_title, R.string.vip_how) { openGroup("her") })
             addView(actionRow("spark", Hud.CYAN, R.string.parcels_title, R.string.parcels_how) { openGroup("her") })

@@ -949,6 +949,10 @@
     <string name="scam_how">Поделись сообщением или ссылкой с Capri или скажи «это мошенничество?», и она подскажет, на что обратить внимание.</string>
     <string name="gamesum_title">Итоги игры</string>
     <string name="gamesum_how">Когда режим геймера заканчивается, она рассказывает, сколько ты играл, насколько нагрелся телефон и сколько ушло заряда. Включи режим геймера в Настройках.</string>
+    <string name="vidideas_title">Идеи для видео</string>
+    <string name="vidideas_how">Скажи «Capri, дай идеи для видео по Minecraft» или «напиши сценарий на минуту»: она использует твой ИИ и стиль канала, а текст сохраняет в Загрузки/Capri.</string>
+    <string name="subs_title">Субтитры</string>
+    <string name="subs_how">Скажи «Capri, сделай субтитры», выбери видео или аудио — она запишет их в .srt и .vtt, до 15 минут.</string>
     <string name="g_screen">Экран</string>
     <string name="g_screen_how">Что она видит на экране и её пилюля у часов.</string>
     <string name="g_modes_only">Режимы</string>

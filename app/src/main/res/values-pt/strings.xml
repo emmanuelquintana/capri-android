@@ -942,6 +942,10 @@
     <string name="scam_how">Compartilhe uma mensagem ou um link com a Capri, ou diga «isto é golpe?», e ela diz no que prestar atenção.</string>
     <string name="gamesum_title">Resumo da partida</string>
     <string name="gamesum_how">Quando seu modo gamer termina, ela conta quanto você jogou, quanto o telefone esquentou e quanta bateria gastou. Ative o modo gamer em Ajustes.</string>
+    <string name="vidideas_title">Ideias para vídeos</string>
+    <string name="vidideas_how">Diga «Capri, me dá ideias para um vídeo de Minecraft» ou «faça um roteiro de 1 minuto»: ela usa sua própria IA e o estilo do seu canal, e guarda o texto em Downloads/Capri.</string>
+    <string name="subs_title">Legendas</string>
+    <string name="subs_how">Diga «Capri, faça legendas», escolha um vídeo ou áudio e ela as escreve em .srt e .vtt, de até 15 minutos.</string>
     <string name="g_screen">Tela</string>
     <string name="g_screen_how">O que ela vê na sua tela e a pílula dela perto do relógio.</string>
     <string name="g_modes_only">Modos</string>
