@@ -141,6 +141,14 @@ walk() { # id, title-in-the-app-language, tab, swipes, kind (page = a PageActivi
   adb shell input keyevent KEYCODE_BACK
   sleep 1
 }
+# if an «isn't responding» window shows (slow emulator, or a real hang), say so, keep its report, and wait
+if adb shell dumpsys window | grep -qi "Application Not Responding"; then
+  echo "!!! ANR seen right after the first start"
+  adb logcat -d -s ActivityManager:E 2>&1 | grep -ai "ANR in" -A25 | head -60 | cut -c1-200
+  adb root >/dev/null 2>&1; adb shell "ls /data/anr; head -c 6000 /data/anr/anr_* 2>/dev/null" | head -120 | cut -c1-200
+  tap "wait"
+fi
+tap "dejar como está"
 # (1.18) the rest of the 30: weather + unlocks (inside her room), photo, stickers, discover, easy mode, and what is only said by voice
 say() { echo "CHECK $1: $2"; }
 has() { dump; grep -aqi "$1" /tmp/ui.xml; }
