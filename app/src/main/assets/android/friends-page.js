@@ -4,7 +4,7 @@
 import { P, text } from './friends-page-words.js';
 import { ui as sharedUi, greetingLine } from './friends-words.js';
 import * as C from './friends-core.js';
-import { loadBook, saveBook, pushQueue, takeIncoming, setPlay } from './friends-store.js';
+import { loadBook, saveBook, pushQueue, takeIncoming, setPlay, getHere } from './friends-store.js';
 
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
@@ -28,6 +28,8 @@ $('#pasteBox').placeholder = W.pastePh;
 $('#back').setAttribute('aria-label', W.back);
 $('#back').addEventListener('click', () => { if (bridge?.done) bridge.done(); else history.back(); });
 $('#byeBtn').hidden = false;
+$('#playHere').textContent = W.playHere;
+$('#playHere').addEventListener('click', () => bridge?.openPage?.('games'));
 
 let book = loadBook();
 let minutes = 5, level = 'normal', armed = null;
@@ -265,6 +267,7 @@ $('#pasteBtn').addEventListener('click', async () => {
 $('#openBtn').addEventListener('click', () => handle($('#pasteBox').value));
 
 function render() {
+  $('#playHere').hidden = !getHere(); // (1.18) while a friend's Capri is here you can play with her
   renderInbox();
   renderHistory();
   renderFriends();

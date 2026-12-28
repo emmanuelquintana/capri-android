@@ -7,7 +7,7 @@
 
 import { findCode, GREETINGS } from './friends-core.js';
 import { line, greetingLine, asksFriends } from './friends-words.js';
-import { loadBook, saveBook, takeQueue, setIncoming } from './friends-store.js';
+import { loadBook, saveBook, takeQueue, setIncoming, setHere, clearHere } from './friends-store.js';
 import { noteVisit } from './friends-core.js';
 import { send } from './native.js';
 import { lockedLine } from './lock.js'; // (1.17) the app lock: no visits (nor the friends' names) while it is locked
@@ -86,6 +86,7 @@ export function friends({ lang, cfg } = {}) {
     setTimeout(() => el.remove(), 600);
     clearTimeout(current.timer);
     current = null;
+    clearHere();
   }
 
   /** A visit now: { outfit, greeting, minutes, name, who? }. false when one is already here. */
@@ -95,6 +96,7 @@ export function friends({ lang, cfg } = {}) {
     const name = String(v.name || '').slice(0, 16) || '…';
     const el = mount(v.outfit || 'default', name);
     current = { el, name, timer: 0 };
+    setHere({ name, outfit: v.outfit || 'default', until: Date.now() + Math.max(1, Number(v.minutes) || 5) * 60000 }); // the games page shows who is here
     place();
     requestAnimationFrame(() => el.classList.add('is-in'));
     const dev = window.dev || {};

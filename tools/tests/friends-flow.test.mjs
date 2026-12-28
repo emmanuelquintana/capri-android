@@ -48,3 +48,14 @@ test('el libro se crea con mi número una vez y se conserva', () => {
   assert.ok(a.me > 0);
   assert.equal(st.loadBook().me, a.me);
 });
+
+test('quién está de visita: solo mientras dura, y se borra al irse', () => {
+  st.setHere({ name: 'Ana', outfit: 'bruja', until: Date.now() + 60000 });
+  assert.equal(st.getHere().name, 'Ana');
+  assert.equal(st.getHere(Date.now() + 120000), null);
+  st.setHere({ name: 'X', outfit: '../x', until: Date.now() + 60000 });
+  assert.equal(st.getHere(), null); // an outfit id that is not a plain id is never used for a path
+  st.setHere({ name: 'Ana', outfit: 'default', until: Date.now() + 60000 });
+  st.clearHere();
+  assert.equal(st.getHere(), null);
+});

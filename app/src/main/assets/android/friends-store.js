@@ -10,6 +10,7 @@ export const KEY = 'capri.friends';
 export const QUEUE = 'capri.friends.queue';
 export const INCOMING = 'capri.friends.incoming';
 export const PLAY = 'capri.friends.play';
+export const HERE = 'capri.friends.here'; // who is visiting right now: { name, outfit, until } (friends.js sets it, the games page shows it)
 
 export function loadBook() {
   let book;
@@ -45,5 +46,15 @@ export function takePlay(now = Date.now()) {
     localStorage.removeItem(PLAY);
     const p = JSON.parse(raw);
     return p && now - (p.at || 0) < 60000 ? p : null;
+  } catch { return null; }
+}
+
+export function setHere(v) { try { localStorage.setItem(HERE, JSON.stringify({ name: String(v.name || '').slice(0, 16), outfit: String(v.outfit || 'default'), until: Number(v.until) || 0 })); } catch { /* not kept */ } }
+export function clearHere() { try { localStorage.removeItem(HERE); } catch { /* nothing */ } }
+/** The visit that is here now, or null (a visit that ended, or one that was left behind by a closed app, is not here). */
+export function getHere(now = Date.now()) {
+  try {
+    const v = JSON.parse(localStorage.getItem(HERE) || 'null');
+    return v && v.until > now && /^[a-z0-9][a-z0-9-]{0,23}$/.test(String(v.outfit)) ? v : null;
   } catch { return null; }
 }

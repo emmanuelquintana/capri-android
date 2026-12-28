@@ -2,6 +2,7 @@
 // language has every line (tools/tests/friends-words.test.mjs). The share texts and the result panel are in friends-words.js.
 export const P = {
   es: {
+    playHere: 'Jugar con ella',
     title: 'Amigos', kicker: '// VISITAS Y RETOS', intro: 'La Capri de un amigo puede venir de visita un rato, y puedes retarlo en un minijuego. Todo viaja en un código corto que se manda por el chat que ya usan: no hay servidor ni cuenta.',
     privacy: 'De un amigo solo llega un traje, un saludo de una lista y un resultado: nunca texto suyo. El nombre lo pones tú, y lo que no conoces pide tu permiso.', back: 'Volver',
     inboxTitle: 'Te llegó', inboxEmpty: 'Nada pendiente.', visitFrom: 'Una Capri quiere visitarte', visitFor: 'Se quedaría {n} minutos.', challengeFrom: 'Alguien te reta a «{game}»', challengeKnown: '{name} te reta a «{game}»', visitKnown: 'La Capri de {name} quiere visitarte',
@@ -14,6 +15,7 @@ export const P = {
     games: { hack: 'Hackeo', guess: 'Adivina el número', lights: 'Apagón', sudoku: 'Mini sudoku' },
   },
   en: {
+    playHere: 'Play with her',
     title: 'Friends', kicker: '// VISITS AND CHALLENGES', intro: 'A friend’s Capri can come over for a while, and you can challenge them to a mini-game. It all travels in a short code sent through the chat you already use: no server, no account.',
     privacy: 'From a friend only an outfit, a greeting from a list and a result arrive: never their own text. You choose the name, and anything you don’t know asks your permission.', back: 'Back',
     inboxTitle: 'Arrived', inboxEmpty: 'Nothing pending.', visitFrom: 'A Capri wants to visit you', visitFor: 'It would stay {n} minutes.', challengeFrom: 'Someone challenges you to “{game}”', challengeKnown: '{name} challenges you to “{game}”', visitKnown: '{name}’s Capri wants to visit you',
@@ -26,6 +28,7 @@ export const P = {
     games: { hack: 'Hacking', guess: 'Guess the number', lights: 'Blackout', sudoku: 'Mini sudoku' },
   },
   fr: {
+    playHere: 'Jouer avec elle',
     title: 'Amis', kicker: '// VISITES ET DÉFIS', intro: 'La Capri d’un ami peut passer te voir un moment, et tu peux le défier dans un mini-jeu. Tout voyage dans un code court envoyé par le chat que vous utilisez déjà : ni serveur ni compte.',
     privacy: 'D’un ami n’arrivent qu’une tenue, un salut d’une liste et un résultat : jamais de texte de sa part. Le nom, c’est toi qui le choisis, et ce que tu ne connais pas demande ta permission.', back: 'Retour',
     inboxTitle: 'Arrivé', inboxEmpty: 'Rien en attente.', visitFrom: 'Une Capri veut te rendre visite', visitFor: 'Elle resterait {n} minutes.', challengeFrom: 'Quelqu’un te défie à « {game} »', challengeKnown: '{name} te défie à « {game} »', visitKnown: 'La Capri de {name} veut te rendre visite',
@@ -38,6 +41,7 @@ export const P = {
     games: { hack: 'Piratage', guess: 'Devine le nombre', lights: 'Panne', sudoku: 'Mini sudoku' },
   },
   pt: {
+    playHere: 'Jogar com ela',
     title: 'Amigos', kicker: '// VISITAS E DESAFIOS', intro: 'A Capri de um amigo pode vir te visitar um tempo, e você pode desafiá-lo num minijogo. Tudo viaja num código curto enviado pelo chat que vocês já usam: sem servidor nem conta.',
     privacy: 'De um amigo só chega uma roupa, um cumprimento de uma lista e um resultado: nunca um texto dele. O nome é você quem põe, e o que você não conhece pede sua permissão.', back: 'Voltar',
     inboxTitle: 'Chegou', inboxEmpty: 'Nada pendente.', visitFrom: 'Uma Capri quer te visitar', visitFor: 'Ela ficaria {n} minutos.', challengeFrom: 'Alguém te desafia em «{game}»', challengeKnown: '{name} te desafia em «{game}»', visitKnown: 'A Capri de {name} quer te visitar',
@@ -50,6 +54,7 @@ export const P = {
     games: { hack: 'Hacker', guess: 'Adivinhe o número', lights: 'Apagão', sudoku: 'Mini sudoku' },
   },
   ru: {
+    playHere: 'Поиграть с ней',
     title: 'Друзья', kicker: '// ВИЗИТЫ И ВЫЗОВЫ', intro: 'Capri друга может зайти в гости, а ты можешь бросить другу вызов в мини-игре. Всё путешествует в коротком коде через чат, которым вы уже пользуетесь: ни сервера, ни аккаунта.',
     privacy: 'От друга приходят только наряд, приветствие из списка и результат: никогда его текст. Имя даёшь ты, а всё незнакомое спрашивает твоё разрешение.', back: 'Назад',
     inboxTitle: 'Пришло', inboxEmpty: 'Ничего нет.', visitFrom: 'Capri хочет зайти в гости', visitFor: 'Она пробудет {n} мин.', challengeFrom: 'Кто-то бросает тебе вызов в «{game}»', challengeKnown: '{name} бросает тебе вызов в «{game}»', visitKnown: 'Capri {name} хочет зайти в гости',
@@ -62,6 +67,7 @@ export const P = {
     games: { hack: 'Взлом', guess: 'Угадай число', lights: 'Блэкаут', sudoku: 'Мини-судоку' },
   },
   vi: {
+    playHere: 'Chơi với cô ấy',
     title: 'Bạn bè', kicker: '// THĂM VÀ THỬ THÁCH', intro: 'Capri của một người bạn có thể đến chơi một lúc, và bạn có thể thách bạn ấy một trò chơi nhỏ. Mọi thứ đi trong một mã ngắn gửi qua cuộc trò chuyện bạn vẫn dùng: không máy chủ, không tài khoản.',
     privacy: 'Từ bạn chỉ đến một bộ đồ, một lời chào trong danh sách và một kết quả: không bao giờ là văn bản của họ. Tên do bạn đặt, và thứ bạn chưa biết sẽ hỏi phép bạn.', back: 'Quay lại',
     inboxTitle: 'Vừa đến', inboxEmpty: 'Không có gì đang chờ.', visitFrom: 'Một Capri muốn đến thăm bạn', visitFor: 'Cô ấy sẽ ở {n} phút.', challengeFrom: 'Ai đó thách bạn chơi «{game}»', challengeKnown: '{name} thách bạn chơi «{game}»', visitKnown: 'Capri của {name} muốn đến thăm bạn',
@@ -74,6 +80,7 @@ export const P = {
     games: { hack: 'Hack', guess: 'Đoán số', lights: 'Mất điện', sudoku: 'Sudoku mini' },
   },
   ja: {
+    playHere: 'いっしょに遊ぶ',
     title: '友達', kicker: '// 訪問とチャレンジ', intro: '友達のCapriがしばらく遊びに来たり、ミニゲームで友達に挑戦したりできるよ。ぜんぶ、いつものチャットで送る短いコードで届くよ。サーバーもアカウントもいらないよ。',
     privacy: '友達から届くのは、衣装と、リストの中のあいさつと、結果だけ。友達の文章は届かないよ。名前はあなたがつけるし、知らない人は毎回あなたに聞くよ。', back: '戻る',
     inboxTitle: '届いたもの', inboxEmpty: '待っているものはないよ。', visitFrom: 'Capriが遊びに来たいって', visitFor: '{n}分いるよ。', challengeFrom: '誰かが「{game}」で挑戦してきたよ', challengeKnown: '{name}さんが「{game}」で挑戦してきたよ', visitKnown: '{name}さんのCapriが遊びに来たいって',
@@ -86,6 +93,7 @@ export const P = {
     games: { hack: 'ハッキング', guess: '数当て', lights: '停電', sudoku: 'ミニ数独' },
   },
   de: {
+    playHere: 'Mit ihr spielen',
     title: 'Freunde', kicker: '// BESUCHE UND HERAUSFORDERUNGEN', intro: 'Die Capri eines Freundes kann eine Weile zu Besuch kommen, und du kannst ihn bei einem Minispiel herausfordern. Alles reist in einem kurzen Code über den Chat, den ihr schon nutzt: kein Server, kein Konto.',
     privacy: 'Von einem Freund kommen nur ein Outfit, ein Gruß aus einer Liste und ein Ergebnis an: nie ein eigener Text. Den Namen vergibst du, und alles Unbekannte fragt dich um Erlaubnis.', back: 'Zurück',
     inboxTitle: 'Angekommen', inboxEmpty: 'Nichts offen.', visitFrom: 'Eine Capri möchte dich besuchen', visitFor: 'Sie bliebe {n} Minuten.', challengeFrom: 'Jemand fordert dich zu „{game}“ heraus', challengeKnown: '{name} fordert dich zu „{game}“ heraus', visitKnown: '{name}s Capri möchte dich besuchen',
@@ -98,6 +106,7 @@ export const P = {
     games: { hack: 'Hacken', guess: 'Zahl raten', lights: 'Stromausfall', sudoku: 'Mini-Sudoku' },
   },
   it: {
+    playHere: 'Giocare con lei',
     title: 'Amici', kicker: '// VISITE E SFIDE', intro: 'La Capri di un amico può venire a trovarti per un po’, e puoi sfidarlo in un minigioco. Tutto viaggia in un breve codice mandato nella chat che già usate: niente server, niente account.',
     privacy: 'Da un amico arrivano solo un outfit, un saluto da una lista e un risultato: mai un suo testo. Il nome lo scegli tu, e ciò che non conosci chiede il tuo permesso.', back: 'Indietro',
     inboxTitle: 'Arrivato', inboxEmpty: 'Niente in attesa.', visitFrom: 'Una Capri vuole farti visita', visitFor: 'Resterebbe {n} minuti.', challengeFrom: 'Qualcuno ti sfida a «{game}»', challengeKnown: '{name} ti sfida a «{game}»', visitKnown: 'La Capri di {name} vuole farti visita',
