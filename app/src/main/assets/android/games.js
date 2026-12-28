@@ -1158,7 +1158,7 @@ function menu() {
 function open(g, c = null) {
   halt();
   current = g;
-  if (c) { chal = { ...c, start: Date.now(), done: false }; chalLevelBefore = level; level = c.level; live = c.mode === 'live' ? gameSide(bridge, (theirs, verdict) => showChalPanel({ mine: liveMine, theirs, verdict, text: '', mode: 'live' })) : null; } // (1.18) the friend's result may arrive while I still play
+  if (c) { chal = { ...c, start: Date.now(), done: false }; chalLevelBefore = level; level = c.level; live = c.mode === 'live' ? gameSide(bridge, (theirs, verdict) => { if (liveMine) showChalPanel({ mine: liveMine, theirs, verdict, text: '', mode: 'live' }); }) : null; } // (1.18) the friend's result may arrive while I still play
   stage.innerHTML = '';
   $('#title').textContent = W[g.id];
   const bar = el('div', 'bar');
