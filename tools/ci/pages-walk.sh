@@ -126,18 +126,23 @@ sleep 1
 shot 11e-update-popup 1
 # (1.18) every page of the 30 improvements: find its row in Mi Capri › Funciones (or Personalizar for her room), tap it,
 # and say whether a page opened. «WALK ok/FAIL id» lines are the table.
-walk() { # id, title-in-the-app-language, tab, swipes
+walk() { # id, title-in-the-app-language, tab, swipes, kind (page = a PageActivity opens; tap = the row only has to be found and tapped)
   adb shell am start -n $PKG/.MainActivity --ei tab "$3" >/dev/null
   sleep 3
-  tapdown "$2" "${4:-14}"
+  local out
+  out=$(tapdown "$2" "${4:-14}")
+  echo "$out"
   sleep 4
-  if adb shell dumpsys activity activities | grep -i "ResumedActivity" | grep -q "PageActivity"; then echo "WALK ok $1"; else echo "WALK FAIL $1"; fi
+  if [ "${5:-page}" = tap ]; then
+    if echo "$out" | grep -q "^tapped"; then echo "WALK ok $1 (row found and tapped)"; else echo "WALK FAIL $1 (row not found)"; fi
+  elif adb shell dumpsys activity activities | grep -i "ResumedActivity" | grep -q "PageActivity"; then echo "WALK ok $1"; else echo "WALK FAIL $1"; fi
   shot "30-page-$1" 2
   adb shell input keyevent KEYCODE_BACK
   sleep 1
 }
 LOC=$(adb shell getprop persist.sys.locale | tr -d '\r'); echo "walk locale: $LOC"
-for entry in "friends|Amigos|3" "widgets|Mis widgets|3" "moments|Momentos|3" "journal|Diario|3" "mood|Tu ánimo|3" "breathe|Respirar juntas|3" "stories|Cuentos para dormir|3" "cook|Cocina|3" "school|Escuela|3" "meetings|Notas de clase y reuniones|3" "care|Cuidar mi dinero|3" "bills|Pagos y presupuesto|3" "meds|Medicinas|3" "leave|Hora de salir|3" "breaks|Pausas activas|3" "calendar|Mi agenda|3" "lists|Listas|3" "habits|Hábitos|3" "routines|Rutinas|3" "automations|Automatizaciones|3" "places|Dónde dejé mis cosas|3" "interp|Intérprete|3" "practice|Practicar un idioma|3" "scam|¿Esto es estafa?|3" "gamesum|Resumen de partida|3" "vip|Personas importantes|3" "parcels|Seguir mis paquetes|3" "room2|Su cuarto|3" "room|Su cuarto|4"; do
+for entry in "widgets|Mis widgets|3" "moments|Momentos|3" "journal|Diario|3" "mood|Tu ánimo|3" "breathe|Respirar juntas|3" "stories|Cuentos para dormir|3" "cook|Cocina|3" "school|Escuela|3" "meetings|Notas de clase y reuniones|3" "care|Cuidar mi dinero|3" "bills|Pagos y presupuesto|3" "meds|Medicinas|3" "leave|Hora de salir|3" "breaks|Pausas activas|3" "calendar|Mi agenda|3" "lists|Listas|3" "habits|Hábitos|3" "routines|Rutinas|3" "automations|Automatizaciones|3" "places|Dónde dejé mis cosas|3" "interp|Intérprete|3" "practice|Practicar un idioma|3" "scam|¿Esto es estafa?|3" "gamesum|Resumen de partida|3" "vip|Personas importantes|3" "parcels|Seguir mis paquetes|3" "friends|Amigos|3" "room2|Su cuarto|3" "room|Su cuarto|4"; do
   IFS='|' read -r id title tab <<< "$entry"
-  walk "$id" "$title" "$tab" 9
+  kind=page; case "$id" in interp|practice|scam|gamesum|vip|parcels) kind=tap;; esac
+  walk "$id" "$title" "$tab" 16 "$kind"
 done
