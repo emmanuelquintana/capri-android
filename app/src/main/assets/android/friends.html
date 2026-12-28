@@ -167,6 +167,24 @@
       <p class="muted" id="histEmpty"></p>
     </section>
 
+    <section class="panel" aria-labelledby="roomTitle">
+      <div class="tag" id="roomTitle"></div>
+      <p class="muted" id="roomIntro"></p>
+      <div class="actions"><button class="btn primary" id="shareRoom" type="button"></button></div>
+      <div id="roomOut" hidden></div>
+      <label for="giveSel" id="offerLabel"></label><select class="sel" id="giveSel"></select>
+      <label for="wantSel" id="wantLabel"></label><select class="sel" id="wantSel"></select>
+      <p class="muted" id="noneToGive" hidden></p>
+      <div class="actions"><button class="btn" id="makeOffer" type="button"></button></div>
+      <div id="offerOut" hidden></div>
+      <p class="muted" id="roomLimit"></p>
+    </section>
+
+    <section class="panel" id="roomView" hidden>
+      <div id="roomStage" style="width:min(100%,360px);aspect-ratio:9/16;margin:0 auto"></div>
+      <div class="actions"><button class="btn" id="roomClose" type="button"></button></div>
+    </section>
+
     <section class="panel" aria-labelledby="friendsTitle">
       <div class="tag" id="friendsTitle"></div>
       <div class="row-between"><span id="acceptLabel"></span><button class="btn" id="acceptBtn" type="button" aria-pressed="true"></button></div>

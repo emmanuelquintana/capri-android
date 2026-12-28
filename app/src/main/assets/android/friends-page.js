@@ -4,6 +4,7 @@
 import { P, text } from './friends-page-words.js';
 import { ui as sharedUi, greetingLine } from './friends-words.js';
 import * as C from './friends-core.js';
+import { setup as setupRoom } from './friends-room.js';
 import { loadBook, saveBook, pushQueue, takeIncoming, setPlay } from './friends-store.js';
 
 const bridge = window.CapriPage;
@@ -33,6 +34,7 @@ let book = loadBook();
 let minutes = 5, level = 'normal', armed = null;
 const commit = (next) => { book = next; saveBook(book); render(); };
 const notice = (msg) => { $('#notice').textContent = msg || ''; };
+const roomUi = setupRoom({ lang, $, el, getBook: () => book, commit, notice, bridge });
 const gameName = (g) => W.games[g] || g;
 
 // ---------- copy, share and paste (the phone: Kotlin; the PC: its app; else the browser) ----------
@@ -64,6 +66,8 @@ function handle(raw) {
     case 'bad': return notice(W[r.error] || W.bad);
     case 'blocked': case 'dup': case 'mine': case 'off': return notice(W[r.action]);
     case 'unknown-reply': return notice(W.unknownReply);
+    case 'answer': { const m = roomUi.answered(d); return notice(m); }
+    case 'unknown-answer': return notice(roomUi.r('unknownAnswer'));
     case 'reply': {
       const next = C.setTheirs(book, d.nonce, d.result);
       const c = next.challenges.find((x) => x.nonce === d.nonce);
@@ -76,7 +80,7 @@ function handle(raw) {
     // a challenge from a friend you know still waits for your tap on «play»
     // falls through
     case 'ask': {
-      commit(C.pushInbox(book, { kind: d.kind, nonce: d.nonce, who: d.who, at: Date.now(), outfit: d.outfit, greeting: d.greeting, minutes: d.minutes, game: d.game, level: d.level, seed: d.seed, result: d.result }));
+      commit(C.pushInbox(book, { kind: d.kind, give: d.give, want: d.want, pieces: d.pieces, nonce: d.nonce, who: d.who, at: Date.now(), outfit: d.outfit, greeting: d.greeting, minutes: d.minutes, game: d.game, level: d.level, seed: d.seed, result: d.result }));
       $('#pasteBox').value = '';
       return notice('');
     }
@@ -89,6 +93,8 @@ function renderInbox() {
   const box = $('#inbox');
   box.replaceChildren(...book.inbox.map((x) => {
     const known = book.friends[x.who];
+    const mine = roomUi.card(x, known, { extra: (i) => { const bl = el('button', 'btn danger', W.block); bl.type = 'button'; bl.addEventListener('click', () => commit(C.blockFriend(book, i.who))); const ig = el('button', 'btn', W.dismiss); ig.type = 'button'; ig.addEventListener('click', () => commit(C.dropInbox(book, i.nonce))); return [ig, bl]; } });
+    if (mine) return mine;
     const card = el('article', 'panel');
     const isVisit = x.kind === 'visit';
     const head = isVisit ? (known ? t('visitKnown', { name: known.name }) : W.visitFrom) : (known ? t('challengeKnown', { name: known.name, game: gameName(x.game) }) : t('challengeFrom', { game: gameName(x.game) }));
