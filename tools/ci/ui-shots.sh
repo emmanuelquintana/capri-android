@@ -157,6 +157,23 @@ for sub in voice ai personal perms her phone persona screen modes player news ho
   adb shell input swipe 500 1700 500 700 500
   shot 17-sub-$sub-d1 1
 done
+# (1.18) every page of the 30 improvements: find its row in Mi Capri › Funciones (or Personalizar for her room), tap it,
+# and say whether a page opened. «WALK ok/FAIL id» lines are the table.
+walk() { # id, title-in-the-app-language, tab, swipes
+  adb shell am start -n $PKG/.MainActivity --ei tab "$3" >/dev/null
+  sleep 3
+  tapdown "$2" "${4:-14}"
+  sleep 4
+  if adb shell dumpsys activity activities | grep -i "topResumedActivity\|mResumedActivity" | grep -q "PageActivity"; then echo "WALK ok $1"; else echo "WALK FAIL $1"; fi
+  shot "30-page-$1" 2
+  adb shell input keyevent KEYCODE_BACK
+  sleep 1
+}
+LOC=$(adb shell getprop persist.sys.locale | tr -d '\r'); echo "walk locale: $LOC"
+for entry in "room|Her room|4" "room2|Her room|3" "friends|Friends|3" "widgets|My widgets|3" "moments|Moments|3" "journal|Diary|3" "mood|Your mood|3" "breathe|Breathe together|3" "stories|Bedtime stories|3" "cook|Cooking|3" "school|School|3" "meetings|Class and meeting notes|3" "care|Care for your money|3" "bills|Bills and budget|3" "meds|Medicines|3" "leave|Leave time|3" "breaks|Active breaks|3" "calendar|My agenda|3" "lists|Lists|3" "habits|Habits|3" "routines|Routines|3" "automations|Automations|3" "places|Where I left things|3"; do
+  IFS='|' read -r id title tab <<< "$entry"
+  walk "$id" "$title" "$tab" 16
+done
 # (1.17) a guide open on its first step (the Guías page itself is shot above, with its scroll)
 adb shell am start -n $PKG/.MainActivity --ei tab 6 --es sub guides --es guide ia >/dev/null
 shot 17-guide-open 4
