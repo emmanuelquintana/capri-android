@@ -11,7 +11,8 @@ import { rpgGame } from './rpg.js';
 import { RPG_TEXT } from './rpg-text.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
 import { CHALLENGE_GAMES, cleanResult, seeded, makeChallengeCode, makeReplyCode, putChallenge, markSeen, standing } from './friends-core.js';
-import { rtext as roomText } from './friends-room-words.js'; // (1.18) retos con amigos
+import { rtext as roomText } from './friends-room-words.js';
+import { gameSide } from './friends-live.js'; // (1.18) retos con amigos
 import { ui as friendsUi } from './friends-words.js';
 import { takePlay, loadBook as loadFriends, saveBook as saveFriends, getHere, setPrank } from "./friends-store.js";
 
@@ -942,6 +943,7 @@ const played = (game, result, count = 0) => {
 // The Amigos screen sets what to play (friends-store.js takePlay) and opens this page; the game is dealt with a seeded dice
 // (only while it is being set up, so what the friend sees is the same secret code, the same lit cells, the same grid), and at the
 // end the result becomes a short code to send back by any chat. Nothing is uploaded.
+let live = null, liveMine = null;
 let chal = null; // { game, level, seed, nonce, mode:'make'|'accept', who?, theirs?, start, done }
 let chalLevelBefore = null;
 const copyText = (t) => { try { if (bridge?.friendsShare?.(t)) return true; } catch {} try { return bridge?.recapCopy?.(t) === true; } catch { return false; } };
@@ -952,6 +954,11 @@ function chalEnd(game, result, count) {
   const mine = cleanResult({ win: result === 'you', count, secs: (Date.now() - c.start) / 1000 });
   let book = loadFriends();
   const nonceNum = parseInt(c.nonce, 16) >>> 0;
+  if (c.mode === 'live') { // (1.18) live over Wi-Fi: my result goes to my friend and theirs comes back; nothing is saved or sent through a chat
+    liveMine = mine;
+    setTimeout(() => live?.finish(mine), stillMotion() ? 0 : 1400);
+    return;
+  }
   let code, text, theirs = c.theirs || null, verdict = null;
   if (c.mode === 'make') {
     book = putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'me', who: '', at: Date.now(), raid: c.raid === true, mine, theirs: null });
@@ -979,9 +986,10 @@ function showChalPanel({ mine, theirs, verdict, text, mode }) {
   const box2 = el('section', 'chal cut');
   box2.append(el('p', 'tag', `// ${u('title')}`), row(u('you'), mine));
   if (theirs) box2.append(row(u('them'), theirs));
-  box2.append(el('p', 'chal__verdict', mode === 'make' ? u('waiting') : verdict === 'me' ? u('wonMe') : verdict === 'them' ? u('wonThem') : u('drawn')));
+  box2.append(el('p', 'chal__verdict', mode === 'make' || (mode === 'live' && !verdict) ? u('waiting') : verdict === 'me' ? u('wonMe') : verdict === 'them' ? u('wonThem') : u('drawn')));
   if (chal?.raid && mode !== 'make' && verdict) box2.append(el('p', 'chal__verdict', roomText(lang, verdict === 'them' ? 'raidLost' : 'raidSafe')));
   const acts = el('div', 'bar');
+  if (mode === 'live') { const back = el('button', 'pill', u('seeFriends')); back.addEventListener('click', () => { buzz(); if (bridge?.done) bridge.done(); else menu(); }); acts.append(back); box2.append(acts); stage.append(box2); return; }
   const send = el('button', 'pill', mode === 'make' ? u('shareChallenge') : u('shareReply'));
   send.addEventListener('click', () => { buzz(); const ok = copyText(text) || false; send.textContent = ok ? u('copied') : (mode === 'make' ? u('shareChallenge') : u('shareReply')); });
   const copy = el('button', 'pill', u('copy'));
@@ -1150,7 +1158,7 @@ function menu() {
 function open(g, c = null) {
   halt();
   current = g;
-  if (c) { chal = { ...c, start: Date.now(), done: false }; chalLevelBefore = level; level = c.level; }
+  if (c) { chal = { ...c, start: Date.now(), done: false }; chalLevelBefore = level; level = c.level; live = c.mode === 'live' ? gameSide(bridge, (theirs, verdict) => showChalPanel({ mine: liveMine, theirs, verdict, text: '', mode: 'live' })) : null; } // (1.18) the friend's result may arrive while I still play
   stage.innerHTML = '';
   $('#title').textContent = W[g.id];
   const bar = el('div', 'bar');

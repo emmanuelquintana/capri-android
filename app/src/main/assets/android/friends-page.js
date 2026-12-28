@@ -6,6 +6,7 @@ import { ui as sharedUi, greetingLine } from './friends-words.js';
 import * as C from './friends-core.js';
 import { loadBook, saveBook, pushQueue, takeIncoming, setPlay, getHere } from './friends-store.js';
 import { setup as setupRoom } from './friends-room.js';
+import { pageSide as liveSide } from './friends-live.js';
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
 const LANGS = Object.keys(P);
@@ -37,6 +38,7 @@ const commit = (next) => { book = next; saveBook(book); render(); };
 const notice = (msg) => { $('#notice').textContent = msg || ''; };
 const roomUi = setupRoom({ lang, $, el, getBook: () => book, commit, notice, bridge });
 const gameName = (g) => W.games[g] || g;
+liveSide({ lang, bridge, $, el, game: gameName });
 
 // ---------- copy, share and paste (the phone: Kotlin; the PC: its app; else the browser) ----------
 async function copy(msg) {
