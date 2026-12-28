@@ -19,7 +19,7 @@ export function setup({ lang, $, el, getBook, commit, notice, bridge }) {
     try { await navigator.clipboard?.writeText(text); } catch { /* the chooser below also copies */ }
     bridge?.friendsShare?.(text);
   };
-  for (const [id, k] of [['roomTitle', 'roomTitle'], ['roomIntro', 'roomIntro'], ['shareRoom', 'shareRoom'], ['offerLabel', 'offerLabel'], ['wantLabel', 'wantLabel'], ['makeOffer', 'makeOffer'], ['roomLimit', 'limit'], ['roomClose', 'close']]) { const n = $(`#${id}`); if (n) n.textContent = r(k); }
+  for (const [id, k] of [['roomTitle', 'roomTitle'], ['roomIntro', 'roomIntro'], ['shareRoom', 'shareRoom'], ['offerLabel', 'offerLabel'], ['wantLabel', 'wantLabel'], ['makeOffer', 'makeOffer'], ['roomLimit', 'limit'], ['roomClose', 'close'], ['raidLabel', 'raidLabel'], ['raidsLabel', 'raidsLabel'], ['raidsHow', 'raidsHow']]) { const n = $(`#${id}`); if (n) n.textContent = r(k); }
   const out = (box, label, code) => {
     box.hidden = false;
     box.replaceChildren(el('p', 'note', label));

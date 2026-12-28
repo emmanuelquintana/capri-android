@@ -67,11 +67,13 @@ function handle(raw) {
     case 'blocked': case 'dup': case 'mine': case 'off': return notice(W[r.action]);
     case 'unknown-reply': return notice(W.unknownReply);
     case 'answer': { const m = roomUi.answered(d); return notice(m); }
+    case 'off-raid': return notice(roomUi.r('raidOff'));
     case 'unknown-answer': return notice(roomUi.r('unknownAnswer'));
     case 'reply': {
-      const next = C.setTheirs(book, d.nonce, d.result);
+      let next = C.setTheirs(book, d.nonce, d.result);
       const c = next.challenges.find((x) => x.nonce === d.nonce);
       const s = C.standing(c);
+      if (C.raidWon(c)) next = C.addTrophy(next); // my raid won: a trophy
       commit(next);
       return notice(t('replied', { v: s === 'me' ? W.won : s === 'them' ? W.lost : W.drew }));
     }
@@ -80,7 +82,7 @@ function handle(raw) {
     // a challenge from a friend you know still waits for your tap on «play»
     // falls through
     case 'ask': {
-      commit(C.pushInbox(book, { kind: d.kind, give: d.give, want: d.want, pieces: d.pieces, nonce: d.nonce, who: d.who, at: Date.now(), outfit: d.outfit, greeting: d.greeting, minutes: d.minutes, game: d.game, level: d.level, seed: d.seed, result: d.result }));
+      commit(C.pushInbox(book, { kind: d.kind, raid: d.raid, give: d.give, want: d.want, pieces: d.pieces, nonce: d.nonce, who: d.who, at: Date.now(), outfit: d.outfit, greeting: d.greeting, minutes: d.minutes, game: d.game, level: d.level, seed: d.seed, result: d.result }));
       $('#pasteBox').value = '';
       return notice('');
     }
@@ -98,7 +100,8 @@ function renderInbox() {
     const card = el('article', 'panel');
     const isVisit = x.kind === 'visit';
     const head = isVisit ? (known ? t('visitKnown', { name: known.name }) : W.visitFrom) : (known ? t('challengeKnown', { name: known.name, game: gameName(x.game) }) : t('challengeFrom', { game: gameName(x.game) }));
-    card.append(el('div', 'card-h', head));
+    card.append(el('div', 'card-h', x.raid ? roomUi.r('raidHead', { name: known?.name || '' }) : head));
+    if (x.raid) card.append(el('p', 'muted', roomUi.r('raidHow')));
     if (isVisit) card.append(el('p', 'muted', `${t('visitFor', { n: x.minutes })} “${greetingLine(lang, x.greeting, known?.name || '…')}”`));
     let input = null;
     if (!known) {
@@ -123,7 +126,7 @@ function renderInbox() {
       next = C.dropInbox(next, x.nonce);
       if (isVisit) { book = next; startVisit(x, nameNow()); return; }
       commit(C.markSeen(next, x.nonce));
-      setPlay({ game: x.game, level: x.level, seed: x.seed, nonce: x.nonce, mode: 'accept', who: x.who, theirs: x.result });
+      setPlay({ game: x.game, level: x.level, seed: x.seed, nonce: x.nonce, mode: 'accept', who: x.who, theirs: x.result, raid: x.raid === true });
       bridge?.openPage?.('games');
     };
     const main = el('button', 'btn primary', isVisit ? W.letIn : W.play);
@@ -188,10 +191,12 @@ function renderGames() {
   $('#game').replaceChildren(...C.CHALLENGE_GAMES.map((g) => Object.assign(el('option'), { value: g, textContent: gameName(g) })));
 }
 $('#makeChal').addEventListener('click', () => {
-  setPlay({ game: $('#game').value, level, seed: C.random32(), nonce: C.hex32(C.random32()), mode: 'make' });
+  setPlay({ game: $('#game').value, level, seed: C.random32(), nonce: C.hex32(C.random32()), mode: 'make', raid: $('#raidBox')?.checked === true });
   bridge?.openPage?.('games');
 });
 function renderHistory() {
+  const rb = $('#raidsBtn'); if (rb) { rb.textContent = roomUi.r(book.raids ? 'raidsOn' : 'raidsOff'); rb.setAttribute('aria-pressed', String(book.raids)); }
+  const tr = $('#trophies'); if (tr) tr.textContent = book.trophies ? roomUi.r('trophies', { n: book.trophies }) : '';
   const tl = C.tally(book);
   $('#tally').textContent = t('tally', { a: tl.me, b: tl.them, c: tl.draw });
   const list = [...book.challenges].reverse();
@@ -206,7 +211,7 @@ function renderHistory() {
       const again = el('button', 'btn', W.again);
       again.type = 'button';
       again.addEventListener('click', async () => {
-        const code = C.makeChallengeCode({ game: c.game, level: c.level, seed: c.seed, result: c.mine, me: book.me, nonce: parseInt(c.nonce, 16) >>> 0 });
+        const code = C.makeChallengeCode({ game: c.game, level: c.level, seed: c.seed, raid: c.raid, result: c.mine, me: book.me, nonce: parseInt(c.nonce, 16) >>> 0 });
         notice((await shareOrCopy(sharedUi(lang, 'msgChallenge', { game: gameName(c.game), code }))) ? W.copied : '');
       });
       row.append(again);
@@ -261,6 +266,7 @@ function renderFriends() {
     }
   }
 }
+$('#raidsBtn')?.addEventListener('click', () => commit(C.setRaids(book, !book.raids)));
 $('#acceptBtn').addEventListener('click', () => commit({ ...book, accept: !book.accept }));
 
 $('#pasteBtn').addEventListener('click', async () => {

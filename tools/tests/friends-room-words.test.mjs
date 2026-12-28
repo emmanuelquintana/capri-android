@@ -39,3 +39,14 @@ test('community pieces travel as ids and show only if the store still has them',
   const svg = drawFriendRoom(pieces, new Set(), customs);
   assert.ok(svg.includes('dc-gato-azul') && !svg.includes('dc-borrada'));
 });
+
+import { prankDraw, prankTag } from '../../app/src/main/assets/android/friends-room-core.js';
+test('a raid messes the room up on screen only', () => {
+  const st = { ...makeState(), pieces: [] };
+  const a = addPiece(st, 'bed', 0).state;
+  const p = prankDraw(a);
+  assert.notEqual(p.pieces[0].r, a.pieces[0].r);
+  assert.equal(a.pieces[0].r, 0); // the real room is untouched
+  assert.match(prankTag('<svg></svg>', 'Lu<b>is'), /LUB?IS|LUIS|RAID/);
+  assert.ok(!prankTag('<svg></svg>', '<script>').includes('<script'));
+});

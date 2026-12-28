@@ -216,3 +216,24 @@ test('a trade that is declined, forged or answered with another piece changes no
   const kept = normalizeBook(JSON.stringify(a));
   assert.equal(kept.trades.length, 1);
 });
+
+import { setRaids, addTrophy, raidWon } from '../../app/src/main/assets/android/friends-core.js';
+test('a raid is a challenge with one bit more; it is refused unless raids are on, and only the raider winning counts', () => {
+  const res = { win: true, count: 3, secs: 20 };
+  const code = makeChallengeCode({ game: 'hack', level: 'hard', seed: 5, raid: true, result: res, me: 1, nonce: 2, now: NOW });
+  const d = decodeCode(code, NOW);
+  assert.equal(d.raid, true); assert.equal(d.level, 'hard');
+  assert.equal(decodeCode(makeChallengeCode({ game: 'hack', level: 'hard', seed: 5, result: res, me: 1, nonce: 3, now: NOW }), NOW).raid, false);
+  let b = withMe(makeBook());
+  assert.equal(b.raids, false);
+  assert.equal(receive(b, d).action, 'off-raid');
+  b = setRaids(b, true);
+  assert.equal(receive(b, d).action, 'ask');
+  assert.equal(normalizeBook(JSON.stringify(b)).raids, true);
+  const mine = { win: true, count: 2, secs: 10 }, theirs = { win: false, count: 9, secs: 40 };
+  assert.equal(raidWon({ raid: true, by: 'me', mine, theirs }), true);
+  assert.equal(raidWon({ raid: true, by: 'them', mine: theirs, theirs: mine }), true);
+  assert.equal(raidWon({ raid: true, by: 'them', mine, theirs }), false);
+  assert.equal(raidWon({ raid: false, by: 'me', mine, theirs }), false);
+  assert.equal(addTrophy(b).trophies, 1);
+});

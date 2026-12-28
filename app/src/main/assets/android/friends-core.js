@@ -93,10 +93,10 @@ export function makeVisitCode({ outfit = 'default', greeting = 0, minutes = 5, m
   const ascii = [...o].map((c) => c.charCodeAt(0));
   return seal([1, 1, ascii.length, ...ascii, g, mi, ...u32(me), ...u32(nonce), ...u16(dayOf(now))]);
 }
-export function makeChallengeCode({ game, level = 'normal', seed = random32(), result, me, nonce = random32(), now = Date.now() }) {
+export function makeChallengeCode({ game, level = 'normal', seed = random32(), raid = false, result, me, nonce = random32(), now = Date.now() }) {
   const gi = CHALLENGE_GAMES.indexOf(game);
   if (gi < 0) throw new Error('bad-game');
-  const li = Math.max(0, LEVELS.indexOf(level));
+  const li = Math.max(0, LEVELS.indexOf(level)) | (raid ? 0x10 : 0); // (1.18) bit 4 of the level byte = a raid: if the challenger wins, the other room gets a visual prank for a while
   const r = cleanResult(result);
   return seal([1, 2, gi, li, ...u32(seed), r.win ? 1 : 0, r.count, ...u16(r.secs), ...u32(me), ...u32(nonce), ...u16(dayOf(now))]);
 }
@@ -186,13 +186,13 @@ export function decodeCode(raw, now = Date.now()) {
     return { ok: true, kind: 'visit', outfit, greeting, minutes: MINUTES[mi], who: hex32(who), nonce: hex32(nonce), day };
   }
   if (kind === 2) {
-    const game = CHALLENGE_GAMES[body[2]], level = LEVELS[body[3]];
+    const game = CHALLENGE_GAMES[body[2]], level = LEVELS[body[3] & 0x0f], raid = (body[3] & 0x10) !== 0;
     if (!game || !level) return { ok: false, error: 'format' };
     const day = rd16(body, 20);
     const bad = check(day, CHALLENGE_DAYS);
     if (bad) return { ok: false, error: bad };
     return {
-      ok: true, kind: 'challenge', game, level, seed: rd32(body, 4),
+      ok: true, kind: 'challenge', game, level, raid, seed: rd32(body, 4),
       result: { win: body[8] === 1, count: body[9], secs: rd16(body, 10) },
       who: hex32(rd32(body, 12)), nonce: hex32(rd32(body, 16)), day,
     };
@@ -292,7 +292,7 @@ export function seeded(seed) {
 
 // ---------- the book (kept on this device: localStorage capri.friends) ----------
 export function makeBook() {
-  return { v: 1, me: 0, accept: true, friends: {}, blocked: [], seen: [], challenges: [], inbox: [], log: [], trades: [], traded: { got: [], gave: [] } };
+  return { v: 1, me: 0, accept: true, raids: false, trophies: 0, friends: {}, blocked: [], seen: [], challenges: [], inbox: [], log: [], trades: [], traded: { got: [], gave: [] } };
 }
 const isHex = (s) => typeof s === 'string' && /^[0-9a-f]{8}$/.test(s);
 const cleanName = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
@@ -306,6 +306,8 @@ export function normalizeBook(raw) {
   if (!o || typeof o !== 'object') return book;
   if (Number.isInteger(o.me) && o.me > 0 && o.me <= 4294967295) book.me = o.me;
   book.accept = o.accept !== false;
+  book.raids = o.raids === true; // raids are OFF until she turns them on
+  book.trophies = Math.max(0, Math.min(9999, Number(o.trophies) | 0));
   for (const [id, f] of Object.entries(o.friends && typeof o.friends === 'object' ? o.friends : {})) {
     if (!isHex(id) || !f || typeof f !== 'object' || Object.keys(book.friends).length >= MAX_FRIENDS) continue;
     const name = cleanName(f.name);
@@ -324,7 +326,7 @@ function cleanChallenge(c) {
   if (!c || !isHex(c.nonce) || !CHALLENGE_GAMES.includes(c.game) || !LEVELS.includes(c.level)) return null;
   return {
     nonce: c.nonce, game: c.game, level: c.level, seed: (Number(c.seed) >>> 0) || 0,
-    by: c.by === 'them' ? 'them' : 'me', who: isHex(c.who) ? c.who : '', at: Number(c.at) || 0,
+    by: c.by === 'them' ? 'them' : 'me', who: isHex(c.who) ? c.who : '', at: Number(c.at) || 0, raid: c.raid === true,
     mine: c.mine ? cleanResult(c.mine) : null, theirs: c.theirs ? cleanResult(c.theirs) : null,
   };
 }
@@ -341,7 +343,7 @@ function cleanInbox(x) {
   }
   if (x.kind === 'challenge') {
     if (!CHALLENGE_GAMES.includes(x.game) || !LEVELS.includes(x.level)) return null;
-    Object.assign(out, { game: x.game, level: x.level, seed: (Number(x.seed) >>> 0) || 0, result: cleanResult(x.result) });
+    Object.assign(out, { raid: x.raid === true, game: x.game, level: x.level, seed: (Number(x.seed) >>> 0) || 0, result: cleanResult(x.result) });
   }
   if (x.kind === 'reply') out.result = cleanResult(x.result);
   if (x.kind === 'room') out.pieces = cleanPieces(x.pieces);
@@ -399,6 +401,7 @@ export function receive(book, decoded) {
   }
   if (book.seen.includes(decoded.nonce)) return { action: 'dup' };
   if (!book.accept) return { action: 'off' };
+  if (decoded.kind === 'challenge' && decoded.raid && !book.raids) return { action: 'off-raid' };
   const known = book.friends[decoded.who];
   return known ? { action: 'go', friend: known } : { action: 'ask' };
 }
@@ -478,3 +481,10 @@ export function tradeDelta(book) {
   for (const [id, n] of gave) { const d = n - (got.get(id) || 0); if (d > 0) remove.push(id); }
   return { add, remove };
 }
+
+// ---------- raids (1.18): a challenge in a friend's room; if the challenger wins, the other room is messed up (only on screen) for a while ----------
+export const PRANK_MINUTES = 10;
+export const setRaids = (book, on) => ({ ...book, raids: on === true });
+export const addTrophy = (book) => ({ ...book, trophies: Math.min(9999, book.trophies + 1) });
+/** Did the raider win? (the raider is the challenger: `theirs` for the one who accepts). */
+export const raidWon = (challenge) => Boolean(challenge?.raid) && standing(challenge) === (challenge.by === 'me' ? 'me' : 'them');

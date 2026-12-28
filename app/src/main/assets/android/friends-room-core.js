@@ -60,3 +60,15 @@ export function customsFromStore(list, ids) {
   }
   return out;
 }
+
+/** A raid that won: the room looks messed up for a while. ONLY what is drawn changes (nothing is moved or saved): pieces tilt and a tag is sprayed on the wall. */
+export function prankDraw(state, name = '') {
+  let k = 0;
+  const pieces = state.pieces.map((p) => { k += 1; const d = ((k * 37) % 41) - 20; return { ...p, r: Math.max(-180, Math.min(180, p.r + d * 2)), x: Math.max(0.05, Math.min(0.95, p.x + (((k * 53) % 21) - 10) / 300)) }; });
+  return { ...state, pieces };
+}
+export function prankTag(svg, text) {
+  const t = String(text || 'RAID').replace(/[^\p{L}\p{N} ]/gu, '').toUpperCase().slice(0, 16) || 'RAID';
+  const tag = `<g pointer-events="none" transform="rotate(-9 540 820)"><text x="540" y="820" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="150" fill="none" stroke="#ff2e88" stroke-width="10" stroke-linejoin="round" opacity=".9">RAID</text><text x="540" y="940" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="70" fill="#ff2e88" opacity=".9">${t}</text></g>`;
+  return svg.replace(/<\/svg>\s*$/, `${tag}</svg>`);
+}
