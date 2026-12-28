@@ -65,9 +65,13 @@ export function validateDecoration(d) {
   if (!DECORATION.supports.includes(support)) return no('support');
   const size = String(d.size || '');
   if (!(size in DECORATION.sizes)) return no('size');
+  // store: true = one that the person already has from the community store (its picture was checked there, up to 300 KB): it may come
+  // with no src at all (the page asks for the picture when it draws) and its data URL may be as big as the store allows
+  const store = d.store === true;
   const src = String(d.src || '');
   const data = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(src);
-  if (!(data ? src.length <= Math.ceil(DECORATION.maxDataUrl * 4 / 3) + 40 : /^https:\/\/[^\s"'<>]{4,260}$/.test(src))) return no('src');
+  const maxData = Math.ceil((store ? DECORATION.maxBytes : DECORATION.maxDataUrl) * 4 / 3) + 40;
+  if (!(store && !src) && !(data ? src.length <= maxData : /^https:\/\/[^\s"'<>]{4,260}$/.test(src))) return no('src');
   let name = d.name;
   if (typeof name === 'string') name = { es: name, en: name };
   if (!name || typeof name !== 'object') return no('name');
@@ -83,7 +87,7 @@ export function validateDecoration(d) {
     h = Math.min(DECORATION.maxHeight, Math.round((w * ph) / pw));
   }
   if (d.bytes !== undefined && !(num(d.bytes, Infinity) <= DECORATION.maxBytes)) return no('bytes');
-  const item = { id: d.id, group: 'custom', kind: support === 'wall' ? 'wall' : 'floor', surface: support === 'surface', w, h, days: 0, custom: true, src, name: clean };
+  const item = { id: d.id, group: 'custom', kind: support === 'wall' ? 'wall' : 'floor', surface: support === 'surface', w, h, days: 0, custom: true, store, src, name: clean };
   return { ok: true, item };
 }
 
@@ -103,7 +107,9 @@ export function makeState() {
 }
 /** The catalog with the community's decorations on this phone: Map id → entry. */
 export const catalogOf = (state) => new Map([...base, ...(state?.customs || []).map((c) => [c.id, validateDecoration(c).item]).filter(([, it]) => it)]);
-const keepRaw = (c) => ({ id: c.id, name: c.name, support: c.support, size: c.size, src: c.src, ...(c.px ? { px: { w: c.px.w, h: c.px.h } } : {}) });
+const keepRaw = (c) => (c.store === true
+  ? { id: c.id, name: c.name, support: c.support, size: c.size, store: true, ...(c.px ? { px: { w: c.px.w, h: c.px.h } } : {}) } // (its picture is not kept here: the store has it)
+  : { id: c.id, name: c.name, support: c.support, size: c.size, src: c.src, ...(c.px ? { px: { w: c.px.w, h: c.px.h } } : {}) });
 /** Adds (or replaces) one decoration of the community on this phone: { state } or { error } (the validateDecoration ones, or 'full'). */
 export function addCustom(state, raw) {
   const v = validateDecoration(raw);
@@ -114,6 +120,23 @@ export function addCustom(state, raw) {
 }
 /** Takes one away, with the pieces of it that were placed. */
 export const removeCustom = (state, id) => ({ ...state, customs: state.customs.filter((c) => c.id !== id), pieces: state.pieces.filter((p) => p.id !== id) });
+/** Matches the customs of the store to what the person has now (list = the store's own list): adds new, drops gone ones with their pieces. Same state if nothing changed. */
+export function syncStore(state, list) {
+  if (!Array.isArray(list)) return state;
+  let s = state;
+  const have = new Set();
+  for (const d of list) {
+    if (!d || typeof d.id !== 'string') continue;
+    const raw = { store: true, id: d.id, name: d.name, support: d.place || d.support, size: d.size, ...(d.w >= 1 && d.h >= 1 ? { px: { w: d.w, h: d.h } } : {}) };
+    const old = s.customs.find((c) => c.id === d.id);
+    const r = addCustom(s, raw);
+    if (r.error) continue;
+    have.add(d.id);
+    if (!old || JSON.stringify(old) !== JSON.stringify(r.state.customs.find((c) => c.id === d.id))) s = r.state;
+  }
+  for (const c of s.customs) if (c.store === true && !have.has(c.id)) s = removeCustom(s, c.id);
+  return s;
+}
 export const itemOf = (id, state) => catalogOf(state).get(id) || null;
 
 /** The state as kept: a damaged or missing one reads as the first one; the first version (one thing per place) is moved over. */

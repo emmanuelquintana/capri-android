@@ -4,7 +4,7 @@
 import { loadBook } from './moments.js';
 import { daysTogether } from './moments-core.js';
 import { loadState, saveState } from './room.js';
-import { GROUPS, ITEMS, catalogOf, itemsIn, addPiece, setView, updatePiece, layer, removePiece, resetRoom, rankOf, nextUnlock, sceneFor, unlocked, newlyUnlocked, markSeen, MAX_PIECES, WEATHER_STALE } from './room-core.js';
+import { GROUPS, ITEMS, catalogOf, syncStore, itemsIn, addPiece, setView, updatePiece, layer, removePiece, resetRoom, rankOf, nextUnlock, sceneFor, unlocked, newlyUnlocked, markSeen, MAX_PIECES, WEATHER_STALE } from './room-core.js';
 import { nameOf, slotName, rankName, doingLine } from './room-words.js';
 import { drawRoom, drawThing, available, pieceTransform } from './room-art.js';
 
@@ -31,6 +31,7 @@ const T = Object.fromEntries(Object.entries({
   placedMsg: 'Listo, ya está en su cuarto: {x}.|Done, it is in her room: {x}.|C’est fait, c’est dans sa chambre : {x}.|Pronto, já está no quarto dela: {x}.|Готово, это в её комнате: {x}.|Xong, đã ở trong phòng: {x}.|できた、部屋に置いたよ：{x}。|Erledigt, es steht in ihrem Zimmer: {x}.|Fatto, è nella sua stanza: {x}.',
   weatherTitle: 'Clima|Weather|Météo|Clima|Погода|Thời tiết|天気|Wetter|Meteo',
   weatherText: 'Si lo prendes, Capri mira el clima de tu ciudad: la ventana lo muestra y se pone abrigo si hace frío o llueve; cuando pasa, vuelve a su ropa. Lo revisa cada rato, no al instante.|If you turn it on, Capri checks your city’s weather: the window shows it and she puts on a coat when it is cold or rainy, then goes back to her clothes. She checks every so often, not instantly.|Si tu l’actives, Capri regarde la météo de ta ville : la fenêtre l’affiche et elle met un manteau s’il fait froid ou pleut, puis remet ses vêtements. Elle vérifie de temps en temps.|Se você ligar, a Capri olha o clima da sua cidade: a janela mostra e ela veste um casaco se estiver frio ou chovendo, depois volta à roupa dela. Ela confere de tempos em tempos.|Если включить, Capri смотрит погоду в твоём городе: окно её показывает, а при холоде или дожде она надевает тёплое, потом возвращает свою одежду. Проверяет время от времени.|Nếu bật, Capri xem thời tiết thành phố bạn: cửa sổ hiển thị và cô ấy mặc áo ấm khi lạnh hoặc mưa, rồi mặc lại đồ cũ. Cô ấy kiểm tra theo định kỳ.|オンにすると、Capriが街の天気を見るよ。窓に映って、寒いや雨のときは上着を着て、終わったら元の服に戻るよ。ときどき確認するよ。|Wenn du es einschaltest, schaut Capri nach dem Wetter deiner Stadt: das Fenster zeigt es, sie zieht bei Kälte oder Regen etwas Warmes an und danach wieder ihre Sachen. Sie prüft immer mal wieder.|Se lo attivi, Capri guarda il meteo della tua città: la finestra lo mostra e lei mette il cappotto con freddo o pioggia, poi torna ai suoi vestiti. Controlla ogni tanto.',
+  community: 'Decoraciones de la comunidad|Community decorations|Décorations de la communauté|Decorações da comunidade|Украшения сообщества|Đồ trang trí của cộng đồng|コミュニティのデコ|Dekos der Community|Decorazioni della community',
   weatherBtn: 'Vestirse según el clima|Dress for the weather|S’habiller selon la météo|Se vestir pelo clima|Одеваться по погоде|Mặc đồ theo thời tiết|天気に合わせて着替える|Nach dem Wetter anziehen|Vestirsi in base al meteo',
   on: 'Prendido|On|Activé|Ligado|Вкл|Bật|オン|An|Attivo',
   off: 'Apagado|Off|Désactivé|Desligado|Выкл|Tắt|オフ|Aus|Spento',
@@ -113,7 +114,24 @@ const state = () => loadState();
 const nameOf2 = (it) => (it.custom ? (it.name?.[lang] || it.name?.en || Object.values(it.name || {})[0] || it.id) : nameOf(it.id, lang));
 // (her room poses, when drawn, take turns with the ones she already had: by the hour)
 const poseFor = (scene) => { const alts = (scene.alts || []).filter((a) => art.has(`pose:${a}`)); const pick = [scene.pose, ...alts]; const k = new Date().getHours() % pick.length; return k === 0 ? POSE(scene.pose) : `${ART}${pick[k]}.png`; };
-const srcOf = (it) => `${ART}${it.file}.png`;
+const pics = new Map(); // id → picture of the decorations of the community
+const decorSrc = (id) => {
+  try { const u = bridge?.decorPicture?.(id); if (typeof u === 'string' && u.startsWith('data:image/png')) return u; } catch { /* the url one */ }
+  return new URL(`/decor/${encodeURIComponent(id)}.png`, location.href).href;
+};
+const srcOf = (it) => (it.custom ? (pics.get(it.id) || (it.store ? decorSrc(it.id) : it.src)) : `${ART}${it.file}.png`);
+/** What the person has from the community store goes into the room's list (null when this build has no store). */
+function readDecor() {
+  try { const l = JSON.parse(bridge?.decorList?.() || 'null'); return Array.isArray(l) ? l : null; } catch { return null; }
+}
+function syncDecor() {
+  const list = readDecor();
+  if (!list) return false;
+  const s = loadState();
+  const n = syncStore(s, list);
+  if (n !== s) saveState(n);
+  return n !== s;
+}
 
 async function loadArt() {
   try {
@@ -335,6 +353,13 @@ $('#weatherBtn').addEventListener('click', () => {
 
 // what the days opened is now shown to her too: seeing the room counts as seeing it (no second heads-up for the same things)
 saveState(markSeen(loadState(), newlyUnlocked(days(), loadState().seen)));
+syncDecor();
+if (bridge?.openPage) {
+  $('#communityBtn').hidden = false;
+  $('#communityBtn').textContent = T.community;
+  $('#communityBtn').addEventListener('click', () => bridge.openPage('decor'));
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && syncDecor()) render(); });
 render();
 loadArt().then(render);
 setInterval(() => { if (!document.hidden && !drag && !editing) render(); }, 60000);

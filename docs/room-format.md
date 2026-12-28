@@ -33,3 +33,7 @@ Todo está en `app/src/main/assets/android/room-core.js` (las reglas), `room-art
 
 ## Editar
 `addPiece`, `updatePiece` (mueve, escala, gira, espejo, capa; todo se mantiene dentro de los límites), `layer` (delante o detrás, nunca en la capa exacta de Capri), `removePiece`, `resetRoom` (primer cuarto; no borra lo que ya abriste). Todo son funciones puras que devuelven un estado nuevo.
+
+## Decoraciones de la tienda de la comunidad (`store: true`)
+
+Las que la persona ya tiene de la tienda (las aprueba Emma) entran al cuarto con `store: true`: no llevan `src` (la pantalla pide la imagen al dibujar: `https://<host>/decor/<id>.png` en Android, `CapriPage.decorPicture(id)` en PC) y su imagen puede pesar hasta 300 KB. Se sincronizan con `syncStore(state, lista)` al abrir el cuarto y al volver a él; las que ya no están en la tienda se quitan con sus piezas. Las demás reglas (id, apoyo, tamaño, lado del PNG) no cambian.

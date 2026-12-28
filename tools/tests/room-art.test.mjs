@@ -79,3 +79,9 @@ test('la pieza elegida se marca y el texto de las etiquetas no rompe el dibujo',
   assert.ok(!A.drawRoom(st, SCENE, { poseSrc: 'p.png' }).includes('class="sel"'));
   assert.ok(!A.drawRoom(st, SCENE, { poseSrc: 'p.png', label: 'a"><script>' }).includes('<script>'));
 });
+
+test('una decoración de la tienda se dibuja con la imagen que da la pantalla', () => {
+  const it = { id: 'dc-uno', custom: true, store: true, kind: 'floor', w: 160, h: 160, name: { es: 'Uno' } };
+  assert.match(A.pieceInner(it, { src: (x) => `https://h/decor/${x.id}.png` }), /href="https:\/\/h\/decor\/dc-uno\.png"/);
+  assert.equal(A.pieceInner(it, {}), '');
+});

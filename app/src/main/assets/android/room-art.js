@@ -70,7 +70,10 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /** One thing, inside its box (anchor at 0,0): its drawing, or its shapes, or nothing. */
 export function pieceInner(it, { art, src } = {}) {
   const b = boxOf(it);
-  if (it.custom) return `<image href="${esc(it.src)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="${fitOf(it)}"/>`;
+  if (it.custom) {
+    const href = (src && src(it)) || it.src;
+    return href ? `<image href="${esc(href)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="${fitOf(it)}"/>` : '';
+  }
   if (art?.has?.(it.id) && src) return `<image href="${esc(src(it))}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="${fitOf(it)}"/>`;
   const fb = FB[it.id];
   if (!fb) return '';

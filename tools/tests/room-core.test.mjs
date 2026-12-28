@@ -190,3 +190,34 @@ test('al pasar el clima se devuelve solo lo que el clima puso', () => {
   assert.deepEqual(C.undoWeather(swap, { outfit: 'default', things: ['halo', 'umbrella', 'crown'] }), { things: ['halo', 'crown'] });
   assert.equal(C.undoWeather(null, { outfit: 'default', things: [] }), null);
 });
+
+test('tienda de la comunidad: sin imagen guardada, imagen grande permitida y el resto de reglas igual', () => {
+  const ok = { store: true, id: 'dc-lampara-x', name: 'Lámpara', support: 'floor', size: 'm', px: { w: 200, h: 300 } };
+  assert.ok(C.validateDecoration(ok).ok);
+  assert.equal(C.validateDecoration({ ...ok, store: false }).error, 'src'); // sin ser de la tienda sí hace falta imagen
+  const big = 'data:image/png;base64,' + 'A'.repeat(200000); // ~150 KB
+  assert.ok(C.validateDecoration({ ...ok, src: big }).ok);
+  assert.equal(C.validateDecoration({ ...ok, store: false, src: big }).error, 'src');
+  assert.equal(C.validateDecoration({ ...ok, src: 'data:image/png;base64,' + 'A'.repeat(500000) }).error, 'src'); // pasa de 300 KB
+  assert.equal(C.validateDecoration({ ...ok, id: 'Mala id' }).ok, false);
+  assert.equal(C.validateDecoration({ ...ok, support: 'techo' }).ok, false);
+});
+
+test('syncStore: agrega, actualiza y quita lo de la tienda con sus piezas, sin guardar la imagen', () => {
+  let s = C.makeState();
+  const l1 = [{ id: 'dc-uno', name: 'Uno', place: 'floor', size: 's', w: 100, h: 100 }, { id: 'dc-dos', name: 'Dos', place: 'wall', size: 'l', w: 128, h: 64 }];
+  s = C.syncStore(s, l1);
+  assert.equal(s.customs.length, 2);
+  assert.ok(s.customs.every((c) => c.store === true && c.src === undefined));
+  assert.equal(C.syncStore(s, l1), s); // nada cambió: el mismo estado
+  s = C.addPiece(s, 'dc-uno', 0.5, 0.9).state || s;
+  assert.ok(s.pieces.some((p) => p.id === 'dc-uno'));
+  const back = C.normalize(JSON.parse(JSON.stringify(s)));
+  assert.equal(back.customs.length, 2);
+  const s2 = C.syncStore(s, [l1[1]]);
+  assert.equal(s2.customs.length, 1);
+  assert.ok(!s2.pieces.some((p) => p.id === 'dc-uno'));
+  assert.equal(C.syncStore(s2, null), s2); // sin lista (no hay tienda): no toca nada
+  const mine = C.addCustom(s2, { id: 'dc-mia', name: 'Mía', support: 'floor', size: 's', src: 'https://x.example/a.png' }).state;
+  assert.ok(C.syncStore(mine, []).customs.some((c) => c.id === 'dc-mia')); // las que no son de la tienda no se quitan
+});
