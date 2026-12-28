@@ -136,6 +136,7 @@ walk() { # id, title-in-the-app-language, tab, swipes, kind (page = a PageActivi
   if [ "${5:-page}" = tap ]; then
     if echo "$out" | grep -q "^tapped"; then echo "WALK ok $1 (row found and tapped)"; else echo "WALK FAIL $1 (row not found)"; fi
   elif adb shell dumpsys activity activities | grep -i "ResumedActivity" | grep -q "PageActivity"; then echo "WALK ok $1"; else echo "WALK FAIL $1"; fi
+  case "$1" in room*) echo "--- logcat after $1"; timeout 20 adb logcat -d -t 120 "*:W" 2>&1 | tail -60 | cut -c1-220;; esac
   shot "30-page-$1" 2
   adb shell input keyevent KEYCODE_BACK
   sleep 1
