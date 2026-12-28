@@ -6,8 +6,6 @@ import { ui as sharedUi, greetingLine } from './friends-words.js';
 import * as C from './friends-core.js';
 import { loadBook, saveBook, pushQueue, takeIncoming, setPlay, getHere } from './friends-store.js';
 import { setup as setupRoom } from './friends-room.js';
-import { loadBook, saveBook, pushQueue, takeIncoming, setPlay } from './friends-store.js';
-
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
 const LANGS = Object.keys(P);

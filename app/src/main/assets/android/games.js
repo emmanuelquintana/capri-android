@@ -13,8 +13,7 @@ import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games
 import { CHALLENGE_GAMES, cleanResult, seeded, makeChallengeCode, makeReplyCode, putChallenge, markSeen, standing } from './friends-core.js';
 import { rtext as roomText } from './friends-room-words.js'; // (1.18) retos con amigos
 import { ui as friendsUi } from './friends-words.js';
-import { takePlay, loadBook as loadFriends, saveBook as saveFriends, getHere } from './friends-store.js';
-import { takePlay, loadBook as loadFriends, saveBook as saveFriends, setPrank } from './friends-store.js';
+import { takePlay, loadBook as loadFriends, saveBook as saveFriends, getHere, setPrank } from "./friends-store.js";
 
 applyPageMotion();
 const stillMotion = () => document.documentElement.dataset.motion === 'off';

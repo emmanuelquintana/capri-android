@@ -58,6 +58,7 @@ export function getHere(now = Date.now()) {
     const v = JSON.parse(localStorage.getItem(HERE) || 'null');
     return v && v.until > now && /^[a-z0-9][a-z0-9-]{0,23}$/.test(String(v.outfit)) ? v : null;
   } catch { return null; }
+}
 /** A raid that won: her room looks messed up (on screen only, nothing is moved or saved) until `until`. */
 export function setPrank(name, minutes = 10, now = Date.now()) { try { localStorage.setItem(PRANK, JSON.stringify({ name: String(name || '').slice(0, 16), until: now + minutes * 60000 })); } catch { /* not kept */ } }
 export function getPrank(now = Date.now()) {
