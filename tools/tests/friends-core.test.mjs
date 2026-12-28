@@ -151,3 +151,68 @@ test('a sudoku dealt with the same seed is the same puzzle for both friends', as
   assert.deepEqual(deal(99).puzzle, deal(99).puzzle);
   assert.notDeepEqual(deal(99).puzzle, deal(100).puzzle);
 });
+
+// ---------- 1.18: rooms and trades ----------
+import { makeRoomCode, makeTradeOffer, makeTradeAnswer, cleanPieces, putTrade, answerTrade, applyAnswer, tradeDelta } from '../../app/src/main/assets/android/friends-core.js';
+
+test('a room travels as a code with only piece ids and where they stand', () => {
+  const pieces = [{ id: 'poster-neon', x: 0.5, y: 0.3, s: 1.5, r: -45, flip: true, z: 3 }, { id: 'dc-gato-azul', x: 0.2, y: 0.9, s: 0.3, r: 180, flip: false, z: -20 }, { id: 'Bad Id!', x: 0, y: 0 }];
+  const d = decodeCode(makeRoomCode({ pieces, me: 9, nonce: 8, now: NOW }), NOW);
+  assert.equal(d.kind, 'room');
+  assert.equal(d.pieces.length, 2); // the bad id is dropped
+  assert.deepEqual(d.pieces[0], { id: 'poster-neon', x: 0.5, y: 0.3, s: 1.5, r: -45, flip: true, z: 3 });
+  assert.deepEqual(d.pieces[1], { id: 'dc-gato-azul', x: 0.2, y: 0.9, s: 0.3, r: 180, flip: false, z: -20 });
+  assert.equal(cleanPieces(Array.from({ length: 60 }, (_, i) => ({ id: `piece-${i}`, x: 2, y: -1, s: 99 }))).length, 40);
+  assert.equal(cleanPieces([{ id: 'abc', x: 2, y: -1, s: 99, r: 999, z: 99 }])[0].s, 3);
+  const empty = decodeCode(makeRoomCode({ pieces: [], me: 1, nonce: 2, now: NOW }), NOW);
+  assert.deepEqual(empty.pieces, []);
+});
+
+test('a full room code is not absurd and a damaged one is refused', () => {
+  const pieces = Array.from({ length: 40 }, (_, i) => ({ id: `dc-pieza-${i}`, x: i / 40, y: 0.8, s: 1, r: 0, flip: false, z: i % 10 }));
+  const code = makeRoomCode({ pieces, me: 1, nonce: 2, now: NOW });
+  assert.ok(code.length < 1800, String(code.length));
+  assert.equal(decodeCode(code, NOW).pieces.length, 40);
+  assert.equal(decodeCode(code.slice(0, -6), NOW).ok, false);
+});
+
+test('a trade: offer, both say yes, each side ends with the other piece, and a code works once', () => {
+  let a = withMe(makeBook()), b = withMe(makeBook());
+  const offerCode = makeTradeOffer({ give: 'lamp-cyan', want: 'plant', me: a.me, nonce: 77, now: NOW });
+  const offer = decodeCode(offerCode, NOW);
+  assert.equal(offer.kind, 'trade');
+  a = putTrade(a, { nonce: offer.nonce, by: 'me', give: 'lamp-cyan', want: 'plant', who: '', state: 'offered', at: NOW });
+  // B does not own the piece: nothing changes
+  assert.equal(answerTrade(b, offer, true, '', () => false).error, 'not-owned');
+  assert.equal(answerTrade(b, offer, true, 'rug-grid', () => true).error, 'not-wanted');
+  const r = answerTrade(b, offer, true, '', () => true);
+  assert.equal(r.piece, 'plant');
+  b = r.book;
+  assert.deepEqual(tradeDelta(b), { add: ['lamp-cyan'], remove: ['plant'] });
+  const answer = decodeCode(makeTradeAnswer({ nonce: 77, ok: true, piece: r.piece, me: b.me, now: NOW }), NOW);
+  assert.equal(answer.kind, 'answer');
+  assert.equal(receive(a, answer).action, 'answer');
+  const done = applyAnswer(a, answer);
+  a = done.book;
+  assert.deepEqual(tradeDelta(a), { add: ['plant'], remove: ['lamp-cyan'] });
+  assert.equal(receive(a, answer).action, 'dup'); // the same answer twice changes nothing
+  assert.equal(applyAnswer(a, answer).error, 'unknown');
+  // B cannot take the same offer twice
+  assert.equal(receive(b, offer).action, 'dup');
+});
+
+test('a trade that is declined, forged or answered with another piece changes nothing', () => {
+  let a = withMe(makeBook());
+  a = putTrade(a, { nonce: hex32(5), by: 'me', give: 'lamp-cyan', want: 'plant', who: '', state: 'offered', at: NOW });
+  const no = decodeCode(makeTradeAnswer({ nonce: 5, ok: false, me: 3, now: NOW }), NOW);
+  assert.equal(no.yes, false);
+  assert.deepEqual(tradeDelta(applyAnswer(a, no).book), { add: [], remove: [] });
+  const wrong = decodeCode(makeTradeAnswer({ nonce: 5, ok: true, piece: 'rug-grid', me: 3, now: NOW }), NOW);
+  assert.equal(applyAnswer(a, wrong).error, 'wrong-piece');
+  const stranger = decodeCode(makeTradeAnswer({ nonce: 6, ok: true, piece: 'plant', me: 3, now: NOW }), NOW);
+  assert.equal(receive(a, stranger).action, 'unknown-answer');
+  assert.throws(() => makeTradeOffer({ give: 'Bad Piece', me: 1 }));
+  assert.equal(decodeCode(makeTradeOffer({ give: 'abc', me: 1, now: NOW }), NOW + 4 * 86400000).error, 'old');
+  const kept = normalizeBook(JSON.stringify(a));
+  assert.equal(kept.trades.length, 1);
+});

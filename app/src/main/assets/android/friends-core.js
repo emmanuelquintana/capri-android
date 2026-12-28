@@ -26,6 +26,11 @@ const EPOCH = Date.UTC(2026, 0, 1);
 const DAY = 86400000;
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // Crockford: no I, L, O, U (the same as the PC link's code)
 const OUTFIT_RX = /^[a-z0-9][a-z0-9-]{0,23}$/;
+// a piece of a room: an official piece of the catalog or a community decoration «dc-name» (docs/room-format.md); never anything else
+const PIECE_RX = /^[a-z0-9][a-z0-9-]{1,39}$/;
+export const MAX_PIECES = 40;
+export const VISIT_ROOM_DAYS = 7;
+export const TRADE_DAYS = 3;
 
 // ---------- base 32 and the check bytes ----------
 export function toBase32(bytes) {
@@ -108,6 +113,37 @@ export function cleanResult(r) {
   };
 }
 
+// ---------- a room, and a trade of one piece for another (1.18) ----------
+/** pieces: [{ id, x, y, s, r, flip, z }] as the room keeps them (x,y 0..1 of the canvas, s 0.3..3, r -180..180, z -20..40). Bad pieces are left out. */
+export function cleanPieces(list) {
+  const out = [];
+  for (const p of Array.isArray(list) ? list : []) {
+    const id = String(p?.id || '');
+    if (!PIECE_RX.test(id) || out.length >= MAX_PIECES) continue;
+    const num = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
+    out.push({ id, x: Math.round(num(p.x, 0, 1, 0.5) * 1000) / 1000, y: Math.round(num(p.y, 0, 1, 0.8) * 1000) / 1000, s: Math.round(num(p.s, 0.3, 3, 1) * 100) / 100, r: Math.round(num(p.r, -180, 180, 0)), flip: !!p.flip, z: Math.round(num(p.z, -20, 40, 0)) });
+  }
+  return out;
+}
+const pieceBytes = (p) => { const a = [...p.id].map((c) => c.charCodeAt(0)); return [a.length, ...a, ...u16(Math.round(p.x * 1000)), ...u16(Math.round(p.y * 1000)), ...u16(Math.round(p.s * 100)), ...u16(p.r + 180), p.flip ? 1 : 0, p.z + 20]; };
+/** «Mira mi cuarto»: the room as a code (no names, no text: only piece ids and where they stand). Long (a full room is about 1 400 letters). */
+export function makeRoomCode({ pieces, me, nonce = random32(), now = Date.now() }) {
+  const list = cleanPieces(pieces);
+  return seal([1, 4, list.length, ...list.flatMap(pieceBytes), ...u32(me), ...u32(nonce), ...u16(dayOf(now))]);
+}
+/** Offer one of your pieces for one of theirs (want may be '' = «lo que quieras»). */
+export function makeTradeOffer({ give, want = '', me, nonce = random32(), now = Date.now() }) {
+  if (!PIECE_RX.test(give) || (want && !PIECE_RX.test(want))) throw new Error('bad-piece');
+  const g = [...give].map((c) => c.charCodeAt(0)), w = [...want].map((c) => c.charCodeAt(0));
+  return seal([1, 5, g.length, ...g, w.length, ...w, ...u32(me), ...u32(nonce), ...u16(dayOf(now))]);
+}
+/** The answer to an offer: yes (the trade is made on both sides) or no. */
+export function makeTradeAnswer({ nonce, ok, piece = '', me, now = Date.now() }) {
+  if (piece && !PIECE_RX.test(piece)) throw new Error('bad-piece');
+  const a = [...(ok ? piece : '')].map((c) => c.charCodeAt(0));
+  return seal([1, 6, ...u32(nonce), ok ? 1 : 0, a.length, ...a, ...u32(me), ...u16(dayOf(now))]);
+}
+
 // ---------- reading codes ----------
 /** The first code inside any text (a chat message with the code in the middle), canonical, or null. */
 export function findCode(text) {
@@ -171,6 +207,47 @@ export function decodeCode(raw, now = Date.now()) {
       who: hex32(rd32(body, 10)), day,
     };
   }
+  if (kind === 4) {
+    const n = body[2];
+    if (n > MAX_PIECES) return { ok: false, error: 'format' };
+    let p = 3;
+    const pieces = [];
+    for (let i = 0; i < n; i++) {
+      const len = body[p++];
+      if (!(len >= 2 && len <= 40)) return { ok: false, error: 'format' };
+      const id = String.fromCharCode(...body.slice(p, p + len)); p += len;
+      if (!PIECE_RX.test(id)) return { ok: false, error: 'format' };
+      const x = rd16(body, p) / 1000, y = rd16(body, p + 2) / 1000, sc = rd16(body, p + 4) / 100, r = rd16(body, p + 6) - 180, flip = body[p + 8] === 1, z = body[p + 9] - 20;
+      p += 10;
+      pieces.push(...cleanPieces([{ id, x, y, s: sc, r, flip, z }]));
+    }
+    const day = rd16(body, p + 8);
+    const bad = check(day, VISIT_ROOM_DAYS);
+    if (bad) return { ok: false, error: bad };
+    return { ok: true, kind: 'room', pieces, who: hex32(rd32(body, p)), nonce: hex32(rd32(body, p + 4)), day };
+  }
+  if (kind === 5) {
+    const gl = body[2];
+    const give = String.fromCharCode(...body.slice(3, 3 + gl));
+    const wl = body[3 + gl];
+    const want = String.fromCharCode(...body.slice(4 + gl, 4 + gl + wl));
+    const p = 4 + gl + wl;
+    if (!PIECE_RX.test(give) || (want && !PIECE_RX.test(want))) return { ok: false, error: 'format' };
+    const day = rd16(body, p + 8);
+    const bad = check(day, TRADE_DAYS);
+    if (bad) return { ok: false, error: bad };
+    return { ok: true, kind: 'trade', give, want, who: hex32(rd32(body, p)), nonce: hex32(rd32(body, p + 4)), day };
+  }
+  if (kind === 6) {
+    const pl = body[7];
+    const piece = String.fromCharCode(...body.slice(8, 8 + pl));
+    if (piece && !PIECE_RX.test(piece)) return { ok: false, error: 'format' };
+    const p = 8 + pl;
+    const day = rd16(body, p + 4);
+    const bad = check(day, TRADE_DAYS);
+    if (bad) return { ok: false, error: bad };
+    return { ok: true, kind: 'answer', nonce: hex32(rd32(body, 2)), yes: body[6] === 1, piece, who: hex32(rd32(body, p)), day };
+  }
   return { ok: false, error: 'format' };
 }
 // how many real bytes (without the check) each kind has, from its own first bytes (-1: not a code of ours)
@@ -179,6 +256,14 @@ function lengthFor(b) {
   if (b[1] === 1) return b[2] >= 1 && b[2] <= 24 ? 3 + b[2] + 2 + 4 + 4 + 2 : -1;
   if (b[1] === 2) return 22;
   if (b[1] === 3) return 16;
+  if (b[1] === 4) { // a room: walk its pieces
+    let p = 3;
+    if (b[2] > MAX_PIECES) return -1;
+    for (let i = 0; i < b[2]; i++) { if (p >= b.length) return -1; p += 1 + b[p] + 10; }
+    return p + 10;
+  }
+  if (b[1] === 5) { if (b.length < 4) return -1; const gl = b[2]; if (4 + gl > b.length) return -1; return 4 + gl + b[3 + gl] + 10; }
+  if (b[1] === 6) return b.length > 7 ? 14 + b[7] : -1;
   return -1;
 }
 
@@ -207,7 +292,7 @@ export function seeded(seed) {
 
 // ---------- the book (kept on this device: localStorage capri.friends) ----------
 export function makeBook() {
-  return { v: 1, me: 0, accept: true, friends: {}, blocked: [], seen: [], challenges: [], inbox: [], log: [] };
+  return { v: 1, me: 0, accept: true, friends: {}, blocked: [], seen: [], challenges: [], inbox: [], log: [], trades: [], traded: { got: [], gave: [] } };
 }
 const isHex = (s) => typeof s === 'string' && /^[0-9a-f]{8}$/.test(s);
 const cleanName = (s) => String(s ?? '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
@@ -230,6 +315,8 @@ export function normalizeBook(raw) {
   book.seen = (Array.isArray(o.seen) ? o.seen : []).filter(isHex).slice(-MAX_SEEN);
   book.challenges = (Array.isArray(o.challenges) ? o.challenges : []).map(cleanChallenge).filter(Boolean).slice(-MAX_CHALLENGES);
   book.inbox = (Array.isArray(o.inbox) ? o.inbox : []).map((x) => cleanInbox(x)).filter(Boolean).slice(-10);
+  book.trades = (Array.isArray(o.trades) ? o.trades : []).map(cleanTrade).filter(Boolean).slice(-MAX_CHALLENGES);
+  for (const k of ['got', 'gave']) book.traded[k] = (Array.isArray(o.traded?.[k]) ? o.traded[k] : []).filter((id) => PIECE_RX.test(String(id))).map(String).slice(-200);
   book.log = (Array.isArray(o.log) ? o.log : []).filter((x) => x && isHex(x.who)).map((x) => ({ who: x.who, at: Number(x.at) || 0 })).slice(-30);
   return book;
 }
@@ -241,8 +328,12 @@ function cleanChallenge(c) {
     mine: c.mine ? cleanResult(c.mine) : null, theirs: c.theirs ? cleanResult(c.theirs) : null,
   };
 }
+function cleanTrade(t) {
+  if (!t || !isHex(t.nonce) || !PIECE_RX.test(String(t.give || '')) || (t.want && !PIECE_RX.test(String(t.want)))) return null;
+  return { nonce: t.nonce, by: t.by === 'them' ? 'them' : 'me', give: t.give, want: t.want || '', who: isHex(t.who) ? t.who : '', state: ['offered', 'done', 'declined'].includes(t.state) ? t.state : 'offered', at: Number(t.at) || 0 };
+}
 function cleanInbox(x) {
-  if (!x || !['visit', 'challenge', 'reply'].includes(x.kind) || !isHex(x.nonce) || !isHex(x.who)) return null;
+  if (!x || !['visit', 'challenge', 'reply', 'trade', 'room'].includes(x.kind) || !isHex(x.nonce) || !isHex(x.who)) return null;
   const out = { kind: x.kind, nonce: x.nonce, who: x.who, at: Number(x.at) || 0 };
   if (x.kind === 'visit') {
     if (!OUTFIT_RX.test(String(x.outfit || ''))) return null;
@@ -253,6 +344,8 @@ function cleanInbox(x) {
     Object.assign(out, { game: x.game, level: x.level, seed: (Number(x.seed) >>> 0) || 0, result: cleanResult(x.result) });
   }
   if (x.kind === 'reply') out.result = cleanResult(x.result);
+  if (x.kind === 'room') out.pieces = cleanPieces(x.pieces);
+  if (x.kind === 'trade') { if (!PIECE_RX.test(String(x.give || '')) || (x.want && !PIECE_RX.test(String(x.want)))) return null; Object.assign(out, { give: x.give, want: x.want || '' }); }
   return out;
 }
 
@@ -292,6 +385,12 @@ export function receive(book, decoded) {
   if (!decoded?.ok) return { action: 'bad', error: decoded?.error || 'format' };
   if (decoded.who && decoded.who === hex32(book.me)) return { action: 'mine' }; // your own code pasted back
   if (decoded.who && book.blocked.includes(decoded.who)) return { action: 'blocked' };
+  if (decoded.kind === 'answer') {
+    const t = book.trades.find((x) => x.nonce === decoded.nonce && x.by === 'me');
+    if (!t) return { action: 'unknown-answer' };
+    if (t.state !== 'offered') return { action: 'dup' };
+    return { action: 'answer', trade: t };
+  }
   if (decoded.kind === 'reply') {
     const c = book.challenges.find((x) => x.nonce === decoded.nonce && x.by === 'me');
     if (!c) return { action: 'unknown-reply' };
@@ -339,4 +438,43 @@ export function tally(book) {
   const t = { me: 0, them: 0, draw: 0 };
   for (const c of book.challenges) { const s = standing(c); if (s) t[s] += 1; }
   return t;
+}
+
+// ---------- trades (1.18): both say yes before anything changes, and each code works once ----------
+// Without a server nobody can stop someone from restoring their data or copying a code: a trade is between friends, not a guarantee.
+// What a trade changes is kept here (book.traded: the pieces you got and the ones you gave); the room adds and takes them away.
+export function putTrade(book, t) {
+  const x = cleanTrade(t);
+  if (!x) return book;
+  return { ...book, trades: [...book.trades.filter((i) => i.nonce !== x.nonce), x].slice(-MAX_CHALLENGES) };
+}
+/** I answer an offer: yes with a piece of mine (has(id): do I own it?), or no. */
+export function answerTrade(book, offer, ok, myPiece = '', has = () => true) {
+  if (!ok) return { book: markSeen(dropInbox(book, offer.nonce), offer.nonce), piece: '' };
+  const give = offer.want || myPiece;
+  if (offer.want && myPiece && myPiece !== offer.want) return { error: 'not-wanted' };
+  if (!PIECE_RX.test(give)) return { error: 'no-piece' };
+  if (!has(give)) return { error: 'not-owned' };
+  let next = putTrade(book, { nonce: offer.nonce, by: 'them', give: offer.give, want: give, who: offer.who, state: 'done', at: Date.now() });
+  next = { ...next, traded: { got: [...next.traded.got, offer.give].slice(-200), gave: [...next.traded.gave, give].slice(-200) } };
+  return { book: markSeen(dropInbox(next, offer.nonce), offer.nonce), piece: give };
+}
+/** The answer to MY offer arrived. */
+export function applyAnswer(book, answer) {
+  const t = book.trades.find((x) => x.nonce === answer.nonce && x.by === 'me' && x.state === 'offered');
+  if (!t) return { error: 'unknown' };
+  if (!answer.yes) return { book: putTrade(book, { ...t, state: 'declined' }) };
+  const got = answer.piece;
+  if (!PIECE_RX.test(got) || (t.want && got !== t.want)) return { error: 'wrong-piece' };
+  const next = putTrade(book, { ...t, want: got, state: 'done' });
+  return { book: { ...next, traded: { got: [...next.traded.got, got].slice(-200), gave: [...next.traded.gave, t.give].slice(-200) } } };
+}
+/** What the room must add and take away because of trades: the pieces got minus the ones given back, and the ones gone. */
+export function tradeDelta(book) {
+  const count = (list) => list.reduce((m, id) => m.set(id, (m.get(id) || 0) + 1), new Map());
+  const got = count(book.traded.got), gave = count(book.traded.gave);
+  const add = [], remove = [];
+  for (const [id, n] of got) { const d = n - (gave.get(id) || 0); if (d > 0) add.push(id); }
+  for (const [id, n] of gave) { const d = n - (got.get(id) || 0); if (d > 0) remove.push(id); }
+  return { add, remove };
 }
