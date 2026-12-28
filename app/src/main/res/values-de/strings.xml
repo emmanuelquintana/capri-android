@@ -918,6 +918,10 @@
     <string name="funcs_intro">Was sie jeden Tag für dich tut: sie schläft mit dir, erinnert dich an Kurse und kümmert sich um dich.</string>
     <string name="funcs_group_day">Dein Tag</string>
     <string name="funcs_group_care">Fürsorge</string>
+    <string name="funcs_group_capri">Ihre Welt</string>
+    <string name="funcs_group_wellbeing">Wohlbefinden</string>
+    <string name="funcs_group_home_work">Zuhause und Arbeit</string>
+    <string name="funcs_group_yours">Deins</string>
     <string name="g_screen">Bildschirm</string>
     <string name="g_screen_how">Was sie auf deinem Bildschirm sieht, und ihre Pille neben der Uhr.</string>
     <string name="g_modes_only">Modi</string>

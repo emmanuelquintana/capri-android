@@ -918,6 +918,10 @@
     <string name="funcs_intro">Cosa fa per te ogni giorno: dorme con te, ti ricorda le lezioni e si prende cura di te.</string>
     <string name="funcs_group_day">La tua giornata</string>
     <string name="funcs_group_care">Cura</string>
+    <string name="funcs_group_capri">Il suo mondo</string>
+    <string name="funcs_group_wellbeing">Benessere</string>
+    <string name="funcs_group_home_work">Casa e lavoro</string>
+    <string name="funcs_group_yours">Tuo</string>
     <string name="g_screen">Schermo</string>
     <string name="g_screen_how">Cosa vede sul tuo schermo e la sua pillola vicino all’ora.</string>
     <string name="g_modes_only">Modalità</string>

@@ -3290,6 +3290,8 @@ class MainActivity : Activity() {
             return r
         }
         fun hair() = View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }
+        panel.addView(row("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how) { PageActivity.open(this@MainActivity, "room") })
+        panel.addView(hair(), LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
         panel.addView(row("sparkle", Hud.CYAN, R.string.store_title, R.string.store_how) {
             startActivity(android.content.Intent(this@MainActivity, ClosetActivity::class.java).putExtra(ClosetActivity.EXTRA_STORE, true))
         }.also { spots["style:store"] = it })
@@ -7266,6 +7268,60 @@ class MainActivity : Activity() {
             addView(foldCalm(scanCard(), Hud.GREEN, icon = "shield").also { spots["funcs:scan"] = it })
             funcsCare()
         }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_capri)), ui.block(22))
+        addView(groupPanel {
+            addView(pageRow("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how, "room"))
+            addView(pageRow("spark", Hud.CYAN, R.string.friends_title, R.string.p_friends_how, "friends"))
+            addView(pageRow("chat", Hud.CYAN, R.string.widgets_title, R.string.p_widgets_how, "widgets"))
+            addView(pageRow("spark", Hud.RED, R.string.moments_title, R.string.p_moments_how, "moments"))
+        }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_wellbeing)), ui.block(22))
+        addView(groupPanel {
+            addView(pageRow("chat", Hud.CYAN, R.string.journal_title, R.string.p_journal_how, "journal"))
+            addView(pageRow("spark", Hud.YELLOW, R.string.mood_title, R.string.p_mood_how, "mood"))
+            addView(pageRow("spark", Hud.GREEN, R.string.breathe_title, R.string.p_breathe_how, "breathe"))
+            addView(pageRow("eye", Hud.RED, R.string.stories_title, R.string.p_stories_how, "stories"))
+        }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_home_work)), ui.block(22))
+        addView(groupPanel {
+            addView(pageRow("spark", Hud.YELLOW, R.string.cook_title, R.string.p_cook_how, "cook"))
+            addView(pageRow("spark", Hud.CYAN, R.string.school_title, R.string.p_school_how, "school"))
+            addView(pageRow("chat", Hud.GREEN, R.string.meetings_title, R.string.p_meetings_how, "meetings"))
+            addView(pageRow("spark", Hud.GREEN, R.string.money_care_title, R.string.p_money_care_how, "care"))
+            addView(pageRow("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how, "bills"))
+            addView(pageRow("spark", Hud.RED, R.string.meds_title, R.string.p_meds_how, "meds"))
+            addView(pageRow("spark", Hud.CYAN, R.string.leave_title, R.string.p_leave_how, "leave"))
+            addView(pageRow("spark", Hud.GREEN, R.string.breaks_title, R.string.p_breaks_how, "breaks"))
+        }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_yours)), ui.block(22))
+        addView(groupPanel {
+            addView(pageRow("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how, "calendar"))
+            addView(pageRow("chat", Hud.CYAN, R.string.lists_title, R.string.p_lists_how, "lists"))
+            addView(pageRow("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how, "habits"))
+            addView(pageRow("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how, "routines"))
+            addView(pageRow("spark", Hud.GREEN, R.string.automations_title, R.string.p_automations_how, "automations"))
+            addView(pageRow("eye", Hud.CYAN, R.string.places_title, R.string.p_places_how, "places"))
+        }, ui.block(6))
+    }
+
+    /** (1.18) A quiet row of Funciones that opens one of her own pages (the same screens Ajustes › Personal lists). */
+    private fun pageRow(icon: String, color: Int, title: Int, how: Int, page: String): LinearLayout {
+        val r = ui.row().apply {
+            minimumHeight = ui.dpi(56)
+            setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), ui.dpi(8))
+            gravity = Gravity.CENTER_VERTICAL
+            isClickable = true
+            isFocusable = true
+        }
+        r.addView(View(this).apply { background = Ui.Icon(icon, color) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
+        val texts = ui.col()
+        texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
+        texts.addView(ui.text(shortHow(getString(how)), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END }, ui.block(2))
+        r.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        r.addView(ui.text("›", 22f, color, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+        ui.pressRow(r)
+        r.setOnClickListener { PageActivity.open(this, page) }
+        return r
     }
 
     /** (1.17 audit) The first whole sentence of a description (what a closed row shows instead of a cut «…»). */

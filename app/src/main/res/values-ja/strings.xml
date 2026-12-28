@@ -914,6 +914,10 @@
     <string name="funcs_intro">毎日あなたのためにすること：一緒に眠り、授業を知らせ、あなたを気づかう。</string>
     <string name="funcs_group_day">あなたの一日</string>
     <string name="funcs_group_care">ケア</string>
+    <string name="funcs_group_capri">彼女の世界</string>
+    <string name="funcs_group_wellbeing">ウェルビーイング</string>
+    <string name="funcs_group_home_work">家と仕事</string>
+    <string name="funcs_group_yours">あなたの</string>
     <string name="g_screen">画面</string>
     <string name="g_screen_how">画面で見るものと、時計の横のピル。</string>
     <string name="g_modes_only">モード</string>

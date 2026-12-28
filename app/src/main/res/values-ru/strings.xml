@@ -936,6 +936,10 @@
     <string name="funcs_intro">Что она делает для тебя каждый день: спит с тобой, напоминает о занятиях и заботится о тебе.</string>
     <string name="funcs_group_day">Твой день</string>
     <string name="funcs_group_care">Забота</string>
+    <string name="funcs_group_capri">Её мир</string>
+    <string name="funcs_group_wellbeing">Самочувствие</string>
+    <string name="funcs_group_home_work">Дом и работа</string>
+    <string name="funcs_group_yours">Твоё</string>
     <string name="g_screen">Экран</string>
     <string name="g_screen_how">Что она видит на экране и её пилюля у часов.</string>
     <string name="g_modes_only">Режимы</string>

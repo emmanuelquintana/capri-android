@@ -914,6 +914,10 @@
     <string name="funcs_intro">Những gì cô ấy làm cho bạn mỗi ngày: ngủ cùng bạn, nhắc lịch học và chăm sóc bạn.</string>
     <string name="funcs_group_day">Ngày của bạn</string>
     <string name="funcs_group_care">Chăm sóc</string>
+    <string name="funcs_group_capri">Thế giới của cô ấy</string>
+    <string name="funcs_group_wellbeing">Sức khỏe tinh thần</string>
+    <string name="funcs_group_home_work">Nhà và công việc</string>
+    <string name="funcs_group_yours">Của bạn</string>
     <string name="g_screen">Màn hình</string>
     <string name="g_screen_how">Những gì cô ấy thấy trên màn hình, và viên thuốc cạnh đồng hồ.</string>
     <string name="g_modes_only">Chế độ</string>
