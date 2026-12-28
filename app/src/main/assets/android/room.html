@@ -27,8 +27,14 @@
     .btn:focus-visible { outline:2px solid var(--h-gold); outline-offset:2px; }
     .btn small { display:block; color:var(--h-gold); font:600 11px var(--font-mono); letter-spacing:.06em; }
     /* her room */
-    .stage { position:relative; margin:0 0 6px; border:1px solid var(--h-line); background:#0d0c12; clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
+    .stage { position:relative; width:min(100%,calc(70vh * .5625)); aspect-ratio:9 / 16; margin:0 auto 6px; border:1px solid var(--h-line); background:#0d0c12; clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
     .stage svg { display:block; width:100%; height:auto; }
+    .stage.editing { touch-action:none; outline:2px dashed var(--h-gold); outline-offset:3px; }
+    .stage.editing .piece { cursor:grab; }
+    .stage:focus-visible { outline:2px solid var(--h-gold); outline-offset:3px; }
+    .editrow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 10px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+    .toolbar .btn { min-width:48px; padding:8px 10px; font:700 18px var(--font-mono); text-align:center; }
     .doing { margin:10px 0 14px; color:var(--h-mute); line-height:1.45; }
     .doing b { color:var(--h-green); font:600 11px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; display:block; }
     .rain line { stroke:#7fd8ff; stroke-width:1.2; opacity:.7; animation:fall .7s linear infinite; }
@@ -64,7 +70,17 @@
     </section>
     <div id="notice" role="status"></div>
 
-    <div class="stage" id="stage" role="img" aria-labelledby="doing"></div>
+    <div class="editrow"><button id="editBtn" class="btn" type="button" aria-pressed="false"></button></div>
+    <div class="stage" id="stage" tabindex="0" role="group" aria-labelledby="doing"></div>
+    <div class="toolbar" id="tools" role="toolbar" hidden>
+      <button id="t-prev" class="btn" type="button"></button><button id="t-next" class="btn" type="button"></button>
+      <button id="t-smaller" class="btn" type="button"></button><button id="t-bigger" class="btn" type="button"></button>
+      <button id="t-turnL" class="btn" type="button"></button><button id="t-turnR" class="btn" type="button"></button>
+      <button id="t-flip" class="btn" type="button"></button>
+      <button id="t-front" class="btn" type="button"></button><button id="t-back" class="btn" type="button"></button>
+      <button id="t-remove" class="btn" type="button"></button>
+    </div>
+    <p class="muted" id="hint"></p>
     <p class="doing" id="doing"></p>
 
     <section class="panel" aria-labelledby="daysTitle">
@@ -79,6 +95,8 @@
     <section aria-labelledby="decorTitle">
       <div class="tag" id="decorTitle" style="margin:18px 0 10px"></div>
       <div id="slots"></div>
+      <p class="muted" id="artSoon"></p>
+      <div class="editrow" style="margin-top:10px"><button id="resetBtn" class="btn" type="button"></button></div>
     </section>
 
     <section class="panel" aria-labelledby="weatherTitle">

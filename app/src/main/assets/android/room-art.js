@@ -1,6 +1,7 @@
-// Su cuarto (1.18): her room drawn with shapes (no new drawings needed: the real ones can replace these later, see the list of
-// pieces given to the drawing thread). One function per thing; all in a 360x300 picture. Pure strings, tested by room-art.test.mjs.
-import { SLOTS } from './room-core.js';
+// Su cuarto (1.18): her room as a picture, piece by piece. Every piece is drawn with its real drawing (room/<file>.png) when that
+// exists and with shapes when it does not (so the room works before the drawings arrive). The room is 1080x1920 units: see room-core.js
+// and docs/room-format.md. Pure strings, tested by room-art.test.mjs; the page (room-page.js) puts them on the screen.
+import { ROOM_W as W, ROOM_H as H, FLOOR_TOP, WINDOW, CAPRI_Z, drawOrder, ITEMS, itemOf } from './room-core.js';
 
 const C = { cy: '#00f0ff', pk: '#ff5fa2', rd: '#ff2052', gd: '#ffcf40', gn: '#36ff7a', vi: '#8a3cff', ink: '#0d0c12' };
 const SKY = { day: '#1d4a73', dawn: '#6a3f6e', dusk: '#6a2f55', night: '#080a1e' };
@@ -44,40 +45,110 @@ const VIEW = { // inside the window: 100 x 90
   'view-space': () => `${stars(22)}<circle cx="72" cy="30" r="14" fill="${C.vi}"/><ellipse cx="72" cy="30" rx="22" ry="5" fill="none" stroke="${C.gd}" stroke-width="2"/>`,
 };
 
-/** The whole scene as an SVG string. place = { wall, floor, corner, shelf, lamp, view }, scene = { phase, pose, sky }. */
-export function drawRoom(place, scene, { poseSrc, label = '', rain = true } = {}) {
+
+const BED = `<rect x="0" y="22" width="100" height="32" fill="${C.ink}" stroke="${C.vi}" stroke-width="2"/><rect x="0" y="4" width="12" height="50" fill="#14111c" stroke="${C.cy}" stroke-width="2"/><path d="M12 26h88v20H12z" fill="${C.rd}"/><path d="M30 26l8 20M54 26l8 20M78 26l8 20" stroke="${C.pk}" stroke-width="2"/><rect x="14" y="14" width="24" height="12" fill="${C.gn}" stroke="${C.ink}" stroke-width="1.5"/><rect x="6" y="54" width="6" height="6" fill="${C.ink}"/><rect x="88" y="54" width="6" height="6" fill="${C.ink}"/>`;
+const DESK = `<rect x="2" y="2" width="38" height="26" fill="${C.ink}" stroke="${C.cy}" stroke-width="2"/><rect x="44" y="6" width="34" height="22" fill="${C.ink}" stroke="${C.cy}" stroke-width="2"/><path d="M8 10l10 12 6-8M50 12h20M50 18h14" stroke="${C.pk}" stroke-width="2" fill="none"/><path d="M20 28v6M60 28v6" stroke="${C.cy}" stroke-width="2"/><rect x="0" y="34" width="100" height="6" fill="${C.pk}"/><rect x="4" y="40" width="10" height="42" fill="#14111c" stroke="${C.vi}" stroke-width="1.5"/><rect x="86" y="40" width="10" height="42" fill="#14111c" stroke="${C.vi}" stroke-width="1.5"/><rect x="24" y="42" width="52" height="14" fill="#14111c" stroke="${C.vi}" stroke-width="1.5"/><rect x="48" y="46" width="4" height="6" fill="${C.gd}"/><rect x="30" y="30" width="26" height="4" fill="${C.cy}" opacity=".7"/>`;
+const CHAIR = `<rect x="8" y="0" width="24" height="34" fill="${C.ink}" stroke="${C.rd}" stroke-width="2"/><path d="M14 6l12 0M14 14h12" stroke="${C.gn}" stroke-width="2"/><rect x="2" y="34" width="36" height="9" fill="${C.ink}" stroke="${C.rd}" stroke-width="2"/><path d="M20 43v10M6 56h28" stroke="${C.vi}" stroke-width="3"/>`;
+// the drawing of each one with shapes: [markup, [x0, y0, x1, y1] = where it sits in its own drawing]
+const FB = {
+  bed: [BED, [0, 4, 100, 60]], desk: [DESK, [0, 2, 100, 82]], chair: [CHAIR, [0, 0, 40, 58]],
+  ...Object.fromEntries(Object.entries(POSTER).map(([k, v]) => [k, [v, [0, 0, 60, 80]]])),
+  ...Object.fromEntries(Object.entries(RUG).map(([k, v]) => [k, [v, [-112, -20, 112, 20]]])),
+  plant: [CORNER.plant, [-18, -52, 18, 0]], cactus: [CORNER.cactus, [-14, -52, 14, 0]], robot: [CORNER.robot, [-14, -68, 14, 0]], plush: [CORNER.plush, [-18, -46, 18, 0]],
+  books: [SHELF.books, [4, -32, 50, 0]], figures: [SHELF.figures, [9, -30, 74, 0]], trophies: [SHELF.trophies, [8, -30, 54, 0]], vinyl: [SHELF.vinyl, [0, -42, 67, 0]],
+  ...Object.fromEntries(Object.entries(LAMP).map(([k, v]) => [k, [`<path d="M0 0V-72" stroke="${C.cy}" stroke-width="3"/><path d="M-12 0h24" stroke="${C.cy}" stroke-width="4"/>${v.shade}`, [-16, -96, 16, 0]]])),
+};
+const GLOW = Object.fromEntries(Object.entries(LAMP).map(([k, v]) => [k, v.glow]));
+const fitOf = (it) => (it.kind === 'floor' ? 'xMidYMax meet' : 'xMidYMid meet'); // (a floor thing sits on its bottom edge; rugs and wall things are centered)
+const anchor = (it) => (it.kind === 'floor' ? [0.5, 1] : [0.5, 0.5]);
+/** The box of one thing in its own units, with its anchor at 0,0: { x, y, w, h }. */
+export const boxOf = (it) => { const [ax, ay] = anchor(it); return { x: -it.w * ax, y: -it.h * ay, w: it.w, h: it.h }; };
+/** Whether this thing can be drawn now: the new ones wait for their drawing; the community's ones always bring theirs. */
+export const available = (it, art) => !it.art || it.custom || Boolean(art?.has?.(it.id));
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/** One thing, inside its box (anchor at 0,0): its drawing, or its shapes, or nothing. */
+export function pieceInner(it, { art, src } = {}) {
+  const b = boxOf(it);
+  if (it.custom) return `<image href="${esc(it.src)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="${fitOf(it)}"/>`;
+  if (art?.has?.(it.id) && src) return `<image href="${esc(src(it))}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="${fitOf(it)}"/>`;
+  const fb = FB[it.id];
+  if (!fb) return '';
+  const [markup, [x0, y0, x1, y1]] = fb;
+  const sc = Math.min(b.w / (x1 - x0), b.h / (y1 - y0));
+  const ty = it.kind === 'floor' ? b.y + b.h - y1 * sc : b.y + b.h / 2 - ((y0 + y1) / 2) * sc;
+  return `<g transform="translate(${r1(b.x + b.w / 2 - ((x0 + x1) / 2) * sc)} ${r1(ty)}) scale(${r3(sc)})">${markup}</g>`;
+}
+const r1 = (n) => Math.round(n * 10) / 10;
+const r3 = (n) => Math.round(n * 1000) / 1000;
+
+/** What is behind the window, in the 100x90 box of the window. */
+function viewInner(id, ph, art, src) {
+  const it = itemOf(id);
+  if (art?.has?.(id) && src && it) return `<image href="${esc(src(it))}" width="100" height="90" preserveAspectRatio="xMidYMid slice"/>`;
+  const space = id === 'view-space';
+  return `<rect width="100" height="90" fill="${space ? '#05061a' : SKY[ph]}"/>${ph === 'night' && !space ? stars(10, 3) : ''}${(VIEW[id] || VIEW['view-city'])(ph)}`;
+}
+function weatherInner(sky) {
+  if (sky === 'rain' || sky === 'storm') return `<g class="rain" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<line x1="${6 + i * 8}" y1="${-10 - (i % 4) * 6}" x2="${3 + i * 8}" y2="${(i % 4) * 4}" style="animation-delay:-${(i % 5) * 0.14}s"/>`).join('')}</g>`;
+  if (sky === 'snow') return `<g class="snow" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<circle cx="${6 + i * 8}" cy="${-10 - (i % 4) * 8}" r="1.6" style="animation-delay:-${(i % 6) * 0.4}s"/>`).join('')}</g>`;
+  if (sky === 'fog' || sky === 'cloud') return `<rect width="100" height="90" fill="#9aa" opacity="${sky === 'fog' ? 0.35 : 0.18}"/>`;
+  return '';
+}
+const WX0 = WINDOW.x0 * W;
+const WY0 = WINDOW.y0 * H;
+const WW = (WINDOW.x1 - WINDOW.x0) * W;
+const WH = (WINDOW.y1 - WINDOW.y0) * H;
+const TINT = { day: '', dawn: 'rgba(255,170,120,.16)', dusk: 'rgba(255,110,80,.22)', night: 'rgba(30,14,90,.4)' };
+
+/**
+ * The whole room as an SVG string (viewBox 0 0 1080 1920). state = the room state (pieces, view); scene = { phase, pose, what, sky };
+ * opts: art (Set of ids whose drawing exists; 'bg-day'… for the backgrounds), src(it|key) → the drawing's address, poseSrc, selected (u),
+ * label, rain (false to leave the weather out).
+ */
+export function drawRoom(state, scene, { art, src, bgSrc, poseSrc, selected = '', label = '', rain = true } = {}) {
   const ph = scene.phase;
-  const night = ph === 'night';
-  const lamp = LAMP[place.lamp] || LAMP['lamp-cyan'];
-  const view = VIEW[place.view] || VIEW['view-city'];
-  const space = place.view === 'view-space';
-  const dim = night ? 0.55 : 0;
-  const sky = scene.sky;
-  const wx = sky === 'rain' || sky === 'storm' ? `<g class="rain" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<line x1="${6 + i * 8}" y1="${-10 - (i % 4) * 6}" x2="${3 + i * 8}" y2="${(i % 4) * 4}" style="animation-delay:-${(i % 5) * 0.14}s"/>`).join('')}</g>` : sky === 'snow' ? `<g class="snow" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<circle cx="${6 + i * 8}" cy="${-10 - (i % 4) * 8}" r="1.6" style="animation-delay:-${(i % 6) * 0.4}s"/>`).join('')}</g>` : sky === 'fog' || sky === 'cloud' ? `<rect width="100" height="90" fill="#9aa" opacity="${sky === 'fog' ? 0.35 : 0.18}"/>` : '';
-  return `<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <rect width="360" height="300" fill="${WALL[ph]}"/>
-  <path d="M0 214h360v86H0z" fill="#0c0b12"/><path d="M0 214h360" stroke="${C.cy}" stroke-width="1.5" opacity=".6"/>
-  <g transform="translate(130 28)"><clipPath id="win"><rect width="100" height="90"/></clipPath>
-    <g clip-path="url(#win)"><rect width="100" height="90" fill="${space ? '#05061a' : SKY[ph]}"/>${ph === 'night' && !space ? stars(10, 3) : ''}${view(ph)}${rain ? wx : ''}</g>
-    <rect width="100" height="90" fill="none" stroke="${C.cy}" stroke-width="3"/><path d="M50 0v90M0 45h100" stroke="${C.cy}" stroke-width="1.5" opacity=".6"/></g>
-  <g transform="translate(30 42)">${POSTER[place.wall] || POSTER['poster-neon']}</g>
-  <g transform="translate(252 108)"><path d="M0 0h96" stroke="${C.pk}" stroke-width="4"/>${SHELF[place.shelf] || SHELF.books}</g>
-  <g transform="translate(180 262)">${RUG[place.floor] || RUG['rug-grid']}</g>
-  <g transform="translate(36 262)">${CORNER[place.corner] || CORNER.plant}</g>
-  <g transform="translate(322 262)"><path d="M0 0V-70" stroke="${C.cy}" stroke-width="3"/><path d="M-12 0h24" stroke="${C.cy}" stroke-width="4"/><circle cx="0" cy="-82" r="30" fill="${lamp.glow}" opacity="${night ? 0.22 : 0.1}" class="flick"/>${lamp.shade}</g>
-  <image href="${poseSrc}" x="100" y="108" width="160" height="156" preserveAspectRatio="xMidYMax meet"/>
-  ${dim ? `<rect width="360" height="300" fill="#000" opacity="${dim * 0.35}"/>` : ''}
-  <title>${label}</title></svg>`;
+  const hasBg = Boolean(art?.has?.(`bg-${ph}`) && bgSrc);
+  const cat = (id) => itemOf(id, state);
+  const bed = state.pieces.map((p) => ({ p, it: cat(p.id) })).find((x) => x.it?.id === 'bed');
+  const things = state.pieces.map((p) => ({ p, it: cat(p.id) })).filter((x) => x.it && available(x.it, art));
+  const items = things.map(({ p, it }) => ({ z: p.z, y: p.y, html: pieceMarkup(p, it, { art, src, selected, label: nameLabel(it) }), glow: GLOW[it.id] ? { x: p.x * W, y: p.y * H - it.h * p.s * 0.8, c: GLOW[it.id] } : null }));
+  // Capri: on her own layer; asleep and there is a bed → on the bed, a little smaller
+  const sleepy = scene.what === 'sleep' && bed;
+  const cs = sleepy ? 0.8 : 1;
+  const cx = sleepy ? bed.p.x * W : W / 2;
+  const cy = sleepy ? bed.p.y * H - bed.it.h * bed.p.s * 0.28 : 0.93 * H;
+  items.push({ z: sleepy ? bed.p.z + 0.5 : CAPRI_Z, y: sleepy ? bed.p.y : 0.93, html: `<image href="${esc(poseSrc || '')}" x="${r1(cx - 240 * cs)}" y="${r1(cy - 520 * cs)}" width="${480 * cs}" height="${520 * cs}" preserveAspectRatio="xMidYMax meet" data-capri="1"/>` });
+  const ordered = drawOrder(items.map((x, k) => ({ ...x, u: String(k) }))).map((x) => x.html).join('');
+  const lamps = items.filter((x) => x.glow).map((x) => `<circle cx="${r1(x.glow.x)}" cy="${r1(x.glow.y)}" r="120" fill="${x.glow.c}" opacity="${ph === 'night' ? 0.2 : ph === 'day' ? 0.06 : 0.12}" class="flick"/>`).join('');
+  const wall = hasBg
+    ? `<image href="${esc(bgSrc(ph))}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`
+    : `<path fill-rule="evenodd" d="M0 0H${W}V${H}H0Z M${r1(WX0)} ${r1(WY0)}h${r1(WW)}v${r1(WH)}h${-r1(WW)}Z" fill="${WALL[ph]}"/>
+  <rect x="0" y="${r1(0.7 * H)}" width="${W}" height="14" fill="${C.rd}" opacity=".7"/>
+  <rect x="0" y="${r1(FLOOR_TOP * H)}" width="${W}" height="${r1((1 - FLOOR_TOP) * H)}" fill="#0c0b12"/><path d="M0 ${r1(FLOOR_TOP * H)}H${W}" stroke="${C.cy}" stroke-width="5" opacity=".6"/>
+  <path d="${[0.25, 0.5, 0.75].map((f) => `M${r1(f * W)} ${r1(FLOOR_TOP * H)}V${H}`).join('')}" stroke="${C.vi}" stroke-width="2" opacity=".25"/>
+  <rect x="${r1(WX0)}" y="${r1(WY0)}" width="${r1(WW)}" height="${r1(WH)}" fill="none" stroke="${C.cy}" stroke-width="10"/><path d="M${r1(WX0 + WW / 2)} ${r1(WY0)}v${r1(WH)}M${r1(WX0)} ${r1(WY0 + WH / 2)}h${r1(WW)}" stroke="${C.cy}" stroke-width="5" opacity=".6"/>`;
+  const tint = TINT[ph] ? `<rect width="${W}" height="${H}" fill="${TINT[ph]}" style="mix-blend-mode:multiply" pointer-events="none"/>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="${esc(label)}" focusable="false">
+  <clipPath id="win"><rect x="${r1(WX0)}" y="${r1(WY0)}" width="${r1(WW)}" height="${r1(WH)}"/></clipPath>
+  <g clip-path="url(#win)"><g transform="translate(${r1(WX0)} ${r1(WY0)}) scale(${r3(WW / 100)} ${r3(WH / 90)})">${viewInner(state.view, ph, art, src)}${rain ? weatherInner(scene.sky) : ''}</g></g>
+  ${wall}
+  ${ordered}${lamps}${tint}
+</svg>`;
 }
-/** A small drawing of one thing, for its button (same drawing as in the room). */
-export function drawThing(id) {
-  const body = POSTER[id] ? `<g transform="translate(20 6) scale(.9)">${POSTER[id]}</g>`
-    : RUG[id] ? `<g transform="translate(50 50) scale(.42)">${RUG[id]}</g>`
-      : CORNER[id] ? `<g transform="translate(50 92) scale(1.2)">${CORNER[id]}</g>`
-        : SHELF[id] ? `<g transform="translate(14 76) scale(1)"><path d="M0 0h80" stroke="${C.pk}" stroke-width="4"/>${SHELF[id]}</g>`
-          : LAMP[id] ? `<g transform="translate(50 100) scale(.9)">${LAMP[id].shade}<path d="M0 0V-66" stroke="${C.cy}" stroke-width="3"/></g>`
-            : VIEW[id] ? `<rect x="10" y="6" width="80" height="80" fill="${id === 'view-space' ? '#05061a' : SKY.night}" stroke="${C.cy}" stroke-width="3"/><g transform="translate(10 6) scale(.8)">${VIEW[id]('night')}</g>` : '';
-  return `<svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true" focusable="false">${body}</svg>`;
+const nameLabel = (it) => (it.custom ? Object.values(it.name || {})[0] || it.id : it.id);
+/** The transform of one piece in the room (also used while it is dragged). */
+export const pieceTransform = (p) => `translate(${r1(p.x * W)} ${r1(p.y * H)}) rotate(${p.r}) scale(${r3((p.f ? -1 : 1) * p.s)} ${r3(p.s)})`;
+function pieceMarkup(p, it, { art, src, selected, label }) {
+  const b = boxOf(it);
+  const sel = selected === p.u ? `<rect class="sel" x="${b.x - 6}" y="${b.y - 6}" width="${b.w + 12}" height="${b.h + 12}" fill="none" stroke="${C.gd}" stroke-width="${r1(4 / p.s)}" stroke-dasharray="${r1(14 / p.s)} ${r1(8 / p.s)}"/>` : '';
+  return `<g class="piece" data-u="${esc(p.u)}" data-id="${esc(it.id)}" transform="${pieceTransform(p)}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="transparent"/>${pieceInner(it, { art, src })}${sel}<title>${esc(label)}</title></g>`;
 }
-export const COVERED = Object.keys({ ...POSTER, ...RUG, ...CORNER, ...SHELF, ...LAMP, ...VIEW });
-export { SLOTS };
+/** A small picture of one thing, for its button (the same drawing as in the room). */
+export function drawThing(it, { art, src } = {}) {
+  if (it.kind === 'view') return `<svg viewBox="0 0 100 90" width="40" height="36" aria-hidden="true" focusable="false"><rect width="100" height="90" fill="${it.id === 'view-space' ? '#05061a' : SKY.night}"/>${viewInner(it.id, 'night', art, src)}</svg>`;
+  const b = boxOf(it);
+  return `<svg viewBox="${b.x} ${b.y} ${b.w} ${b.h}" width="40" height="40" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">${pieceInner(it, { art, src })}</svg>`;
+}
+export const COVERED = [...Object.keys(FB), ...Object.keys(VIEW)];
+export const ALL_IDS = ITEMS.map((i) => i.id);
