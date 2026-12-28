@@ -12,7 +12,7 @@ import { RPG_TEXT } from './rpg-text.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
 import { CHALLENGE_GAMES, cleanResult, seeded, makeChallengeCode, makeReplyCode, putChallenge, markSeen, standing } from './friends-core.js'; // (1.18) retos con amigos
 import { ui as friendsUi } from './friends-words.js';
-import { takePlay, loadBook as loadFriends, saveBook as saveFriends } from './friends-store.js';
+import { takePlay, loadBook as loadFriends, saveBook as saveFriends, getHere } from './friends-store.js';
 
 applyPageMotion();
 const stillMotion = () => document.documentElement.dataset.motion === 'off';
@@ -1045,6 +1045,21 @@ const rpgHelpers = () => ({
   setStop: (fn) => { stopGame = fn; },
 });
 
+
+// (1.18) a friend's Capri is visiting: she sits by the title while you play (friends.js sets who is here)
+const WARD = new URL('../capri/assets/capri/wardrobe/', import.meta.url).href;
+function visitorChip() {
+  $('.visitor')?.remove();
+  const v = getHere();
+  if (!v) return;
+  const row = el('div', 'visitor');
+  const img = new Image();
+  img.alt = '';
+  img.onerror = () => { img.onerror = null; img.src = new URL('../capri/assets/capri/capri-full.png', import.meta.url).href; };
+  img.src = v.outfit === 'default' ? new URL('../capri/assets/capri/capri-full.png', import.meta.url).href : `${WARD}outfit-${v.outfit}.png`;
+  row.append(img, el('span', '', friendsUi(lang, 'withVisitor', { name: v.name })));
+  stage.prepend(row);
+}
 function menu() {
   halt();
   current = null;
@@ -1060,6 +1075,7 @@ function menu() {
     b.addEventListener('click', () => { buzz(); open(g); });
     return b;
   };
+  visitorChip();
   stage.append(el('p', 'tag', `// ${W.pick}`));
   for (const grp of GROUPS) {
     const shut = folded.includes(grp.id);
@@ -1156,6 +1172,7 @@ function open(g, c = null) {
   if (chal) bar.append(back); else bar.append(back, lvl, again); // (1.18) a challenge is played once, at the level it was made
   const box = el('div', 'box');
   stage.append(bar, box);
+  visitorChip();
   brain = rival({ game: g.id, level, lang, talk: (text, mood, key) => { say(text, mood); if (LINE_ACTS[key]) act(LINE_ACTS[key], 2600); } });
   brain.start();
   pose(g.id === 'pong' ? 'pong' : 'play');
