@@ -137,7 +137,7 @@ walk() { # id, title-in-the-app-language, tab, swipes
   sleep 1
 }
 LOC=$(adb shell getprop persist.sys.locale | tr -d '\r'); echo "walk locale: $LOC"
-for entry in "room|Her room|4" "room2|Her room|3" "friends|Friends|3" "widgets|My widgets|3" "moments|Moments|3" "journal|Diary|3" "mood|Your mood|3" "breathe|Breathe together|3" "stories|Bedtime stories|3" "cook|Cooking|3" "school|School|3" "meetings|Class and meeting notes|3" "care|Care for your money|3" "bills|Bills and budget|3" "meds|Medicines|3" "leave|Leave time|3" "breaks|Active breaks|3" "calendar|My agenda|3" "lists|Lists|3" "habits|Habits|3" "routines|Routines|3" "automations|Automations|3" "places|Where I left things|3" "interp|Interpreter|3" "practice|Practice a language|3" "scam|Is this a scam?|3" "gamesum|Game summary|3" "vip|Important people|3" "parcels|Follow my parcels|3"; do
+for entry in "room|Su cuarto|4" "room2|Su cuarto|3" "friends|Amigos|3" "widgets|Mis widgets|3" "moments|Momentos|3" "journal|Diario|3" "mood|Tu ánimo|3" "breathe|Respirar juntas|3" "stories|Cuentos para dormir|3" "cook|Cocina|3" "school|Escuela|3" "meetings|Notas de clase y reuniones|3" "care|Cuidar mi dinero|3" "bills|Pagos y presupuesto|3" "meds|Medicinas|3" "leave|Hora de salir|3" "breaks|Pausas activas|3" "calendar|Mi agenda|3" "lists|Listas|3" "habits|Hábitos|3" "routines|Rutinas|3" "automations|Automatizaciones|3" "places|Dónde dejé mis cosas|3" "interp|Intérprete|3" "practice|Practicar un idioma|3" "scam|¿Esto es estafa?|3" "gamesum|Resumen de partida|3" "vip|Personas importantes|3" "parcels|Seguir mis paquetes|3"; do
   IFS='|' read -r id title tab <<< "$entry"
-  walk "$id" "$title" "$tab" 16
+  walk "$id" "$title" "$tab" 9
 done
