@@ -11,7 +11,8 @@ const can = (b) => typeof b?.lanHost === 'function';
 export function gameSide(bridge, onBoth) {
   let mine = null, theirs = null;
   const tryBoth = () => { if (mine && theirs) { const r = compare(mine, theirs); onBoth(theirs, r === 'a' ? 'me' : r === 'b' ? 'them' : 'draw'); } };
-  try { if (!bridge?.lanOpen?.()) return { finish: () => onBoth(null, null) }; } catch { return { finish: () => onBoth(null, null) }; }
+  let ready = false;
+  Promise.resolve().then(() => bridge?.lanOpen?.()).then((ok) => { ready = ok === true; }).catch(() => {});
   window.__capriLan = (kind, value) => {
     if (kind === 'event' && value === 'closed') { if (!theirs) onBoth(null, null); return; }
     const m = kind === 'line' ? parse(value) : null;
@@ -20,7 +21,7 @@ export function gameSide(bridge, onBoth) {
   return {
     finish(result) {
       mine = cleanResult(result);
-      try { bridge.lanSend(line({ t: 'result', win: mine.win, count: mine.count, secs: mine.secs })); } catch { /* closed */ }
+      Promise.resolve().then(() => bridge.lanSend(line({ t: 'result', win: mine.win, count: mine.count, secs: mine.secs }))).catch(() => {});
       if (theirs) tryBoth(); else onBoth(null, null);
     },
   };
@@ -36,16 +37,16 @@ export function pageSide({ lang, bridge, $, el, game }) {
   const status = $('#liveStatus'), box = $('#liveOpen'), ask = $('#liveAsk');
   let s = null, role = '', pin = '';
   const say = (t) => { status.textContent = t; };
-  const closeAll = () => { try { bridge.lanClose(); } catch { /* nothing */ } s = null; box.hidden = true; ask.hidden = true; $('#liveStop').hidden = true; };
+  const closeAll = () => { Promise.resolve().then(() => bridge.lanClose()).catch(() => {}); s = null; box.hidden = true; ask.hidden = true; $('#liveStop').hidden = true; };
   const opened = () => { box.hidden = false; $('#liveStop').hidden = false; say(r('liveConnected')); };
   const fillGames = () => $('#liveGame').replaceChildren(...CHALLENGE_GAMES.map((g) => Object.assign(el('option'), { value: g, textContent: game(g) })));
   fillGames();
   window.__capriLan = (kind, value) => {
-    if (kind === 'event') { if (value === 'closed') { closeAll(); say(r('liveClosed')); } else if (value === 'open' && role === 'join') { try { bridge.lanSend(line({ t: 'hello', pin })); } catch { /* closed */ } } return; }
+    if (kind === 'event') { if (value === 'closed') { closeAll(); say(r('liveClosed')); } else if (value === 'open' && role === 'join') { Promise.resolve().then(() => bridge.lanSend(line({ t: 'hello', pin }))).catch(() => {}); } return; }
     const m = parse(value);
     if (!m || !s) return;
     const x = s.onMessage(m);
-    if (x.reply) { try { bridge.lanSend(line(x.reply)); } catch { /* closed */ } }
+    if (x.reply) { Promise.resolve().then(() => bridge.lanSend(line(x.reply))).catch(() => {}); }
     if (x.event === 'open') opened();
     if (x.close) closeAll();
     if (x.message?.t === 'ready') { // a proposal: it needs my tap
@@ -55,26 +56,27 @@ export function pageSide({ lang, bridge, $, el, game }) {
       $('#liveNo').onclick = () => { ask.hidden = true; };
     }
   };
-  $('#liveHost').addEventListener('click', () => {
+  $('#liveHost').addEventListener('click', async () => {
     closeAll(); role = 'host'; pin = newPin(); s = session('host', pin);
-    const ip = String(bridge.lanIp() || '');
+    const ip = String((await bridge.lanIp()) || '');
     if (!ip) { say(r('liveNoNet')); return; }
-    if (!bridge.lanHost()) { say(r('liveNoNet')); return; }
+    if (!(await bridge.lanHost())) { say(r('liveNoNet')); return; }
     say(r('liveWaiting', { ip, pin }));
     $('#liveStop').hidden = false;
   });
-  $('#liveJoin').addEventListener('click', () => {
+  $('#liveJoin').addEventListener('click', async () => {
     const ip = $('#liveIp').value.trim(), p = $('#livePin').value.trim();
     if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip) || !okPin(p)) { say(r('liveBadJoin')); return; }
     closeAll(); role = 'join'; pin = p; s = session('join', pin);
-    if (!bridge.lanJoin(ip)) { say(r('liveBadJoin')); return; }
+    if (!(await bridge.lanJoin(ip))) { say(r('liveBadJoin')); return; }
     say(r('liveJoining'));
   });
-  $('#liveStop').addEventListener('click', () => { try { bridge.lanSend(line({ t: 'bye' })); } catch { /* closed */ } closeAll(); say(r('liveClosed')); });
+  $('#liveStop').addEventListener('click', () => { Promise.resolve().then(() => bridge.lanSend(line({ t: 'bye' }))).catch(() => {}); closeAll(); say(r('liveClosed')); });
   $('#liveStart').addEventListener('click', () => {
     const g = $('#liveGame').value, seed = (Math.random() * 0xffffffff) >>> 0;
-    try { bridge.lanSend(line({ t: 'ready', game: g, seed })); } catch { return; }
-    setPlay({ game: g, level: 'normal', seed, nonce: '00000000', mode: 'live' });
-    bridge.openPage?.('games');
+    Promise.resolve().then(() => bridge.lanSend(line({ t: 'ready', game: g, seed }))).then(() => {
+      setPlay({ game: g, level: 'normal', seed, nonce: '00000000', mode: 'live' });
+      bridge.openPage?.('games');
+    }).catch(() => {});
   });
 }
