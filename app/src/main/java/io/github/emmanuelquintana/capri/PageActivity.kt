@@ -599,6 +599,18 @@ class PageActivity : Activity() {
             getSystemService(android.content.ClipboardManager::class.java)?.primaryClip?.getItemAt(0)?.coerceToText(this@PageActivity)?.toString()?.take(1000).orEmpty()
         }.getOrDefault("")
 
+        // ---- (1.18) Amigos en vivo por Wi-Fi (Lan.kt, lan-core.js): only the friends page may use it, only when the person taps ----
+        private fun lanOk() = page == "friends" || page == "games"
+        @JavascriptInterface fun lanIp(): String = if (lanOk()) Lan.ip() else ""
+        @JavascriptInterface fun lanHost(): Boolean = lanOk() && Lan.host({ l -> lanTell("line", l) }, { e -> lanTell("event", e) })
+        @JavascriptInterface fun lanJoin(ip: String): Boolean = lanOk() && Lan.join(ip.trim().take(15), { l -> lanTell("line", l) }, { e -> lanTell("event", e) })
+        @JavascriptInterface fun lanSend(line: String): Boolean = lanOk() && Lan.send(line)
+        @JavascriptInterface fun lanOpen(): Boolean = lanOk() && Lan.isOpen.also { if (it) Lan.attach({ l -> lanTell("line", l) }, { e -> lanTell("event", e) }) }
+        @JavascriptInterface fun lanClose() { if (lanOk()) Lan.close() }
+        private fun lanTell(kind: String, value: String) {
+            runOnUiThread { web?.evaluateJavascript("window.__capriLan && window.__capriLan(${JSONObject.quote(kind)}, ${JSONObject.quote(value)})", null) }
+        }
+
         /** (1.16.0) The text of the share to the clipboard (the «Copiar @» button and the caption). */
         @JavascriptInterface
         fun recapCopy(text: String): Boolean = runCatching {

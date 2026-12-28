@@ -190,6 +190,19 @@
       <div class="actions"><button class="btn" id="roomClose" type="button"></button></div>
     </section>
 
+    <section class="panel" id="liveSection" aria-labelledby="liveTitle">
+      <div class="tag" id="liveTitle"></div>
+      <p class="muted" id="liveIntro"></p>
+      <div class="actions"><button class="btn primary" id="liveHost" type="button"></button></div>
+      <label for="liveIp" id="liveIpLabel"></label><input id="liveIp" type="text" inputmode="decimal" autocomplete="off" maxlength="15">
+      <label for="livePin" id="livePinLabel"></label><input id="livePin" type="text" inputmode="numeric" autocomplete="off" maxlength="4">
+      <div class="actions"><button class="btn" id="liveJoin" type="button"></button><button class="btn danger" id="liveStop" type="button" hidden></button></div>
+      <p class="note" id="liveStatus" role="status"></p>
+      <div id="liveOpen" hidden><select class="sel" id="liveGame"></select><div class="actions"><button class="btn primary" id="liveStart" type="button"></button></div></div>
+      <div id="liveAsk" hidden><p id="liveAskText"></p><div class="actions"><button class="btn primary" id="liveYes" type="button"></button><button class="btn" id="liveNo" type="button"></button></div></div>
+      <p class="muted" id="liveSafe"></p>
+    </section>
+
     <section class="panel" aria-labelledby="friendsTitle">
       <div class="tag" id="friendsTitle"></div>
       <div class="row-between"><span id="acceptLabel"></span><button class="btn" id="acceptBtn" type="button" aria-pressed="true"></button></div>
