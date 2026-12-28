@@ -5,7 +5,7 @@
 import * as C from './friends-core.js';
 import { rtext } from './friends-room-words.js';
 import { loadState, saveState } from './room.js';
-import { OFFICIAL, myPieces, myPieceIds, drawFriendRoom, loadArt, swapInRoom } from './friends-room-core.js';
+import { OFFICIAL, myPieces, myPieceIds, drawFriendRoom, loadArt, swapInRoom, communityIds, customsFromStore } from './friends-room-core.js';
 import { loadBook as loadMoments } from './moments.js';
 import { daysTogether } from './moments-core.js';
 import { nameOf } from './room-words.js';
@@ -48,9 +48,27 @@ export function setup({ lang, $, el, getBook, commit, notice, bridge }) {
   });
   $('#roomClose')?.addEventListener('click', () => { $('#roomView').hidden = true; $('#roomStage').replaceChildren(); });
 
+  const SITE = 'https://capri-web-sdkn.vercel.app';
   const view = async (x) => {
+    const pieces = x.pieces || [], art = await loadArt(), need = communityIds(pieces);
     $('#roomView').hidden = false;
-    $('#roomStage').innerHTML = drawFriendRoom(x.pieces || [], await loadArt());
+    $('#roomStage').innerHTML = drawFriendRoom(pieces, art);
+    const box = $('#roomCommunity'); box.replaceChildren(); box.hidden = !need.length;
+    if (need.length) {
+      // community pieces travel only as an id: with her permission this phone asks the store for the pictures; what the store no longer has is not shown
+      box.append(el('p', 'muted', r('communityNote', { n: need.length })));
+      const b = el('button', 'btn', r('showCommunity')); b.type = 'button';
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        try {
+          const res = await fetch(`${SITE}/api/decor`, { cache: 'no-store' });
+          const j = await res.json();
+          $('#roomStage').innerHTML = drawFriendRoom(pieces, art, customsFromStore(j.decor, need, lang));
+          box.hidden = true;
+        } catch { b.disabled = false; box.append(el('p', 'note', r('noInternet'))); }
+      });
+      box.append(b);
+    }
     $('#roomView').scrollIntoView?.({ block: 'start' });
   };
   /** The inbox card of a room or a trade; null if the kind is not mine. */

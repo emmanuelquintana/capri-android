@@ -27,3 +27,15 @@ test('a friend’s room is drawn read-only and only with Capri’s own pieces', 
   assert.ok(svg.includes('poster-neon') && !svg.includes('dc-algo'));
   assert.ok(Array.isArray(myPieces({ pieces: [] })));
 });
+
+import { communityIds, customsFromStore } from '../../app/src/main/assets/android/friends-room-core.js';
+test('community pieces travel as ids and show only if the store still has them', () => {
+  const pieces = [{ id: 'dc-gato-azul', x: 0.5, y: 0.5, s: 1, r: 0, flip: false, z: 1 }, { id: 'bed', x: 0.2, y: 0.9, s: 1, r: 0, flip: false, z: 1 }, { id: 'dc-borrada', x: 0.1, y: 0.5, s: 1, r: 0, flip: false, z: 1 }];
+  const ids = communityIds(pieces);
+  assert.deepEqual(ids, ['dc-gato-azul', 'dc-borrada']);
+  const store = [{ id: 'dc-gato-azul', name: 'Gato', place: 'floor', size: 'm', w: 200, h: 200, bytes: 5000, image: 'https://x.test/g.png' }, { id: 'dc-otra', name: 'x', place: 'floor', size: 'm', w: 200, h: 200, bytes: 5, image: 'https://x.test/o.png' }, { id: 'dc-mala', name: 'x', place: 'floor', size: 'm', w: 200, h: 200, bytes: 5, image: 'http://x.test/o.png' }];
+  const customs = customsFromStore(store, ids);
+  assert.equal(customs.length, 1);
+  const svg = drawFriendRoom(pieces, new Set(), customs);
+  assert.ok(svg.includes('dc-gato-azul') && !svg.includes('dc-borrada'));
+});
