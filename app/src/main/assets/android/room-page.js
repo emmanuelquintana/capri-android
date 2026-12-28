@@ -7,6 +7,8 @@ import { loadState, saveState } from './room.js';
 import { GROUPS, ITEMS, catalogOf, syncStore, itemsIn, addPiece, setView, updatePiece, layer, removePiece, resetRoom, rankOf, nextUnlock, sceneFor, unlocked, newlyUnlocked, markSeen, MAX_PIECES, WEATHER_STALE } from './room-core.js';
 import { nameOf, slotName, rankName, doingLine } from './room-words.js';
 import { drawRoom, drawThing, available, pieceTransform } from './room-art.js';
+import { getPrank } from './friends-store.js';
+import { prankDraw, prankTag } from './friends-room-core.js';
 
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
@@ -147,7 +149,8 @@ function drawStage() {
   const sky = skyKind(st);
   const scene = sceneFor(new Date(), sky ? { sky } : null);
   if (selected && !st.pieces.some((p) => p.u === selected)) selected = '';
-  $('#stage').innerHTML = drawRoom(st, scene, { art, src: srcOf, bgSrc: (ph) => `${ART}room-${ph}.png`, poseSrc: poseFor(scene), selected: editing ? selected : '', label: doingLine(scene.what, lang) });
+  const prank = !editing && getPrank(); // (1.18) a friend's raid won: messed up on screen only, for a few minutes
+  $('#stage').innerHTML = (prank ? (svg) => prankTag(svg, prank.name) : (svg) => svg)(drawRoom(prank ? prankDraw(st) : st, scene, { art, src: srcOf, bgSrc: (ph) => `${ART}room-${ph}.png`, poseSrc: poseFor(scene), selected: editing ? selected : '', label: doingLine(scene.what, lang) }));
   $('#doing').textContent = '';
   const b = document.createElement('b');
   b.textContent = T.now;

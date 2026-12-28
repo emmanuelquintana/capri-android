@@ -161,10 +161,33 @@
       <div class="tag" id="challTitle"></div>
       <label for="game" id="gameLabel"></label><select class="sel" id="game"></select>
       <label id="levelLabel"></label><div class="seg2" id="levels" role="group"></div>
+      <label class="chk"><input type="checkbox" id="raidBox"> <span id="raidLabel"></span></label>
       <div class="actions"><button class="btn primary" id="makeChal" type="button"></button></div>
+      <div class="row-between"><span id="raidsLabel"></span><button class="btn" id="raidsBtn" type="button" aria-pressed="false"></button></div>
+      <p class="muted" id="raidsHow"></p>
+      <p class="note" id="trophies"></p>
       <p class="note" id="tally"></p>
       <div class="list" id="hist"></div>
       <p class="muted" id="histEmpty"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="roomTitle">
+      <div class="tag" id="roomTitle"></div>
+      <p class="muted" id="roomIntro"></p>
+      <div class="actions"><button class="btn primary" id="shareRoom" type="button"></button></div>
+      <div id="roomOut" hidden></div>
+      <label for="giveSel" id="offerLabel"></label><select class="sel" id="giveSel"></select>
+      <label for="wantSel" id="wantLabel"></label><select class="sel" id="wantSel"></select>
+      <p class="muted" id="noneToGive" hidden></p>
+      <div class="actions"><button class="btn" id="makeOffer" type="button"></button></div>
+      <div id="offerOut" hidden></div>
+      <p class="muted" id="roomLimit"></p>
+    </section>
+
+    <section class="panel" id="roomView" hidden>
+      <div id="roomStage" style="width:min(100%,360px);aspect-ratio:9/16;margin:0 auto"></div>
+      <div id="roomCommunity" hidden></div>
+      <div class="actions"><button class="btn" id="roomClose" type="button"></button></div>
     </section>
 
     <section class="panel" aria-labelledby="friendsTitle">

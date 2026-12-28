@@ -11,6 +11,7 @@ export const QUEUE = 'capri.friends.queue';
 export const INCOMING = 'capri.friends.incoming';
 export const PLAY = 'capri.friends.play';
 export const HERE = 'capri.friends.here'; // who is visiting right now: { name, outfit, until } (friends.js sets it, the games page shows it)
+export const PRANK = 'capri.friends.prank';
 
 export function loadBook() {
   let book;
@@ -57,4 +58,9 @@ export function getHere(now = Date.now()) {
     const v = JSON.parse(localStorage.getItem(HERE) || 'null');
     return v && v.until > now && /^[a-z0-9][a-z0-9-]{0,23}$/.test(String(v.outfit)) ? v : null;
   } catch { return null; }
+/** A raid that won: her room looks messed up (on screen only, nothing is moved or saved) until `until`. */
+export function setPrank(name, minutes = 10, now = Date.now()) { try { localStorage.setItem(PRANK, JSON.stringify({ name: String(name || '').slice(0, 16), until: now + minutes * 60000 })); } catch { /* not kept */ } }
+export function getPrank(now = Date.now()) {
+  try { const p = JSON.parse(localStorage.getItem(PRANK) || 'null'); if (p && p.until > now) return p; if (p) localStorage.removeItem(PRANK); } catch { /* none */ }
+  return null;
 }

@@ -10,9 +10,11 @@ import { rival, record } from './brain.js';
 import { rpgGame } from './rpg.js';
 import { RPG_TEXT } from './rpg-text.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
-import { CHALLENGE_GAMES, cleanResult, seeded, makeChallengeCode, makeReplyCode, putChallenge, markSeen, standing } from './friends-core.js'; // (1.18) retos con amigos
+import { CHALLENGE_GAMES, cleanResult, seeded, makeChallengeCode, makeReplyCode, putChallenge, markSeen, standing } from './friends-core.js';
+import { rtext as roomText } from './friends-room-words.js'; // (1.18) retos con amigos
 import { ui as friendsUi } from './friends-words.js';
 import { takePlay, loadBook as loadFriends, saveBook as saveFriends, getHere } from './friends-store.js';
+import { takePlay, loadBook as loadFriends, saveBook as saveFriends, setPrank } from './friends-store.js';
 
 applyPageMotion();
 const stillMotion = () => document.documentElement.dataset.motion === 'off';
@@ -953,14 +955,15 @@ function chalEnd(game, result, count) {
   const nonceNum = parseInt(c.nonce, 16) >>> 0;
   let code, text, theirs = c.theirs || null, verdict = null;
   if (c.mode === 'make') {
-    book = putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'me', who: '', at: Date.now(), mine, theirs: null });
-    code = makeChallengeCode({ game, level: c.level, seed: c.seed, result: mine, me: book.me, nonce: nonceNum });
+    book = putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'me', who: '', at: Date.now(), raid: c.raid === true, mine, theirs: null });
+    code = makeChallengeCode({ game, level: c.level, seed: c.seed, raid: c.raid === true, result: mine, me: book.me, nonce: nonceNum });
     text = friendsUi(lang, 'msgChallenge', { game: W[game], code });
   } else {
-    book = markSeen(putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'them', who: c.who || '', at: Date.now(), mine, theirs }), c.nonce);
+    book = markSeen(putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'them', who: c.who || '', at: Date.now(), raid: c.raid === true, mine, theirs }), c.nonce);
     code = makeReplyCode({ nonce: nonceNum, result: mine, me: book.me });
     text = friendsUi(lang, 'msgReply', { code });
     verdict = standing({ mine, theirs });
+    if (c.raid && verdict === 'them') setPrank(book.friends[c.who]?.name || '', 10); // the raider won: my room looks messed up for 10 minutes (on screen only)
   }
   saveFriends(book);
   setTimeout(() => showChalPanel({ mine, theirs, verdict, text, mode: c.mode }), stillMotion() ? 0 : 1400);
@@ -978,6 +981,7 @@ function showChalPanel({ mine, theirs, verdict, text, mode }) {
   box2.append(el('p', 'tag', `// ${u('title')}`), row(u('you'), mine));
   if (theirs) box2.append(row(u('them'), theirs));
   box2.append(el('p', 'chal__verdict', mode === 'make' ? u('waiting') : verdict === 'me' ? u('wonMe') : verdict === 'them' ? u('wonThem') : u('drawn')));
+  if (chal?.raid && mode !== 'make' && verdict) box2.append(el('p', 'chal__verdict', roomText(lang, verdict === 'them' ? 'raidLost' : 'raidSafe')));
   const acts = el('div', 'bar');
   const send = el('button', 'pill', mode === 'make' ? u('shareChallenge') : u('shareReply'));
   send.addEventListener('click', () => { buzz(); const ok = copyText(text) || false; send.textContent = ok ? u('copied') : (mode === 'make' ? u('shareChallenge') : u('shareReply')); });
