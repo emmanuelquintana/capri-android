@@ -87,6 +87,34 @@ jobs:
           esac
           ./gradlew --no-daemon assembleGithubRelease -PcapriBeta=${{ github.run_number }} -PcapriBetaBranch="$CHANNEL"
 
+      # (1.18) the watch app of the same beta, signed with the same key (the phone and the watch only talk with the same
+      # package AND signature). Never put up as a plain file: it is locked with a one-time key, and that key with Emma's
+      # public key (tools/beta/wear-pub.pem), so only whoever holds the private half can open it. It goes up as a run artifact.
+      - name: App del reloj (cifrada)
+        if: steps.code.outputs.ok == 'true'
+        env:
+          RUN: ${{ github.run_number }}
+        run: |
+          ./gradlew --no-daemon :wear:assembleRelease -PcapriBeta=$RUN
+          W=wear/build/outputs/apk/release/wear-release.apk
+          SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$SIGNER" verify --print-certs "$W" | tee "$RUNNER_TEMP/wcerts.txt"
+          grep -qi "SHA-256 digest: c37cc7ba099d709d278f644631bf001ca0b9c45d0f76dc8d9dfff134d17c7a51" "$RUNNER_TEMP/wcerts.txt" \
+            || { echo "::error::el APK del reloj no está firmado con la llave de las versiones"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/wear"
+          openssl rand -hex 32 > "$RUNNER_TEMP/wk"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -in "$W" -out "$RUNNER_TEMP/wear/wear.enc" -pass file:"$RUNNER_TEMP/wk"
+          openssl pkeyutl -encrypt -pubin -inkey tools/beta/wear-pub.pem -pkeyopt rsa_padding_mode:oaep -in "$RUNNER_TEMP/wk" -out "$RUNNER_TEMP/wear/key.enc"
+          rm -f "$RUNNER_TEMP/wk"
+          sha256sum "$W" | cut -d' ' -f1 > "$RUNNER_TEMP/wear/sha256.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.code.outputs.ok == 'true'
+        with:
+          name: reloj-beta-cifrado
+          path: ${{ runner.temp }}/wear/*
+          retention-days: 7
+
       # signed with the release key, or it would never install over her Capri
       - name: Comprobar la firma
         if: steps.code.outputs.ok == 'true'
