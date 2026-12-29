@@ -9,6 +9,8 @@ import './icons.js';
 import { rival, record } from './brain.js';
 import { rpgGame } from './rpg.js';
 import { RPG_TEXT } from './rpg-text.js';
+import { breachGame } from './breach.js';
+import { BREACH_TEXT } from './breach-text.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
 
 applyPageMotion();
@@ -952,6 +954,7 @@ const GAMES = [
   { id: 'merge', icon: 'quad', how: 'mergeHow', run: mergeGame },
   { id: 'dice', icon: 'die', how: 'diceHow', run: diceRace },
   { id: 'rpg', icon: 'blade', how: 'rpgHow', run: (box) => rpgGame(box, rpgHelpers()) },
+  { id: 'breach', icon: 'matrix', how: 'breachHow', run: (box) => breachGame(box, breachHelpers()) },
   { id: 'hack', icon: 'brackets', how: 'hackHow', run: hackGame },
   { id: 'snake', icon: 'wave', how: 'snakeHow', run: snakeGame },
   { id: 'lights', icon: 'sun', how: 'lightsHow', run: lightsGame },
@@ -967,10 +970,10 @@ const GAMES = [
 const GROUPS = [
   { id: 'strategy', title: 'grpStrategy', ids: ['rpg', 'chess', 'c4', 'ttt', 'cards', 'merge'] },
   { id: 'arcade', title: 'grpArcade', ids: ['pong', 'snake', 'tetris', 'pinball', 'breakout', 'flap', 'gifts'] },
-  { id: 'mind', title: 'grpMind', ids: ['mines', 'memo', 'simon', 'guess', 'hack', 'lights', 'sudoku', 'hangman'] },
+  { id: 'mind', title: 'grpMind', ids: ['mines', 'memo', 'simon', 'guess', 'hack', 'breach', 'lights', 'sudoku', 'hangman'] },
   { id: 'quick', title: 'grpQuick', ids: ['rps', 'dice', 'react', 'hilo'] },
 ];
-const NEW_GAMES = new Set(['rpg']);
+const NEW_GAMES = new Set(['rpg', 'breach']);
 const FOLDED_KEY = 'capri.games.folded';
 let folded = (() => { try { return JSON.parse(localStorage.getItem(FOLDED_KEY) || '[]'); } catch { return []; } })();
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
@@ -984,6 +987,12 @@ const halt = () => { try { stopGame?.(); } catch {} stopGame = null; brain?.stop
 // (1.17) what Cobalto (rpg.js) borrows from this page
 const rpgHelpers = () => ({
   el, iconSpan, buzz, say, fill, pick, level, lang, FACES, played, stillMotion,
+  setStop: (fn) => { stopGame = fn; },
+});
+
+// (1.18) what Intrusión (breach.js) borrows from this page
+const breachHelpers = () => ({
+  el, iconSpan, buzz, say, fill, pick, level, lang, played, stillMotion,
   setStop: (fn) => { stopGame = fn; },
 });
 
@@ -2817,6 +2826,8 @@ fr: { hack: 'Piratage', hackHow: 'Déchiffre le code à 4 symboles. ● bien pla
 Object.assign(W, W_115[lang] || W_115.es);
 // (1.17) Cobalto, the cyberpunk RPG: its name and one line for the menu (the rest of its words are rpg-text.js)
 Object.assign(W, { rpg: (RPG_TEXT[lang] || RPG_TEXT.es).name, rpgHow: (RPG_TEXT[lang] || RPG_TEXT.es).how });
+// (1.18) Intrusión, the code-matrix hacking game: its name and one line for the menu (the rest is breach-text.js)
+Object.assign(W, { breach: (BREACH_TEXT[lang] || BREACH_TEXT.es).name, breachHow: (BREACH_TEXT[lang] || BREACH_TEXT.es).how });
 
 // (1.16.0, Emma: "agrupa los minijuegos, añade 3 más") the menu's sections and Rompe-muros, Vuelo neón, Sudoku mini.
 // {n} and {name} are filled in as in the other games.
