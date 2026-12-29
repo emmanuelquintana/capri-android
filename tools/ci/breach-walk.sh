@@ -150,6 +150,9 @@ walk() { # id, title-in-the-app-language, tab, swipes, kind (page = a PageActivi
 adb shell am start -n $PKG/.MainActivity --ei tab 2 >/dev/null; sleep 5
 tap "dejar como está"
 shot 60-games-tab 2
+tap "abrir la sala de juegos"; sleep 7
+adb shell dumpsys activity activities | grep -i "ResumedActivity" | head -1 | cut -c1-160
+shot 60b-games-room 1
 SOCKS=$(adb shell cat /proc/net/unix | grep -ao "webview_devtools_remote_[0-9]*" | sort -u)
 echo "devtools sockets: $SOCKS"
 for sock in $SOCKS; do

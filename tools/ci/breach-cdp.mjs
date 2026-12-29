@@ -4,13 +4,13 @@ const port = process.argv[2] || '9222';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
 const check = (name, ok, extra = '') => { console.log(`BREACH ${ok ? 'ok  ' : 'FAIL'} ${name} ${extra}`); if (!ok) bad++; };
-let list = [];
+let list = []; let lastErr = '';
 for (let i = 0; i < 20; i++) {
-  try { list = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (list.some((t) => /games\.html/.test(t.url))) break; } catch { /* not yet */ }
+  try { list = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (list.some((t) => /games/i.test(t.url))) break; } catch (e) { lastErr = String(e); }
   await sleep(1000);
 }
-const tab = list.find((t) => /games\.html/.test(t.url));
-if (!tab) { console.log('BREACH FAIL: the games page is not a DevTools target', JSON.stringify(list.map((t) => t.url))); process.exit(2); }
+const tab = list.find((t) => /games/i.test(t.url));
+if (!tab) { console.log('BREACH FAIL: the games page is not a DevTools target', JSON.stringify(list.map((t) => [t.type, t.url, t.title])), lastErr); process.exit(2); }
 const ws = new WebSocket(tab.webSocketDebuggerUrl);
 await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
 let id = 0; const wait = new Map();
