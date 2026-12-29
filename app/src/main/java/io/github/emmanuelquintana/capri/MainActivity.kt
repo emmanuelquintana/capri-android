@@ -7097,25 +7097,25 @@ class MainActivity : Activity() {
     private val gameGroups = listOf(
         GameGroup("strategy", R.string.g16_group_strategy, listOf("rpg", "chess", "c4", "ttt", "cards", "merge")),
         GameGroup("arcade", R.string.g16_group_arcade, listOf("pong", "snake", "tetris", "pinball", "breakout", "flap", "gifts")),
-        GameGroup("mind", R.string.g16_group_mind, listOf("mines", "memo", "simon", "guess", "hack", "lights", "sudoku", "hangman")),
+        GameGroup("mind", R.string.g16_group_mind, listOf("mines", "memo", "simon", "guess", "hack", "breach", "lights", "sudoku", "hangman")),
         GameGroup("quick", R.string.g16_group_quick, listOf("rps", "dice", "react", "hilo")),
     )
     private val gameIcon = mapOf(
         "chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣",
-        "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄", "hack" to "⌬",
+        "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄", "hack" to "⌬", "breach" to "⌗",
         "snake" to "∿", "lights" to "☼", "hangman" to "⌁", "tetris" to "▤", "pinball" to "●", "breakout" to "▭", "flap" to "≋", "sudoku" to "⊞", "rpg" to "⚔",
     )
     private val gameName = mapOf(
         "chess" to R.string.g16_game_chess, "mines" to R.string.g16_game_mines, "cards" to R.string.g16_game_cards, "ttt" to R.string.g16_game_ttt,
         "pong" to R.string.g16_game_pong, "rps" to R.string.g16_game_rps, "c4" to R.string.g16_game_c4, "memo" to R.string.g16_game_memo,
         "simon" to R.string.g16_game_simon, "react" to R.string.g16_game_react, "guess" to R.string.g16_game_guess, "hilo" to R.string.g16_game_hilo,
-        "gifts" to R.string.g16_game_gifts, "merge" to R.string.g16_game_merge, "dice" to R.string.g16_game_dice, "hack" to R.string.g16_game_hack,
+        "gifts" to R.string.g16_game_gifts, "merge" to R.string.g16_game_merge, "dice" to R.string.g16_game_dice, "hack" to R.string.g16_game_hack, "breach" to R.string.g16_game_breach,
         "snake" to R.string.g16_game_snake, "lights" to R.string.g16_game_lights, "hangman" to R.string.g16_game_hangman,
         "tetris" to R.string.g16_game_tetris, "pinball" to R.string.g16_game_pinball, "breakout" to R.string.g16_game_breakout,
         "flap" to R.string.g16_game_flap, "sudoku" to R.string.g16_game_sudoku, "rpg" to R.string.g16_game_rpg,
     )
     /** (1.16.0) the games of this version: they carry NUEVO (1.15.0's hack, snake and lights are old now). */
-    private val gameFresh = setOf("rpg")
+    private val gameFresh = setOf("rpg", "breach")
 
     /** (1.17) the games you played last (ids, newest first, at most 3): kept on this phone, shown as a row at the top of Juegos. */
     private fun recentGames(): List<String> =
