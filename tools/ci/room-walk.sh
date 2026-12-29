@@ -146,10 +146,15 @@ adb shell am start -n $PKG/.MainActivity --ei tab 3 >/dev/null; sleep 3
 tap "dejar como está"
 tapdown "Su cuarto" 16; sleep 6
 shot 50-room-open 1
-PID=$(adb shell pidof $PKG | tr -d '\r' | awk '{print $1}')
-echo "app pid: $PID"
-adb forward tcp:9222 localabstract:webview_devtools_remote_$PID
-node tools/ci/room-cdp.mjs 9222; echo "room-cdp exit: $?"
+sleep 4
+SOCKS=$(adb shell cat /proc/net/unix | grep -ao "webview_devtools_remote_[0-9]*" | sort -u)
+echo "devtools sockets: $SOCKS"
+for sock in $SOCKS; do
+  adb forward tcp:9222 localabstract:$sock
+  node tools/ci/room-cdp.mjs 9222; rc=$?
+  echo "room-cdp ($sock) exit: $rc"
+  [ "$rc" != 2 ] && break
+done
 shot 51-room-after 1
 echo "top activity after the store tap:"; adb shell dumpsys activity activities | grep -i "ResumedActivity" | head -2 | cut -c1-200
 shot 52-store-page 2
