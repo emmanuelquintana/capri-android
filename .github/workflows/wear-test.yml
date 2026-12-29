@@ -17,8 +17,14 @@ permissions:
 
 jobs:
   reloj:
+    name: Reloj Wear OS API ${{ matrix.api-level }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # 30 = Wear OS 3, con el que salió el Galaxy Watch 4; 34 = Wear OS actual
+        api-level: [30, 34]
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +41,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api-level }}
           target: android-wear
           arch: x86_64
           profile: wearos_small_round
@@ -47,7 +53,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reloj
+          name: reloj-api${{ matrix.api-level }}
           path: |
             wear-main.png
             wear-logcat.txt

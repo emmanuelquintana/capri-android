@@ -35,18 +35,24 @@ La capa 1 (avisos y charla por notificaciones, arriba) no cambia. La capa 2 es u
 ### Cómo se hablan
 
 - El teléfono y el reloj se comunican por la **Data Layer** de Google Play services (mensajes con una ruta, por ejemplo `/capri/ask`). Por eso las dos apps tienen el mismo nombre de paquete, `io.github.emmanuelquintana.capri`.
-- **Reloj → teléfono**: `/capri/hello` (¿está Capri encendida?), `/capri/ask` (lo que dijiste, dictado en el reloj).
-- **Teléfono → reloj**: `/capri/ready` (sí, Capri tiene activado «Capri en tu reloj»), `/capri/reply` (su respuesta, recortada a 400 caracteres).
+- **Reloj → teléfono**: `/capri/hello` (¿está Capri encendida?), `/capri/ask` (lo que dijiste, dictado en el reloj), `/capri/music` (un texto en UTF-8: `play`, `pause`, `toggle`, `next` o `previous`).
+- **Teléfono → reloj**: `/capri/ready` (sí, Capri tiene activado «Capri en tu reloj»), `/capri/reply` (JSON `{"text":"...","face":"smug"}`: su respuesta, recortada a 400 caracteres, y la cara con la que la dice).
+- Las respuestas de error (por ejemplo «Abre Capri en el teléfono») también van como JSON, con la cara `sad`. Los botones de música que no pueden actuar responden con la cara `aside`.
 - En el teléfono lo recibe `WearBridge.kt` (un `WearableListenerService`). Si Ajustes › Reloj está desactivado, ignora todo. La pregunta entra al chat de Capri (`AppChat.ask`) y se recuerda qué reloj la hizo (`WatchTalk.rememberNode`), para devolverle la respuesta a ese reloj y no como notificación.
 - En el reloj, `WearReplyService` recibe `/capri/ready` y `/capri/reply`. Si la pantalla de la app está abierta, muestra la respuesta allí; si no, la pone como notificación «Capri» que abre la app.
 - Si el teléfono no tiene Google Play services (algunos Huawei), las llamadas a la Data Layer fallan en silencio: la app no se cierra, y el reloj muestra «Sin celular cerca».
 
 ### Qué hace la app del reloj
 
-- Un botón redondo «Hablar con Capri» que abre el dictado del reloj.
+- **La cara de Capri**: el reloj dibuja la cara que llega con cada respuesta (`face`: smug, aside, wide, thinking, sad, love, laugh, wink, surprised, sleepy, look, calm, grin). Si llega una cara que no conoce, usa smug.
+- **Botones de atajo** para hablar con ella sin escribir: «Hablar con Capri» (abre el dictado del reloj) y los de música.
+- **Música**: play/pausa, siguiente y anterior, a través del acceso a notificaciones de Capri (ver abajo). Responde «Listo» cuando lo hace. Si Capri no tiene ese acceso, responde con la cara `aside` y te dice cómo activarlo.
 - Una línea de estado: «Capri lista», «Activa Ajustes › Reloj en Capri» (el teléfono no la tiene activada), «Sin celular cerca», «Capri está pensando…». Si no contesta en 60 segundos, lo dice.
 - La respuesta de Capri, con desplazamiento, en la pantalla.
-- Solo tiene textos en español por ahora. El control de idiomas (`tools/i18n-check.mjs`) no mira el módulo `:wear`.
+
+### Música: acceso a notificaciones
+
+Los botones de música usan el mismo permiso que Capri ya pide para leer avisos. En el teléfono: Ajustes › Notificaciones › Acceso a notificaciones, y activa **Capri**. Sin ese permiso, el reloj no puede mandar órdenes a la música y te lo dice. Controla la reproducción que esté activa en el teléfono.
 
 ### Cómo instalar la app en el reloj
 
@@ -66,12 +72,28 @@ Hay tres caminos, del más fácil al más técnico. Los tres exigen lo mismo: la
    3. `adb install -r Capri-Wear-<versión>.apk` (la ruta del APK descargado).
    4. Abre «Capri» en el reloj y pulsa «Hablar con Capri».
 
+4. **Galaxy Watch 4, sin ordenador (con Wear Installer 2).** La misma app de la opción 3, pero instalada desde el propio teléfono. Está también en Ajustes › Reloj, con el botón **Descargar app del reloj** (abre la última versión en GitHub, donde está `Capri-Wear-<versión>.apk`):
+   1. En el reloj: Ajustes › Acerca del reloj › Información del software, y toca 7 veces «Versión de software».
+   2. Ajustes › Opciones de desarrollador: activa **Depuración ADB** y **Depuración por Wi-Fi**.
+   3. El reloj y el teléfono en la misma red Wi-Fi (no en la de «invitados»).
+   4. En el teléfono instala **Wear Installer 2** (Play Store), toca «Pair new», escribe la IP, y el código y el puerto de vinculación que muestra el reloj.
+   5. Abre el APK de Capri para reloj con Wear Installer 2 y instálalo.
+
 El APK del teléfono se instala como siempre (desde GitHub Releases o con el autoactualizador). La app del reloj no se actualiza sola en el reloj: con Play se actualiza con Play; con adb, vuelve a instalar la versión nueva con `adb install -r`. Versiones de firma distintas no se actualizan entre sí: si una instalación falla por firma, desinstala la app del reloj y vuelve a instalar.
 
 ### Requisitos
 
 - Reloj y teléfono con **Google Play services** (y el reloj emparejado con ese teléfono).
 - En el teléfono: Ajustes › Reloj › activar «Avisos y charla en tu reloj» (la capa 2 necesita ese mismo interruptor).
+
+### Límites
+
+- **Sin juegos** en el reloj.
+- **No ve la pantalla ni la cámara**: no sabe qué hay en el teléfono ni en el mundo que la rodea.
+- **No genera imágenes.**
+- **No muestra listas largas**: las respuestas se recortan a 400 caracteres y se leen en pantalla pequeña.
+- **La voz** necesita el teclado del reloj o su entrada de voz (dictado).
+- **Todo necesita el teléfono cerca**, con Capri instalada y Ajustes › Reloj activado en él. Sin teléfono cerca, el reloj muestra «Sin celular cerca».
 
 ### Estado de la ruta a Google Play
 

@@ -65,4 +65,8 @@ dependencies {
     implementation("androidx.wear.protolayout:protolayout-expression:1.2.1")
     implementation("com.google.guava:guava:33.0.0-android")
     implementation("androidx.concurrent:concurrent-futures:1.2.0")
+    // (1.18, the face) the text entry fallback when the watch has no dictation: RemoteInputIntentHelper
+    implementation("androidx.wear:wear-input:1.1.0")
+    // the pure Kotlin tests (FaceMap)
+    testImplementation("junit:junit:4.13.2")
 }

@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import org.json.JSONObject
 
 /**
  * (1.18, Emma: «Capri en tu reloj») Her notifications and a chat with her from ANY smartwatch paired to the phone.
@@ -33,6 +34,20 @@ object WatchTalk {
     private const val ID_OPEN = 7319      // its tap: opens the app
     private const val ID_TEST = 7320      // the «Probar» notification
     private const val REMEMBER_MAX = 20
+
+    /** (1.18, the watch's face) the faces the watch knows how to draw; anything else is «smug», her usual one. */
+    private val FACES = setOf("smug", "aside", "wide", "thinking", "sad", "love", "laugh", "wink", "surprised", "sleepy", "look", "calm", "grin")
+    private const val DEFAULT_FACE = "smug"
+
+    /** The face name the watch can draw, or «smug» when it is missing or unknown. Pure, tested (WatchTalkFaceTest). */
+    fun cleanFace(face: String?): String {
+        val f = face?.trim()?.lowercase().orEmpty()
+        return if (f in FACES) f else DEFAULT_FACE
+    }
+
+    /** Her answer for the watch, as the JSON the watch reads: {"text":"...","face":"smug"}. The face goes through cleanFace. */
+    fun replyJson(text: String, face: String?): String =
+        JSONObject().put("text", text).put("face", cleanFace(face)).toString()
 
     /** The ids of the questions that came from a watch and are not answered yet. */
     private val asked = LinkedHashSet<String>()
@@ -98,7 +113,7 @@ object WatchTalk {
         if (!enabled(c)) return
         if (node != null) { // the watch app shows it: no notification for the same answer
             val text = WatchText.shorten(r.text, 400)
-            if (text.isNotEmpty()) WearBridge.sendReply(c, node, text)
+            if (text.isNotEmpty()) WearBridge.sendReply(c, node, text, r.face)
             return
         }
         if (!ours || !allowed(c)) return

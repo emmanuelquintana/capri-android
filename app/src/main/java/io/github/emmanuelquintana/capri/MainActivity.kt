@@ -6725,6 +6725,15 @@ class MainActivity : Activity() {
                 install.visibility = if (s is WatchNodes.State.WithoutApp) View.VISIBLE else View.GONE
             }
         }, ui.block(8))
+        // (1.18, Emma: Galaxy Watch 4) installing Capri on the watch without a computer: the steps, and the APK's page
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.text(getString(R.string.watch_manual_title), 15f, Hud.PAPER, ui.head))
+            addView(ui.text(getString(R.string.watch_manual_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.text(getString(R.string.watch_manual_steps), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.button(getString(R.string.watch_download_btn) + " ▶", Ui.Kind.LINE) {
+                runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/emmanuelquintana/capri-android/releases/latest"))) }
+            }, ui.block(10))
+        }, ui.block(8))
     }
 
     private fun phonePage() = page {

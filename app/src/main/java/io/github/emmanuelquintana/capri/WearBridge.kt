@@ -31,6 +31,12 @@ class WearBridge : WearableListenerService() {
                     val app = applicationContext
                     Threads.make { ask(app, node, text) }.start()
                 }
+                PATH_MUSIC -> {
+                    val action = musicAction(event.data ?: ByteArray(0))
+                    if (action.isEmpty()) return
+                    val app = applicationContext
+                    Threads.make { music(app, node, action) }.start()
+                }
             }
         } catch (t: Throwable) {
             Diag.add("W", "wear: ${t.message}")
@@ -46,10 +52,25 @@ class WearBridge : WearableListenerService() {
             null
         }
         if (id == null) {
-            if (needsOpenPhone(CapriService.running, failed = true)) sendReply(app, node, app.getString(R.string.watch_open_phone))
+            if (needsOpenPhone(CapriService.running, failed = true)) sendReply(app, node, app.getString(R.string.watch_open_phone), "sad")
             return
         }
         WatchTalk.rememberNode(id, node)
+    }
+
+    /**
+     * (1.18, the watch's music shortcuts) play, pause, toggle, next or previous, through the notification access
+     * (CapriNotifications.control). Off the callback's thread, like ask. Without that access the watch is told how to give it.
+     */
+    private fun music(app: Context, node: String, action: String) {
+        val ok = try {
+            CapriNotifications.instance?.control(action) == true
+        } catch (t: Throwable) {
+            Diag.add("W", "wear music: ${t.message}")
+            false
+        }
+        if (ok) sendReply(app, node, app.getString(R.string.watch_music_ok), "smug")
+        else sendReply(app, node, app.getString(R.string.watch_music_needs_access), "aside")
     }
 
     companion object {
@@ -57,9 +78,18 @@ class WearBridge : WearableListenerService() {
         const val PATH_READY = "/capri/ready"
         const val PATH_ASK = "/capri/ask"
         const val PATH_REPLY = "/capri/reply"
+        const val PATH_MUSIC = "/capri/music"
+
+        private val MUSIC_ACTIONS = setOf("play", "pause", "toggle", "next", "previous")
 
         /** The question's text from the watch's bytes (UTF-8, trimmed). Empty means nothing to ask. */
         fun askText(data: ByteArray): String = String(data, Charsets.UTF_8).trim()
+
+        /** A music action from the watch's bytes (UTF-8, trimmed, lower case). Empty when it is not one of the five. */
+        fun musicAction(data: ByteArray): String {
+            val action = String(data, Charsets.UTF_8).trim().lowercase()
+            return if (action in MUSIC_ACTIONS) action else ""
+        }
 
         /**
          * The watch gets «open Capri on the phone» only when her chat could not take the question and she is not running:
@@ -67,10 +97,14 @@ class WearBridge : WearableListenerService() {
          */
         fun needsOpenPhone(running: Boolean, failed: Boolean): Boolean = failed && !running
 
-        /** Her answer to the watch that asked. Never throws: no Google Play services here means no watch, and that is fine. */
-        fun sendReply(c: Context, nodeId: String, text: String) {
+        /**
+         * Her answer to the watch that asked: JSON {"text","face"} (WatchTalk.replyJson). Never throws: no Google Play
+         * services here means no watch, and that is fine.
+         */
+        fun sendReply(c: Context, nodeId: String, text: String, face: String? = "smug") {
             runCatching {
-                Wearable.getMessageClient(c).sendMessage(nodeId, PATH_REPLY, text.toByteArray(Charsets.UTF_8))
+                val json = WatchTalk.replyJson(text, face)
+                Wearable.getMessageClient(c).sendMessage(nodeId, PATH_REPLY, json.toByteArray(Charsets.UTF_8))
             }.onFailure { Diag.add("W", "wear reply: ${it.message}") }
         }
     }

@@ -14,4 +14,22 @@
     <string name="notif_title">Capri</string>
     <string name="tile_talk">話す</string>
     <string name="tile_empty">Capriはまだ返事をしていません</string>
+    <!-- (1.18, the face) the watch's face and its functions -->
+    <string name="face_desc">Capri、タップして話しかける</string>
+    <string name="functions_title">機能</string>
+    <string name="type_button">入力</string>
+    <string name="type_prompt">Capriに入力</string>
+    <string name="music_prev_desc">前へ</string>
+    <string name="music_toggle_desc">再生／一時停止</string>
+    <string name="music_next_desc">次へ</string>
+    <string name="fn_today_label">今日の予定は？</string>
+    <string name="fn_today_say">今日の予定は？</string>
+    <string name="fn_reminders_label">リマインダー</string>
+    <string name="fn_reminders_say">私のリマインダーは？</string>
+    <string name="fn_shopping_label">買い物リスト</string>
+    <string name="fn_shopping_say">買い物リストを読んで</string>
+    <string name="fn_plan_label">今日の計画</string>
+    <string name="fn_plan_say">今日の計画を立てて</string>
+    <string name="fn_missed_label">何を逃した？</string>
+    <string name="fn_missed_say">何を見逃しましたか？</string>
 </resources>

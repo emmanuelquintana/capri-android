@@ -15,4 +15,22 @@
     <string name="notif_title">Capri</string>
     <string name="tile_talk">Talk</string>
     <string name="tile_empty">Capri has not answered yet</string>
+    <!-- (1.18, the face) the watch's face and its functions -->
+    <string name="face_desc">Capri, tap to talk</string>
+    <string name="functions_title">Functions</string>
+    <string name="type_button">Type</string>
+    <string name="type_prompt">Write to Capri</string>
+    <string name="music_prev_desc">Previous</string>
+    <string name="music_toggle_desc">Play or pause</string>
+    <string name="music_next_desc">Next</string>
+    <string name="fn_today_label">What do I have today?</string>
+    <string name="fn_today_say">What do I have today?</string>
+    <string name="fn_reminders_label">My reminders</string>
+    <string name="fn_reminders_say">What are my reminders?</string>
+    <string name="fn_shopping_label">My shopping list</string>
+    <string name="fn_shopping_say">Read my shopping list</string>
+    <string name="fn_plan_label">Plan my day</string>
+    <string name="fn_plan_say">Plan my day</string>
+    <string name="fn_missed_label">What did I miss?</string>
+    <string name="fn_missed_say">What did I miss?</string>
 </resources>
