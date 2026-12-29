@@ -27,6 +27,11 @@ adb exec-out screencap -p > wear-main.png 2>/dev/null
 # (1.18) the shot also goes into the log, small, so it can be looked at without downloading the artifact
 convert wear-main.png -resize 360x wear-small.png 2>/dev/null || cp wear-main.png wear-small.png
 echo "===SHOT wear-main==="; base64 -w0 wear-small.png; echo; echo "===END wear-main==="
+# the emulator is slow: the first shot is often still the system's «Starting…»; look again after a while
+sleep 30
+adb exec-out screencap -p > wear-late.png 2>/dev/null
+convert wear-late.png -resize 360x wear-late-small.png 2>/dev/null || cp wear-late.png wear-late-small.png
+echo "===SHOT wear-late==="; base64 -w0 wear-late-small.png; echo; echo "===END wear-late==="
 
 echo "=== 3) que la actividad siga en pantalla"
 if adb shell dumpsys activity activities | grep -q wear.MainActivity; then
