@@ -27,4 +27,25 @@ object MicGuard {
             (android.os.Build.VERSION.SDK_INT >= 29 && mode == AudioManager.MODE_CALL_SCREENING)
 
     fun busy(context: Context) = reason(context).isNotEmpty()
+
+    /** How long after her own call-type capture opens a switch to «communication» is read as hers, not as somebody's call. */
+    const val OWN_GRACE_MS = 4000L
+
+    /** When her ears (or the headset link) last opened a capture of their own (SystemClock.elapsedRealtime), 0 = never. */
+    @Volatile var ownOpenedAt = 0L
+
+    fun noteOwnCapture() { ownOpenedAt = android.os.SystemClock.elapsedRealtime() }
+
+    /**
+     * (1.17.3, community: «hablar por llamada o usar el micrófono funciona un milisegundo») Whether an audio-mode change is
+     * a call that is NOT hers. Some phones switch to MODE_IN_COMMUNICATION by themselves when her ears open the
+     * call-type source (the live conversation) or the Bluetooth link: that used to read as «a call started», she let go of
+     * the mic, the mode went back to normal, she reopened it: again and again. A real phone call (IN_CALL, ringtone,
+     * screening) is always foreign; «communication» is hers only in the moments right after she opened her own capture.
+     */
+    fun foreignCall(mode: Int, ownOpenedAt: Long, now: Long, graceMs: Long = OWN_GRACE_MS): Boolean {
+        if (!blockingMode(mode)) return false
+        if (mode == AudioManager.MODE_IN_COMMUNICATION && ownOpenedAt > 0 && now - ownOpenedAt in 0..graceMs) return false
+        return true
+    }
 }
