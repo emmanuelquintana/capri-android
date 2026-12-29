@@ -259,7 +259,9 @@ test('build makes a .mcaddon with a BP and an RP folder', () => {
   assert.deepEqual(names, [
     'Fire Sword BP/items/fire_sword.json',
     'Fire Sword BP/manifest.json',
+    'Fire Sword BP/pack_icon.png',
     'Fire Sword RP/manifest.json',
+    'Fire Sword RP/pack_icon.png',
     'Fire Sword RP/texts/en_US.lang',
     'Fire Sword RP/texts/languages.json',
     'Fire Sword RP/textures/item_texture.json',
@@ -296,7 +298,7 @@ test('a single pack is a .mcpack with manifest.json at the root', () => {
   assert.equal(b.file, 'Only Behavior.mcpack');
   assert.deepEqual(b.packs, ['BP']);
   const names = unzipList(b.bytes).map((e) => e.name).sort();
-  assert.deepEqual(names, ['functions/hello.mcfunction', 'manifest.json']);
+  assert.deepEqual(names, ['functions/hello.mcfunction', 'manifest.json', 'pack_icon.png']);
   const m = JSON.parse(new TextDecoder().decode(readZip(b.bytes)['manifest.json']));
   assert.equal(m.dependencies, undefined, 'no RP, no dependency');
   assert.equal(m.modules[0].type, 'data');
@@ -502,4 +504,18 @@ test('the example in the prompt is itself a valid addon that builds', () => {
   const b = build(example, { rand: SEED(1) });
   assert.equal(b.ok, true);
   assert.deepEqual(b.fixes, [], 'nothing left to fix in the model answer');
+});
+
+// Emma 2026-12-29: a pack without pack_icon.png shows as a magenta/black square in Minecraft
+test('every pack has a pack_icon.png', async () => {
+  const { build, unzipList } = await import('../../app/src/main/assets/android/minecraft-core.js');
+  const spec = { name: 'Armas de Jinx', description: 'x', files: {
+    'BP/items/zap.json': { format_version: '1.21.0', 'minecraft:item': { description: { identifier: 'capri:zap' }, components: {} } },
+    'RP/textures/items/zap.png': { png: { shape: 'wand', colors: ['#ff00aa', '#ffffff'] } },
+  } };
+  const b = build(spec, { idea: 'pistola' });
+  assert.ok(b.ok, JSON.stringify(b.errors));
+  const names = unzipList(b.bytes).map((e) => e.name);
+  assert.ok(names.some((n) => n.endsWith('RP/pack_icon.png')), names.join());
+  assert.ok(names.some((n) => n.endsWith('BP/pack_icon.png')), names.join());
 });
