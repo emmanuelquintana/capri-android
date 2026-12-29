@@ -136,6 +136,8 @@ const WHY = {
 };
 // (1.17.3) «busy» only existed in es/en: in the other seven the refusal was an empty line, i.e. a call that failed in silence
 const BUSY = {
+  es: ['Ahorita no puedo abrir la llamada: el micrófono está ocupado o estoy en modo juego.'],
+  en: ['I can\'t start the call right now: the mic is busy or I\'m in game mode.'],
   fr: ['Je ne peux pas lancer l\'appel maintenant : le micro est occupé ou je suis en mode jeu.'],
   pt: ['Agora não consigo abrir a chamada: o microfone está ocupado ou estou no modo jogo.'],
   de: ['Ich kann den Anruf gerade nicht starten: das Mikrofon ist belegt oder ich bin im Spielmodus.'],
@@ -144,7 +146,7 @@ const BUSY = {
   vi: ['Bây giờ mình chưa mở cuộc gọi được: micro đang bận hoặc mình đang ở chế độ chơi game.'],
   ja: ['今は通話を始められないよ：マイクが使用中か、ゲームモードだよ。'],
 };
-for (const l of Object.keys(BUSY)) LINES[l].busy = BUSY[l];
+for (const l of Object.keys(BUSY)) LINES[l].busy ||= BUSY[l];
 for (const l of Object.keys(WHY)) Object.assign(LINES[l], WHY[l]);
 
 /** What the ears' status (Ears.status) means for a call that just started: '' when she is listening (or may be soon), else a `fixed` kind. */
