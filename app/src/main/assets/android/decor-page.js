@@ -14,6 +14,7 @@ const W = D[lang];
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls = '', txt = null) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 const say = (t) => { $('#notice').textContent = t; };
+const picture = (id) => { try { return String(bridge?.decorPicture?.(id) || ''); } catch { return ''; } };
 const device = (() => { try { return String(bridge?.decorDevice?.() || ''); } catch { return ''; } })();
 
 document.documentElement.lang = lang;
@@ -42,7 +43,7 @@ function card(r, mine) {
   const c = el('div', 'card');
   const pic = el('div', 'pic');
   const img = el('img'); img.alt = r.name; img.loading = 'lazy'; img.width = r.w; img.height = r.h;
-  img.src = mine ? `/decor/${r.id}.png` : r.image;
+  img.src = mine ? (picture(r.id) || `/decor/${r.id}.png`) : r.image; // (the PC has no /decor/ path: its bridge gives the picture as data:)
   pic.append(img);
   c.append(pic, el('p', 'cname', r.name), el('p', 'meta', `${W.place[r.place]} · ${W.size[r.size]}${r.author ? ` · ${W.by.replace('{a}', r.author)}` : ''}`));
   if (r.desc) c.append(el('p', 'muted', r.desc));
@@ -105,20 +106,21 @@ function draw() {
 }
 
 async function open() {
+  let closed = false;
   loadKept();
   draw();
   $('#status').textContent = W.loading;
   try {
     const q = new URLSearchParams({ sort: 'new', lang, device });
     const res = await fetch(`${SITE}/api/decor?${q}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(String(res.status));
+    if (!res.ok) { closed = true; throw new Error(String(res.status)); } // (the site answers but doesn't have the store yet: not a connection problem)
     const j = await res.json();
     data = { votes: !!j.votes, decor: cleanList(j.decor, lang), places: [] }; // (only what passes the rules is shown: the second lock)
-    $('#status').textContent = data.decor.length ? '' : W.empty;
+    $('#status').textContent = data.decor.length ? '' : `${W.empty} ${W.emptyHow}`;
     draw();
   } catch {
-    $('#status').textContent = W.error;
-    $('#status').className = 'warn';
+    $('#status').textContent = closed ? W.closed : W.error; // (a clear reason instead of a screen that looks broken)
+    $('#status').className = closed ? 'muted' : 'warn';
   }
 }
 open();
