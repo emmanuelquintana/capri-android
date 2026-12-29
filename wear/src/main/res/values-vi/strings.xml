@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Capri</string>
+    <string name="talk">Nói chuyện với Capri</string>
+    <string name="talk_prompt">Nói gì đó với Capri</string>
+    <string name="status_looking">Đang tìm Capri trên điện thoại…</string>
+    <string name="status_ready">Capri đã sẵn sàng</string>
+    <string name="status_setup">Bật Cài đặt › Đồng hồ trong Capri</string>
+    <string name="status_no_phone">Không có điện thoại gần đây</string>
+    <string name="status_thinking">Capri đang suy nghĩ…</string>
+    <string name="status_timeout">Capri không trả lời. Capri đã bật trên điện thoại chưa? (Cài đặt › Đồng hồ)</string>
+    <string name="status_no_speech">Đồng hồ này không hỗ trợ nhập bằng giọng nói</string>
+    <string name="channel_name">Capri</string>
+    <string name="notif_title">Capri</string>
+    <string name="tile_talk">Nói</string>
+    <string name="tile_empty">Capri chưa trả lời</string>
+</resources>

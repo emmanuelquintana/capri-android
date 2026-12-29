@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- (1.18, layer 2) the watch app's texts: Spanish only for now (the phone's i18n check does not cover :wear) -->
+<!-- (1.18, layer 2) the watch app's texts. English is the base; the other 8 languages sit in values-<lang>/ and tools/i18n-check.mjs checks them. -->
 <resources>
     <string name="app_name">Capri</string>
-    <string name="talk">Hablar con Capri</string>
-    <string name="talk_prompt">Dile algo a Capri</string>
-    <string name="status_looking">Buscando a Capri en el celular…</string>
-    <string name="status_ready">Capri lista</string>
-    <string name="status_setup">Activa Ajustes › Reloj en Capri</string>
-    <string name="status_no_phone">Sin celular cerca</string>
-    <string name="status_thinking">Capri está pensando…</string>
-    <string name="status_timeout">Capri no contestó; ¿está encendida en el celular? (Ajustes › Reloj)</string>
-    <string name="status_no_speech">Este reloj no puede dictar</string>
+    <string name="talk">Talk to Capri</string>
+    <string name="talk_prompt">Say something to Capri</string>
+    <string name="status_looking">Looking for Capri on the phone…</string>
+    <string name="status_ready">Capri is ready</string>
+    <string name="status_setup">Turn on Settings › Watch in Capri</string>
+    <string name="status_no_phone">No phone nearby</string>
+    <string name="status_thinking">Capri is thinking…</string>
+    <string name="status_timeout">Capri did not answer. Is she on in the phone app? (Settings › Watch)</string>
+    <string name="status_no_speech">This watch cannot dictate</string>
     <string name="channel_name">Capri</string>
     <string name="notif_title">Capri</string>
+    <string name="tile_talk">Talk</string>
+    <string name="tile_empty">Capri has not answered yet</string>
 </resources>

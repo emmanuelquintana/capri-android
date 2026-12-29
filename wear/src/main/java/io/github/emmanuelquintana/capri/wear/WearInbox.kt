@@ -8,10 +8,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import androidx.wear.tiles.TileService
 
 /**
  * (layer 2) What the phone sends back, to the open screen (MainActivity) or, when it is closed, as a notification.
- * WearReplyService calls it; the handler runs everything on the main thread.
+ * WearReplyService calls it; the handler runs everything on the main thread. Her last answer is also kept for the tile
+ * (CapriTileService), which is asked to redraw whenever a new one comes.
  */
 object WearInbox {
     interface Listener {
@@ -21,6 +23,10 @@ object WearInbox {
 
     private const val CHANNEL = "capri_reply"
     private const val NOTIF_ID = 4101
+    private const val PREFS = "capri_wear"
+    private const val KEY_LAST = "last_answer"
+    // the tile has room for about this much
+    private const val SHORT_LENGTH = 60
 
     private val main = Handler(Looper.getMainLooper())
 
@@ -34,10 +40,22 @@ object WearInbox {
     /** Her answer: the open screen shows it; otherwise it is a notification that opens the app. */
     fun reply(c: Context, text: String) {
         val app = c.applicationContext
+        remember(app, text)
         main.post {
             val l = listener
             if (l != null) l.onReply(text) else notify(app, text)
         }
+    }
+
+    /** The last answer, as the tile shows it (empty before the first one). */
+    fun lastAnswer(c: Context): String =
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_LAST, "").orEmpty()
+
+    private fun remember(c: Context, text: String) {
+        val oneLine = text.replace(Regex("\\s+"), " ").trim()
+        val short = if (oneLine.length > SHORT_LENGTH) oneLine.take(SHORT_LENGTH - 1).trimEnd() + "…" else oneLine
+        c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_LAST, short).apply()
+        runCatching { TileService.getUpdater(c).requestUpdate(CapriTileService::class.java) }
     }
 
     private fun notify(c: Context, text: String) {

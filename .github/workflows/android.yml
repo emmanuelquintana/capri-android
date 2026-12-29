@@ -103,6 +103,16 @@ jobs:
           [ -n "$KEY_PASSWORD_SECRET" ] && export CAPRI_KEYSTORE_PASSWORD="$KEY_PASSWORD_SECRET" CAPRI_KEY_ALIAS="$KEY_ALIAS_SECRET" CAPRI_KEY_PASSWORD="$KEY_PASS_SECRET"
           ./gradlew --no-daemon assembleGithubRelease lintGithubRelease bundlePlayRelease
 
+      # (1.18, layer 2) the watch app, signed with the same key as the phone's app (the Data Layer needs the same signature)
+      - name: Build the watch app (release)
+        env:
+          KEY_PASSWORD_SECRET: ${{ secrets.CAPRI_KEYSTORE_PASSWORD }}
+          KEY_ALIAS_SECRET: ${{ secrets.CAPRI_KEY_ALIAS }}
+          KEY_PASS_SECRET: ${{ secrets.CAPRI_KEY_PASSWORD }}
+        run: |
+          [ -n "$KEY_PASSWORD_SECRET" ] && export CAPRI_KEYSTORE_PASSWORD="$KEY_PASSWORD_SECRET" CAPRI_KEY_ALIAS="$KEY_ALIAS_SECRET" CAPRI_KEY_PASSWORD="$KEY_PASS_SECRET"
+          ./gradlew --no-daemon :wear:assembleRelease :wear:bundleRelease
+
       # Android 7 (API 24) no tiene las APIs nuevas: cada una tiene que ir tras una comprobación de Build.VERSION.SDK_INT.
       # Lint (NewApi) las marca como Error; el build no se para por eso, aquí sí: se listan y se falla el job.
       - name: "Lint: APIs que Android 7 no tiene (sin comprobar la versión)"
@@ -153,6 +163,9 @@ jobs:
           cp app/build/outputs/apk/github/release/app-github-release.apk "Capri-Android-$v.apk"
           # la de Google Play (AAB, firmada con nuestra clave como clave de subida): solo como artefacto, se sube a mano en Play Console
           cp app/build/outputs/bundle/playRelease/app-play-release.aab "Capri-Play-$v.aab"
+          # (1.18) la app del reloj: el APK firmado con la misma clave (se instala con adb, o desde la ficha de Play como Wear OS) y el AAB
+          cp wear/build/outputs/apk/release/wear-release.apk "Capri-Wear-$v.apk"
+          cp wear/build/outputs/bundle/release/wear-release.aab "Capri-Wear-$v.aab"
 
       # (1.11.8) one APK for every phone: 64-bit (her neural voice) and 32-bit (armeabi-v7a, x86: her phrases
       # and the phone's voice). 1.11.0–1.11.7 only had 64-bit libraries and didn't install on 32-bit phones.
@@ -194,6 +207,13 @@ jobs:
         with:
           name: Capri-Play
           path: Capri-Play-*.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Capri-Wear
+          path: |
+            Capri-Wear-*.apk
+            Capri-Wear-*.aab
 
       # a mano (Actions > Run workflow): deja el AAB de Play en una versión preliminar «play-<versión>» para bajarlo
       # desde el celular. Es preliminar y no es la última, así que ni la app ni la web la toman como actualización.
@@ -250,7 +270,10 @@ jobs:
           target_commitish: ${{ github.sha }}
           make_latest: true
           body_path: ${{ steps.notes.outputs.file }}
-          files: Capri-Android-*.apk
+          files: |
+            Capri-Android-*.apk
+            Capri-Wear-*.apk
+            Capri-Wear-*.aab
 
   # (1.18, layer 2) the watch app (module :wear): its own job, so the phone's build never waits for it or depends on it.
   # Debug APK only, unsigned for release: install it on the watch with adb (docs/reloj-1-18.md)

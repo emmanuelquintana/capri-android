@@ -15,4 +15,10 @@
     <string name="watch_reply_title">カプリ</string>
     <string name="watch_hidden">カプリから返事が来たよ</string>
     <string name="watch_test_text">こんにちは、手首のカプリだよ</string>
+    <string name="watch_open_phone">スマホでカプリを開いて、もう一度試してね</string>
+    <string name="watch_install_btn">時計にインストール</string>
+    <string name="watch_status_none">時計が見つかりません</string>
+    <string name="watch_status_linked">時計に接続中: %1$s</string>
+    <string name="watch_status_ready">カプリは時計に入っています</string>
+    <string name="watch_install_failed">時計でストアを開けませんでした。adbで入れる方法は docs/reloj-1-18.md を見てね</string>
 </resources>

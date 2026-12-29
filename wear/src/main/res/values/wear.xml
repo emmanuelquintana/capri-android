@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.18, layer 2) the Wear OS capability of this watch app: the phone can find the watch by it (CapabilityClient). -->
+<resources>
+    <string-array name="android_wear_capabilities">
+        <item>capri_watch</item>
+    </string-array>
+</resources>

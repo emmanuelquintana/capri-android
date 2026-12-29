@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Capri</string>
+    <string name="talk">Parler à Capri</string>
+    <string name="talk_prompt">Dites quelque chose à Capri</string>
+    <string name="status_looking">Recherche de Capri sur le téléphone…</string>
+    <string name="status_ready">Capri est prête</string>
+    <string name="status_setup">Activez Réglages › Montre dans Capri</string>
+    <string name="status_no_phone">Aucun téléphone à proximité</string>
+    <string name="status_thinking">Capri réfléchit…</string>
+    <string name="status_timeout">Capri n\'a pas répondu ; est-elle activée sur le téléphone ? (Réglages › Montre)</string>
+    <string name="status_no_speech">Cette montre ne peut pas dicter</string>
+    <string name="channel_name">Capri</string>
+    <string name="notif_title">Capri</string>
+    <string name="tile_talk">Parler</string>
+    <string name="tile_empty">Capri n\'a pas encore répondu</string>
+</resources>

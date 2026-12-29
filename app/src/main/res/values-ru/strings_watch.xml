@@ -15,4 +15,10 @@
     <string name="watch_reply_title">Капри</string>
     <string name="watch_hidden">Капри ответила вам</string>
     <string name="watch_test_text">Привет, это Капри на вашем запястье</string>
+    <string name="watch_open_phone">Откройте Капри на телефоне и попробуйте снова</string>
+    <string name="watch_install_btn">Установить на часы</string>
+    <string name="watch_status_none">Часов не видно</string>
+    <string name="watch_status_linked">Часы подключены: %1$s</string>
+    <string name="watch_status_ready">Капри уже на ваших часах</string>
+    <string name="watch_install_failed">Не удалось открыть магазин на часах. Чтобы установить через adb, см. docs/reloj-1-18.md</string>
 </resources>

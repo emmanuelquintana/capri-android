@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Capri</string>
+    <string name="talk">Capriと話す</string>
+    <string name="talk_prompt">Capriに話しかけてね</string>
+    <string name="status_looking">スマホのCapriを探しています…</string>
+    <string name="status_ready">Capriの準備ができました</string>
+    <string name="status_setup">Capriで「設定」›「ウォッチ」をオンにしてください</string>
+    <string name="status_no_phone">近くにスマホがありません</string>
+    <string name="status_thinking">Capriが考えています…</string>
+    <string name="status_timeout">Capriが返事をしませんでした。スマホで起動していますか？（設定 › ウォッチ）</string>
+    <string name="status_no_speech">このウォッチでは音声入力できません</string>
+    <string name="channel_name">Capri</string>
+    <string name="notif_title">Capri</string>
+    <string name="tile_talk">話す</string>
+    <string name="tile_empty">Capriはまだ返事をしていません</string>
+</resources>

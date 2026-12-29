@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Prueba del reloj (CI, wear-test.yml): instala la app del reloj en un emulador Wear OS, la abre y deja una captura
+# (wear-main.png) y el logcat (wear-logcat.txt). Falla (exit 1) si la app no queda abierta, si hay un crash de la app
+# o si el mosaico (CapriTileService) no está registrado para Wear OS.
+pkg=io.github.emmanuelquintana.capri
+act=$pkg/io.github.emmanuelquintana.capri.wear.MainActivity
+apk=$(ls wear/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)
+fail=0
+
+echo "=== Wear OS $(adb shell getprop ro.build.version.release) (API $(adb shell getprop ro.build.version.sdk)), ABIs: $(adb shell getprop ro.product.cpu.abilist)"
+if [ -z "$apk" ] || [ ! -f "$apk" ]; then
+  echo "no hay APK del reloj (wear/build/outputs/apk/debug/)"
+  exit 1
+fi
+
+echo "=== 1) instalación"
+out=$(adb install -r "$apk" 2>&1); echo "$out" | tail -3
+echo "$out" | grep -q Success || fail=1
+
+echo "=== 2) abrir la app y esperar"
+adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+adb shell wm dismiss-keyguard >/dev/null 2>&1
+adb logcat -c
+adb shell am start -n $act
+sleep 8
+adb exec-out screencap -p > wear-main.png 2>/dev/null
+
+echo "=== 3) que la actividad siga en pantalla"
+if adb shell dumpsys activity activities | grep -q wear.MainActivity; then
+  echo "la actividad está abierta: sí"
+else
+  echo "la actividad está abierta: NO"; fail=1
+fi
+
+echo "=== 4) crashes de la app"
+adb logcat -d > wear-logcat.txt 2>/dev/null
+if grep -A3 "FATAL EXCEPTION" wear-logcat.txt | grep -q "$pkg"; then
+  echo "HAY UN CRASH de $pkg:"; grep -A6 "FATAL EXCEPTION" wear-logcat.txt | head -30
+  fail=1
+else
+  echo "sin crash de $pkg"
+fi
+
+echo "=== 5) el mosaico está registrado para Wear OS"
+if adb shell cmd package query-services -a androidx.wear.tiles.action.BIND_TILE_PROVIDER | grep -q CapriTileService; then
+  echo "CapriTileService registrado: sí"
+else
+  echo "CapriTileService registrado: NO"; fail=1
+fi
+
+exit $fail

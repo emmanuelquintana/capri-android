@@ -15,4 +15,10 @@
     <string name="watch_reply_title">Capri</string>
     <string name="watch_hidden">Capri ti ha risposto</string>
     <string name="watch_test_text">Ciao, sono Capri al tuo polso</string>
+    <string name="watch_open_phone">Apri Capri sul telefono e riprova</string>
+    <string name="watch_install_btn">Installa sull\'orologio</string>
+    <string name="watch_status_none">Non vedo nessun orologio</string>
+    <string name="watch_status_linked">Orologio collegato: %1$s</string>
+    <string name="watch_status_ready">Capri è già sul tuo orologio</string>
+    <string name="watch_install_failed">Non sono riuscito ad aprire lo store sull\'orologio. Per installarla con adb, vedi docs/reloj-1-18.md</string>
 </resources>

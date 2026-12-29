@@ -6702,6 +6702,28 @@ class MainActivity : Activity() {
                 Threads.make { WatchTalk.test(this@MainActivity.applicationContext) }.start()
                 Toast.makeText(this@MainActivity, R.string.watch_test_ok, Toast.LENGTH_LONG).show()
             }, ui.block(10))
+            // (1.18, layer 2) is there a watch, and has it the Capri app? Then the store page opens on the watch (WatchNodes.kt)
+            val status = ui.text("", 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(status, ui.block(14))
+            var found: WatchNodes.State = WatchNodes.State.NoWatch
+            val install = ui.button(getString(R.string.watch_install_btn), Ui.Kind.LINE) {
+                (found as? WatchNodes.State.WithoutApp)?.let { s ->
+                    WatchNodes.install(this@MainActivity, s.nodeId) {
+                        Toast.makeText(this@MainActivity, R.string.watch_install_failed, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+            install.visibility = View.GONE
+            addView(install, ui.block(8))
+            WatchNodes.status(this@MainActivity) { s ->
+                found = s
+                status.text = when (s) {
+                    WatchNodes.State.NoWatch -> getString(R.string.watch_status_none)
+                    is WatchNodes.State.WithoutApp -> getString(R.string.watch_status_linked, s.name)
+                    is WatchNodes.State.Ready -> getString(R.string.watch_status_ready)
+                }
+                install.visibility = if (s is WatchNodes.State.WithoutApp) View.VISIBLE else View.GONE
+            }
         }, ui.block(8))
     }
 

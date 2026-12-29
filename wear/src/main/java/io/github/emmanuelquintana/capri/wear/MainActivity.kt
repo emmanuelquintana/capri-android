@@ -19,7 +19,7 @@ import java.util.Locale
 
 /**
  * (1.18, layer 2: «Capri en tu reloj») The watch's screen: a round «Hablar con Capri» button. What you say (the
- * watch's own dictation) goes to Capri on the phone; her answer comes back here. Plain Views, Spanish texts.
+ * watch's own dictation) goes to Capri on the phone; her answer comes back here. Plain Views, texts from resources.
  */
 class MainActivity : Activity(), WearInbox.Listener {
     private val main = Handler(Looper.getMainLooper())
@@ -52,6 +52,22 @@ class MainActivity : Activity(), WearInbox.Listener {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         }
+        autoListen(intent)
+    }
+
+    // the tile's button, when the app is already open (singleTask)
+    override fun onNewIntent(newIntent: Intent) {
+        super.onNewIntent(newIntent)
+        setIntent(newIntent)
+        autoListen(newIntent)
+    }
+
+    /** Opened from the tile's «Talk» button: the dictation starts at once, once (the extra is taken away). */
+    private fun autoListen(i: Intent?) {
+        val launch = i ?: return
+        if (!launch.hasExtra(EXTRA_AUTO_LISTEN)) return
+        launch.removeExtra(EXTRA_AUTO_LISTEN)
+        listen()
     }
 
     override fun onResume() {
@@ -152,6 +168,8 @@ class MainActivity : Activity(), WearInbox.Listener {
 
     companion object {
         private const val REQ_SPEECH = 41
+        /** The tile's launch extra: start the dictation right away (set by CapriTileService). */
+        const val EXTRA_AUTO_LISTEN = "auto_listen"
         private const val PATH_HELLO = "/capri/hello"
         private const val PATH_ASK = "/capri/ask"
     }
