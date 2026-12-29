@@ -47,6 +47,9 @@ const T = Object.fromEntries(Object.entries({
   skyNow: 'Por tu ventana: {s}.|Outside your window: {s}.|Par ta fenêtre : {s}.|Pela sua janela: {s}.|За твоим окном: {s}.|Ngoài cửa sổ bạn: {s}.|窓の外：{s}。|Draußen: {s}.|Fuori dalla finestra: {s}.',
   footer: 'Lo que se abre con los días nunca bloquea nada de lo que ya tenías.|What the days open never locks anything you already had.|Ce qui s’ouvre avec les jours ne bloque jamais ce que tu avais déjà.|O que se abre com os dias nunca bloqueia o que você já tinha.|То, что открывается со временем, никогда не закрывает то, что у тебя уже было.|Những gì mở ra theo ngày không bao giờ khoá thứ bạn đã có.|日数で開くものが、もう持っているものをロックすることはないよ。|Was sich mit den Tagen öffnet, sperrt nie etwas, das du schon hattest.|Ciò che si apre con i giorni non blocca mai ciò che avevi già.',
   edit: 'Editar cuarto|Edit room|Modifier la chambre|Editar quarto|Редактировать|Chỉnh sửa phòng|部屋を編集|Zimmer bearbeiten|Modifica stanza',
+  more: 'Más|More|Plus|Mais|Ещё|Thêm|もっと|Mehr|Altro',
+  close: 'Cerrar|Close|Fermer|Fechar|Закрыть|Đóng|閉じる|Schließen|Chiudi',
+  add: 'Agregar|Add|Ajouter|Adicionar|Добавить|Thêm|追加|Hinzufügen|Aggiungi',
   editDone: 'Listo|Done|Terminé|Pronto|Готово|Xong|完了|Fertig|Fatto',
   hintEdit: 'Toca una cosa para elegirla y arrástrala para moverla. Con los botones la haces grande o chica, la giras, la pones delante o detrás, o la quitas.|Tap a piece to select it and drag to move it. With the buttons you make it bigger or smaller, turn it, bring it forward or send it back, or remove it.|Touche une pièce pour la choisir et fais-la glisser. Avec les boutons, agrandis-la ou réduis-la, tourne-la, avance-la ou recule-la, ou retire-la.|Toque numa peça para escolher e arraste para mover. Com os botões você aumenta ou diminui, gira, põe na frente ou atrás, ou remove.|Нажми на предмет и перетащи его. Кнопками можно увеличить, уменьшить, повернуть, переместить вперёд или назад и убрать.|Chạm vào một món để chọn và kéo để di chuyển. Bằng các nút bạn phóng to, thu nhỏ, xoay, đưa lên trước, ra sau hoặc xoá.|アイテムをタップして選び、ドラッグで動かせるよ。ボタンで大きく・小さく、回転、前へ・後ろへ、削除ができるよ。|Tippe ein Teil an und ziehe es. Mit den Tasten machst du es größer oder kleiner, drehst es, holst es nach vorn oder hinten oder entfernst es.|Tocca un pezzo per sceglierlo e trascinalo. Con i pulsanti lo ingrandisci o rimpicciolisci, lo ruoti, lo porti avanti o indietro, o lo rimuovi.',
   hintView: 'Toca «Editar cuarto» para mover, cambiar de tamaño, girar o quitar lo que hay.|Tap “Edit room” to move, resize, turn or remove what is there.|Touche « Modifier la chambre » pour déplacer, redimensionner, tourner ou retirer ce qui s’y trouve.|Toque em «Editar quarto» para mover, redimensionar, girar ou remover o que está lá.|Нажми «Редактировать», чтобы перемещать, менять размер, поворачивать или убирать вещи.|Chạm «Chỉnh sửa phòng» để di chuyển, đổi cỡ, xoay hoặc xoá đồ.|「部屋を編集」で、動かす・大きさを変える・回す・消すができるよ。|Tippe „Zimmer bearbeiten“, um Dinge zu verschieben, zu skalieren, zu drehen oder zu entfernen.|Tocca «Modifica stanza» per spostare, ridimensionare, ruotare o rimuovere ciò che c’è.',
@@ -159,7 +162,7 @@ function drawStage() {
   const on = Boolean(editing && cur);
   for (const k of Object.keys(TOOLS)) $(`#t-${k}`).disabled = !editing || (!on && k !== 'prev' && k !== 'next');
   $('#t-remove').textContent = armed === 'remove' ? '?' : TOOLS.remove;
-  $('#hint').textContent = !editing ? T.hintView : (cur ? fill(T.selected, { x: nameOf2(catalogOf(st).get(cur.id)) }) + ' ' + T.hintEdit : T.hintEdit);
+  $('#hint').textContent = !editing ? '' : (cur ? fill(T.selected, { x: nameOf2(catalogOf(st).get(cur.id)) }) + ' ' + T.hintEdit : T.hintEdit);
   $('#skyNow').textContent = sky ? fill(T.skyNow, { s: T[`sky_${sky}`] || T.sky_clear }) : '';
 }
 
@@ -220,6 +223,8 @@ function renderPicker() {
   $('#editBtn').setAttribute('aria-pressed', String(editing));
   $('#tools').hidden = !editing;
   $('#stage').classList.toggle('editing', editing);
+  document.body.classList.toggle('editing', editing);
+  $('#addBtn').hidden = !editing;
 }
 const render = () => { renderPicker(); drawStage(); };
 
@@ -242,8 +247,8 @@ function choose(it) {
   editing = true; // (putting something in the room is editing it: it is selected so you can place it right away)
   selected = r.piece.u;
   say(fill(T.placedMsg, { x: nameOf2(it) }));
+  sheetOpen(false);
   render();
-  $('#stage').scrollIntoView?.({ block: 'center', behavior: 'smooth' });
 }
 
 function change(fn) {
@@ -298,7 +303,27 @@ $('#resetBtn').addEventListener('click', () => arm('reset', () => {
   say(T.resetMsg);
   render();
 }));
-$('#editBtn').addEventListener('click', () => { editing = !editing; if (!editing) selected = ''; render(); });
+const dockEl = $('#dock');
+const fitDock = () => document.documentElement.style.setProperty('--dock', `${dockEl.offsetHeight}px`);
+new ResizeObserver(fitDock).observe(dockEl);
+fitDock();
+$('#addBtn').textContent = T.add;
+const sheet = $('#sheet');
+function sheetOpen(on, toSlots) {
+  sheet.hidden = !on;
+  $('#moreBtn').textContent = on ? T.close : T.more;
+  $('#moreBtn').setAttribute('aria-expanded', String(on));
+  if (on) { sheet.scrollTop = 0; if (toSlots) $('#decorTitle').scrollIntoView?.({ block: 'start' }); }
+}
+$('#moreBtn').textContent = T.more;
+$('#moreBtn').addEventListener('click', () => sheetOpen(sheet.hidden, false));
+$('#addBtn').addEventListener('click', () => { if (!editing) { editing = true; render(); } sheetOpen(true, true); });
+$('#editBtn').addEventListener('click', () => {
+  editing = !editing;
+  if (!editing) selected = '';
+  render();
+  sheetOpen(false);
+});
 
 // moving a piece: the drag changes its picture as it goes and is kept when the finger lifts
 const stageEl = $('#stage');
@@ -309,7 +334,10 @@ stageEl.addEventListener('pointerdown', (e) => {
   const u = g?.dataset.u || '';
   if (u !== selected) { selected = u; drawStage(); }
   if (!u) return;
-  const rect = stageEl.getBoundingClientRect();
+  // the room keeps its 9:16 shape inside the screen: the pieces' fractions are of that drawing, not of the whole screen
+  const sv = stageEl.querySelector('svg').getBoundingClientRect();
+  const k = Math.min(sv.width / 1080, sv.height / 1920);
+  const rect = { left: sv.left + (sv.width - 1080 * k) / 2, top: sv.top + (sv.height - 1920 * k) / 2, width: 1080 * k, height: 1920 * k };
   const p = state().pieces.find((q) => q.u === u);
   drag = { u, rect, dx: p.x - (e.clientX - rect.left) / rect.width, dy: p.y - (e.clientY - rect.top) / rect.height, x: p.x, y: p.y, moved: false };
   try { stageEl.setPointerCapture(e.pointerId); } catch { /* no capture here */ }
