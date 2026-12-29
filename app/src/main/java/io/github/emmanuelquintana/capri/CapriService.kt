@@ -44,6 +44,7 @@ class CapriService : Service() {
                 Intent.ACTION_SCREEN_OFF -> {
                     screenOffAt = System.currentTimeMillis()
                     Sleep.screenOff(context) // (1.11.0) her sleep mode counts it
+                    LockScreen.screenOff() // (1.18) her screen over the lock screen goes with it
                     overlay?.pause()
                     shake?.set(false)
                     // su mirada en vivo se para con la pantalla apagada (sin pantalla no hay nada que mirar, y la captura
@@ -51,7 +52,8 @@ class CapriService : Service() {
                     if (eyesMade && eyes.live) { eyes.stopLive(); overlay?.emit("look:stopped", "{}") }
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
-                    if (intent.action == Intent.ACTION_SCREEN_ON) Sleep.screenOn(context)
+                    if (intent.action == Intent.ACTION_SCREEN_ON) { Sleep.screenOn(context); LockScreen.screenOn(context) } // (1.18) «Pantalla bloqueada»
+                    if (intent.action == Intent.ACTION_USER_PRESENT) LockScreen.unlocked()
                     if (intent.action == Intent.ACTION_USER_PRESENT) Zen.unlocked(context) // (Zen.kt) an unlock, counted in her zen mode
                     overlay?.resume()
                     shake?.set(true)

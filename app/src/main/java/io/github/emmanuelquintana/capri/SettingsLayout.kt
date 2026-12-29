@@ -8,7 +8,7 @@ package io.github.emmanuelquintana.capri
 object SettingsLayout {
     /** The sections shown first: each inner list is one card, under its heading (voice, AI, screen, phone). */
     val common: List<List<String>> = listOf(
-        listOf("voice"),
+        listOf("voice", "lockscreen"),
         listOf("ai"),
         listOf("her", "screen"),
         listOf("perms")

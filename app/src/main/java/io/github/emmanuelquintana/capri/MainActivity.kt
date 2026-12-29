@@ -462,6 +462,7 @@ class MainActivity : Activity() {
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
         groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
         groups += Group("watch", "bell", Hud.CYAN, R.string.g_watch, R.string.g_watch_short, foldAll(watchPage())) // (1.18) her notifications and a chat from any paired watch (WatchTalk.kt)
+        groups += Group("lockscreen", "phone", Hud.CYAN, R.string.g_lockscreen, R.string.g_lockscreen_short, foldAll(lockScreenPage())) // (1.18) her screen over the lock screen (LockScreen.kt)
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, foldAll(reportPage()))
         groups += Group("guides", "spark", Hud.CYAN, R.string.guides_row, R.string.guides_row_how, guidesPage()) // (1.17) Ayuda: the setup guides, started by a tap only
         music = MusicTab(this)
@@ -6705,6 +6706,35 @@ class MainActivity : Activity() {
         }, ui.block(8))
     }
 
+    // (1.18, Emma: «un modo para pantalla bloqueada») her own screen over the lock screen, off until you turn it on (LockScreen.kt)
+    private fun lockScreenPage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_lockscreen)))
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.lockscreen_title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { LockScreen.enabled(this@MainActivity) }) { on ->
+                    LockScreen.setEnabled(this@MainActivity, on)
+                    if (on && !Settings.canDrawOverlays(this@MainActivity)) {
+                        Toast.makeText(this@MainActivity, R.string.lockscreen_need_draw, Toast.LENGTH_LONG).show()
+                        Vendor.overlay(this@MainActivity)
+                    }
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            })
+            addView(ui.text(getString(R.string.lockscreen_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.lockscreen_always), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { LockScreen.always(this@MainActivity) }) { on -> LockScreen.setAlways(this@MainActivity, on) },
+                    LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            }, ui.block(12))
+            addView(ui.text(getString(R.string.lockscreen_always_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
+        }, ui.block(8))
+    }
+
     private fun phonePage() = page {
         addView(backRow())
         addView(ui.label(getString(R.string.g_phone)))
@@ -7279,6 +7309,7 @@ class MainActivity : Activity() {
             addView(actionRow("pad", Hud.YELLOW, R.string.gamesum_title, R.string.gamesum_how) { openGroup("modes") })
             addView(actionRow("person", Hud.MANE, R.string.vip_title, R.string.vip_how) { openGroup("her") })
             addView(actionRow("spark", Hud.CYAN, R.string.parcels_title, R.string.parcels_how) { openGroup("her") })
+            addView(actionRow("phone", Hud.CYAN, R.string.lockscreen_title, R.string.g_lockscreen_short) { openGroup("lockscreen") })
         }, ui.block(6))
         addView(groupTitle(getString(R.string.funcs_group_capri)), ui.block(22))
         addView(groupPanel {

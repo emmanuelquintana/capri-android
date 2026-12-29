@@ -62,10 +62,14 @@ class HostBridge(private val service: CapriService) {
     /** Modo ligero (Perf.kt), asked by her page as it starts (compat.js), before it draws anything. */
     /** (1.17) The app lock (AppLock.kt): her page asks, at each thing she'd say that hands something of yours over. */
     @JavascriptInterface
-    fun locked(): Boolean = AppLock.isLocked(service)
+    fun locked(): Boolean = AppLock.gated(service)
 
     @JavascriptInterface
-    fun lockLine(): String = Lang.wrap(service).getString(R.string.lock_voice_line)
+    fun lockLine(): String = Lang.wrap(service).getString(if (AppLock.isLocked(service)) R.string.lock_voice_line else R.string.lockscreen_voice_line)
+
+    /** (1.18) «Pantalla bloqueada»: her page asks how it is set (lockscreen:status). */
+    @JavascriptInterface
+    fun lockScreenOn(): Boolean = LockScreen.blocked(service)
 
     @JavascriptInterface
     fun lite(): Boolean = Perf.lite(service)
@@ -221,19 +225,19 @@ class HostBridge(private val service: CapriService) {
         "overlay:alive" -> service.overlay?.alive()
         "share:take" -> ShareActivity.take() ?: JSONObject.NULL
         // (1.17.0) «Resume este enlace» (PageReader.kt: public pages only) and «resume esta nota de voz» (VoiceNote.kt: her ears, then her page asks)
-        "page:read" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else PageReader.read(obj(args).optString("url"))
-        "voicenote:read" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else VoiceNote.read(service, obj(args).optBoolean("rough"))
+        "page:read" -> if (AppLock.gated(service)) JSONObject().put("ok", false).put("code", "locked") else PageReader.read(obj(args).optString("url"))
+        "voicenote:read" -> if (AppLock.gated(service)) JSONObject().put("ok", false).put("code", "locked") else VoiceNote.read(service, obj(args).optBoolean("rough"))
         "voicenote:wav" -> VoiceNote.wav()
         "voicenote:drop" -> VoiceNote.drop()
         // (1.18, «Capri, toma notas de la clase / de la reunión») her ears write it down, in RAM only (MeetingRecorder.kt).
         // Start, stop and take hand over what is heard, so they wait for the app lock like the voice notes do.
-        "meeting:start" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.start(service)
+        "meeting:start" -> if (AppLock.gated(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.start(service)
         "meeting:pause" -> MeetingRecorder.pause(obj(args).optBoolean("on"))
         "meeting:stop" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.stop()
         "meeting:take" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "locked") else MeetingRecorder.take()
         "meeting:state" -> MeetingRecorder.state()
         // (1.17.0) «foto del ticket»: the words of a receipt photo, read on the phone (Receipt.kt, receipt.js)
-        "receipt:ocr" -> if (AppLock.isLocked(service)) JSONObject().put("ok", false).put("code", "error") else Receipt.read(obj(args).optString("image"))
+        "receipt:ocr" -> if (AppLock.gated(service)) JSONObject().put("ok", false).put("code", "error") else Receipt.read(obj(args).optString("image"))
         "overlay:restart" -> service.overlay?.restart(obj(args).optString("why", "her page asked"))
         "gpu:lost" -> Perf.gpuLost(service)
         "log" -> log.add(obj(args).optString("level", "E"), obj(args).optString("text"))
@@ -409,8 +413,8 @@ class HostBridge(private val service: CapriService) {
         "parcels:state" -> NoticePolicy(service).let { JSONObject().put("on", it.parcels).put("allowed", CapriNotifications.allowed(service)) }
         // (1.17, «Responder correos») the last mail notices (kept in memory, never a bank's) and the draft in the mail app (Actions.composeMail)
         "mail:state" -> NoticePolicy(service).let { JSONObject().put("supported", true).put("on", it.mail).put("reply", it.mailReply).put("ai", it.mailReply && it.mailReplyAi).put("allowed", CapriNotifications.allowed(service)).put("control", ControlService.instance != null) }
-        "mail:last" -> if (AppLock.isLocked(service) || !NoticePolicy(service).mailReply) JSONArray() else CapriNotifications.instance?.mailBox() ?: JSONArray()
-        "mail:compose" -> if (AppLock.isLocked(service)) "none" else obj(args).let { a ->
+        "mail:last" -> if (AppLock.gated(service) || !NoticePolicy(service).mailReply) JSONArray() else CapriNotifications.instance?.mailBox() ?: JSONArray()
+        "mail:compose" -> if (AppLock.gated(service)) "none" else obj(args).let { a ->
             actions.composeMail(a.optString("to"), a.optString("subject"), a.optString("body"), a.optString("pkg").takeIf { p -> p.isNotEmpty() && p != "null" })
         }
         "note:open" -> CapriNotifications.instance?.open(obj(args).optString("key")) ?: false
@@ -436,7 +440,7 @@ class HostBridge(private val service: CapriService) {
             if (a.has("enabled")) ArriveWatch.setEnabled(service, a.optBoolean("enabled")) else ArriveWatch.refresh(service)
             ArriveWatch.status(service)
         }
-        "car:inbox" -> if (AppLock.isLocked(service)) JSONArray() else CarMode.inbox(service)
+        "car:inbox" -> if (AppLock.gated(service)) JSONArray() else CarMode.inbox(service)
         "car:listen" -> obj(args).let { a -> CarMode.listenFor(service, a.optLong("ms", 0L).coerceIn(0L, 60_000L)); true }
         // (1.18, «Practicar idiomas») her ears in the language you practice (PracticeMic.kt); 0 lets go, even when locked
         "practice:listen" -> obj(args).let { a ->
