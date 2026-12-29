@@ -24,7 +24,12 @@ jobs:
       fail-fast: false
       matrix:
         # 30 = Wear OS 3, con el que salió el Galaxy Watch 4; 34 = Wear OS actual
-        api-level: [30, 34]
+        include:
+          # Wear OS 3 (what the Galaxy Watch 4 shipped with) only has an x86 image
+          - api-level: 30
+            arch: x86
+          - api-level: 34
+            arch: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +48,7 @@ jobs:
         with:
           api-level: ${{ matrix.api-level }}
           target: android-wear
-          arch: x86_64
+          arch: ${{ matrix.arch }}
           profile: wearos_small_round
           disable-animations: false
           ram-size: 2048M
