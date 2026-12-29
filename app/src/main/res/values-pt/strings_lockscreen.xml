@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_lockscreen">Tela bloqueada</string>
+    <string name="g_lockscreen_short">Use com o telefone bloqueado</string>
+    <string name="lockscreen_title">Capri sobre a tela bloqueada</string>
+    <string name="lockscreen_face">Rosto da Capri</string>
+    <string name="lockscreen_listening">Estou ouvindo…</string>
+    <string name="lockscreen_thinking">Pensando…</string>
+    <string name="lockscreen_hint">Diga «Oi Capri» e pergunte. Música, volume, temporizadores, hora e clima funcionam com o telefone bloqueado. Mensagens, agenda, e-mail, gastos e seu histórico esperam você desbloquear.</string>
+    <string name="lockscreen_talk">Falar</string>
+    <string name="lockscreen_unlock">Desbloquear</string>
+    <string name="lockscreen_close">Fechar</string>
+    <string name="lockscreen_speak">Fale agora…</string>
+    <string name="lockscreen_cant">Agora não consigo ouvir</string>
+    <string name="lockscreen_voice_line">Desbloqueie o telefone e eu te ajudo com isso.</string>
+    <string name="lockscreen_always">Mostrar toda vez que a tela bloqueada acender</string>
+    <string name="lockscreen_always_how">Desligado: ela aparece quando você a chama pelo nome. Ligado: ela está lá toda vez que a tela bloqueada acende (na mesa, carregando, num suporte).</string>
+    <string name="lockscreen_need_draw">A Capri precisa de «Exibir sobre outros apps» para aparecer na tela bloqueada. Ative nas configurações do telefone.</string>
+    <string name="lockscreen_how">Com o telefone bloqueado, a Capri mostra a própria tela sobre o bloqueio e responde por voz. O que é seu (mensagens, agenda, e-mail, gastos, histórico, a IA dela, suas chaves) espera você desbloquear; música, volume, temporizadores, hora, clima e os movimentos dela funcionam como sempre. Com a tela apagada ela não escuta. Nada é guardado e não pede novas permissões.</string>
+</resources>

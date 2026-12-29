@@ -108,7 +108,7 @@ class MeetingRecorder : Service() {
         fun start(service: CapriService): JSONObject {
             val app = service.applicationContext
             if (session?.ended == false) return fail("busy")
-            if (AppLock.isLocked(app)) return fail("locked")
+            if (AppLock.gated(app)) return fail("locked")
             if (Ears.conversation || MicGuard.busy(app)) return fail("call")
             if (!Ears.allowed(app)) return fail("nomic")
             val lang = Ears2.appLang(app) ?: return fail("noears")

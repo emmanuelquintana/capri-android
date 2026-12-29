@@ -5,6 +5,7 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 ## 1.18.0
 
 - **✨ Có gì mới**
+- **Màn hình khóa:** bật trong Cài đặt › Màn hình khóa. Khi điện thoại khóa, Capri hiện màn hình riêng trên màn hình khóa lúc bạn nói «Này Capri» và trả lời bằng giọng nói. Nhạc, âm lượng, hẹn giờ, giờ và thời tiết vẫn như thường; tin nhắn, lịch, thư, chi tiêu và lịch sử chờ bạn mở khóa. Không cần quyền mới, và khi tắt màn hình cô ấy không nghe.
 - **Học và chuẩn bị bài:** “làm thẻ từ ghi chú của mình” rồi ôn bằng giọng nói (thẻ sai sẽ quay lại sớm hơn), “làm gia sư của mình” hướng dẫn từng bước mà không đưa đáp án (cả với ảnh bài tập), “luyện bài thuyết trình” cho bạn biết thời gian, nhịp độ và từ đệm, “phỏng vấn thử” và “chia dự án đến ngày 20 tháng 1” tạo các bước có ngày, chỉ vào lịch khi bạn nói có. Mọi thứ nằm trên điện thoại; xem ở Bạn › Học tập.
 - **Thuốc:** nói «thêm thuốc ibuprofen lúc 8 giờ và 20 giờ, mình có 30 viên» và Capri sẽ nhắc từng lần uống (nhắc đến khi bạn nói «xong rồi»), đếm số viên còn lại và báo khi nên mua thêm. Nói «mình uống thuốc rồi» để ghi lại. Cô ấy chỉ nhắc và đếm: không đưa liều lượng hay lời khuyên y tế, và đây không phải thiết bị y tế. Mọi thứ nằm trên điện thoại của bạn.
 - **Giờ xuất phát:** hãy nói đi mất bao lâu («từ đây đến trường mất 40 phút») rồi hỏi «mấy giờ mình phải đi?»; Capri báo kịp giờ cho các cuộc hẹn. Đây là phép tính theo thời gian của bạn (cộng thêm giờ cao điểm): cô ấy không thấy giao thông trực tiếp và luôn nói rõ.
