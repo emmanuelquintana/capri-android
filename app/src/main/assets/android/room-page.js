@@ -47,6 +47,7 @@ const T = Object.fromEntries(Object.entries({
   skyNow: 'Por tu ventana: {s}.|Outside your window: {s}.|Par ta fenêtre : {s}.|Pela sua janela: {s}.|За твоим окном: {s}.|Ngoài cửa sổ bạn: {s}.|窓の外：{s}。|Draußen: {s}.|Fuori dalla finestra: {s}.',
   footer: 'Lo que se abre con los días nunca bloquea nada de lo que ya tenías.|What the days open never locks anything you already had.|Ce qui s’ouvre avec les jours ne bloque jamais ce que tu avais déjà.|O que se abre com os dias nunca bloqueia o que você já tinha.|То, что открывается со временем, никогда не закрывает то, что у тебя уже было.|Những gì mở ra theo ngày không bao giờ khoá thứ bạn đã có.|日数で開くものが、もう持っているものをロックすることはないよ。|Was sich mit den Tagen öffnet, sperrt nie etwas, das du schon hattest.|Ciò che si apre con i giorni non blocca mai ciò che avevi già.',
   edit: 'Editar cuarto|Edit room|Modifier la chambre|Editar quarto|Редактировать|Chỉnh sửa phòng|部屋を編集|Zimmer bearbeiten|Modifica stanza',
+  add: 'Agregar|Add|Ajouter|Adicionar|Добавить|Thêm|追加|Hinzufügen|Aggiungi',
   editDone: 'Listo|Done|Terminé|Pronto|Готово|Xong|完了|Fertig|Fatto',
   hintEdit: 'Toca una cosa para elegirla y arrástrala para moverla. Con los botones la haces grande o chica, la giras, la pones delante o detrás, o la quitas.|Tap a piece to select it and drag to move it. With the buttons you make it bigger or smaller, turn it, bring it forward or send it back, or remove it.|Touche une pièce pour la choisir et fais-la glisser. Avec les boutons, agrandis-la ou réduis-la, tourne-la, avance-la ou recule-la, ou retire-la.|Toque numa peça para escolher e arraste para mover. Com os botões você aumenta ou diminui, gira, põe na frente ou atrás, ou remove.|Нажми на предмет и перетащи его. Кнопками можно увеличить, уменьшить, повернуть, переместить вперёд или назад и убрать.|Chạm vào một món để chọn và kéo để di chuyển. Bằng các nút bạn phóng to, thu nhỏ, xoay, đưa lên trước, ra sau hoặc xoá.|アイテムをタップして選び、ドラッグで動かせるよ。ボタンで大きく・小さく、回転、前へ・後ろへ、削除ができるよ。|Tippe ein Teil an und ziehe es. Mit den Tasten machst du es größer oder kleiner, drehst es, holst es nach vorn oder hinten oder entfernst es.|Tocca un pezzo per sceglierlo e trascinalo. Con i pulsanti lo ingrandisci o rimpicciolisci, lo ruoti, lo porti avanti o indietro, o lo rimuovi.',
   hintView: 'Toca «Editar cuarto» para mover, cambiar de tamaño, girar o quitar lo que hay.|Tap “Edit room” to move, resize, turn or remove what is there.|Touche « Modifier la chambre » pour déplacer, redimensionner, tourner ou retirer ce qui s’y trouve.|Toque em «Editar quarto» para mover, redimensionar, girar ou remover o que está lá.|Нажми «Редактировать», чтобы перемещать, менять размер, поворачивать или убирать вещи.|Chạm «Chỉnh sửa phòng» để di chuyển, đổi cỡ, xoay hoặc xoá đồ.|「部屋を編集」で、動かす・大きさを変える・回す・消すができるよ。|Tippe „Zimmer bearbeiten“, um Dinge zu verschieben, zu skalieren, zu drehen oder zu entfernen.|Tocca «Modifica stanza» per spostare, ridimensionare, ruotare o rimuovere ciò che c’è.',
@@ -220,6 +221,8 @@ function renderPicker() {
   $('#editBtn').setAttribute('aria-pressed', String(editing));
   $('#tools').hidden = !editing;
   $('#stage').classList.toggle('editing', editing);
+  document.body.classList.toggle('editing', editing);
+  $('#addBtn').hidden = !editing;
 }
 const render = () => { renderPicker(); drawStage(); };
 
@@ -298,7 +301,14 @@ $('#resetBtn').addEventListener('click', () => arm('reset', () => {
   say(T.resetMsg);
   render();
 }));
-$('#editBtn').addEventListener('click', () => { editing = !editing; if (!editing) selected = ''; render(); });
+$('#addBtn').textContent = T.add;
+$('#addBtn').addEventListener('click', () => { $('#slots').scrollIntoView?.({ block: 'start', behavior: 'smooth' }); });
+$('#editBtn').addEventListener('click', () => {
+  editing = !editing;
+  if (!editing) selected = '';
+  render();
+  if (editing) $('#stage').scrollIntoView?.({ block: 'start' });
+});
 
 // moving a piece: the drag changes its picture as it goes and is kept when the finger lifts
 const stageEl = $('#stage');

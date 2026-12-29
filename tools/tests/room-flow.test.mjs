@@ -142,3 +142,12 @@ test('lo que dice en el chat: abre su cuarto, cuenta lo que sigue y prende el cl
   assert.equal(loadState().weatherOn, false);
   assert.deepEqual(makeState().swap, null);
 });
+
+test('el cuarto: los controles viven en una barra fija abajo y Capri no tapa las piezas al tocar', async () => {
+  const fs = await import('node:fs');
+  const html = fs.readFileSync(new URL('../../app/src/main/assets/android/room.html', import.meta.url), 'utf8');
+  assert.match(html, /\.dock\s*\{[^}]*position:fixed/);
+  assert.match(html, /\[data-capri\]\s*\{\s*pointer-events:none/);
+  for (const id of ['dock', 'tools', 'editBtn', 'addBtn', 'communityBtn']) assert.match(html, new RegExp(`id="${id}"`));
+  assert.ok(html.indexOf('id="dock"') < html.indexOf('id="tools"') && html.indexOf('id="tools"') < html.indexOf('id="editBtn"'));
+});
