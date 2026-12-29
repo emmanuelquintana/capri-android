@@ -202,6 +202,7 @@ class WakeWordV2(
             if (AutomaticGainControl.isAvailable()) {
                 gain = runCatching { AutomaticGainControl.create(rec.audioSessionId)?.also { it.enabled = true } }.getOrNull()
             }
+            if (cleaning) MicGuard.noteOwnCapture() // (1.17.3) el teléfono puede pasar a «comunicación» ahora: es suyo, no una llamada
             rec.startRecording()
             Diag.add("I", "ears2: listening")
 

@@ -122,6 +122,43 @@ export const LINES = {
   ja: { check: ['まだいる？', 'もしもし？聞こえてる？', 'ねえ、大丈夫？'], end: ['忙しそうだから切るね。いつでも呼んでね。', '邪魔しないように切るね。いつでもここにいるよ。'], bye: ['うん、気をつけてね！またね。', 'わかった、じゃあね！', 'ばいばい！待ってるよ。'], hello: ['通話つながったよ！どう、元気？', 'やあ！聞こえてるよ、話して。', 'もしもし。今日はどうだった？'], fill: ['うーん、ちょっと考えるね…', 'えっと…', 'そうだなあ…'] },
 };
 
+// (1.17.3) why a call she started can't hear you: said out loud once, then the call ends (callmode.js), instead of a «En llamada» that listens to nothing
+const WHY = {
+  es: { nomic: ['No puedo escucharte: Capri no tiene permiso del micrófono. Dáselo en los ajustes del teléfono y vuelve a llamarme.'], nomodel: ['No puedo escucharte todavía: falta bajar el modelo de voz. Conéctate a Wi-Fi, espera a que termine y vuelve a llamarme.'], error: ['El micrófono no me deja escucharte ahora. Cierra otras apps que lo usen y vuelve a llamarme.'] },
+  en: { nomic: ['I can\'t hear you: Capri has no microphone permission. Allow it in the phone\'s settings and call me again.'], nomodel: ['I can\'t hear you yet: the voice model is still missing. Connect to Wi-Fi, wait for it to finish and call me again.'], error: ['The microphone won\'t let me hear you right now. Close other apps that use it and call me again.'] },
+  fr: { nomic: ['Je ne t\'entends pas : Capri n\'a pas la permission du micro. Autorise-la dans les réglages du téléphone et rappelle-moi.'], nomodel: ['Je ne t\'entends pas encore : le modèle vocal manque. Connecte-toi au Wi-Fi, attends la fin du téléchargement et rappelle-moi.'], error: ['Le micro ne me laisse pas t\'écouter pour l\'instant. Ferme les autres applis qui l\'utilisent et rappelle-moi.'] },
+  pt: { nomic: ['Não consigo te ouvir: o Capri não tem permissão do microfone. Permita nas configurações do telefone e me chame de novo.'], nomodel: ['Ainda não consigo te ouvir: falta baixar o modelo de voz. Conecte ao Wi-Fi, espere terminar e me chame de novo.'], error: ['O microfone não me deixa te ouvir agora. Feche outros apps que o usam e me chame de novo.'] },
+  de: { nomic: ['Ich kann dich nicht hören: Capri hat keine Mikrofon-Berechtigung. Erlaube sie in den Handy-Einstellungen und ruf mich nochmal an.'], nomodel: ['Ich kann dich noch nicht hören: das Sprachmodell fehlt noch. Verbinde dich mit WLAN, warte bis es fertig ist und ruf mich nochmal an.'], error: ['Das Mikrofon lässt mich dich gerade nicht hören. Schließe andere Apps, die es nutzen, und ruf mich nochmal an.'] },
+  it: { nomic: ['Non riesco a sentirti: Capri non ha il permesso del microfono. Consentilo nelle impostazioni del telefono e richiamami.'], nomodel: ['Non riesco ancora a sentirti: manca il modello vocale. Collegati al Wi-Fi, aspetta che finisca e richiamami.'], error: ['Il microfono non mi lascia sentirti adesso. Chiudi le altre app che lo usano e richiamami.'] },
+  ru: { nomic: ['Я тебя не слышу: у Capri нет доступа к микрофону. Разреши его в настройках телефона и позвони мне снова.'], nomodel: ['Я пока тебя не слышу: не хватает голосовой модели. Подключись к Wi-Fi, дождись загрузки и позвони снова.'], error: ['Микрофон сейчас не даёт мне тебя слушать. Закрой другие приложения, которые его используют, и позвони снова.'] },
+  vi: { nomic: ['Mình không nghe được bạn: Capri chưa có quyền micro. Hãy cấp quyền trong cài đặt điện thoại rồi gọi lại nhé.'], nomodel: ['Mình chưa nghe được bạn: còn thiếu mô hình giọng nói. Kết nối Wi-Fi, chờ tải xong rồi gọi lại nhé.'], error: ['Micro đang không cho mình nghe bạn. Hãy đóng các ứng dụng khác đang dùng micro rồi gọi lại nhé.'] },
+  ja: { nomic: ['聞こえないよ：Capriにマイクの許可がないみたい。スマホの設定で許可してからもう一度呼んでね。'], nomodel: ['まだ聞こえないよ：音声モデルがまだ入ってないの。Wi-Fiにつないでダウンロードが終わったらもう一度呼んでね。'], error: ['今はマイクが使えなくて聞こえないよ。マイクを使っている他のアプリを閉じてからもう一度呼んでね。'] },
+};
+// (1.17.3) «busy» only existed in es/en: in the other seven the refusal was an empty line, i.e. a call that failed in silence
+const BUSY = {
+  es: ['Ahorita no puedo abrir la llamada: el micrófono está ocupado o estoy en modo juego.'],
+  en: ['I can\'t start the call right now: the mic is busy or I\'m in game mode.'],
+  fr: ['Je ne peux pas lancer l\'appel maintenant : le micro est occupé ou je suis en mode jeu.'],
+  pt: ['Agora não consigo abrir a chamada: o microfone está ocupado ou estou no modo jogo.'],
+  de: ['Ich kann den Anruf gerade nicht starten: das Mikrofon ist belegt oder ich bin im Spielmodus.'],
+  it: ['Adesso non riesco ad avviare la chiamata: il microfono è occupato o sono in modalità gioco.'],
+  ru: ['Сейчас не могу начать звонок: микрофон занят или я в игровом режиме.'],
+  vi: ['Bây giờ mình chưa mở cuộc gọi được: micro đang bận hoặc mình đang ở chế độ chơi game.'],
+  ja: ['今は通話を始められないよ：マイクが使用中か、ゲームモードだよ。'],
+};
+for (const l of Object.keys(BUSY)) LINES[l].busy ||= BUSY[l];
+for (const l of Object.keys(WHY)) Object.assign(LINES[l], WHY[l]);
+
+/** What the ears' status (Ears.status) means for a call that just started: '' when she is listening (or may be soon), else a `fixed` kind. */
+export function whyDeaf(status) {
+  const s = String(status || '');
+  if (s === 'nomic') return 'nomic';
+  if (s === 'needmodel' || s === 'norecognizer') return 'nomodel';
+  if (s === 'busy') return 'busy';
+  if (s.startsWith('error:')) return 'error';
+  return '';
+}
+
 /** One of her fixed lines of that `kind`, not one of `recent` when she has another. */
 export function fixed(kind, lang, recent = [], rand = Math.random) {
   const pool = (LINES[lang] || LINES.en)[kind] || [];

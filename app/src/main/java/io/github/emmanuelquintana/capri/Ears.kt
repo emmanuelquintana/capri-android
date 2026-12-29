@@ -92,8 +92,11 @@ class Ears(private val service: CapriService) {
         if (android.os.Build.VERSION.SDK_INT >= 31) runCatching {
             service.getSystemService(AudioManager::class.java)?.addOnModeChangedListener({ it.run() }) { mode ->
                 main.post {
-                    if (MicGuard.blockingMode(mode)) {
-                        Diag.add("I", "ears: a call started, the mic is let go")
+                    if (MicGuard.blockingMode(mode) && !MicGuard.foreignCall(mode, MicGuard.ownOpenedAt, android.os.SystemClock.elapsedRealtime())) {
+                        // (1.17.3) the phone switched to «communication» because her own call-type capture opened: not a call
+                        Diag.add("I", "ears: audio mode $mode came with her own capture, the mic stays")
+                    } else if (MicGuard.blockingMode(mode)) {
+                        Diag.add("I", "ears: a call started (audio mode $mode), the mic is let go")
                         passive.stop()
                         disposePlatform()
                         if (wanted) status = "busy"

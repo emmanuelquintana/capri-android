@@ -95,6 +95,7 @@ internal object AudioRoutes {
                 @Suppress("DEPRECATION") audio.startBluetoothSco()
                 scoOn = true
             }
+            if (commSet || scoOn) MicGuard.noteOwnCapture() // (1.17.3) opening the link can switch the audio mode: hers
             // the link takes a moment: up to 2 s for the headset's microphone to show up
             var waited = 0
             while (waited < 2000 && audio.getDevices(AudioManager.GET_DEVICES_INPUTS).none { it.isSource && it.type != AudioDeviceInfo.TYPE_BUILTIN_MIC && priority(it.type) > 0 }) {
