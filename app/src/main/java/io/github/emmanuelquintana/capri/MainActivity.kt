@@ -390,6 +390,7 @@ class MainActivity : Activity() {
     private var madeIn: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (BuildConfig.DEBUG) android.webkit.WebView.setWebContentsDebuggingEnabled(true) // (CI only: tools/ci/breach-cdp.mjs drives the games tab in the emulator; never in the release)
         super.onCreate(savedInstanceState)
         madeIn = Lang.get(this)
         Diag.init(this)
