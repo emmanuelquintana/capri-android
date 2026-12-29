@@ -57,6 +57,7 @@ class PageActivity : Activity() {
         page = intent.getStringExtra(EXTRA_PAGE)?.takeIf { it in PAGES } ?: return finish()
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
+        if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true) // (CI only: tools/ci/room-cdp.mjs drives the room page in the emulator; never in the release)
         val view = WebView(this).apply {
             setBackgroundColor(Hud.INK)
             settings.javaScriptEnabled = true
