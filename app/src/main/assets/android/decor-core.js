@@ -5,6 +5,7 @@
 // floor | wall | surface, size s | m | l (natural width 160 / 260 / 400 units of the room's 1080x1920 canvas).
 // Pure (no window, no bridge): it runs in Node too (tools/tests/decor-core.test.mjs). capri-web has the same limits in src/lib/decor-spec.ts.
 export const PLACES = ['floor', 'wall', 'surface'];
+export const KINDS = ['furniture', 'wallart', 'plant', 'light', 'plush', 'other']; // (what it is: for searching the store; doesn't change how it is placed)
 export const SIZES = ['s', 'm', 'l'];
 export const SIZE_UNITS = { s: 160, m: 260, l: 400 };
 export const MIN_SIDE = 64;
@@ -15,7 +16,7 @@ export const ID = /^dc-[a-z0-9][a-z0-9-]{1,36}$/;
 const clip = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const text = (v, lang, n) => (v && typeof v === 'object' ? clip(v[lang] || v.es || v.en || Object.values(v)[0], n) : clip(v, n));
 
-/** One entry of /api/decor, cleaned: { id, name, author, authorUrl, desc, place, size, w, h, image, bytes, sha256, hearts, mine } or null when it breaks a rule. */
+/** One entry of /api/decor, cleaned: { id, name, author, authorUrl, desc, place, size, kind (default other), w, h, image, bytes, sha256, hearts, mine } or null when it breaks a rule. */
 export function sanitize(raw, lang = 'es') {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   if (typeof raw.id !== 'string' || !ID.test(raw.id)) return null;
@@ -33,7 +34,7 @@ export function sanitize(raw, lang = 'es') {
   const url = clip(raw.authorUrl, 200);
   return {
     id: raw.id, name, author: text(raw.author, lang, 60), authorUrl: /^https:\/\/[^\s]+$/.test(url) ? url : null,
-    desc: text(raw.desc, lang, 140) || null, place: raw.place, size: raw.size, w, h, image: image.href, bytes, sha256: String(raw.sha256).toLowerCase(),
+    desc: text(raw.desc, lang, 140) || null, place: raw.place, size: raw.size, kind: KINDS.includes(raw.kind) ? raw.kind : 'other', w, h, image: image.href, bytes, sha256: String(raw.sha256).toLowerCase(),
     hearts: Math.max(0, Math.round(Number(raw.hearts)) || 0), mine: !!raw.mine,
   };
 }

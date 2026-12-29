@@ -3,7 +3,7 @@
 // (room.html) reads what you kept through CapriPage.decorList() and draws it from /decor/<id>.png. Shared by Android and PC (the PC copy of this page
 // loads the same files, with the same four bridge names: decorList, decorAdd, decorDrop, decorDevice, and window.__capriDecorDone(id, error)).
 import { D } from './decor-words.js';
-import { cleanList, canAdd, PLACES } from './decor-core.js';
+import { cleanList, canAdd, PLACES, KINDS } from './decor-core.js';
 
 const SITE = 'https://capri-web-sdkn.vercel.app';
 const bridge = window.CapriPage;
@@ -35,6 +35,7 @@ $('#toRoom').addEventListener('click', () => { try { bridge?.openPage?.('room');
 let kept = [];
 let data = { votes: false, decor: [], places: [] };
 let place = '';
+let kind = '';
 const waiting = new Map();
 const loadKept = () => { try { kept = JSON.parse(bridge?.decorList?.() || '[]') || []; } catch { kept = []; } };
 window.__capriDecorDone = (id, error) => { waiting.get(id)?.(error || null); waiting.delete(id); };
@@ -45,7 +46,7 @@ function card(r, mine) {
   const img = el('img'); img.alt = r.name; img.loading = 'lazy'; img.width = r.w; img.height = r.h;
   img.src = mine ? (picture(r.id) || `/decor/${r.id}.png`) : r.image; // (the PC has no /decor/ path: its bridge gives the picture as data:)
   pic.append(img);
-  c.append(pic, el('p', 'cname', r.name), el('p', 'meta', `${W.place[r.place]} · ${W.size[r.size]}${r.author ? ` · ${W.by.replace('{a}', r.author)}` : ''}`));
+  c.append(pic, el('p', 'cname', r.name), el('p', 'meta', `${W.kind?.[r.kind] ? `${W.kind[r.kind]} · ` : ''}${W.place[r.place]} · ${W.size[r.size]}${r.author ? ` · ${W.by.replace('{a}', r.author)}` : ''}`));
   if (r.desc) c.append(el('p', 'muted', r.desc));
   const actions = el('div', 'actions');
   if (mine) {
@@ -101,7 +102,15 @@ function draw() {
     b.addEventListener('click', () => { place = id; draw(); });
     chips.append(b);
   }
-  const shown = data.decor.filter((r) => !place || r.place === place);
+  const kchips = $('#kchips');
+  kchips.replaceChildren();
+  const kinds = KINDS.filter((k) => data.decor.some((r) => r.kind === k));
+  if (kinds.length > 1) for (const id of ['', ...kinds]) {
+    const b = el('button', 'pchip', id ? W.kind[id] : W.all); b.type = 'button'; b.setAttribute('aria-pressed', String(kind === id));
+    b.addEventListener('click', () => { kind = id; draw(); });
+    kchips.append(b);
+  }
+  const shown = data.decor.filter((r) => (!place || r.place === place) && (!kind || r.kind === kind));
   $('#store').replaceChildren(...shown.map((r) => card(r, false)));
 }
 

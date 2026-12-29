@@ -26,6 +26,7 @@ object Decor {
     private val ID = Regex("^dc-[a-z0-9][a-z0-9-]{1,36}$")
     private val PLACES = setOf("floor", "wall", "surface")
     private val SIZES = setOf("s", "m", "l")
+    private val KINDS = setOf("furniture", "wallart", "plant", "light", "plush", "other")
     private val lock = Any()
 
     private fun dir(c: Context) = File(c.filesDir, "decor").apply { mkdirs() }
@@ -91,7 +92,7 @@ object Decor {
         val name = short(meta.opt("name"))
         if (name == null || (name is String && name.isEmpty())) return "name"
         val keep = JSONObject().put("id", id).put("name", name).put("author", short(meta.opt("author")) ?: "")
-            .put("place", place).put("size", size).put("w", w).put("h", h).put("bytes", sizeBytes).put("sha256", want)
+            .put("place", place).put("size", size).put("kind", meta.optString("kind").takeIf { it in KINDS } ?: "other").put("w", w).put("h", h).put("bytes", sizeBytes).put("sha256", want)
         short(meta.opt("desc"), 300)?.let { keep.put("desc", it) }
         meta.optString("authorUrl").takeIf { it.startsWith("https://") && it.length <= 200 }?.let { keep.put("authorUrl", it) }
         meta.optString("added").take(40).takeIf { it.isNotEmpty() }?.let { keep.put("added", it) }

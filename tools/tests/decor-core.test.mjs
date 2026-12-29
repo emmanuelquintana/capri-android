@@ -47,3 +47,11 @@ test('every language has every word', () => {
   }
   assert.equal(Object.keys(D).length, 9);
 });
+
+test('el tipo: se conserva, y lo desconocido o ausente cuenta como otra cosa', async () => {
+  const { KINDS } = await import('../../app/src/main/assets/android/decor-core.js');
+  assert.deepEqual(KINDS, ['furniture', 'wallart', 'plant', 'light', 'plush', 'other']);
+  assert.equal(sanitize(ok({ kind: 'plant' })).kind, 'plant');
+  assert.equal(sanitize(ok({ kind: 'car' })).kind, 'other');
+  assert.equal(sanitize(ok()).kind, 'other');
+});
