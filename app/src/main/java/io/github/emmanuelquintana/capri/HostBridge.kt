@@ -263,6 +263,8 @@ class HostBridge(private val service: CapriService) {
         "voice:off" -> Ears.setEnabled(service, false)
         // (1.17) modo llamada: «llámame» / «cuelga» start and end the live conversation (callmode.js); Ears decides if the mic is free
         "voice:call" -> { Ears.setConversation(service, obj(args).optBoolean("on")); Ears.conversation }
+        // (1.17.3) what her ears are doing right now (Ears.status): callmode.js ends a call that can't hear you, saying why
+        "voice:callState" -> Ears.status
         // (1.17) «Dictar y pulir» (dictate.js): the mic open for a long message, her page keeps what it hears to itself
         "voice:dictate" -> Ears.setDictating(service, obj(args).optBoolean("on"))
         "voice:sound" -> service.ears?.sound()
