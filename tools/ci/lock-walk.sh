@@ -172,6 +172,8 @@ adb shell "run-as $PKG mkdir -p shared_prefs"
 adb shell "run-as $PKG cp /data/local/tmp/ls.xml shared_prefs/capri_lockscreen.xml"
 echo "prefs: $(adb shell run-as $PKG cat shared_prefs/capri_lockscreen.xml 2>&1 | tr -d '\n' | cut -c1-300)"
 adb shell am force-stop $PKG; sleep 1; adb logcat -c; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 10
+adb shell pm grant $PKG android.permission.RECORD_AUDIO 2>/dev/null; adb shell am start-foreground-service -n $PKG/.CapriService 2>&1 | head -2; sleep 5
+echo "services: $(adb shell dumpsys activity services $PKG | grep -o "ServiceRecord{[^}]*}" | tr "\n" " ")"
 echo "service: $(adb shell dumpsys activity services $PKG | grep -c ServiceRecord) records; canDraw: $(adb shell appops get $PKG SYSTEM_ALERT_WINDOW)"
 adb shell input keyevent KEYCODE_SLEEP; sleep 3; adb shell input keyevent KEYCODE_WAKEUP; sleep 6
 R=$(resumed); echo "on -> $R"
