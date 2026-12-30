@@ -266,6 +266,8 @@ struct RootView: View {
             }
         }
         .task {
+            // (debug de capturas) «-capriEasy» enciende el Modo fácil; sin él, las capturas salen con el modo normal
+            if CommandLine.arguments.contains("-capriShots") { EasyMode.set(CommandLine.arguments.contains("-capriEasy")) }
             AutomationSignals.shared.start() // (1.18) audífonos y batería para las automatizaciones (solo con la app abierta)
             QuickReport.shared.start() // (1.18) ¿la sesión anterior terminó mal? (una pregunta, tras unos segundos tranquilos)
             // al abrir la app: lo que terminó, el foco y el modo zen (si la sesión ya acabó)

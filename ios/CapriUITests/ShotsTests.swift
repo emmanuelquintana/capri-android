@@ -120,6 +120,25 @@ final class ShotsTests: XCTestCase {
         }
     }
 
+    /// (1.18) El Modo fácil: «-capriEasy» lo enciende al iniciar; se ve Novedades con sus tres botones grandes y la barra de tres.
+    @MainActor
+    func testEasyMode() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-capriShots", "-capriEasy"]
+        app.launch()
+        guard app.buttons["Chat"].firstMatch.waitForExistence(timeout: 30) else { throw XCTSkip("No aparece la pestaña Chat") }
+        pause(4)
+        shot("30-facil-chat")
+        if tap(app, ["Inicio", "Home"]) {
+            pause(2)
+            shot("31-facil-inicio")
+        }
+        if tap(app, ["Ajustes", "Settings"]) {
+            pause(2)
+            shot("32-facil-ajustes")
+        }
+    }
+
     // MARK: - Ayudas
 
     /// Espera un momento para que la animación de la pestaña termine antes de la captura.
