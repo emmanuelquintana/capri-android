@@ -189,6 +189,7 @@ function renderFaces() {
   document.querySelectorAll('#faces button[data-score]').forEach((b) => {
     b.setAttribute('aria-pressed', String(Number(b.dataset.score) === ui.score));
   });
+  $('#save').disabled = !ui.score; // (1.18) picking a face turns «Guardar» on (it used to stay off until the next full render)
 }
 function renderToday() {
   const n = entriesOn(book, today()).length;

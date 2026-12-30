@@ -1,7 +1,8 @@
 // (1.17.0) The page where your routines are made and edited (routines.html): a name and its steps, one per line. The same list she runs
 // by voice (routines.js, localStorage capri.routines). Each step is something she already does without her AI.
 import { fold, isRisky, reservedName, nameKey, MAX_ROUTINES, MAX_STEPS, MAX_NAME } from './routines-core.js';
-import { loadRoutines, saveRoutines } from './routines.js';
+import { loadRoutines, saveRoutines, KEY } from './routines.js';
+import { offerUndo } from './undo-toast.js'; // (1.18) a delete can be taken back for 6 s
 import { routineStore, wordsFor, shareProblem, shareUrl } from './routine-store-page.js'; // (1.18) la tienda de la comunidad
 
 const bridge = window.CapriPage;
@@ -38,6 +39,11 @@ $('#title').textContent = W.title; $('#kicker').textContent = W.kicker; $('#intr
 document.title = W.title;
 
 let list = loadRoutines();
+// (1.18) what she saved by voice while this page was open is added before this page saves; what this page deleted stays deleted
+const seen = new Set(list.map((x) => x.id));
+function mergeStored() {
+  for (const x of loadRoutines()) if (!seen.has(x.id)) { list.push(x); seen.add(x.id); }
+}
 const linesOf = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean).slice(0, MAX_STEPS);
 
 function validate(name, steps, id) {
@@ -69,6 +75,7 @@ function card(r) {
     const n = name.value.trim().slice(0, MAX_NAME), s = linesOf(steps.value);
     const bad = validate(n, s, r.id);
     if (bad) return notice(bad);
+    mergeStored();
     r.name = n; r.steps = s; r.at = Date.now();
     saveRoutines(list); notice(W.saved); render();
   });
@@ -76,8 +83,11 @@ function card(r) {
   del.addEventListener('click', () => {
     // two taps (a system dialog may not show in this page): the first asks, the second deletes
     if (Date.now() - armed > 4000) { armed = Date.now(); del.textContent = W.sure; notice(W.sure); return; }
+    mergeStored();
+    const before = localStorage.getItem(KEY);
     list = list.filter((x) => x.id !== r.id);
     saveRoutines(list); notice(W.deleted); render();
+    offerUndo(W.deleted, lang, () => { try { localStorage.setItem(KEY, before ?? '[]'); } catch { /* full */ } list = loadRoutines(); list.forEach((x) => seen.add(x.id)); render(); });
   });
   actions.append(save, del);
   // (1.18) «Compartir en la tienda»: opens the site's form with this routine written in (nothing is sent from here; she reads it and sends it)
@@ -107,7 +117,9 @@ function addRoutine(name, steps) {
   const n = name.slice(0, MAX_NAME);
   let final = n, i = 2;
   while (list.some((r) => nameKey(r.name) === nameKey(final)) || reservedName(final)) final = `${n} ${i++}`.slice(0, MAX_NAME);
-  list.push({ id: `r${Date.now().toString(36)}`, name: final, steps, at: Date.now() });
+  mergeStored();
+  const made = { id: `r${Date.now().toString(36)}`, name: final, steps, at: Date.now() };
+  list.push(made); seen.add(made.id);
   saveRoutines(list); render();
   document.querySelector('#list .card:last-child input')?.focus();
 }
@@ -133,7 +145,7 @@ for (const [name, steps] of EXAMPLES[lang]) {
       store = routineStore({ host, lang, bridge, load: () => list, add: (clean) => {
         if (list.length >= MAX_ROUTINES) { notice(W.max); return null; }
         const saved = { id: `r${Date.now().toString(36)}`, name: clean.name, steps: clean.steps, at: Date.now() };
-        list.push(saved); saveRoutines(list); render();
+        mergeStored(); list.push(saved); seen.add(saved.id); saveRoutines(list); render();
         return saved;
       }, say: notice });
       store.open();
