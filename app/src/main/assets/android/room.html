@@ -48,9 +48,9 @@
     /* the dock: always in sight at the bottom, so the controls never go out of view with the tall room */
     .dock { position:fixed; left:0; right:0; bottom:0; z-index:40; background:rgba(11,10,15,.97); border-top:1px solid var(--h-line); padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }
     .dock-in { max-width:560px; margin:0 auto; }
-    .dock .toolbar { margin:0 0 8px; flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; }
+    .dock .toolbar { margin:0 0 8px; flex-wrap:wrap; gap:6px; }
     .dock .toolbar[hidden] { display:none; }
-    .dock .toolbar .btn { flex:0 0 auto; }
+    .dock .toolbar .btn { flex:1 1 calc(20% - 6px); min-width:48px; padding:8px 4px; }
     .dock .editrow { margin:0; flex-wrap:nowrap; }
     .dock .editrow .btn { flex:1 1 0; min-width:0; padding:6px 4px; font-size:13px; line-height:1.15; overflow-wrap:anywhere; }
     .dock #communityBtn { flex-grow:1.7; }
