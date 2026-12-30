@@ -19,7 +19,7 @@ let bad = 0;
 const check = (name, ok, extra = '') => { console.log(`ART ${ok ? 'ok  ' : 'FAIL'} ${name} ${extra}`); if (!ok) bad++; };
 await send('Runtime.enable'); await send('Page.enable');
 let shim = null;
-for (const [hour, want] of [[11, 'day'], [19, 'dusk'], [23, 'night'], [7, 'dawn']]) {
+for (const [hour, want] of [[11, 'day'], [19, 'dusk'], [23, 'night'], [7, 'day']]) {
   if (shim) await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: shim });
   const src = `(()=>{const R=Date;const h=${hour};const fix=(d)=>{const x=new R(d.getTime());x.setHours(h,15,0,0);return x};class D extends R{constructor(...a){if(a.length){super(...a)}else{const n=fix(new R());super(n.getTime())}}static now(){return fix(new R()).getTime()}};window.Date=D})()`;
   const r = await send('Page.addScriptToEvaluateOnNewDocument', { source: src });

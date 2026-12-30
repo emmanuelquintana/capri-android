@@ -25,9 +25,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew --no-daemon assembleGithubDebug
       - name: KVM
@@ -46,7 +43,7 @@ jobs:
           heap-size: 576M
           # (swiftshader_indirect made the emulator itself crash a few seconds after her overlay came up, 2026-11-10)
           emulator-options: -no-window -gpu ${{ inputs.gpu || 'swangle_indirect' }} -noaudio -no-boot-anim -camera-back none
-          script: bash tools/ci/room-walk.sh
+          script: bash tools/ci/ui-shots.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

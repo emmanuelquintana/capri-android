@@ -111,7 +111,9 @@ const TINT = { day: '', dawn: 'rgba(255,170,120,.16)', dusk: 'rgba(255,110,80,.2
  */
 export function drawRoom(state, scene, { art, src, bgSrc, poseSrc, selected = '', label = '', rain = true } = {}) {
   const ph = scene.phase;
-  const hasBg = Boolean(art?.has?.(`bg-${ph}`) && bgSrc);
+  // (1.18) her drawings cover day, dusk and night: the early morning (dawn) uses the day one, with its own warm tint
+  const bgPh = ph === 'dawn' ? 'day' : ph;
+  const hasBg = Boolean(art?.has?.(`bg-${bgPh}`) && bgSrc);
   const cat = (id) => itemOf(id, state);
   const bed = state.pieces.map((p) => ({ p, it: cat(p.id) })).find((x) => x.it?.id === 'bed');
   const things = state.pieces.map((p) => ({ p, it: cat(p.id) })).filter((x) => x.it && available(x.it, art));
@@ -125,7 +127,7 @@ export function drawRoom(state, scene, { art, src, bgSrc, poseSrc, selected = ''
   const ordered = drawOrder(items.map((x, k) => ({ ...x, u: String(k) }))).map((x) => x.html).join('');
   const lamps = items.filter((x) => x.glow).map((x) => `<circle cx="${r1(x.glow.x)}" cy="${r1(x.glow.y)}" r="120" fill="${x.glow.c}" opacity="${ph === 'night' ? 0.2 : ph === 'day' ? 0.06 : 0.12}" class="flick"/>`).join('');
   const wall = hasBg
-    ? `<image href="${esc(bgSrc(ph))}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`
+    ? `<image href="${esc(bgSrc(bgPh))}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`
     : `<path fill-rule="evenodd" d="M0 0H${W}V${H}H0Z M${r1(WX0)} ${r1(WY0)}h${r1(WW)}v${r1(WH)}h${-r1(WW)}Z" fill="${WALL[ph]}"/>
   <rect x="0" y="${r1(0.7 * H)}" width="${W}" height="14" fill="${C.rd}" opacity=".7"/>
   <rect x="0" y="${r1(FLOOR_TOP * H)}" width="${W}" height="${r1((1 - FLOOR_TOP) * H)}" fill="#0c0b12"/><path d="M0 ${r1(FLOOR_TOP * H)}H${W}" stroke="${C.cy}" stroke-width="5" opacity=".6"/>
