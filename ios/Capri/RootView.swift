@@ -258,6 +258,18 @@ struct RootView: View {
             RecapStore.bumpDay() // (1.16.0) Tu recap: hoy usaste Capri
             // espera a que se cierre la bienvenida de la primera vez
             try? await Task.sleep(nanoseconds: 2_500_000_000)
+            // (debug de capturas) «-capriShotsOpen nombre» abre esa pantalla y no se suma ningún otro aviso (UI test ShotsTests)
+            if CommandLine.arguments.contains("-capriShots") {
+                if let at = CommandLine.arguments.firstIndex(of: "-capriShotsOpen"), at + 1 < CommandLine.arguments.count {
+                    let name = CommandLine.arguments[at + 1]
+                    if name.hasPrefix("games:") {
+                        AppNavigator.shared.open("games", extra: ["game": String(name.dropFirst(6))])
+                    } else {
+                        AppNavigator.shared.open(name, extra: [:])
+                    }
+                }
+                return
+            }
             let ears = EarsController.shared
             ears.setAppLanguage(appModel.settings.language)
             SetupVoice.keepFresh() // (1.17) sus frases al día sin que nadie toque nada

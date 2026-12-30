@@ -50,6 +50,41 @@ final class ShotsTests: XCTestCase {
         }
     }
 
+    /// (1.18) Las pantallas nuevas, una por arranque: «-capriShotsOpen nombre» las abre al iniciar (RootView) y se
+    /// captura cada una; en Su cuarto además «Más» y «Editar». Lo que no aparece se omite, nunca hace fallar la prueba.
+    @MainActor
+    func testNewScreens() throws {
+        let pages: [(arg: String, shot: String)] = [
+            ("room", "10-cuarto"), ("games:breach", "11-intrusion"), ("meds", "12-medicinas"), ("journal", "13-diario"),
+            ("friends", "14-amigos"), ("cook", "15-cocina"), ("school", "16-escuela"), ("care", "17-dinero"),
+            ("leave", "18-hora-de-salir"), ("mood", "19-animo"),
+        ]
+        for page in pages {
+            let app = XCUIApplication()
+            app.launchArguments = ["-capriShots", "-capriShotsOpen", page.arg]
+            app.launch()
+            pause(9)
+            shot(page.shot)
+            if page.arg == "room" {
+                for (names, name) in [(["Más", "More"], "10b-cuarto-mas"), (["Editar", "Edit"], "10c-cuarto-editar")] {
+                    var done = false
+                    for label in names {
+                        let button = app.webViews.buttons[label].firstMatch
+                        if button.waitForExistence(timeout: 4), button.isHittable {
+                            button.tap()
+                            pause(2)
+                            shot(name)
+                            done = true
+                            break
+                        }
+                    }
+                    if !done { continue }
+                }
+            }
+            app.terminate()
+        }
+    }
+
     // MARK: - Ayudas
 
     /// Espera un momento para que la animación de la pestaña termine antes de la captura.
