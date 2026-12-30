@@ -66,19 +66,22 @@ final class ShotsTests: XCTestCase {
             pause(9)
             shot(page.shot)
             if page.arg == "room" {
-                for (names, name) in [(["Más", "More"], "10b-cuarto-mas"), (["Editar", "Edit"], "10c-cuarto-editar")] {
-                    var done = false
-                    for label in names {
-                        let button = app.webViews.buttons[label].firstMatch
-                        if button.waitForExistence(timeout: 4), button.isHittable {
+                // «Más» abre la hoja con lo demás; «Editar cuarto» la barra de edición. Se busca por el texto del botón.
+                for (labels, name) in [(["More", "Más"], "10b-cuarto-mas"), (["Edit room", "Editar cuarto"], "10c-cuarto-editar")] {
+                    for label in labels {
+                        let predicate = NSPredicate(format: "label CONTAINS[c] %@", label)
+                        let button = app.descendants(matching: .any).matching(predicate).firstMatch
+                        if button.waitForExistence(timeout: 4) {
                             button.tap()
-                            pause(2)
+                            pause(4)
                             shot(name)
-                            done = true
                             break
                         }
                     }
-                    if !done { continue }
+                    // cierra lo abierto para el paso siguiente: vuelve a abrir el cuarto
+                    app.terminate()
+                    app.launch()
+                    pause(9)
                 }
             }
             app.terminate()
