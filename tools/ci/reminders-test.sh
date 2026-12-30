@@ -18,7 +18,7 @@ adb shell settings put global window_animation_scale 0
 now() { adb shell date +%s | tr -d '\r'; }
 cfg() { adb shell "cat /data/data/$PKG/files/config.json" 2>/dev/null; }
 # lo que hay en la barra de avisos que es de Capri (títulos y textos)
-notes() { adb shell dumpsys notification --noredact 2>/dev/null | grep -A30 "pkg=$PKG" | grep -E "android.text=|android.title=|actions=|Notification\(" ; }
+notes() { adb shell dumpsys notification --noredact 2>/dev/null | grep -E "NotificationRecord|android.text=|android.title=" | grep -E "$PKG|android.text=" ; }
 shot() { adb exec-out screencap -p > "shots/$1.png" 2>/dev/null; echo "===SHOT=== $1 $(wc -c < shots/$1.png) B"; }
 alarms() { adb shell dumpsys alarm 2>/dev/null | grep -c "$PKG" ; }
 
@@ -92,7 +92,7 @@ print('medsDone', done)
 m = [r for r in c.get('reminders', []) if r['id'] == 'm1']
 print('m1', m)
 sys.exit(0 if done and m and m[0]['at'] > time.time() * 1000 + 3600e3 else 1)" && ok "medicina: dosis registrada y siguiente aviso movido al día siguiente" || bad "medicina: «Ya lo hice» no registró la dosis o no movió el aviso"
-adb shell dumpsys notification --noredact | grep -A12 "pkg=$PKG" | grep -q "Metformina" && bad "la notificación de la medicina sigue ahí tras «Ya lo hice»" || ok "la notificación de la medicina se quitó"
+notes | grep -q "Metformina" && bad "la notificación de la medicina sigue ahí tras «Ya lo hice»" || ok "la notificación de la medicina se quitó"
 
 # 4) reiniciar el teléfono con un recordatorio por sonar a mitad del reinicio
 adb shell am force-stop $PKG
