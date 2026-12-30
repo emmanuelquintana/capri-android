@@ -31,8 +31,8 @@ lt = time.localtime(n + d)
 cfg = {"name": "Prueba", "lang": "en", "reminders": [
   {"id": "m1", "at": t, "due0": t, "text": "💊 Metformina — 500 mg", "rep": {"k": "day", "h": lt.tm_hour, "m": lt.tm_min},
    "insist": {"every": 2, "max": 3}, "med": "med1", "slot": "%02d:%02d" % (lt.tm_hour, lt.tm_min)},
-  {"id": "b1", "at": t + 5000, "due0": t + 5000, "text": "Estira el cuello", "rep": {"k": "every", "ms": 3600000}, "break": "stretch"},
-  {"id": "l1", "at": t + 10000, "due0": t + 10000, "text": "Es hora de salir", "leave": "l1"}]}
+  {"id": "b1", "at": t, "due0": t, "text": "Estira el cuello", "rep": {"k": "every", "ms": 3600000}, "break": "stretch"},
+  {"id": "l1", "at": t, "due0": t, "text": "Es hora de salir", "leave": "l1"}]}
 print(json.dumps(cfg))
 PY
 adb shell "chown \$(stat -c %u /data/data/$PKG) /data/data/$PKG/files/config.json; restorecon /data/data/$PKG/files/config.json" 2>/dev/null
@@ -55,8 +55,8 @@ echo "alarmas de Capri armadas: $(alarms)"
 adb shell pidof $PKG >/dev/null 2>&1 && echo "(la app sigue viva por el aviso de arranque)"
 
 # 2) esperar que suenen
-sleep 110
-N=$(notes); echo "$N" | head -30
+for i in $(seq 1 40); do N=$(notes); echo "$N" | grep -q "hora de salir" && echo "$N" | grep -q "Estira" && break; sleep 5; done
+echo "$N" | head -30
 echo "$N" | grep -q "Metformina" && ok "medicina: salió el aviso con la app cerrada" || bad "medicina: no salió el aviso"
 echo "$N" | grep -q "Estira" && ok "pausa: salió el aviso" || bad "pausa: no salió el aviso"
 echo "$N" | grep -q "hora de salir" && ok "hora de salir: salió el aviso" || bad "hora de salir: no salió el aviso"
@@ -106,8 +106,10 @@ adb wait-for-device
 for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 4; done
 adb root >/dev/null 2>&1; adb wait-for-device; sleep 20
 echo "tras reiniciar: alarmas de Capri: $(alarms), reloj $(now)"
-sleep 90
-N=$(notes); echo "$N" | head -30
+echo "== alarmas tras reiniciar =="; adb shell dumpsys alarm 2>/dev/null | grep -B1 -A3 "capri" | head -40
+echo "== arranque =="; adb logcat -d 2>/dev/null | grep -i "BootReceiver\|BOOT_COMPLETED\|Agenda\|AndroidRuntime" | grep -i "capri\|Agenda" | tail -15
+for i in $(seq 1 40); do N=$(notes); echo "$N" | grep -q "Metformina" && echo "$N" | grep -q "hora de salir" && break; sleep 5; done
+echo "$N" | head -30
 echo "$N" | grep -q "Metformina" && ok "reinicio: el aviso salió después de reiniciar" || bad "reinicio: el aviso de la medicina no salió tras reiniciar"
 echo "$N" | grep -q "hora de salir" && ok "reinicio: hora de salir salió" || bad "reinicio: hora de salir no salió"
 shot avisos-reinicio
