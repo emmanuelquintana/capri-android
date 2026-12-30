@@ -1,7 +1,8 @@
 // (1.18) The page of your moments (moments.html): your days together with Capri and what is next, your special dates (up to 12),
 // and the album of memories (the ones you save, and the ones she celebrated). The same book Capri keeps (moments.js, localStorage
 // capri.moments). Everything stays on this phone.
-import { loadBook, saveBook } from './moments.js';
+import { loadBook, saveBook, KEY } from './moments.js';
+import { offerUndo } from './undo-toast.js'; // (1.18) a delete can be taken back for 6 s
 import { addDate, removeDate, addMemory, removeAlbum, daysTogether, nextUp, albumSorted, civil, MAX_DATES, MAX_ALBUM, MAX_NAME, MAX_NOTE } from './moments-core.js';
 
 const bridge = window.CapriPage;
@@ -197,6 +198,12 @@ function render() {
 }
 
 // ---- actions
+/** Runs a delete and keeps the book as it was for 6 s: «Deshacer» puts it back. */
+function dropWith(run) {
+  const before = localStorage.getItem(KEY);
+  run();
+  offerUndo('', lang, () => { try { if (before == null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, before); } catch { /* full */ } book = loadBook(); render(); });
+}
 $('#dates').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-act="del-date"]');
   if (!b) return;
@@ -204,7 +211,7 @@ $('#dates').addEventListener('click', (e) => {
   const t = now();
   if (ui.armed?.id === id && t - ui.armed.at < ARM_MS) {
     ui.armed = null;
-    return commit(removeDate(book, id), W.dRemoved);
+    return dropWith(() => commit(removeDate(loadBook(), id), W.dRemoved));
   }
   ui.armed = { id, at: t };
   notice(W.sure);
@@ -217,7 +224,7 @@ $('#album').addEventListener('click', (e) => {
   const t = now();
   if (ui.armed?.id === id && t - ui.armed.at < ARM_MS) {
     ui.armed = null;
-    return commit(removeAlbum(book, id), W.mDeleted);
+    return dropWith(() => commit(removeAlbum(loadBook(), id), W.mDeleted));
   }
   ui.armed = { id, at: t };
   notice(W.sure);
