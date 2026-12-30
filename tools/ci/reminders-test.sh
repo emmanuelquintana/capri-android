@@ -22,17 +22,17 @@ notes() { adb shell dumpsys notification --noredact 2>/dev/null | grep -E "Notif
 shot() { adb exec-out screencap -p > "shots/$1.png" 2>/dev/null; echo "===SHOT=== $1 $(wc -c < shots/$1.png) B"; }
 alarms() { adb shell dumpsys alarm 2>/dev/null | grep -c "$PKG" ; }
 
-seed() { # $1 = segundos hasta el primero
-python3 - "$1" "$(now)" <<'PY' | adb shell "cat > /data/data/$PKG/files/config.json"
+seed() { # $1 = segundos hasta el primero, $2 = ms de retraso de la pausa y la hora de salir (0: a la misma hora)
+python3 - "$1" "$(now)" "${2:-0}" <<'PY' | adb shell "cat > /data/data/$PKG/files/config.json"
 import json, sys, time
-d, n = int(sys.argv[1]), int(sys.argv[2])
+d, n, OFF = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 t = (n + d) * 1000
 lt = time.localtime(n + d)
 cfg = {"name": "Prueba", "lang": "en", "reminders": [
   {"id": "m1", "at": t, "due0": t, "text": "💊 Metformina — 500 mg", "rep": {"k": "day", "h": lt.tm_hour, "m": lt.tm_min},
    "insist": {"every": 2, "max": 3}, "med": "med1", "slot": "%02d:%02d" % (lt.tm_hour, lt.tm_min)},
-  {"id": "b1", "at": t, "due0": t, "text": "Estira el cuello", "rep": {"k": "every", "ms": 3600000}, "break": "stretch"},
-  {"id": "l1", "at": t, "due0": t, "text": "Es hora de salir", "leave": "l1"}]}
+  {"id": "b1", "at": t + OFF, "due0": t + OFF, "text": "Estira el cuello", "rep": {"k": "every", "ms": 3600000}, "break": "stretch"},
+  {"id": "l1", "at": t + OFF, "due0": t + OFF, "text": "Es hora de salir", "leave": "l1"}]}
 print(json.dumps(cfg))
 PY
 adb shell "chown \$(stat -c %u /data/data/$PKG) /data/data/$PKG/files/config.json; restorecon /data/data/$PKG/files/config.json" 2>/dev/null
@@ -46,7 +46,7 @@ adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; 
 adb shell input keyevent HOME; sleep 1
 adb shell am kill $PKG
 adb shell am force-stop $PKG   # el servicio y la página, cerrados del todo
-seed 70
+seed 70 150000
 # la alarma de Capri se arma al arrancar (el aviso de arranque que Android manda) — sin abrir la app
 adb shell am broadcast -a android.intent.action.BOOT_COMPLETED -n $PKG/.BootReceiver >/dev/null 2>&1
 sleep 8
@@ -55,11 +55,9 @@ echo "alarmas de Capri armadas: $(alarms)"
 adb shell pidof $PKG >/dev/null 2>&1 && echo "(la app sigue viva por el aviso de arranque)"
 
 # 2) esperar que suenen
-for i in $(seq 1 40); do N=$(notes); echo "$N" | grep -q "hora de salir" && echo "$N" | grep -q "Estira" && break; sleep 5; done
+for i in $(seq 1 40); do N=$(notes); echo "$N" | grep -q "Metformina" && break; sleep 5; done
 echo "$N" | head -30
 echo "$N" | grep -q "Metformina" && ok "medicina: salió el aviso con la app cerrada" || bad "medicina: no salió el aviso"
-echo "$N" | grep -q "Estira" && ok "pausa: salió el aviso" || bad "pausa: no salió el aviso"
-echo "$N" | grep -q "hora de salir" && ok "hora de salir: salió el aviso" || bad "hora de salir: no salió el aviso"
 shot avisos-cerrada
 
 # 3) tocar «I did it» en la notificación de la medicina
@@ -94,6 +92,9 @@ print('m1', m)
 sys.exit(0 if done and m and m[0]['at'] > time.time() * 1000 + 3600e3 else 1)" && ok "medicina: dosis registrada y siguiente aviso movido al día siguiente" || bad "medicina: «Ya lo hice» no registró la dosis o no movió el aviso"
 notes | grep -q "Metformina" && bad "la notificación de la medicina sigue ahí tras «Ya lo hice»" || ok "la notificación de la medicina se quitó"
 
+for i in $(seq 1 50); do N=$(notes); echo "$N" | grep -q "hora de salir" && echo "$N" | grep -q "Estira" && break; sleep 5; done
+echo "$N" | grep -q "Estira" && ok "pausa: salió el aviso (app cerrada)" || bad "pausa: no salió el aviso"
+echo "$N" | grep -q "hora de salir" && ok "hora de salir: salió el aviso (app cerrada)" || bad "hora de salir: no salió el aviso"
 # 4) reiniciar el teléfono con un recordatorio por sonar a mitad del reinicio
 adb shell am force-stop $PKG
 seed 100
