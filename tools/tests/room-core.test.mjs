@@ -221,3 +221,29 @@ test('syncStore: agrega, actualiza y quita lo de la tienda con sus piezas, sin g
   const mine = C.addCustom(s2, { id: 'dc-mia', name: 'Mía', support: 'floor', size: 's', src: 'https://x.example/a.png' }).state;
   assert.ok(C.syncStore(mine, []).customs.some((c) => c.id === 'dc-mia')); // las que no son de la tienda no se quitan
 });
+
+test('clima 1.18: calor = lentes, o el abanico si no los tiene; no le quita lo que sostiene; todo se devuelve', async () => {
+  const fs = await import('node:fs');
+  const hot = { sky: 'clear', rain: false, cold: false, hot: true };
+  const only = (...t) => ({ outfits: new Set(['default']), things: new Set(t) });
+  assert.deepEqual(C.planWeather(hot, only('sunglasses', 'fan'), { outfit: 'default', things: [] }), { patch: { things: ['sunglasses'] }, why: 'hot' });
+  assert.deepEqual(C.planWeather(hot, only('fan'), { outfit: 'default', things: ['halo'] }), { patch: { things: ['halo', 'fan'] }, why: 'hot' });
+  assert.equal(C.planWeather(hot, only('fan'), { outfit: 'default', things: ['controller'] }), null, 'la mano ocupada no se toca');
+  assert.equal(C.planWeather(hot, only('fan'), { outfit: 'default', things: ['fan'] }), null);
+  const rain = { sky: 'rain', rain: true, cold: false, hot: false };
+  assert.deepEqual(C.planWeather(rain, only('umbrella'), { outfit: 'default', things: ['fan', 'sunglasses'] }), { patch: { things: ['umbrella'] }, why: 'rain' });
+  assert.deepEqual(C.undoWeather({ outfit: 'default', things: ['halo'] }, { outfit: 'default', things: ['halo', 'fan'] }), { things: ['halo'] });
+  // the four drawings are in the wardrobe: catalog row in 9 languages, the picture, the list, and a place on her
+  const W = new URL('../../app/src/main/assets/capri/assets/capri/wardrobe/', import.meta.url);
+  const cat = JSON.parse(fs.readFileSync(new URL('catalog.json', W), 'utf8'));
+  const idx = JSON.parse(fs.readFileSync(new URL('index.json', W), 'utf8'));
+  const place = fs.readFileSync(new URL('../../../../android/wardrobe.js', W), 'utf8');
+  for (const id of ['umbrella', 'raincoat', 'sunglasses', 'fan']) {
+    const row = cat.accessories.find((a) => a.id === id);
+    assert.ok(row, id);
+    assert.equal(Object.keys(row.n).length, 9, id);
+    assert.ok(['head', 'face', 'neck', 'hand', 'back'].includes(row.slot), id);
+    assert.ok(fs.existsSync(new URL(`acc-${id}.png`, W)) && idx.includes(`acc-${id}`), id);
+    assert.match(place, new RegExp(`\\b${id}: \\{ (at|m):`), `${id} sin lugar en wardrobe.js`);
+  }
+});
