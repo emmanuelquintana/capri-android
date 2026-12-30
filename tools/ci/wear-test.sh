@@ -30,6 +30,12 @@ for perm in RECORD_AUDIO POST_NOTIFICATIONS; do adb shell pm grant $pkg android.
 adb logcat -c
 adb shell am start -n $act
 sleep 8
+# a slow emulator is still on the system's «Starting…» and keeps the system UI in front: ask for the app again (up to 5 times, 20 s apart) until it is the one on screen
+for try in 1 2 3 4 5; do
+  adb shell dumpsys activity activities | grep -iE "ResumedActivity" | grep -q wear.MainActivity && break
+  echo "intento $try: Capri aún no está al frente, se vuelve a abrir"
+  sleep 20; adb shell am start -n $act >/dev/null; sleep 6
+done
 adb exec-out screencap -p > wear-main.png 2>/dev/null
 # (1.18) the shot also goes into the log, small, so it can be looked at without downloading the artifact
 convert wear-main.png -resize 360x wear-small.png 2>/dev/null || cp wear-main.png wear-small.png
