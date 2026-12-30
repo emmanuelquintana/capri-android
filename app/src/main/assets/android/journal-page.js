@@ -104,6 +104,7 @@ function showCare(text) {
 function saveToday(explicit) {
   const text = $('#text').value;
   const key = todayKey();
+  book = loadBook(); // (1.18) a voice line or another page may have written meanwhile: never save over a stale copy
   const next = saveDay(book, key, text, Date.now());
   if (next !== book) { book = next; saveBook(book); }
   dirty = false;
@@ -235,6 +236,9 @@ function entryRow(e) {
   });
   cancelBtn.addEventListener('click', () => renderList());
   saveBtn.addEventListener('click', () => {
+    // (1.18) an edit emptied out is not a delete: that has its own two taps and an undo
+    if (!ta.value.trim()) { renderList(); return; }
+    book = loadBook();
     const before = book;
     book = editEntry(book, e.id, ta.value, Date.now());
     saveBook(book);
@@ -260,6 +264,7 @@ function entryRow(e) {
     }
     clearTimeout(armedTimer);
     armed = null;
+    book = loadBook();
     const before = book;
     book = deleteEntry(book, e.id);
     saveBook(book);
@@ -303,6 +308,11 @@ $('#careOpen').addEventListener('click', () => {
 
 // autosave: what is typed is kept every second, so a closed page loses nothing
 setInterval(() => { if (dirty) saveToday(false); }, 1000);
+// (1.18) leaving the page (back, another app, the screen off): what was typed in the last second is kept too
+const flush = () => { if (dirty) saveToday(false); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+window.addEventListener('pagehide', flush);
+$('#back').addEventListener('click', flush, true);
 // when the page comes back to the front, a voice line from today shows up in the text (not while typing)
 window.addEventListener('focus', () => { if (!dirty && document.activeElement !== $('#text')) { book = loadBook(); renderToday(); renderSummary(); renderList(); } });
 
