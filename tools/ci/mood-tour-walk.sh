@@ -160,7 +160,9 @@ print(' | '.join(sorted({m.group(1) for m in re.finditer(r'text="([^"]{3,80})"',
 PY
 )"
   shot "92-tour-$i" 1
-  if grep -q 'text="Listo"' /tmp/ui.xml; then tap "listo"; echo "TOUR ok: llegó al último paso y lo cerró (paso $i)"; break; fi
+  if grep -qi 'text="Listo"' /tmp/ui.xml; then tap "listo"; sleep 3; dump
+    if grep -qi 'DE 6' /tmp/ui.xml; then echo "TOUR FAIL: «Listo» no cerró el recorrido"; else echo "TOUR ok: llegó al último paso y «Listo» lo cerró (paso $i)"; fi
+    break; fi
   tap "siguiente"; sleep 2
 done
 sleep 2
