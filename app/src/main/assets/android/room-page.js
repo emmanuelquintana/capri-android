@@ -73,7 +73,9 @@ const T = Object.fromEntries(Object.entries({
   selected: 'Elegido: {x}.|Selected: {x}.|Choisi : {x}.|Escolhido: {x}.|Выбрано: {x}.|Đã chọn: {x}.|選択中：{x}。|Ausgewählt: {x}.|Selezionato: {x}.',
   artSoon: 'Hay piezas que aparecen cuando llegan sus dibujos nuevos.|Some pieces appear when their new drawings arrive.|Certaines pièces apparaissent quand leurs nouveaux dessins arrivent.|Algumas peças aparecem quando chegam os desenhos novos.|Некоторые предметы появятся, когда придут новые рисунки.|Một số món sẽ xuất hiện khi có hình vẽ mới.|新しい絵が届くと出てくるものもあるよ。|Manche Teile erscheinen, wenn ihre neuen Zeichnungen da sind.|Alcuni pezzi compaiono quando arrivano i nuovi disegni.',
 }).map(([k, v]) => [k, row(v)[lang]]));
-const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+const ONE_DAY = { 'días': 'día', 'dias': 'dia', 'days': 'day', 'jours': 'jour', 'Tagen': 'Tag', 'giorni': 'giorno' };
+const oneDay = (s) => s.replace(/\b1 (días|dias|days|jours|Tagen|giorni)\b/g, (_, w) => `1 ${ONE_DAY[w]}`);
+const fill = (t, o) => oneDay(t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? ''));
 const $ = (s) => document.querySelector(s);
 const POSE = (p) => `../capri/assets/capri/poses/pose-${p}.png`;
 const ART = '../capri/assets/capri/room/';
