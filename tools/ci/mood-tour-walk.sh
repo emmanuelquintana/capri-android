@@ -146,10 +146,9 @@ for sock in $SOCKS; do
 done
 adb shell input keyevent KEYCODE_BACK; sleep 1
 # ---- the guided tour of what's new, from the bell: «Ver lo nuevo (recorrido)» → «Sí, muéstrame» → 5× «Siguiente» → «Listo» ----
-adb shell am start -n $PKG/.MainActivity --ei tab 0 >/dev/null; sleep 4
-tap "novedades y actualizaciones"; sleep 2
-shot 90-bell 1
-tapdown "Ver lo nuevo (recorrido)" 6; sleep 2
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null; sleep 4
+# the button is at the bottom of Inicio (updatesBody)
+tapdown "Ver lo nuevo (recorrido)" 30; sleep 2
 shot 91-tour-ask 1
 tap "sí, muéstrame"; sleep 3
 for i in 1 2 3 4 5 6; do
@@ -161,7 +160,9 @@ print(' | '.join(sorted({m.group(1) for m in re.finditer(r'text="([^"]{3,80})"',
 PY
 )"
   shot "92-tour-$i" 1
-  if grep -q 'text="Listo"' /tmp/ui.xml; then tap "listo"; echo "TOUR ok: llegó al último paso y lo cerró (paso $i)"; break; fi
+  if grep -qi '6 DE 6' /tmp/ui.xml && grep -qi 'text="Listo"' /tmp/ui.xml; then tap "listo"; sleep 3; dump
+    if grep -qi 'DE 6' /tmp/ui.xml; then echo "TOUR FAIL: «Listo» no cerró el recorrido"; else echo "TOUR ok: llegó al último paso y «Listo» lo cerró (paso $i)"; fi
+    break; fi
   tap "siguiente"; sleep 2
 done
 sleep 2
