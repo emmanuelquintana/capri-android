@@ -174,7 +174,7 @@ test('dice cosas en el chat, en privado, y guarda', async () => {
   assert.equal(d.private, true);
   assert.equal(book().dates[0].name, 'Cumpleaños de mamá');
   const q = m.ask('¿cuántos días llevamos juntas?');
-  assert.match(q.line, /Llevamos \d+ días juntas/);
+  assert.match(q.line, /Llevamos \d+ días? juntas/);
   assert.equal(m.ask('quita la fecha del cumpleaños de mamá').private, true);
   assert.equal(book().dates.length, 0);
 });
