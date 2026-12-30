@@ -108,7 +108,7 @@ final class ShotsTests: XCTestCase {
                 let web = app.webViews
                 for (labels, name) in [(["good", "bien"], "19b-animo-cara"), (["Save", "Guardar"], "19c-animo-guardado"), (["Undo", "Deshacer"], "19d-animo-deshecho")] {
                     for label in labels {
-                        let button = web.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", label)).firstMatch
+                        let button = web.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", label)).firstMatch
                         if button.waitForExistence(timeout: 3), button.isHittable {
                             button.tap()
                             pause(2)
@@ -123,7 +123,7 @@ final class ShotsTests: XCTestCase {
                 for (labels, name) in [(["More", "Más"], "10b-cuarto-mas"), (["Edit room", "Editar cuarto"], "10c-cuarto-editar")] {
                     for label in labels {
                         // solo dentro de la página web (detrás está Novedades, con botones que también dicen «more»)
-                        let button = app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@", label)).firstMatch
+                        let button = app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", label)).firstMatch
                         if button.waitForExistence(timeout: 4), button.isHittable {
                             button.tap()
                             pause(4)
