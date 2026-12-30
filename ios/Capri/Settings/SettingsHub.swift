@@ -116,9 +116,9 @@ struct SettingsView: View {
         }
         .navigationTitle(T("Ajustes"))
         .navigationBarTitleDisplayMode(.inline)
-        // (1.18) el título del sistema sale claro sobre el fondo oscuro (antes salía negro sobre negro)
-        .toolbarColorScheme(.dark, for: .navigationBar)
-        .toolbarBackground(.hidden, for: .navigationBar)
+        // (1.18) la pantalla ya tiene su propio encabezado («// AJUSTES»): la barra del sistema solo ponía el título en
+        // negro sobre fondo oscuro. Se oculta en esta raíz; las pantallas que se abren desde aquí conservan la suya.
+        .toolbar(.hidden, for: .navigationBar)
     }
 
     /// (1.18) «Modo fácil»: el interruptor y su explicación. Al cambiarlo, toda la app se vuelve a dibujar (RootView).
