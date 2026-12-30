@@ -12,6 +12,10 @@ import java.util.concurrent.Executors
  * an empty id is a call nobody waits on. Method names follow the desktop's IPC channels.
  */
 class HostBridge(private val service: CapriService) {
+    /** (1.18) Betas only: «acceso maestro» (master.js). The public/Play build never says yes. */
+    @JavascriptInterface
+    fun beta(): Boolean = Beta.isBetaBuild()
+
     val store = Store(service)
     val log = Diag
     private val actions = Actions(service, store)

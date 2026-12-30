@@ -321,6 +321,10 @@ class PageActivity : Activity() {
     }
 
     private inner class Bridge {
+    /** (1.18) Betas only: «acceso maestro» (master.js). The public/Play build never says yes. */
+    @JavascriptInterface
+    fun beta(): Boolean = Beta.isBetaBuild()
+
         /**
          * (1.18) «Compartir en la tienda» (routines.html): her own website opened in the browser, with the routine written into the form
          * (the text only; she reads it and sends it herself). Only https://capri-web-sdkn.vercel.app/…, nothing else.

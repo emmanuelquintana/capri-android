@@ -3,6 +3,7 @@
 // (localStorage capri.room); the weather asks a free service only when you turn it on (room.js does the asking).
 import { loadBook } from './moments.js';
 import { daysTogether } from './moments-core.js';
+import { unlockDays } from './master.js';
 import { loadState, saveState } from './room.js';
 import { GROUPS, ITEMS, catalogOf, syncStore, itemsIn, addPiece, setView, updatePiece, layer, removePiece, resetRoom, rankOf, nextUnlock, sceneFor, unlocked, newlyUnlocked, markSeen, MAX_PIECES, WEATHER_STALE } from './room-core.js';
 import { nameOf, slotName, rankName, doingLine } from './room-words.js';
@@ -196,7 +197,7 @@ function renderPicker() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn';
-      const locked = it.days > d;
+      const locked = it.days > unlockDays(d); // (betas: everything open)
       if (it.kind === 'view') btn.setAttribute('aria-pressed', String(st.view === it.id));
       btn.innerHTML = drawThing(it, { art, src: srcOf });
       const label = document.createElement('span');
@@ -231,16 +232,16 @@ const render = () => { renderPicker(); drawStage(); };
 function choose(it) {
   const cur = state();
   const d = days();
-  if (it.days > d) { say(fill(T.lockedMsg, { n: it.days })); return; }
+  if (it.days > unlockDays(d)) { say(fill(T.lockedMsg, { n: it.days })); return; }
   if (it.kind === 'view') {
-    const r = setView(cur, it.id, d);
+    const r = setView(cur, it.id, unlockDays(d));
     if (r.error) return;
     saveState(r.state);
     say(fill(T.placedMsg, { x: nameOf2(it) }));
     render();
     return;
   }
-  const r = addPiece(cur, it.id, d);
+  const r = addPiece(cur, it.id, unlockDays(d));
   if (r.error === 'full') { say(fill(T.full, { n: MAX_PIECES })); return; }
   if (r.error) return;
   saveState(r.state);

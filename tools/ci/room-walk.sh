@@ -157,7 +157,7 @@ SOCKS=$(adb shell cat /proc/net/unix | grep -ao "webview_devtools_remote_[0-9]*"
 echo "devtools sockets: $SOCKS"
 for sock in $SOCKS; do
   adb forward tcp:9222 localabstract:$sock
-  node tools/ci/room-art-cdp.mjs 9222; rca=$?; echo "room-art-cdp exit: $rca"
+  EXPECT_MASTER=1 node tools/ci/room-art-cdp.mjs 9222; rca=$?; echo "room-art-cdp exit: $rca"
   node tools/ci/room-cdp.mjs 9222; rc=$?
   echo "room-cdp ($sock) exit: $rc"
   [ "$rc" != 2 ] && break

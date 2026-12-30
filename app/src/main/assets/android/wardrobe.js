@@ -14,6 +14,7 @@
 import { FACES } from '../capri/src/renderer/js/panel.js';
 import { bothArms } from './arms.js';
 import './icons.js';
+import { masterAccess } from './master.js';
 import { FX_IDS, FX_NAMES, communityFx, drawSample, fxLayer, loadCommunityFx } from './wardrobe-fx.js';
 
 const WARDROBE = new URL('../capri/assets/capri/wardrobe/', import.meta.url).href; // (from her page and from the app's closet.html)
@@ -417,7 +418,9 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
   const lang = () => (WORDS[dev.brain?.lang] ? dev.brain.lang : 'en');
   const t = () => WORDS[lang()];
   const look = () => ({ outfit: 'default', things: [], aura: 'none', fx: 'none', alpha: 1, gamerAlpha: 0.55, ...(cfg().look || {}), mane: 'default', mask: 'default' }); // (her colors don't change)
-  const unlocked = () => new Set(cfg().unlocked || []);
+  const realUnlocked = () => new Set(cfg().unlocked || []); // what she really opened (the only thing that is ever saved)
+  // (1.18 betas: «acceso maestro») everything secret shows open; nothing of it is saved
+  const unlocked = () => (masterAccess() ? new Set([...catalog.outfits, ...catalog.accessories].map((x) => x.id)) : realUnlocked());
 
   // which drawings are in (once)
   const probing = Promise.all([
@@ -1043,7 +1046,7 @@ export function wardrobe({ cfg, setConfig, onToggle, community: host = null }) {
     get isOpen() { return Boolean(el && !el.hidden); },
     // the easter egg's prize (wedding.js): unlocked, and on her
     unlock(ids) {
-      const now = unlocked();
+      const now = realUnlocked();
       ids.forEach((id) => now.add(id));
       setConfig({ unlocked: [...now] });
     },

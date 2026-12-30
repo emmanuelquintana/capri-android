@@ -41,9 +41,10 @@ if (shim) await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: s
 await send('Page.reload', { ignoreCache: true }); await sleep(3500);
 await ev(`document.querySelector('#editBtn')?.click()`); await sleep(500);
 await ev(`document.querySelector('#addBtn')?.click()`); await sleep(2500);
-const sheet = await ev(`(()=>{const bs=[...document.querySelectorAll('#slots .btn')];const names=bs.map(b=>b.textContent.trim().slice(0,28));const imgs=[...document.querySelectorAll('#slots img, #sheet img, #slots image')];const broken=imgs.filter(i=>i.complete===false||(i.naturalWidth===0&&i.tagName==='IMG')).length;return {n:bs.length,names,imgs:imgs.length,broken}})()`);
+const sheet = await ev(`(()=>{const bs=[...document.querySelectorAll('#slots .btn')];const locked=bs.filter(b=>b.getAttribute('aria-disabled')==='true').length;const names=bs.map(b=>b.textContent.trim().slice(0,28));const imgs=[...document.querySelectorAll('#slots img, #sheet img, #slots image')];const broken=imgs.filter(i=>i.complete===false||(i.naturalWidth===0&&i.tagName==='IMG')).length;return {n:bs.length,locked,names,imgs:imgs.length,broken}})()`);
 console.log('ART sheet', JSON.stringify(sheet));
 check('the add sheet lists pieces', sheet && sheet.n > 8, `(${sheet?.n})`);
+if (process.env.EXPECT_MASTER === '1') check('master access: nothing is locked in the add sheet (a new install has 0 days together)', sheet && sheet.locked === 0, `(${sheet?.locked} locked of ${sheet?.n})`);
 check('the plushies are in the add sheet', sheet && Array.isArray(sheet.names) && sheet.names.filter((x) => /peluche|plush|osito|conejo|gato/i.test(x)).length >= 1, JSON.stringify(sheet?.names));
 const sh2 = await send('Page.captureScreenshot', { format: 'jpeg', quality: 55, clip: { x: 0, y: 0, width: 412, height: 842, scale: 0.55 } });
 if (sh2.result?.data) console.log(`===SHOT room-art-sheet===\n${sh2.result.data}\n===END room-art-sheet===`);
