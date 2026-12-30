@@ -6,6 +6,7 @@ PKG=io.github.emmanuelquintana.capri
 APK=${1:-app/build/outputs/apk/github/debug/app-github-debug.apk}
 mkdir -p shots
 adb install -r "$APK" >/dev/null
+adb shell settings put global hide_error_dialogs 1 # the emulator launcher box «isn't responding» covers the app
 adb shell settings put global window_animation_scale 1
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
 adb shell cmd locale set-app-locales $PKG --locales es-ES # as Emma sees it

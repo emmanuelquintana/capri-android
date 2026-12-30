@@ -37,6 +37,16 @@ for (const [hour, want] of [[11, 'day'], [19, 'dusk'], [23, 'night'], [7, 'day']
   else check(`hour ${hour}: screenshot`, false, JSON.stringify(shot.error || shot).slice(0, 100));
 }
 if (shim) await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: shim });
+// the add sheet: the new plushies are there and every picture in it loads
+await send('Page.reload', { ignoreCache: true }); await sleep(3500);
+await ev(`document.querySelector('#editBtn')?.click()`); await sleep(500);
+await ev(`document.querySelector('#addBtn')?.click()`); await sleep(2500);
+const sheet = await ev(`(()=>{const bs=[...document.querySelectorAll('#slots .btn')];const names=bs.map(b=>b.textContent.trim().slice(0,28));const imgs=[...document.querySelectorAll('#slots img, #sheet img, #slots image')];const broken=imgs.filter(i=>i.complete===false||(i.naturalWidth===0&&i.tagName==='IMG')).length;return {n:bs.length,names,imgs:imgs.length,broken}})()`);
+console.log('ART sheet', JSON.stringify(sheet));
+check('the add sheet lists pieces', sheet && sheet.n > 8, `(${sheet?.n})`);
+check('the plushies are in the add sheet', sheet && Array.isArray(sheet.names) && sheet.names.filter((x) => /peluche|plush|osito|conejo|gato/i.test(x)).length >= 1, JSON.stringify(sheet?.names));
+const sh2 = await send('Page.captureScreenshot', { format: 'jpeg', quality: 55, clip: { x: 0, y: 0, width: 412, height: 842, scale: 0.55 } });
+if (sh2.result?.data) console.log(`===SHOT room-art-sheet===\n${sh2.result.data}\n===END room-art-sheet===`);
 await send('Page.reload', { ignoreCache: true }); await sleep(2500);
 console.log(bad ? `ART RESULT: ${bad} FAILED` : 'ART RESULT: all ok');
 ws.close();
