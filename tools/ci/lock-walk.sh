@@ -163,10 +163,13 @@ if echo "$R" | grep -q "LockScreen"; then echo "LOCK FAIL: off but her screen op
 shot 71-locked-off 1
 adb shell wm dismiss-keyguard >/dev/null 2>&1; adb shell input keyevent KEYCODE_MENU; adb shell input text 1234; adb shell input keyevent KEYCODE_ENTER; sleep 2
 echo "--- on + always: lock, wake"
-adb shell run-as $PKG sh -c 'mkdir -p shared_prefs; cat > shared_prefs/capri_lockscreen.xml <<X
+cat > /tmp/ls.xml <<'X'
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <map><boolean name="on" value="true" /><boolean name="always" value="true" /></map>
-X' 2>&1 | head -2
+X
+adb push /tmp/ls.xml /data/local/tmp/ls.xml >/dev/null
+adb shell "run-as $PKG mkdir -p shared_prefs"
+adb shell "run-as $PKG cp /data/local/tmp/ls.xml shared_prefs/capri_lockscreen.xml"
 echo "prefs: $(adb shell run-as $PKG cat shared_prefs/capri_lockscreen.xml 2>&1 | tr -d '\n' | cut -c1-300)"
 adb shell am force-stop $PKG; sleep 1; adb logcat -c; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 10
 echo "service: $(adb shell dumpsys activity services $PKG | grep -c ServiceRecord) records; canDraw: $(adb shell appops get $PKG SYSTEM_ALERT_WINDOW)"
