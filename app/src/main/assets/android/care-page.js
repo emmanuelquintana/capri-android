@@ -6,6 +6,7 @@ import { money, toNumber, defaultCurrency } from './expenses-core.js';
 import { loadBook } from './expenses.js';
 import { daysUntil } from './bills-core.js';
 import { getPhoto, delPhoto } from './care-photo.js'; // (1.18) the photo of a warranty: this device only
+import { offerUndo } from './undo-toast.js'; // (1.18) a delete can be taken back for 6 s
 
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
@@ -35,6 +36,10 @@ const own = bookCur();
 
 let book = loadCare();
 let editing = '';      // 'goal' (new), 'warr' (new), 'in:<goalId>' (money in), 'out:<goalId>'
+/** (1.18) The book as it is on the phone now: a goal or warranty she took by voice while this page was open is not written over. */
+const fresh = () => { book = loadCare(); };
+/** A delete that can be taken back for 6 s. */
+const dropWith = (run, final) => { fresh(); const before = localStorage.getItem('capri.care'); run(); offerUndo(W.deleted, lang, () => { try { if (before == null) localStorage.removeItem('capri.care'); else localStorage.setItem('capri.care', before); } catch { /* full */ } fresh(); render(); }, final); };
 const commit = () => { saveCare(book); try { window.dev?.care?.reconcile?.(); } catch { /* the reminders catch up from the app */ } };
 
 function twoTap(btn, label, run) {
@@ -60,7 +65,7 @@ function goalItem(g) {
   if (!g.doneAt) { const b = el('button', 'btn small', W.contribute); b.type = 'button'; b.addEventListener('click', () => { editing = editing === `in:${g.id}` ? '' : `in:${g.id}`; render(); }); actions.append(b); }
   if (g.saved > 0) { const b = el('button', 'btn small', W.take); b.type = 'button'; b.addEventListener('click', () => { editing = editing === `out:${g.id}` ? '' : `out:${g.id}`; render(); }); actions.append(b); }
   const del = el('button', 'btn small danger', W.del); del.type = 'button';
-  twoTap(del, W.sure, () => { book = { ...book, goals: book.goals.filter((x) => x.id !== g.id) }; commit(); notice(W.deleted); render(); });
+  twoTap(del, W.sure, () => dropWith(() => { book = { ...book, goals: book.goals.filter((x) => x.id !== g.id) }; commit(); notice(W.deleted); render(); }));
   actions.append(del);
   item.append(line, track, meta, actions);
   if (editing === `in:${g.id}` || editing === `out:${g.id}`) {
@@ -70,6 +75,7 @@ function goalItem(g) {
     go.addEventListener('click', () => {
       const n = toNumber(amt.value);
       if (!n) return notice(W.bad);
+      fresh();
       book = moveGoal(book, g.id, out ? -n : n, Date.now()).book;
       commit(); editing = ''; notice(W.saved); render();
     });
@@ -87,6 +93,7 @@ function goalEditor() {
   save.addEventListener('click', () => {
     const t = toNumber(target.value);
     if (!t) return notice(W.bad);
+    fresh();
     if (book.goals.length >= MAX_GOALS) return notice(W.max);
     const r = addGoal(book, { name: name.value || T[lang].goalDefault, target: t, cur: own, due: keyFromInput(due.value) }, Date.now());
     if (!r.item) return notice(W.bad);
@@ -108,7 +115,7 @@ function warrItem(x) {
   const meta = el('span', `meta${d < 0 ? ' hot' : d <= 30 ? ' soon' : ''}`, leftText(x.exp, now, lang));
   const actions = el('div', 'actions');
   const del = el('button', 'btn small danger', W.del); del.type = 'button';
-  twoTap(del, W.sure, () => { if (x.photo) delPhoto(x.id); book = { ...book, warr: book.warr.filter((y) => y.id !== x.id) }; commit(); notice(W.deleted); render(); });
+  twoTap(del, W.sure, () => dropWith(() => { book = { ...book, warr: book.warr.filter((y) => y.id !== x.id) }; commit(); notice(W.deleted); render(); }, () => { if (x.photo) delPhoto(x.id); }));
   if (x.photo) {
     const view = el('button', 'btn small', W.viewPhoto); view.type = 'button';
     view.addEventListener('click', () => showPhoto(x));
@@ -127,6 +134,7 @@ function warrEditor() {
   save.addEventListener('click', () => {
     const key = keyFromInput(exp.value);
     if (!name.value.trim() || !key) return notice(W.bad);
+    fresh();
     if (book.warr.length >= MAX_WARR) return notice(W.max);
     const r = addWarranty(book, { name: name.value, key, doc: doc.checked }, Date.now());
     if (!r.item) return notice(W.bad);
@@ -162,7 +170,7 @@ function subItem(s) {
   const bits = [s.known ? W.known : '', s.next ? day(s.next) : ''].filter(Boolean);
   const meta = el('span', `meta${s.state === 'stop' ? ' soon' : s.state === 'cancelled' ? ' ok' : ''}`, s.state === 'stop' ? W.stop : s.state === 'cancelled' ? W.cancelled : s.state === 'keep' ? W.use : bits.join(' · '));
   const actions = el('div', 'actions');
-  const set = (state) => () => { book = { ...book, subs: { ...book.subs, [s.key]: { state, t: Date.now() } } }; commit(); render(); };
+  const set = (state) => () => { fresh(); book = { ...book, subs: { ...book.subs, [s.key]: { state, t: Date.now() } } }; commit(); render(); };
   for (const [state, label] of [['keep', W.use], ['stop', W.stop], ['cancelled', W.cancelled]]) {
     if (s.state === state) continue;
     const b = el('button', 'btn small', label); b.type = 'button'; b.addEventListener('click', set(state)); actions.append(b);

@@ -1,7 +1,8 @@
 // (1.18.0, Emma: «automatizaciones con tu voz») The page where your automations are made and edited (automations.html): "when X
 // happens, do Y". The same list she runs (automations.js, localStorage capri.automations). Y is one of your routines or a few steps.
 import { MAX_AUTOMATIONS, DEFAULT_LEVEL, describe, newAutomation } from './automations-core.js';
-import { loadAutomations, saveAutomations } from './automations.js';
+import { loadAutomations, saveAutomations, KEY } from './automations.js';
+import { offerUndo } from './undo-toast.js'; // (1.18) a delete can be taken back for 6 s
 import { loadRoutines } from './routines.js';
 import { isRisky, nameKey } from './routines-core.js';
 
@@ -37,6 +38,11 @@ $('#formWarn').textContent = ''; $('#headNote').textContent = W.headNote;
 document.title = W.title;
 
 let list = loadAutomations();
+// (1.18) what she saved by voice while this page was open is added before this page saves; what this page deleted stays deleted
+const seen = new Set(list.map((x) => x.id));
+function mergeStored() {
+  for (const x of loadAutomations()) if (!seen.has(x.id)) { list.push(x); seen.add(x.id); }
+}
 const linesOf = (text) => String(text || '').split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 8);
 
 // the trigger and the action choices
@@ -101,7 +107,9 @@ $('#save').addEventListener('click', () => {
   }
   const auto = newAutomation(when, then, Date.now());
   if (list.some((a) => describe(a, lang) === describe(auto, lang))) return notice(W.exists);
+  mergeStored();
   list.push(auto);
+  seen.add(auto.id);
   saveAutomations(list);
   $('#form').hidden = true;
   notice(then.steps?.some(isRisky) ? `${W.saved} ${W.risky}` : W.saved);
@@ -117,6 +125,7 @@ function card(a) {
   const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'btn';
   toggle.textContent = a.on === false ? W.resume : W.pause;
   toggle.addEventListener('click', () => {
+    mergeStored();
     a.on = a.on === false;
     saveAutomations(list);
     notice(a.on ? W.resumed : W.paused2);
@@ -127,10 +136,13 @@ function card(a) {
   let armed = 0;
   del.addEventListener('click', () => {
     if (Date.now() - armed > 4000) { armed = Date.now(); del.textContent = W.sure; notice(W.sure); return; }
+    mergeStored();
+    const before = localStorage.getItem(KEY);
     list = list.filter((x) => x.id !== a.id);
     saveAutomations(list);
     notice(W.deleted);
     render();
+    offerUndo(W.deleted, lang, () => { try { localStorage.setItem(KEY, before ?? '[]'); } catch { /* full */ } list = loadAutomations(); render(); });
   });
   actions.append(toggle, del);
   box.append(p, st, actions);
@@ -144,4 +156,5 @@ function render() {
 }
 
 $('#back').addEventListener('click', () => { if (bridge?.done) bridge.done(); else history.back(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && $('#form').hidden) { mergeStored(); render(); } });
 render();

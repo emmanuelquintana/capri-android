@@ -3,6 +3,7 @@
 // la clave «capri.school.req» ({ text } como si lo dijeras), que toma la app (school.js). Todo texto se muestra con textContent.
 import * as K from './school-core.js';
 import { lockedLine } from './lock.js';
+import { offerUndo } from './undo-toast.js'; // (1.18) a delete can be taken back for 6 s
 
 const bridge = window.CapriPage;
 const info = (() => { try { return JSON.parse(bridge?.info?.() || '{}'); } catch { return {}; } })();
@@ -13,7 +14,9 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const notice = (t) => { $('#notice').textContent = t || ''; };
 const lockLine = lockedLine();
-let armedDecks = false;
+let armedDecks = 0; // when «borrar tarjetas» was asked (4 s to confirm)
+/** Keeps the book as it was for 6 s after a delete: «Deshacer» puts it back. */
+const withUndo = (run) => { const before = localStorage.getItem(K.KEY); run(); offerUndo('', lang, () => { try { if (before == null) localStorage.removeItem(K.KEY); else localStorage.setItem(K.KEY, before); } catch { /* lleno */ } render(); }); };
 const load = () => { try { return K.normalizeBook(localStorage.getItem(K.KEY)); } catch { return K.emptyBook(); } };
 const save = (book) => { try { localStorage.setItem(K.KEY, JSON.stringify(book)); } catch { /* lleno */ } };
 
@@ -90,7 +93,7 @@ function render() {
     }
     const del = el('button', 'btn danger', T('delProject'));
     del.type = 'button';
-    del.addEventListener('click', () => { if (!del.dataset.armed) { del.dataset.armed = '1'; notice(T('sure')); return; } save(K.removeProject(load(), p.id)); notice(''); render(); });
+    del.addEventListener('click', () => { if (!del.dataset.armed || Date.now() - Number(del.dataset.armed) > 4000) { del.dataset.armed = String(Date.now()); notice(T('sure')); return; } withUndo(() => { save(K.removeProject(load(), p.id)); notice(''); render(); }); });
     wrap.append(ul, el('div', 'actions'));
     wrap.lastChild.append(del);
     box.append(wrap);
@@ -110,11 +113,9 @@ $('#bRehearse').addEventListener('click', () => ask('ensayemos mi exposición'))
 $('#bInterview').addEventListener('click', () => ask('hazme una entrevista de práctica'));
 $('#bTutor').addEventListener('click', () => ask(K.tutorOn(load()) ? 'sal del tutor, ya entendí' : 'sé mi tutora'));
 $('#delDecks').addEventListener('click', () => {
-  if (!armedDecks) { armedDecks = true; notice(T('sure')); return; }
-  armedDecks = false;
-  save(K.removeDecks(load()));
-  notice('');
-  render();
+  if (!armedDecks || Date.now() - armedDecks > 4000) { armedDecks = Date.now(); notice(T('sure')); return; }
+  armedDecks = 0;
+  withUndo(() => { save(K.removeDecks(load())); notice(''); render(); });
 });
 const leave = () => { if (bridge?.done) bridge.done(); else history.back(); };
 $('#back').addEventListener('click', leave);

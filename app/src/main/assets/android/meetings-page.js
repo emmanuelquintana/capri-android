@@ -3,6 +3,7 @@
 // Capri through the request key «capri.meetings.req», which the main app takes (meeting.js). Text is shown with textContent only.
 import { LANGS, T, fmtClock, loadNotes, deleteNote, deleteAll, exportText } from './meeting-core.js';
 import { lockedLine } from './lock.js';
+import { offerUndo } from './undo-toast.js'; // (1.18) a delete can be taken back for 6 s
 
 const REQ = 'capri.meetings.req';
 const KEY = 'capri.meetings';
@@ -15,8 +16,8 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 const notice = (text) => { $('#notice').textContent = text || ''; };
 const lockLine = lockedLine();
 let openId = null;
-let armedAll = false;
-let armedDel = false;
+let armedAll = 0;   // when «Borrar todas» was asked (4 s to confirm)
+let armedDel = null; // { id, at }: the note whose delete was asked; only a second tap on THAT note within 4 s deletes
 let kindPick = 'class';
 let aiPick = false;
 
@@ -68,7 +69,7 @@ function render() {
     const view = el('button', 'btn', W.pageView); view.type = 'button';
     view.addEventListener('click', () => show(n.id));
     const del = el('button', 'btn danger', W.pageDel); del.type = 'button';
-    del.addEventListener('click', () => { if (!armedDel) { armedDel = true; notice(W.pageDelAllAsk); return; } armedDel = false; deleteNote(n.id); if (openId === n.id) hide(); render(); });
+    del.addEventListener('click', () => { if (!sureOf(n.id)) { notice(W.pageAsk); return; } dropNote(n.id); });
     li.append(meta, view, del);
     rows.append(li);
   }
@@ -104,12 +105,25 @@ function show(id) {
   notice('');
   window.scrollTo?.(0, 0);
 }
+const sureOf = (id) => {
+  const ok = armedDel && armedDel.id === id && Date.now() - armedDel.at < 4000;
+  armedDel = ok ? null : { id, at: Date.now() };
+  return ok;
+};
+/** Deletes one note and keeps the book as it was for 6 s, so «Deshacer» puts it back. */
+function dropNote(id) {
+  const before = localStorage.getItem(KEY);
+  deleteNote(id);
+  if (openId === id) hide(); else render();
+  notice('');
+  offerUndo('', lang, () => { try { localStorage.setItem(KEY, before ?? '[]'); } catch { /* full */ } render(); });
+}
 function hide() {
   openId = null;
   $('#detail').hidden = true;
   $('#list').hidden = false;
   $('#start').hidden = false;
-  armedDel = false;
+  armedDel = null;
   render();
 }
 
@@ -128,11 +142,13 @@ $('#agree').addEventListener('click', () => {
   notice(ok ? W.pageSent : W.pageEmpty);
 });
 $('#delAll').addEventListener('click', () => {
-  if (!armedAll) { armedAll = true; notice(W.pageDelAllAsk); return; }
-  armedAll = false;
+  if (!armedAll || Date.now() - armedAll > 4000) { armedAll = Date.now(); notice(W.pageDelAllAsk); return; }
+  armedAll = 0;
+  const before = localStorage.getItem(KEY);
   deleteAll();
   hide();
   notice('');
+  offerUndo('', lang, () => { try { localStorage.setItem(KEY, before ?? '[]'); } catch { /* full */ } render(); });
 });
 $('#dSum').addEventListener('click', () => { if (openId && ask({ op: 'summarize', id: openId })) notice(W.pageSent); });
 $('#dCopy').addEventListener('click', async () => {
@@ -147,11 +163,9 @@ $('#dShare').addEventListener('click', async () => {
   try { if (navigator.share) await navigator.share({ title: n.title || W.resultTitle, text }); else { await navigator.clipboard.writeText(text); notice(W.pageCopied); } } catch { /* cancelled */ }
 });
 $('#dDel').addEventListener('click', () => {
-  if (!armedDel) { armedDel = true; notice(W.pageAsk); return; }
-  armedDel = false;
-  if (openId) deleteNote(openId);
-  hide();
-  notice('');
+  if (!openId) return;
+  if (!sureOf(openId)) { notice(W.pageAsk); return; }
+  dropNote(openId);
 });
 $('#dClose').addEventListener('click', () => { if (openId) hide(); else if (bridge?.done) bridge.done(); else history.back(); });
 $('#back').addEventListener('click', () => { if (openId) hide(); else if (bridge?.done) bridge.done(); else history.back(); });
