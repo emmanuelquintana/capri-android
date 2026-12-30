@@ -146,17 +146,9 @@ for sock in $SOCKS; do
 done
 adb shell input keyevent KEYCODE_BACK; sleep 1
 # ---- the guided tour of what's new, from the bell: «Ver lo nuevo (recorrido)» → «Sí, muéstrame» → 5× «Siguiente» → «Listo» ----
-adb shell am start -n $PKG/.MainActivity --ei tab 0 >/dev/null; sleep 4
-adb shell input tap 991 206; sleep 2 # the bell (campanita), top right of the Chat tab (its label is not in the view tree)
-shot 90-bell 1
-# (the button is somewhere in the popup's list: look for «recorrido» in any text, scrolling inside the popup)
-for i in $(seq 1 14); do
-  dump
-  if grep -qi 'recorrido' /tmp/ui.xml; then tap "recorrido"; break; fi
-  [ "$i" = 1 ] && echo "POPUP textos: $(python3 -c "import re;print(' | '.join(sorted({m for m in re.findall(r'text=\"([^\"]{2,60})\"', open('/tmp/ui.xml',encoding='utf-8').read())})[:40]))")"
-  adb shell input swipe 450 1500 450 900 500; sleep 1
-done
-sleep 2
+adb shell am start -n $PKG/.MainActivity --ei tab 1 >/dev/null; sleep 4
+# the button is at the bottom of Inicio (updatesBody)
+tapdown "Ver lo nuevo (recorrido)" 30; sleep 2
 shot 91-tour-ask 1
 tap "sí, muéstrame"; sleep 3
 for i in 1 2 3 4 5 6; do
