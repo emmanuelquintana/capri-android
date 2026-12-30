@@ -19,6 +19,8 @@ echo "$out" | grep -q Success || fail=1
 
 echo "=== 2) abrir la app y esperar"
 # the watch goes back to its face when the screen times out: keep it on while the test looks at the app
+# the emulator says it is on a charger: Wear OS 4 then covers everything with its charging clock
+adb shell dumpsys battery unplug >/dev/null 2>&1
 adb shell svc power stayon true >/dev/null 2>&1
 adb shell settings put system screen_off_timeout 1800000 >/dev/null 2>&1
 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
