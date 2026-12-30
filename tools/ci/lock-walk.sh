@@ -177,5 +177,5 @@ adb shell input keyevent KEYCODE_SLEEP; sleep 3; adb shell input keyevent KEYCOD
 R=$(resumed); echo "on -> $R"
 if echo "$R" | grep -q "LockScreen"; then echo "LOCK ok: on and locked, her screen opened"; else echo "LOCK FAIL: on and locked but her screen did not open"; fi
 shot 72-locked-on 1
-echo "--- logcat (lockscreen / background start)"; adb logcat -d -t 400 2>&1 | grep -i -E "lockscreen|LockScreen|Background activity|BAL_|CapriService" | tail -15 | cut -c1-220
+echo "--- logcat (lockscreen / background start)"; adb logcat -d -t 400 2>&1 | grep -i -E "CapriLock|lockscreen:|Background activity|BAL_" | tail -15 | cut -c1-220
 adb shell locksettings clear --old 1234 >/dev/null 2>&1

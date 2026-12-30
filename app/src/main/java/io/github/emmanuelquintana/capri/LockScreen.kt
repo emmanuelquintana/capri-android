@@ -93,7 +93,15 @@ object LockScreen {
     // ---- from CapriService (the screen receiver) and Ears (what is heard and said) ----
 
     fun screenOn(c: Context) {
-        if (LockScreenRules.opens(enabled(c), deviceLocked(c), canDraw(c), always(c), calledByName = false)) open(c)
+        val app = c.applicationContext
+        // the lock state can lag a moment behind the screen coming on: look at once, and again a moment later
+        fun look(why: String): Boolean {
+            val on = enabled(app); val locked = deviceLocked(app); val draw = canDraw(app); val alw = always(app)
+            android.util.Log.i("CapriLock", "$why: on=$on locked=$locked canDraw=$draw always=$alw")
+            if (LockScreenRules.opens(on, locked, draw, alw, calledByName = false)) { open(app); return true }
+            return false
+        }
+        if (!look("screen on") && enabled(app)) main.postDelayed({ if (screen.get() == null) look("screen on, again") }, 900)
     }
 
     fun screenOff() = main.post { screen.get()?.finish() }
