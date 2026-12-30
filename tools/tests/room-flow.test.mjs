@@ -124,7 +124,7 @@ test('lo que se abre con los días se avisa una vez, y las horas tranquilas espe
   assert.match(s.says[0].line, /Póster de la ciudad, Lámpara rosa/);
   assert.equal(r.check(), null, 'ya lo avisó');
   window.dev.moments.daysTogether = () => 12;
-  assert.deepEqual(r.check(), ['clock', 'cactus']);
+  assert.deepEqual(r.check(), ['clock', 'cactus', 'plush-heart']);
 });
 
 test('lo que dice en el chat: abre su cuarto, cuenta lo que sigue y prende el clima', () => {

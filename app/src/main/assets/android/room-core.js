@@ -32,6 +32,8 @@ export const ITEMS = [
   P('lights', 'wall', 'wall', 520, 150, 35, { art: true }), P('sign', 'wall', 'wall', 240, 120, 55, { art: true }), P('hangplant', 'wall', 'wall', 160, 300, 75, { art: true }),
   P('mirror', 'wall', 'wall', 170, 290, 95, { art: true }), P('banner', 'wall', 'wall', 220, 310, 130, { art: true }),
   P('plant', 'objects', 'floor', 150, 240, 0), P('cactus', 'objects', 'floor', 130, 220, 10), P('robot', 'objects', 'floor', 170, 250, 45), P('plush', 'objects', 'floor', 160, 190, 100),
+  P('plush-heart', 'objects', 'floor', 170, 215, 12, { art: true }), P('plush-gamer', 'objects', 'floor', 170, 215, 40, { art: true }), P('plush-sleepy', 'objects', 'floor', 170, 215, 65, { art: true }),
+  P('plush-witch', 'objects', 'floor', 170, 215, 85, { art: true }), P('plush-guitar', 'objects', 'floor', 170, 215, 125, { art: true }), P('plush-dragon', 'objects', 'floor', 170, 215, 180, { art: true }),
   P('books', 'objects', 'floor', 170, 120, 0), P('figures', 'objects', 'floor', 220, 150, 21), P('trophies', 'objects', 'floor', 180, 170, 90), P('vinyl', 'objects', 'floor', 210, 190, 150, { file: 'room-vinyls' }),
   P('lamp-cyan', 'lights', 'floor', 120, 400, 0), P('lamp-pink', 'lights', 'floor', 120, 400, 5), P('lamp-lava', 'lights', 'floor', 120, 400, 120), P('lamp-aurora', 'lights', 'floor', 120, 400, 300),
   P('view-city', 'view', 'view', 0, 0, 0), P('view-ocean', 'view', 'view', 0, 0, 40), P('view-mountain', 'view', 'view', 0, 0, 80, { file: 'room-view-mountains' }), P('view-space', 'view', 'view', 0, 0, 365),

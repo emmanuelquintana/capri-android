@@ -29,6 +29,11 @@ SHEETS = {
     'room-ventanas': (2, 2, ['room-view-city', 'room-view-ocean', 'room-view-mountains', 'room-view-space'], 'view'),
     'pose-room': (3, 2, ['pose-room-read', 'pose-room-tea', 'pose-room-console', 'pose-room-window', 'pose-room-stretch', 'pose-room-laptop'], 'pose'),
 }
+# single drawings sent apart (higher resolution than a sheet cell): file in the folder -> name in the room
+SINGLES = {
+    'peluches-capri/01-corazon.png': 'room-plush-heart', 'peluches-capri/02-gamer.png': 'room-plush-gamer', 'peluches-capri/03-dormida.png': 'room-plush-sleepy',
+    'peluches-capri/04-brujita.png': 'room-plush-witch', 'peluches-capri/05-guitarrista.png': 'room-plush-guitar', 'peluches-capri/06-dragon.png': 'room-plush-dragon',
+}
 W, H = 1080, 1920
 
 
@@ -103,6 +108,15 @@ def main():
             if kind == 'bg':  # (flat art with soft light: 256 colours keep it and make the file a third of the size)
                 out = out.quantize(256, method=Image.FASTOCTREE, dither=Image.FLOYDSTEINBERG)
             out.save(os.path.join(OUT, f'{f}.png'), optimize=kind in ('bg', 'view'))
+            print('ok', f, out.size)
+    for rel, f in SINGLES.items():
+        path = os.path.join(src, rel)
+        if (only and 'singles' not in only) or not os.path.exists(path):
+            continue
+        out = trim(clear_cyan(Image.open(path).convert('RGBA')))
+        if out is not None:
+            out = limit(out, 512).quantize(256, method=Image.FASTOCTREE, dither=Image.FLOYDSTEINBERG)
+            out.save(os.path.join(OUT, f'{f}.png'), optimize=True)
             print('ok', f, out.size)
     files = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith('.png'))
     with open(os.path.join(OUT, 'index.json'), 'w') as fh:

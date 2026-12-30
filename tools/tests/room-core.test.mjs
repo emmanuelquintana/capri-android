@@ -247,3 +247,20 @@ test('clima 1.18: calor = lentes, o el abanico si no los tiene; no le quita lo q
     assert.match(place, new RegExp(`\\b${id}: \\{ (at|m):`), `${id} sin lugar en wardrobe.js`);
   }
 });
+
+test('los 6 peluches nuevos: en el catálogo con su dibujo, nombre en 9 idiomas y se desbloquean con los días', async () => {
+  const fs = await import('node:fs');
+  const W = await import('../../app/src/main/assets/android/room-words.js');
+  const dir = new URL('../../app/src/main/assets/capri/assets/capri/room/', import.meta.url);
+  const idx = JSON.parse(fs.readFileSync(new URL('index.json', dir), 'utf8')).files;
+  const ids = ['plush-heart', 'plush-gamer', 'plush-sleepy', 'plush-witch', 'plush-guitar', 'plush-dragon'];
+  const days = [];
+  for (const id of ids) {
+    const it = C.itemOf(id);
+    assert.ok(it && it.group === 'objects' && it.kind === 'floor', id);
+    assert.ok(fs.existsSync(new URL(`room-${id}.png`, dir)) && idx.includes(`room-${id}`), id);
+    for (const l of ['es', 'en', 'fr', 'pt', 'ru', 'vi', 'ja', 'de', 'it']) assert.ok(W.nameOf(id, l) && W.nameOf(id, l) !== id, `${id} ${l}`);
+    days.push(it.days);
+  }
+  assert.deepEqual(days, [...days].sort((a, b) => a - b));
+});
