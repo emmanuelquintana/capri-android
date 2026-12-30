@@ -82,7 +82,12 @@ shot() {
 echo "Android $(adb shell getprop ro.build.version.release) · WebView: $(adb shell dumpsys webviewupdate | grep -m1 -o 'Current WebView package.*')"
 adb shell am start -n $PKG/.MainActivity >/dev/null
 # the emulator's launcher sometimes says it isn't responding and covers the app: keep waiting for it
-sleep 6; tap "wait"
+sleep 20
+for _ in 1 2 3 4 5 6 7 8; do
+  dump
+  grep -qi "isn't responding" /tmp/ui.xml 2>/dev/null || break
+  tap "wait"; sleep 6
+done
 shot 01-boot-early 2
 shot 02-boot 7
 tap "empezar"
@@ -151,6 +156,7 @@ SOCKS=$(adb shell cat /proc/net/unix | grep -ao "webview_devtools_remote_[0-9]*"
 echo "devtools sockets: $SOCKS"
 for sock in $SOCKS; do
   adb forward tcp:9222 localabstract:$sock
+  node tools/ci/room-art-cdp.mjs 9222; rca=$?; echo "room-art-cdp exit: $rca"
   node tools/ci/room-cdp.mjs 9222; rc=$?
   echo "room-cdp ($sock) exit: $rc"
   [ "$rc" != 2 ] && break
