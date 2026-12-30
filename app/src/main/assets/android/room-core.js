@@ -291,7 +291,7 @@ export function planWeather(kind, have, look) {
   const pickOutfit = () => warm.find((o) => have.outfits.has(o));
   if (kind.rain) {
     const t = ['umbrella', 'raincoat'].find((x) => have.things.has(x));
-    if (t) return look.things.includes(t) ? null : { patch: { things: [...look.things.filter((x) => x !== 'sunglasses'), t] }, why: 'rain' };
+    if (t) return look.things.includes(t) ? null : { patch: { things: [...look.things.filter((x) => x !== 'sunglasses' && x !== 'fan'), t] }, why: 'rain' };
     const o = pickOutfit();
     return o && !warm.includes(look.outfit) ? { patch: { outfit: o }, why: 'rain' } : null;
   }
@@ -299,7 +299,12 @@ export function planWeather(kind, have, look) {
     const o = pickOutfit();
     return o && !warm.includes(look.outfit) ? { patch: { outfit: o }, why: 'cold' } : null;
   }
-  if (kind.hot && have.things.has('sunglasses') && !look.things.includes('sunglasses')) return { patch: { things: [...look.things, 'sunglasses'] }, why: 'hot' };
+  if (kind.hot) {
+    // sunglasses first; the fan when she has no sunglasses (or already wears them): it takes the hand, so nothing she holds is replaced
+    if (have.things.has('sunglasses') && !look.things.includes('sunglasses')) return { patch: { things: [...look.things, 'sunglasses'] }, why: 'hot' };
+    const hands = new Set(['controller', 'balloon', 'moon', 'filmcam', 'monowire', 'bouquet', 'candycane', 'gift', 'umbrella']);
+    if (have.things.has('fan') && !look.things.includes('fan') && !look.things.some((t) => hands.has(t))) return { patch: { things: [...look.things, 'fan'] }, why: 'hot' };
+  }
   return null;
 }
 /** What to put back when the weather passes: the patch to restore, or null. Only what the weather itself changed. */
@@ -307,7 +312,7 @@ export function undoWeather(swap, look) {
   if (!swap) return null;
   const patch = {};
   if (swap.outfit !== look.outfit && ['invierno', 'chaqueta', 'sudadera'].includes(look.outfit)) patch.outfit = swap.outfit;
-  const weatherThings = ['umbrella', 'raincoat', 'sunglasses'];
+  const weatherThings = ['umbrella', 'raincoat', 'sunglasses', 'fan'];
   const had = new Set(swap.things);
   const now = look.things.filter((t) => !weatherThings.includes(t) || had.has(t));
   if (now.length !== look.things.length) patch.things = now;
