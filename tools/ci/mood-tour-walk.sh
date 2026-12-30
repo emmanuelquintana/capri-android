@@ -149,7 +149,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1
 adb shell am start -n $PKG/.MainActivity --ei tab 0 >/dev/null; sleep 4
 adb shell input tap 991 206; sleep 2 # the bell (campanita), top right of the Chat tab (its label is not in the view tree)
 shot 90-bell 1
-tapdown "Ver lo nuevo (recorrido)" 6; sleep 2
+tapdown "Ver lo nuevo (recorrido)" 40; sleep 2
 shot 91-tour-ask 1
 tap "sí, muéstrame"; sleep 3
 for i in 1 2 3 4 5 6; do
