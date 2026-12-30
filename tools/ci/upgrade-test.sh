@@ -83,12 +83,21 @@ snap old-01-start 2
 tap "empezar"; sleep 2
 adb shell input text "Lupita"; sleep 1
 tap "siguiente"; sleep 2
-snap old-02-ai 2
-tapdown "sin cuenta" 4
-tap "siguiente"; sleep 2
-snap old-03-perms 2
-tap "siguiente"; sleep 2
-tap "iniciar"; sleep 10
+snap old-02-size 2
+# (1.17) la bienvenida tiene más pasos (tamaño, voz, permisos…): se avanza paso a paso hasta que sale de ella
+for i in 1 2 3 4 5 6 7 8; do
+  dump
+  if grep -qi 'omitir: seguir sin clave' /tmp/ui.xml; then tap "omitir: seguir sin clave"
+  elif grep -qi 'text="sin cuenta' /tmp/ui.xml; then tap "sin cuenta"; tap "siguiente"
+  elif grep -qi 'text="iniciar\|text="listo\|text="terminar\|text="comenzar\|text="vamos\|text="entrar' /tmp/ui.xml; then
+    for w in iniciar listo terminar comenzar vamos entrar; do grep -qi "text=\"$w" /tmp/ui.xml && { tap "$w"; break; }; done
+  elif grep -qi 'text="siguiente"' /tmp/ui.xml; then tap "siguiente"
+  elif grep -qi 'text="empezar"' /tmp/ui.xml; then echo "sigue la bienvenida sin botón conocido"; break
+  else break; fi
+  sleep 3
+  snap old-03-step$i 1
+done
+sleep 8
 snap old-04-main 3
 adb shell dumpsys package $PKG | grep -m1 versionName
 # (1.18) lo que la versión publicada guardó (config.json, memory.json y ajustes): se compara después de actualizar
