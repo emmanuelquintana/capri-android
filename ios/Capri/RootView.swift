@@ -15,14 +15,14 @@ enum AppTab: Int, CaseIterable {
 
     var title: String {
         switch self {
-        case .chat: return "Chat"
-        case .news: return "Novedades"
-        case .capri: return "Capri"
-        case .games: return "Juegos"
-        case .sleep: return "Sueño"
-        case .closet: return "Vestuario"
-        case .music: return "Música"
-        case .settings: return "Ajustes"
+        case .chat: return T("Chat")
+        case .news: return T("Novedades")
+        case .capri: return T("Capri")
+        case .games: return T("Juegos")
+        case .sleep: return T("Sueño")
+        case .closet: return T("Vestuario")
+        case .music: return T("Música")
+        case .settings: return T("Ajustes")
         }
     }
 
@@ -310,12 +310,12 @@ struct RootView: View {
             // (1.16.0) la oferta de Tu recap, una vez tras actualizar, después de la del oído (nunca las dos a la vez)
             if !showWelcome, !showEarsOffer, RecapStore.offerDue() { showRecapOffer = true }
         }
-        .alert("Motor de voz nuevo", isPresented: $showEarsOffer) {
-            Button("Sí, bajarlo") { EarsController.shared.offerAccepted() }
-            Button("Más tarde") { EarsController.shared.offerLater() }
-            Button("No, gracias", role: .cancel) { EarsController.shared.offerNever() }
+        .alert(T("Motor de voz nuevo"), isPresented: $showEarsOffer) {
+            Button(T("Sí, bajarlo")) { EarsController.shared.offerAccepted() }
+            Button(T("Más tarde")) { EarsController.shared.offerLater() }
+            Button(T("No, gracias"), role: .cancel) { EarsController.shared.offerNever() }
         } message: {
-            Text("Capri ya puede oír su nombre sin que toques nada: dile «Oye Capri» con el chat abierto. Hay que bajar unos modelos con Wi-Fi (unos \(max(EarsController.shared.needMb, 1)) MB). ¿Lo bajo?")
+            Text(String(format: T("Capri ya puede oír su nombre sin que toques nada: dile «Oye Capri» con el chat abierto. Hay que bajar unos modelos con Wi-Fi (unos %d MB). ¿Lo bajo?"), max(EarsController.shared.needMb, 1)))
         }
         .alert(SetupText.text(.metered, mb: max(ears.needMb, 1)), isPresented: $ears.confirmCellular) {
             Button(SetupText.text(.cont)) { EarsController.shared.continueOnCellular() }

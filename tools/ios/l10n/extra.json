@@ -5131,5 +5131,1285 @@
 "pt": "Voltar ao app completo",
 "ru": "Вернуться к полному приложению",
 "vi": "Quay lại ứng dụng đầy đủ"
+},
+"21": {
+"de": "21",
+"en": "21",
+"fr": "21",
+"it": "21",
+"ja": "21",
+"pt": "21",
+"ru": "21",
+"vi": "21"
+},
+"Abrir la sala de juegos": {
+"de": "Spielhalle öffnen",
+"en": "Open the arcade",
+"fr": "Ouvrir la salle de jeux",
+"it": "Apri la sala giochi",
+"ja": "ゲームセンターを開く",
+"pt": "Abrir a sala de jogos",
+"ru": "Открыть игровой зал",
+"vi": "Mở khu trò chơi"
+},
+"Abrir la sección": {
+"de": "Bereich öffnen",
+"en": "Open section",
+"fr": "Ouvrir la section",
+"it": "Apri la sezione",
+"ja": "セクションを開く",
+"pt": "Abrir a seção",
+"ru": "Открыть раздел",
+"vi": "Mở mục"
+},
+"Actualizaciones": {
+"de": "Updates",
+"en": "Updates",
+"fr": "Mises à jour",
+"it": "Aggiornamenti",
+"ja": "アップデート",
+"pt": "Atualizações",
+"ru": "Обновления",
+"vi": "Cập nhật"
+},
+"Adivina el número": {
+"de": "Zahl raten",
+"en": "Guess the number",
+"fr": "Devine le nombre",
+"it": "Indovina il numero",
+"ja": "数当て",
+"pt": "Adivinhe o número",
+"ru": "Угадай число",
+"vi": "Đoán số"
+},
+"Agitar el teléfono": {
+"de": "Handy schütteln",
+"en": "Shake the phone",
+"fr": "Secouer le téléphone",
+"it": "Scuotere il telefono",
+"ja": "スマホを振る",
+"pt": "Sacudir o celular",
+"ru": "Встряхнуть телефон",
+"vi": "Lắc điện thoại"
+},
+"Ahorcado": {
+"de": "Galgenmännchen",
+"en": "Hangman",
+"fr": "Pendu",
+"it": "Impiccato",
+"ja": "ハングマン",
+"pt": "Forca",
+"ru": "Виселица",
+"vi": "Treo cổ"
+},
+"Ahorro de batería": {
+"de": "Akkusparer",
+"en": "Battery saver",
+"fr": "Économie de batterie",
+"it": "Risparmio batteria",
+"ja": "バッテリーセーバー",
+"pt": "Economia de bateria",
+"ru": "Экономия заряда",
+"vi": "Tiết kiệm pin"
+},
+"Ajedrez": {
+"de": "Schach",
+"en": "Chess",
+"fr": "Échecs",
+"it": "Scacchi",
+"ja": "チェス",
+"pt": "Xadrez",
+"ru": "Шахматы",
+"vi": "Cờ vua"
+},
+"Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa. También puedes decirle «Capri, juguemos».": {
+"de": "Schach, Minesweeper, 21, Tic-Tac-Toe, Ping Pong, Schere-Stein-Papier, Vier gewinnt, Memory und die neuronale Sequenz, hier auf deinem Handy ohne Internet. Sie spielt gegen dich und sagt, was sie denkt. Du kannst ihr auch sagen: „Capri, lass uns spielen“.",
+"en": "Chess, minesweeper, 21, tic-tac-toe, ping pong, rock-paper-scissors, Connect 4, memory and the neural sequence, here on your phone with no internet. She plays against you and says what she thinks. You can also tell her “Capri, let’s play”.",
+"fr": "Échecs, démineur, 21, morpion, ping-pong, pierre-feuille-ciseaux, Puissance 4, memory et la séquence neurale, ici sur ton téléphone, sans internet. Elle joue contre toi et dit ce qu’elle en pense. Tu peux aussi lui dire « Capri, on joue ».",
+"it": "Scacchi, campo minato, 21, tris, ping pong, sasso-carta-forbici, Forza 4, memory e la sequenza neurale, qui sul tuo telefono senza internet. Gioca contro di te e dice cosa ne pensa. Puoi anche dirle “Capri, giochiamo”.",
+"ja": "チェス、マインスイーパー、21、三目並べ、ピンポン、じゃんけん、コネクトフォー、神経衰弱、ニューラルシーケンスを、ネットなしでスマホで。彼女が対戦して感想を言います。「カプリ、遊ぼう」でもOK。",
+"pt": "Xadrez, campo minado, 21, jogo da velha, pingue-pongue, pedra-papel-tesoura, Lig 4, jogo da memória e a sequência neural, aqui no seu celular e sem internet. Ela joga contra você e diz o que pensa. Você também pode dizer “Capri, vamos jogar”.",
+"ru": "Шахматы, сапёр, 21, крестики-нолики, пинг-понг, камень-ножницы-бумага, четыре в ряд, мемори и нейропоследовательность прямо на телефоне, без интернета. Она играет против тебя и говорит, что думает. Можно сказать ей «Капри, давай сыграем».",
+"vi": "Cờ vua, dò mìn, 21, cờ ca-rô, bóng bàn, oẳn tù tì, Connect 4, trí nhớ và chuỗi thần kinh, ngay trên điện thoại, không cần mạng. Cô ấy chơi với bạn và nói suy nghĩ của mình. Bạn cũng có thể nói “Capri, chơi đi”."
+},
+"Ajustes": {
+"de": "Einstellungen",
+"en": "Settings",
+"fr": "Réglages",
+"it": "Impostazioni",
+"ja": "設定",
+"pt": "Ajustes",
+"ru": "Настройки",
+"vi": "Cài đặt"
+},
+"Ajustes de voz": {
+"de": "Spracheinstellungen",
+"en": "Voice settings",
+"fr": "Réglages de la voix",
+"it": "Impostazioni voce",
+"ja": "音声設定",
+"pt": "Ajustes de voz",
+"ru": "Настройки голоса",
+"vi": "Cài đặt giọng nói"
+},
+"Ajustes personales": {
+"de": "Persönliche Einstellungen",
+"en": "Personal settings",
+"fr": "Réglages personnels",
+"it": "Impostazioni personali",
+"ja": "個人設定",
+"pt": "Ajustes pessoais",
+"ru": "Личные настройки",
+"vi": "Cài đặt cá nhân"
+},
+"Apagón": {
+"de": "Blackout",
+"en": "Blackout",
+"fr": "Coupure",
+"it": "Blackout",
+"ja": "停電",
+"pt": "Apagão",
+"ru": "Блэкаут",
+"vi": "Mất điện"
+},
+"Arcade y reflejos": {
+"de": "Arcade & Reflexe",
+"en": "Arcade and reflexes",
+"fr": "Arcade et réflexes",
+"it": "Arcade e riflessi",
+"ja": "アーケード・反射",
+"pt": "Arcade e reflexos",
+"ru": "Аркады и рефлексы",
+"vi": "Arcade & phản xạ"
+},
+"Atrapa regalos": {
+"de": "Geschenke fangen",
+"en": "Catch the gifts",
+"fr": "Attrape les cadeaux",
+"it": "Prendi i regali",
+"ja": "プレゼントキャッチ",
+"pt": "Pegue os presentes",
+"ru": "Лови подарки",
+"vi": "Hứng quà"
+},
+"Automático": {
+"de": "Automatisch",
+"en": "Automatic",
+"fr": "Automatique",
+"it": "Automatica",
+"ja": "自動",
+"pt": "Automático",
+"ru": "Автоматически",
+"vi": "Tự động"
+},
+"Avisos de batería": {
+"de": "Akku-Hinweise",
+"en": "Battery alerts",
+"fr": "Alertes de batterie",
+"it": "Avvisi batteria",
+"ja": "バッテリー通知",
+"pt": "Avisos de bateria",
+"ru": "Уведомления о батарее",
+"vi": "Cảnh báo pin"
+},
+"Bajar su voz": {
+"de": "Ihre Stimme laden",
+"en": "Get her voice",
+"fr": "Télécharger sa voix",
+"it": "Scarica la sua voce",
+"ja": "声をダウンロード",
+"pt": "Baixar a voz dela",
+"ru": "Скачать её голос",
+"vi": "Tải giọng cô ấy"
+},
+"Borrar búsqueda": {
+"de": "Suche löschen",
+"en": "Clear search",
+"fr": "Effacer la recherche",
+"it": "Cancella ricerca",
+"ja": "検索をクリア",
+"pt": "Limpar busca",
+"ru": "Очистить поиск",
+"vi": "Xóa tìm kiếm"
+},
+"Buenas noches. ¿Qué tal te fue hoy?": {
+"de": "Guten Abend. Wie war dein Tag heute?",
+"en": "Good evening. How did your day go?",
+"fr": "Bonsoir. Comment s'est passée ta journée ?",
+"it": "Buonasera. Com'è andata oggi?",
+"ja": "こんばんは。今日はどうだった？",
+"pt": "Boa noite. Como foi seu dia hoje?",
+"ru": "Добрый вечер. Как прошёл твой день?",
+"vi": "Chào buổi tối. Hôm nay của bạn thế nào?"
+},
+"Buenos días. Hoy huele a café y a buenas combinaciones.": {
+"de": "Guten Morgen. Heute riecht es nach Kaffee und guten Kombinationen.",
+"en": "Good morning. Today smells like coffee and good combinations.",
+"fr": "Bonjour. Aujourd'hui ça sent le café et les bonnes associations.",
+"it": "Buongiorno. Oggi sa di caffè e di bei abbinamenti.",
+"ja": "おはよう。今日はコーヒーの香りと素敵な組み合わせの予感。",
+"pt": "Bom dia. Hoje cheira a café e a boas combinações.",
+"ru": "Доброе утро. Сегодня пахнет кофе и удачными сочетаниями.",
+"vi": "Chào buổi sáng. Hôm nay thoang thoảng mùi cà phê và những phối đồ hợp ý."
+},
+"Busca cualquier cosa en Capri": {
+"de": "Suche alles in Capri",
+"en": "Search anything in Capri",
+"fr": "Cherche n’importe quoi dans Capri",
+"it": "Cerca qualsiasi cosa in Capri",
+"ja": "Capri内を何でも検索",
+"pt": "Busque qualquer coisa no Capri",
+"ru": "Ищи что угодно в Capri",
+"vi": "Tìm bất cứ thứ gì trong Capri"
+},
+"Buscaminas": {
+"de": "Minesweeper",
+"en": "Minesweeper",
+"fr": "Démineur",
+"it": "Campo minato",
+"ja": "マインスイーパー",
+"pt": "Campo minado",
+"ru": "Сапёр",
+"vi": "Dò mìn"
+},
+"Buscar actualización ahora": {
+"de": "Jetzt nach Update suchen",
+"en": "Check for updates now",
+"fr": "Rechercher une mise à jour maintenant",
+"it": "Cerca aggiornamenti ora",
+"ja": "今すぐアップデートを確認",
+"pt": "Procurar atualização agora",
+"ru": "Проверить обновления сейчас",
+"vi": "Kiểm tra cập nhật ngay bây giờ"
+},
+"Cable neural": {
+"de": "Neuralkabel",
+"en": "Neural cable",
+"fr": "Câble neural",
+"it": "Cavo neurale",
+"ja": "ニューラルケーブル",
+"pt": "Cabo neural",
+"ru": "Нейрокабель",
+"vi": "Cáp thần kinh"
+},
+"Capri": {
+"de": "Capri",
+"en": "Capri",
+"fr": "Capri",
+"it": "Capri",
+"ja": "Capri",
+"pt": "Capri",
+"ru": "Капри",
+"vi": "Capri"
+},
+"Capri en el juego": {
+"de": "Capri im Spiel",
+"en": "Capri in the game",
+"fr": "Capri dans le jeu",
+"it": "Capri nel gioco",
+"ja": "ゲーム内のCapri",
+"pt": "A Capri no jogo",
+"ru": "Capri в игре",
+"vi": "Capri trong trò chơi"
+},
+"Capri en tu pantalla": {
+"de": "Capri auf deinem Bildschirm",
+"en": "Capri on your screen",
+"fr": "Capri sur ton écran",
+"it": "Capri sul tuo schermo",
+"ja": "画面の上のカプリ",
+"pt": "Capri na sua tela",
+"ru": "Капри на твоём экране",
+"vi": "Capri trên màn hình của bạn"
+},
+"Capri ya puede oír su nombre sin que toques nada: dile «Oye Capri» con el chat abierto. Hay que bajar unos modelos con Wi-Fi (unos %d MB). ¿Lo bajo?": {
+"de": "Capri kann jetzt ihren Namen hören, ohne dass du etwas tun musst: Sag «Hey Capri», wenn der Chat offen ist. Dafür müssen ein paar Modelle über WLAN geladen werden (etwa %d MB). Soll ich sie laden?",
+"en": "Capri can now hear her name without you touching anything: say «Hey Capri» with the chat open. A few models need to be downloaded over Wi-Fi (about %d MB). Should I download them?",
+"fr": "Capri peut maintenant entendre son nom sans que tu touches à rien : dis « Hé Capri » avec le chat ouvert. Il faut télécharger quelques modèles en Wi-Fi (environ %d Mo). Je les télécharge ?",
+"it": "Capri ora sente il suo nome senza che tu debba toccare nulla: di' «Ehi Capri» con la chat aperta. Vanno scaricati alcuni modelli con il Wi-Fi (circa %d MB). Li scarico?",
+"ja": "チャットを開いて「ねえ、カプリ」と言えば、何も触らなくてもCapriが呼びかけに気づきます。モデルを Wi-Fi でダウンロードする必要があります（約 %d MB）。ダウンロードしますか？",
+"pt": "A Capri já consegue ouvir o nome dela sem você mexer em nada: diga «Oi Capri» com o chat aberto. É preciso baixar alguns modelos pelo Wi-Fi (cerca de %d MB). Eu baixo?",
+"ru": "Capri теперь слышит своё имя без всяких действий: скажите «Эй, Capri», когда открыт чат. Нужно скачать несколько моделей по Wi-Fi (около %d МБ). Скачать?",
+"vi": "Giờ Capri có thể nghe thấy tên mình mà bạn không cần chạm vào gì: khi đang mở khung chat, hãy nói «Này Capri». Cần tải một số mô hình qua Wi-Fi (khoảng %d MB). Tôi tải xuống nhé?"
+},
+"Carrera de dados": {
+"de": "Würfelrennen",
+"en": "Dice race",
+"fr": "Course de dés",
+"it": "Corsa di dadi",
+"ja": "ダイスレース",
+"pt": "Corrida de dados",
+"ru": "Гонка костей",
+"vi": "Đua xúc xắc"
+},
+"Casa inteligente": {
+"de": "Smart Home",
+"en": "Smart home",
+"fr": "Maison connectée",
+"it": "Casa intelligente",
+"ja": "スマートホーム",
+"pt": "Casa inteligente",
+"ru": "Умный дом",
+"vi": "Nhà thông minh"
+},
+"Chat": {
+"de": "Chat",
+"en": "Chat",
+"fr": "Chat",
+"it": "Chat",
+"ja": "チャット",
+"pt": "Chat",
+"ru": "Чат",
+"vi": "Chat"
+},
+"Cobalto": {
+"de": "Kobalt",
+"en": "Cobalt",
+"fr": "Cobalt",
+"it": "Cobalto",
+"ja": "コバルト",
+"pt": "Cobalto",
+"ru": "Кобальт",
+"vi": "Cobalt"
+},
+"Comandos": {
+"de": "Befehle",
+"en": "Commands",
+"fr": "Commandes",
+"it": "Comandi",
+"ja": "コマンド",
+"pt": "Comandos",
+"ru": "Команды",
+"vi": "Lệnh"
+},
+"Comunidad": {
+"de": "Community",
+"en": "Community",
+"fr": "Communauté",
+"it": "Community",
+"ja": "コミュニティ",
+"pt": "Comunidade",
+"ru": "Сообщество",
+"vi": "Cộng đồng"
+},
+"Conecta 4": {
+"de": "Vier gewinnt",
+"en": "Connect 4",
+"fr": "Puissance 4",
+"it": "Forza 4",
+"ja": "コネクトフォー",
+"pt": "Lig 4",
+"ru": "Четыре в ряд",
+"vi": "Connect 4"
+},
+"Consejos mientras juegas": {
+"de": "Tipps beim Spielen",
+"en": "Tips while you play",
+"fr": "Conseils pendant que tu joues",
+"it": "Consigli mentre giochi",
+"ja": "プレイ中のヒント",
+"pt": "Dicas enquanto você joga",
+"ru": "Советы в игре",
+"vi": "Mẹo khi chơi"
+},
+"Crea tu propia Capri": {
+"de": "Erstelle deine eigene Capri",
+"en": "Create your own Capri",
+"fr": "Crée ta propre Capri",
+"it": "Crea la tua Capri",
+"ja": "自分だけのCapriを作ろう",
+"pt": "Crie sua própria Capri",
+"ru": "Создай свою Капри",
+"vi": "Tạo Capri của riêng bạn"
+},
+"Cuéntale a Emma qué pasó, directo a Discord": {
+"de": "Erzähl Emma, was passiert ist, direkt auf Discord.",
+"en": "Tell Emma what happened, straight to Discord.",
+"fr": "Raconte à Emma ce qui s’est passé, directement sur Discord.",
+"it": "Racconta a Emma cosa è successo, direttamente su Discord.",
+"ja": "何があったかエマに直接Discordで伝えます。",
+"pt": "Conte para a Emma o que aconteceu, direto no Discord.",
+"ru": "Расскажи Эмме, что случилось, — прямо в Discord.",
+"vi": "Kể cho Emma chuyện gì đã xảy ra, gửi thẳng đến Discord."
+},
+"Cómo suena": {
+"de": "Wie sie klingt",
+"en": "How she sounds",
+"fr": "Comment elle sonne",
+"it": "Come suona",
+"ja": "声の感じ",
+"pt": "Como ela soa",
+"ru": "Как она звучит",
+"vi": "Giọng cô ấy nghe thế nào"
+},
+"Descansos": {
+"de": "Pausen",
+"en": "Breaks",
+"fr": "Pauses",
+"it": "Pause",
+"ja": "休憩",
+"pt": "Pausas",
+"ru": "Перерывы",
+"vi": "Nghỉ giải lao"
+},
+"Donar": {
+"de": "Spenden",
+"en": "Donate",
+"fr": "Faire un don",
+"it": "Dona",
+"ja": "寄付",
+"pt": "Doar",
+"ru": "Поддержать",
+"vi": "Ủng hộ"
+},
+"En iPhone Capri no puede flotar sobre otras apps, pero te mira desde la esquina de la sala de juegos.": {
+"de": "Auf dem iPhone kann Capri nicht über anderen Apps schweben, aber sie schaut dir aus der Ecke des Spielraums zu.",
+"en": "On iPhone, Capri can't float over other apps, but she watches you from the corner of the game room.",
+"fr": "Sur iPhone, Capri ne peut pas flotter au-dessus des autres apps, mais elle te regarde depuis le coin de la salle de jeux.",
+"it": "Su iPhone Capri non può fluttuare sopra le altre app, ma ti guarda dall'angolo della sala giochi.",
+"ja": "iPhoneでは、Capriは他のAppの上に浮かぶことはできませんが、ゲームルームの隅からあなたを見守っています。",
+"pt": "No iPhone, a Capri não pode flutuar sobre outros apps, mas olha para você do canto da sala de jogos.",
+"ru": "На iPhone Capri не может парить поверх других приложений, но смотрит на тебя из угла игровой комнаты.",
+"vi": "Trên iPhone, Capri không thể nổi trên các ứng dụng khác, nhưng cô ấy vẫn dõi theo bạn từ góc phòng trò chơi."
+},
+"Entrar al Discord": {
+"de": "Dem Discord beitreten",
+"en": "Join the Discord",
+"fr": "Rejoindre le Discord",
+"it": "Entra nel Discord",
+"ja": "Discordに参加",
+"pt": "Entrar no Discord",
+"ru": "Зайти в Discord",
+"vi": "Vào Discord"
+},
+"Es tarde. Descansa, que yo también me voy a dormir.": {
+"de": "Es ist spät. Ruh dich aus, ich gehe auch schlafen.",
+"en": "It's late. Get some rest, I'm off to sleep too.",
+"fr": "Il est tard. Repose-toi, moi aussi je vais dormir.",
+"it": "È tardi. Riposa, che anch'io vado a dormire.",
+"ja": "もう遅いわ。ゆっくり休んで、私もそろそろ寝るね。",
+"pt": "Está tarde. Descansa, que eu também vou dormir.",
+"ru": "Уже поздно. Отдыхай, я тоже ложусь спать.",
+"vi": "Muộn rồi. Bạn nghỉ đi, mình cũng sắp đi ngủ đây."
+},
+"Estrategia y mesa": {
+"de": "Strategie & Brett",
+"en": "Strategy and tabletop",
+"fr": "Stratégie et table",
+"it": "Strategia e tavolo",
+"ja": "戦略・ボードゲーム",
+"pt": "Estratégia e mesa",
+"ru": "Стратегия и настолки",
+"vi": "Chiến thuật & bàn cờ"
+},
+"Frase de Capri": {
+"de": "Capri-Satz",
+"en": "Capri's line",
+"fr": "Phrase de Capri",
+"it": "Frase di Capri",
+"ja": "Capriのひとこと",
+"pt": "Frase da Capri",
+"ru": "Фраза Capri",
+"vi": "Câu nói của Capri"
+},
+"Funciones": {
+"de": "Funktionen",
+"en": "Functions",
+"fr": "Fonctions",
+"it": "Funzioni",
+"ja": "機能",
+"pt": "Funções",
+"ru": "Функции",
+"vi": "Chức năng"
+},
+"Fusión": {
+"de": "Verschmelzen",
+"en": "Merge",
+"fr": "Fusion",
+"it": "Fusione",
+"ja": "マージ",
+"pt": "Fusão",
+"ru": "Слияние",
+"vi": "Gộp số"
+},
+"Hackeo": {
+"de": "Hack",
+"en": "Hack",
+"fr": "Piratage",
+"it": "Hack",
+"ja": "ハッキング",
+"pt": "Invasão",
+"ru": "Взлом",
+"vi": "Xâm nhập"
+},
+"Historial": {
+"de": "Verlauf",
+"en": "History",
+"fr": "Historique",
+"it": "Cronologia",
+"ja": "履歴",
+"pt": "Histórico",
+"ru": "История",
+"vi": "Lịch sử"
+},
+"Historial y neurodanzas": {
+"de": "Verlauf und Neurotänze",
+"en": "History and neurodances",
+"fr": "Historique et neurodanses",
+"it": "Cronologia e neurodanze",
+"ja": "履歴とニューロダンス",
+"pt": "Histórico e neurodanças",
+"ru": "История и нейротанцы",
+"vi": "Lịch sử và neurodance"
+},
+"Idioma y su IA": {
+"de": "Sprache und ihre KI",
+"en": "Language and her AI",
+"fr": "Langue et son IA",
+"it": "Lingua e la sua IA",
+"ja": "言語と彼女のAI",
+"pt": "Idioma e a IA dela",
+"ru": "Язык и её ИИ",
+"vi": "Ngôn ngữ và AI của cô ấy"
+},
+"Intervalo de pantalla": {
+"de": "Bildschirmintervall",
+"en": "Screen interval",
+"fr": "Intervalle de capture",
+"it": "Intervallo schermo",
+"ja": "画面の確認間隔",
+"pt": "Intervalo da tela",
+"ru": "Интервал экрана",
+"vi": "Khoảng cách xem màn hình"
+},
+"Intrusión": {
+"de": "Einbruch",
+"en": "Breach",
+"fr": "Intrusion",
+"it": "Intrusione",
+"ja": "侵入",
+"pt": "Invasão",
+"ru": "Вторжение",
+"vi": "Xâm nhập"
+},
+"Juegos": {
+"de": "Spiele",
+"en": "Games",
+"fr": "Jeux",
+"it": "Giochi",
+"ja": "ゲーム",
+"pt": "Jogos",
+"ru": "Игры",
+"vi": "Trò chơi"
+},
+"La licencia no está en esta versión de la app.": {
+"de": "Die Lizenz ist in dieser Version der App nicht enthalten.",
+"en": "The license is not included in this version of the app.",
+"fr": "La licence n'est pas incluse dans cette version de l'application.",
+"it": "La licenza non è inclusa in questa versione dell'app.",
+"ja": "このバージョンのアプリにはライセンスが含まれていません。",
+"pt": "A licença não está incluída nesta versão do app.",
+"ru": "Лицензии нет в этой версии приложения.",
+"vi": "Giấy phép không có trong phiên bản ứng dụng này."
+},
+"Licencia": {
+"de": "Lizenz",
+"en": "License",
+"fr": "Licence",
+"it": "Licenza",
+"ja": "ライセンス",
+"pt": "Licença",
+"ru": "Лицензия",
+"vi": "Giấy phép"
+},
+"Lo que le puedes pedir a Capri: escríbele o dicta en su chat, cambia de traje en Trajes y ajusta el modo bajo consumo y la voz en Ajustes.": {
+"de": "Was du Capri sagen kannst: Schreib ihr oder diktiere im Chat, wechsle das Outfit unter Outfits und stell den Stromsparmodus und die Stimme in den Einstellungen ein.",
+"en": "What you can ask Capri: write to her or dictate in her chat, change outfit in Outfits, and adjust low-power mode and her voice in Settings.",
+"fr": "Ce que tu peux demander à Capri : écris-lui ou dicte dans son chat, change de tenue dans Tenues, et règle le mode économie d'énergie et sa voix dans Réglages.",
+"it": "Quello che puoi chiedere a Capri: scrivile o detta nella sua chat, cambia outfit in Outfit e regola la modalità risparmio energetico e la voce nelle Impostazioni.",
+"ja": "Capriへのお願い: チャットで書くか話しかけてください。衣装は「衣装」で変えられ、省電力モードと声は設定で調整できます。",
+"pt": "O que você pode pedir à Capri: escreva ou dite no chat dela, troque de roupa em Roupas e ajuste o modo de baixo consumo e a voz em Ajustes.",
+"ru": "Что можно попросить у Capri: напишите ей или продиктуйте в её чате, смените наряд во вкладке «Наряды», а режим экономии и голос настройте в «Настройках».",
+"vi": "Bạn có thể nhờ Capri: nhắn hoặc đọc chính tả trong khung chat của cô ấy, đổi trang phục ở mục Trang phục, và chỉnh chế độ tiết kiệm pin cùng giọng nói trong Cài đặt."
+},
+"Mayor o menor": {
+"de": "Höher oder tiefer",
+"en": "Higher or lower",
+"fr": "Plus ou moins",
+"it": "Più alto o più basso",
+"ja": "ハイ＆ロー",
+"pt": "Maior ou menor",
+"ru": "Больше или меньше",
+"vi": "Lớn hay nhỏ"
+},
+"Memorama": {
+"de": "Memory",
+"en": "Memory",
+"fr": "Memory",
+"it": "Memory",
+"ja": "神経衰弱",
+"pt": "Memória",
+"ru": "Мемори",
+"vi": "Trí nhớ"
+},
+"Mente y lógica": {
+"de": "Denken & Logik",
+"en": "Mind and logic",
+"fr": "Esprit et logique",
+"it": "Mente e logica",
+"ja": "頭脳・ロジック",
+"pt": "Mente e lógica",
+"ru": "Логика и мышление",
+"vi": "Trí óc & logic"
+},
+"Micrófono": {
+"de": "Mikrofon",
+"en": "Microphone",
+"fr": "Microphone",
+"it": "Microfono",
+"ja": "マイク",
+"pt": "Microfone",
+"ru": "Микрофон",
+"vi": "Micro"
+},
+"Modo fantasma": {
+"de": "Geistermodus",
+"en": "Ghost mode",
+"fr": "Mode fantôme",
+"it": "Modalità fantasma",
+"ja": "ゴーストモード",
+"pt": "Modo fantasma",
+"ru": "Режим призрака",
+"vi": "Chế độ bóng ma"
+},
+"Modo ligero": {
+"de": "leichter Modus",
+"en": "light mode",
+"fr": "mode léger",
+"it": "modalità leggera",
+"ja": "ライトモード",
+"pt": "modo leve",
+"ru": "лёгкий режим",
+"vi": "chế độ nhẹ"
+},
+"Modos": {
+"de": "Modi",
+"en": "Modes",
+"fr": "Modes",
+"it": "Modalità",
+"ja": "モード",
+"pt": "Modos",
+"ru": "Режимы",
+"vi": "Chế độ"
+},
+"Motor de voz nuevo": {
+"de": "Neue Sprach-Engine",
+"en": "New voice engine",
+"fr": "Nouveau moteur vocal",
+"it": "Nuovo motore vocale",
+"ja": "新しい音声エンジン",
+"pt": "Novo motor de voz",
+"ru": "Новый голосовой движок",
+"vi": "Công cụ giọng nói mới"
+},
+"Movimiento": {
+"de": "Bewegung",
+"en": "Movement",
+"fr": "Mouvement",
+"it": "Movimento",
+"ja": "動き",
+"pt": "Movimento",
+"ru": "Движение",
+"vi": "Chuyển động"
+},
+"Más tarde": {
+"de": "Später",
+"en": "Later",
+"fr": "Plus tard",
+"it": "Più tardi",
+"ja": "あとで",
+"pt": "Mais tarde",
+"ru": "Позже",
+"vi": "Để sau"
+},
+"Música": {
+"de": "Musik",
+"en": "Music",
+"fr": "Musique",
+"it": "Musica",
+"ja": "音楽",
+"pt": "Música",
+"ru": "Музыка",
+"vi": "Nhạc"
+},
+"Nada con ese nombre en Capri.": {
+"de": "Nichts mit diesem Namen in Capri.",
+"en": "Nothing with that name in Capri.",
+"fr": "Rien de tel dans Capri.",
+"it": "Niente con quel nome in Capri.",
+"ja": "Capriにその名前のものはありません。",
+"pt": "Nada com esse nome na Capri.",
+"ru": "В Capri ничего с таким названием нет.",
+"vi": "Không có gì tên như vậy trong Capri."
+},
+"No, gracias": {
+"de": "Nein, danke",
+"en": "No, thanks",
+"fr": "Non merci",
+"it": "No, grazie",
+"ja": "いいえ",
+"pt": "Não, obrigado",
+"ru": "Нет, спасибо",
+"vi": "Không, cảm ơn"
+},
+"Noche tranquila. Mañana elegimos algo bonito.": {
+"de": "Ruhige Nacht. Morgen suchen wir etwas Schönes aus.",
+"en": "A quiet night. Tomorrow we'll pick something pretty.",
+"fr": "Nuit calme. Demain, on choisira quelque chose de joli.",
+"it": "Notte tranquilla. Domani scegliamo qualcosa di bello.",
+"ja": "静かな夜ね。明日は素敵なものを選びましょう。",
+"pt": "Noite tranquila. Amanhã escolhemos algo bonito.",
+"ru": "Тихий вечер. Завтра выберем что-нибудь красивое.",
+"vi": "Đêm yên tĩnh. Mai mình chọn đồ đẹp nhé."
+},
+"Noticias": {
+"de": "Nachrichten",
+"en": "News",
+"fr": "Actus",
+"it": "Notizie",
+"ja": "ニュース",
+"pt": "Notícias",
+"ru": "Новости",
+"vi": "Tin tức"
+},
+"Noticias del día": {
+"de": "Nachrichten des Tages",
+"en": "Daily headlines",
+"fr": "Actualités du jour",
+"it": "Notizie del giorno",
+"ja": "今日のニュース",
+"pt": "Notícias do dia",
+"ru": "Новости дня",
+"vi": "Tin tức trong ngày"
+},
+"Novedades": {
+"de": "Neuigkeiten",
+"en": "What's new",
+"fr": "Nouveautés",
+"it": "Novità",
+"ja": "新着",
+"pt": "Novidades",
+"ru": "Новое",
+"vi": "Có gì mới"
+},
+"Nuevo": {
+"de": "NEU",
+"en": "NEW",
+"fr": "NOUVEAU",
+"it": "NUOVO",
+"ja": "NEW",
+"pt": "NOVO",
+"ru": "НОВОЕ",
+"vi": "MỚI"
+},
+"Pantalla": {
+"de": "Bildschirm",
+"en": "Screen",
+"fr": "Écran",
+"it": "Schermo",
+"ja": "画面",
+"pt": "Tela",
+"ru": "Экран",
+"vi": "Màn hình"
+},
+"Permisos": {
+"de": "Berechtigungen",
+"en": "Permissions",
+"fr": "Autorisations",
+"it": "Permessi",
+"ja": "権限",
+"pt": "Permissões",
+"ru": "Разрешения",
+"vi": "Quyền"
+},
+"Personalidad de Capri": {
+"de": "Capris Persönlichkeit",
+"en": "Capri's personality",
+"fr": "Personnalité de Capri",
+"it": "Personalità di Capri",
+"ja": "カプリの性格",
+"pt": "Personalidade da Capri",
+"ru": "Характер Капри",
+"vi": "Tính cách của Capri"
+},
+"Personalizar": {
+"de": "Anpassen",
+"en": "Customize",
+"fr": "Personnaliser",
+"it": "Personalizza",
+"ja": "カスタマイズ",
+"pt": "Personalizar",
+"ru": "Облик",
+"vi": "Tùy chỉnh"
+},
+"Piedra, papel o tijera": {
+"de": "Schere, Stein, Papier",
+"en": "Rock paper scissors",
+"fr": "Pierre-feuille-ciseaux",
+"it": "Sasso, carta, forbici",
+"ja": "じゃんけん",
+"pt": "Pedra, papel e tesoura",
+"ru": "Камень-ножницы-бумага",
+"vi": "Oẳn tù tì"
+},
+"Pinball": {
+"de": "Pinball",
+"en": "Pinball",
+"fr": "Flipper",
+"it": "Pinball",
+"ja": "ピンボール",
+"pt": "Pinball",
+"ru": "Пинбол",
+"vi": "Pinball"
+},
+"Ping pong": {
+"de": "Ping Pong",
+"en": "Ping pong",
+"fr": "Ping-pong",
+"it": "Ping pong",
+"ja": "ピンポン",
+"pt": "Pingue-pongue",
+"ru": "Пинг-понг",
+"vi": "Bóng bàn"
+},
+"Plegar la sección": {
+"de": "Bereich einklappen",
+"en": "Collapse section",
+"fr": "Replier la section",
+"it": "Chiudi la sezione",
+"ja": "セクションを閉じる",
+"pt": "Recolher a seção",
+"ru": "Свернуть раздел",
+"vi": "Thu gọn mục"
+},
+"Que se vista sola": {
+"de": "Sie zieht sich selbst an",
+"en": "She dresses herself",
+"fr": "Elle s’habille seule",
+"it": "Si veste da sola",
+"ja": "自分で着替える",
+"pt": "Ela se veste sozinha",
+"ru": "Одевается сама",
+"vi": "Cô ấy tự mặc đồ"
+},
+"Reflejos": {
+"de": "Reflexe",
+"en": "Reflexes",
+"fr": "Réflexes",
+"it": "Riflessi",
+"ja": "反射神経",
+"pt": "Reflexos",
+"ru": "Реакция",
+"vi": "Phản xạ"
+},
+"Rendimiento y teléfono": {
+"de": "Leistung und Handy",
+"en": "Performance and phone",
+"fr": "Performances et téléphone",
+"it": "Prestazioni e telefono",
+"ja": "パフォーマンスとスマホ",
+"pt": "Desempenho e celular",
+"ru": "Производительность и телефон",
+"vi": "Hiệu năng và điện thoại"
+},
+"Reportar un fallo": {
+"de": "Fehler melden",
+"en": "Report a bug",
+"fr": "Signaler un bug",
+"it": "Segnala un bug",
+"ja": "バグを報告",
+"pt": "Reportar um erro",
+"ru": "Сообщить об ошибке",
+"vi": "Báo lỗi"
+},
+"Reproductor": {
+"de": "Player",
+"en": "Player",
+"fr": "Lecteur",
+"it": "Lettore",
+"ja": "プレーヤー",
+"pt": "Player",
+"ru": "Плеер",
+"vi": "Trình phát"
+},
+"Rompe-muros": {
+"de": "Mauer-Brecher",
+"en": "Breakout",
+"fr": "Casse-briques",
+"it": "Rompi-muri",
+"ja": "ブロック崩し",
+"pt": "Quebra-muros",
+"ru": "Разбей стену",
+"vi": "Phá tường"
+},
+"Rápidos y azar": {
+"de": "Schnell & Glück",
+"en": "Quick and luck",
+"fr": "Rapide et hasard",
+"it": "Veloci e fortuna",
+"ja": "スピード・運",
+"pt": "Rápidos e sorte",
+"ru": "Быстрые и удача",
+"vi": "Nhanh & may rủi"
+},
+"Secuencia neural": {
+"de": "Neuronale Sequenz",
+"en": "Neural sequence",
+"fr": "Séquence neurale",
+"it": "Sequenza neurale",
+"ja": "ニューラルシーケンス",
+"pt": "Sequência neural",
+"ru": "Нейропоследовательность",
+"vi": "Chuỗi thần kinh"
+},
+"Seguir en TikTok": {
+"de": "Auf TikTok folgen",
+"en": "Follow on TikTok",
+"fr": "Suivre sur TikTok",
+"it": "Segui su TikTok",
+"ja": "TikTokでフォロー",
+"pt": "Seguir no TikTok",
+"ru": "Подписаться в TikTok",
+"vi": "Theo dõi trên TikTok"
+},
+"Seguir en X (Twitter)": {
+"de": "Auf X (Twitter) folgen",
+"en": "Follow on X (Twitter)",
+"fr": "Suivre sur X (Twitter)",
+"it": "Segui su X (Twitter)",
+"ja": "X(Twitter)でフォロー",
+"pt": "Seguir no X (Twitter)",
+"ru": "Подписаться в X (Twitter)",
+"vi": "Theo dõi trên X (Twitter)"
+},
+"Su IA": {
+"de": "Seine KI",
+"en": "Its AI",
+"fr": "Son IA",
+"it": "La sua IA",
+"ja": "彼女のAI",
+"pt": "A IA dela",
+"ru": "Её ИИ",
+"vi": "AI của cô ấy"
+},
+"Sudoku mini": {
+"de": "Mini-Sudoku",
+"en": "Mini sudoku",
+"fr": "Sudoku mini",
+"it": "Sudoku mini",
+"ja": "ミニ数独",
+"pt": "Sudoku mini",
+"ru": "Мини-судоку",
+"vi": "Sudoku mini"
+},
+"Sueño": {
+"de": "Schlaf",
+"en": "Sleep",
+"fr": "Sommeil",
+"it": "Sonno",
+"ja": "スリープ",
+"pt": "Sono",
+"ru": "Сон",
+"vi": "Giấc ngủ"
+},
+"Sus oídos": {
+"de": "Ihre Ohren",
+"en": "Her ears",
+"fr": "Ses oreilles",
+"it": "Le sue orecchie",
+"ja": "彼女の耳",
+"pt": "Os ouvidos dela",
+"ru": "Её уши",
+"vi": "Đôi tai của cô ấy"
+},
+"Sus personalidades, su ánimo y qué tan unidos están": {
+"de": "Ihre Persönlichkeiten, ihre Stimmung und wie nah ihr euch seid",
+"en": "Her personalities, her moods and how close you are",
+"fr": "Ses personnalités, son humeur et votre complicité",
+"it": "Le sue personalità, il suo umore e quanto siete legati",
+"ja": "彼女の性格、気分、そして二人の距離",
+"pt": "Suas personalidades, o humor dela e o quanto vocês estão próximos",
+"ru": "Её характеры, настроение и ваша близость",
+"vi": "Các tính cách, tâm trạng và độ gắn bó của cô ấy"
+},
+"Sí, bajarlo": {
+"de": "Ja, herunterladen",
+"en": "Yes, download it",
+"fr": "Oui, le télécharger",
+"it": "Sì, scaricalo",
+"ja": "はい、ダウンロード",
+"pt": "Sim, baixar",
+"ru": "Да, скачать",
+"vi": "Có, tải về"
+},
+"Tamaño": {
+"de": "Größe",
+"en": "Size",
+"fr": "Taille",
+"it": "Dimensione",
+"ja": "サイズ",
+"pt": "Tamanho",
+"ru": "Размер",
+"vi": "Kích thước"
+},
+"Tarde perfecta para probar un traje nuevo.": {
+"de": "Perfekter Nachmittag, um ein neues Outfit anzuprobieren.",
+"en": "Perfect afternoon to try on a new outfit.",
+"fr": "Un après-midi parfait pour essayer une nouvelle tenue.",
+"it": "Pomeriggio perfetto per provare un nuovo outfit.",
+"ja": "新しい衣装を試すのにぴったりの午後ね。",
+"pt": "Tarde perfeita para experimentar uma roupa nova.",
+"ru": "Идеальный день, чтобы примерить новый наряд.",
+"vi": "Buổi chiều thật thích hợp để thử một bộ đồ mới."
+},
+"Te cuida": {
+"de": "Sie passt auf dich auf",
+"en": "She looks after you",
+"fr": "Elle prend soin de toi",
+"it": "Si prende cura di te",
+"ja": "あなたを気づかう",
+"pt": "Ela cuida de você",
+"ru": "Она заботится о тебе",
+"vi": "Cô ấy chăm sóc bạn"
+},
+"Temprano es mi momento favorito para elegir look.": {
+"de": "Früh am Morgen ist mein liebster Moment, um ein Outfit auszusuchen.",
+"en": "Early morning is my favorite time to pick a look.",
+"fr": "Le matin, c'est mon moment préféré pour choisir une tenue.",
+"it": "La mattina presto è il mio momento preferito per scegliere il look.",
+"ja": "朝早くは、スタイルを選ぶ私のお気に入りの時間。",
+"pt": "De manhã cedo é meu momento favorito para escolher o look.",
+"ru": "Раннее утро — мой любимый момент, чтобы выбрать образ.",
+"vi": "Buổi sáng sớm là lúc tôi thích chọn phong cách nhất."
+},
+"Tetris": {
+"de": "Tetris",
+"en": "Tetris",
+"fr": "Tetris",
+"it": "Tetris",
+"ja": "テトリス",
+"pt": "Tetris",
+"ru": "Тетрис",
+"vi": "Tetris"
+},
+"Tienda comunitaria": {
+"de": "Community-Shop",
+"en": "Community store",
+"fr": "Boutique communautaire",
+"it": "Negozio della community",
+"ja": "コミュニティストア",
+"pt": "Loja da comunidade",
+"ru": "Магазин сообщества",
+"vi": "Cửa hàng cộng đồng"
+},
+"Toca para oír otra frase": {
+"de": "Tippen, um einen anderen Satz zu hören",
+"en": "Tap to hear another line",
+"fr": "Touche pour entendre une autre phrase",
+"it": "Tocca per sentire un'altra frase",
+"ja": "タップして別のひとことを聞く",
+"pt": "Toque para ouvir outra frase",
+"ru": "Нажмите, чтобы услышать другую фразу",
+"vi": "Chạm để nghe câu khác"
+},
+"Tres en raya": {
+"de": "Tic-Tac-Toe",
+"en": "Tic-tac-toe",
+"fr": "Morpion",
+"it": "Tris",
+"ja": "三目並べ",
+"pt": "Jogo da velha",
+"ru": "Крестики-нолики",
+"vi": "Cờ ca-rô"
+},
+"Tu nombre": {
+"de": "Dein Name",
+"en": "Your name",
+"fr": "Ton prénom",
+"it": "Il tuo nome",
+"ja": "あなたの名前",
+"pt": "Seu nome",
+"ru": "Твоё имя",
+"vi": "Tên bạn"
+},
+"Tus clases": {
+"de": "Dein Unterricht",
+"en": "Your classes",
+"fr": "Tes cours",
+"it": "Le tue lezioni",
+"ja": "あなたの授業",
+"pt": "Suas aulas",
+"ru": "Твои занятия",
+"vi": "Lớp học của bạn"
+},
+"Tutoriales": {
+"de": "Tutorials",
+"en": "Tutorials",
+"fr": "Tutoriels",
+"it": "Tutorial",
+"ja": "チュートリアル",
+"pt": "Tutoriais",
+"ru": "Обучение",
+"vi": "Hướng dẫn"
+},
+"Ver lo nuevo (recorrido)": {
+"de": "Was ist neu (geführte Tour)",
+"en": "See what’s new (guided tour)",
+"fr": "Voir les nouveautés (visite)",
+"it": "Guarda le novità (tour guidato)",
+"ja": "新着を見る（ガイドツアー）",
+"pt": "Ver as novidades (tour)",
+"ru": "Что нового (экскурсия)",
+"vi": "Xem có gì mới (tham quan có hướng dẫn)"
+},
+"Ver todos los comandos": {
+"de": "Alle Befehle ansehen",
+"en": "See all commands",
+"fr": "Voir toutes les commandes",
+"it": "Vedi tutti i comandi",
+"ja": "すべてのコマンドを見る",
+"pt": "Ver todos os comandos",
+"ru": "Все команды",
+"vi": "Xem tất cả lệnh"
+},
+"Versión %@. Las versiones nuevas están en las releases del proyecto.": {
+"de": "Version %@. Neue Versionen findest du in den Releases des Projekts.",
+"en": "Version %@. New versions are in the project's releases.",
+"fr": "Version %@. Les nouvelles versions sont dans les releases du projet.",
+"it": "Versione %@. Le nuove versioni sono nelle release del progetto.",
+"ja": "バージョン %@。新しいバージョンはプロジェクトのリリースにあります。",
+"pt": "Versão %@. As versões novas estão nas releases do projeto.",
+"ru": "Версия %@. Новые версии есть в релизах проекта.",
+"vi": "Phiên bản %@. Các phiên bản mới nằm trong phần release của dự án."
+},
+"Vestuario": {
+"de": "Kleiderschrank",
+"en": "Wardrobe",
+"fr": "Garde-robe",
+"it": "Guardaroba",
+"ja": "ワードローブ",
+"pt": "Guarda-roupa",
+"ru": "Гардероб",
+"vi": "Tủ đồ"
+},
+"Vuelo neón": {
+"de": "Neon-Flug",
+"en": "Neon flight",
+"fr": "Vol néon",
+"it": "Volo neon",
+"ja": "ネオンフライト",
+"pt": "Voo neon",
+"ru": "Неоновый полёт",
+"vi": "Bay neon"
+},
+"seleccionada": {
+"de": "ausgewählt",
+"en": "selected",
+"fr": "sélectionné",
+"it": "selezionato",
+"ja": "選択中",
+"pt": "selecionada",
+"ru": "выбрано",
+"vi": "đã chọn"
+},
+"¡Buenas tardes! ¿Cómo va tu día?": {
+"de": "Guten Tag! Wie läuft dein Tag?",
+"en": "Good afternoon! How's your day going?",
+"fr": "Bon après-midi ! Comment se passe ta journée ?",
+"it": "Buon pomeriggio! Come va la tua giornata?",
+"ja": "こんにちは！今日はどう？",
+"pt": "Boa tarde! Como está indo seu dia?",
+"ru": "Добрый день! Как проходит твой день?",
+"vi": "Chào buổi chiều! Ngày của bạn thế nào rồi?"
+},
+"¡Buenos días! ¿Qué nos ponemos hoy?": {
+"de": "Guten Morgen! Was ziehen wir heute an?",
+"en": "Good morning! What are we wearing today?",
+"fr": "Bonjour ! Qu'est-ce qu'on porte aujourd'hui ?",
+"it": "Buongiorno! Cosa ci mettiamo oggi?",
+"ja": "おはよう！今日は何を着ようか？",
+"pt": "Bom dia! O que vamos vestir hoje?",
+"ru": "Доброе утро! Что наденем сегодня?",
+"vi": "Chào buổi sáng! Hôm nay mình mặc gì nhỉ?"
+},
+"¿Cómo le pongo su voz?": {
+"de": "Wie gebe ich ihr ihre Stimme?",
+"en": "How do I give her her voice?",
+"fr": "Comment lui donner sa voix ?",
+"it": "Come le do la sua voce?",
+"ja": "どうやって声をあげるの？",
+"pt": "Como coloco a voz dela?",
+"ru": "Как дать ей её голос?",
+"vi": "Làm sao để cho cô ấy giọng nói?"
+},
+"¿Sigues despierto? Te acompaño un ratito.": {
+"de": "Noch wach? Ich leiste dir ein Weilchen Gesellschaft.",
+"en": "Still awake? I'll keep you company for a bit.",
+"fr": "Tu es encore réveillé ? Je te tiens compagnie un moment.",
+"it": "Sei ancora sveglio? Ti faccio compagnia un po'.",
+"ja": "まだ起きてる？少しだけ付き合うね。",
+"pt": "Ainda está acordado? Eu te faço companhia um pouquinho.",
+"ru": "Ещё не спишь? Побуду с тобой немного.",
+"vi": "Vẫn còn thức à? Mình ở bên bạn một lát nhé."
+},
+"¿Te ayudo a elegir algo para esta tarde?": {
+"de": "Soll ich dir helfen, etwas für heute Nachmittag auszusuchen?",
+"en": "Want help picking something for this afternoon?",
+"fr": "Je t'aide à choisir quelque chose pour cet après-midi ?",
+"it": "Ti aiuto a scegliere qualcosa per questo pomeriggio?",
+"ja": "この午後に着るもの、一緒に選ぼうか？",
+"pt": "Quer ajuda para escolher algo para esta tarde?",
+"ru": "Помочь выбрать что-нибудь на этот день?",
+"vi": "Để mình giúp bạn chọn đồ cho buổi chiều nhé?"
+},
+"¿Ya desayunaste? Yo estoy lista para la moda.": {
+"de": "Schon gefrühstückt? Ich bin bereit für Mode.",
+"en": "Had breakfast yet? I'm ready for fashion.",
+"fr": "Tu as déjà pris ton petit-déj ? Moi, je suis prête pour la mode.",
+"it": "Hai già fatto colazione? Io sono pronta per la moda.",
+"ja": "もう朝ごはん食べた？私はおしゃれの準備万端よ。",
+"pt": "Já tomou café da manhã? Eu estou pronta para a moda.",
+"ru": "Уже позавтракал? Я готова к моде.",
+"vi": "Ăn sáng chưa? Mình sẵn sàng cho thời trang rồi."
+},
+"¿Ya merendaste? Yo sigo aquí, lista.": {
+"de": "Schon Brotzeit gemacht? Ich bin noch hier und bereit.",
+"en": "Had your snack yet? I'm still here, ready.",
+"fr": "Tu as déjà goûté ? Je suis toujours là, prête.",
+"it": "Hai già fatto merenda? Io sono qui, pronta.",
+"ja": "もうおやつは食べた？私はまだここにいるわよ。",
+"pt": "Já lanchou? Eu continuo aqui, pronta.",
+"ru": "Уже перекусил? Я всё ещё здесь, готова.",
+"vi": "Bạn đã ăn xế chưa? Mình vẫn ở đây, sẵn sàng rồi."
+},
+"Idioma de la app": {
+"de": "App-Sprache",
+"en": "App language",
+"fr": "Langue de l'app",
+"it": "Lingua dell'app",
+"ja": "アプリの言語",
+"pt": "Idioma do app",
+"ru": "Язык приложения",
+"vi": "Ngôn ngữ ứng dụng"
+},
+"Modo Navidad": {
+"de": "Weihnachtsmodus",
+"en": "Christmas mode",
+"fr": "Mode Noël",
+"it": "Modalità Natale",
+"ja": "クリスマスモード",
+"pt": "Modo Natal",
+"ru": "Новогодний режим",
+"vi": "Chế độ Giáng sinh"
 }
 }

@@ -93,10 +93,10 @@ struct GamesTabView: View {
         HudScreen {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
-                    HudLabel("Juegos")
+                    HudLabel(T("Juegos"))
                         .padding(.top, 12)
 
-                    Text("Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa. También puedes decirle «Capri, juguemos».")
+                    Text(T("Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa. También puedes decirle «Capri, juguemos»."))
                         .font(HudFont.body(14))
                         .foregroundStyle(Hud.paper2)
                         .fixedSize(horizontal: false, vertical: true)
@@ -104,7 +104,7 @@ struct GamesTabView: View {
                     Button {
                         openRoom()
                     } label: {
-                        Text(verbatim: "ABRIR LA SALA DE JUEGOS")
+                        Text(verbatim: T("Abrir la sala de juegos").uppercased())
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(HudButtonStyle(.main))
@@ -114,9 +114,9 @@ struct GamesTabView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        HudLabel("Capri en el juego", color: Hud.cyan)
+                        HudLabel(T("Capri en el juego"), color: Hud.cyan)
                         // iOS: no disponible (Apple no deja a una app flotar sobre otras ni ocultarse en otra app).
-                        Text("En iPhone Capri no puede flotar sobre otras apps, pero te mira desde la esquina de la sala de juegos.")
+                        Text(T("En iPhone Capri no puede flotar sobre otras apps, pero te mira desde la esquina de la sala de juegos."))
                             .font(HudFont.body(13))
                             .foregroundStyle(Hud.paper2)
                             .fixedSize(horizontal: false, vertical: true)
@@ -140,7 +140,7 @@ struct GamesTabView: View {
                 toggle(group.id)
             } label: {
                 HStack(spacing: 10) {
-                    Text(verbatim: group.title.uppercased())
+                    Text(verbatim: T(group.title).uppercased())
                         .font(HudFont.mono(12))
                         .tracking(1.2)
                         .foregroundStyle(Hud.cyan)
@@ -156,8 +156,8 @@ struct GamesTabView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(group.title)
-            .accessibilityHint(isShut ? "Abrir la sección" : "Plegar la sección")
+            .accessibilityLabel(T(group.title))
+            .accessibilityHint(isShut ? T("Abrir la sección") : T("Plegar la sección"))
 
             if !isShut {
                 LazyVGrid(columns: columns, spacing: 10) {
@@ -186,14 +186,14 @@ struct GamesTabView: View {
                     .foregroundStyle(game.isNew ? Hud.green : Hud.yellow)
                     .frame(height: 30)
                     .accessibilityHidden(true)
-                Text(verbatim: game.name)
+                Text(verbatim: T(game.name))
                     .font(HudFont.mono(12))
                     .foregroundStyle(Hud.paper)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                 if game.isNew {
-                    Text(verbatim: "NUEVO")
+                    Text(verbatim: T("Nuevo").uppercased())
                         .font(HudFont.mono(11))
                         .tracking(1.2)
                         .foregroundStyle(Hud.green)
@@ -206,6 +206,6 @@ struct GamesTabView: View {
             .hudPlate(frame: game.isNew ? Hud.green : Hud.lineStrong, fill: Hud.ink2)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(game.name)
+        .accessibilityLabel(T(game.name))
     }
 }

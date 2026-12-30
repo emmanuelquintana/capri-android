@@ -60,7 +60,7 @@ struct NewsView: View {
                         memoriesCard
 
                         // Igual que la búsqueda de «voz» (pestaña Ajustes).
-                        Button("¿CÓMO LE PONGO SU VOZ?") {
+                        Button(T("¿Cómo le pongo su voz?").uppercased()) {
                             go(4)
                         }
                         .buttonStyle(HudButtonStyle(.line))
@@ -75,7 +75,7 @@ struct NewsView: View {
                         #if !STORE
                         versionCard
                         #endif
-                        Button("VER LO NUEVO (RECORRIDO)") {
+                        Button(T("Ver lo nuevo (recorrido)").uppercased()) {
                             if let newest = releases.first?.id { openReleases.insert(newest) }
                         }
                         .buttonStyle(HudButtonStyle(.line))
@@ -186,13 +186,13 @@ struct NewsView: View {
 
     private var versionCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HudLabel("ACTUALIZACIONES")
-            Text("Versión \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"). Las versiones nuevas están en las releases del proyecto.")
+            HudLabel(T("Actualizaciones"))
+            Text(String(format: T("Versión %@. Las versiones nuevas están en las releases del proyecto."), Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"))
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
             // (1.15.5) busca en ese momento (sin esperar las 3 horas) y dice qué encontró
-            Button("BUSCAR ACTUALIZACIÓN AHORA ›") {
+            Button(T("Buscar actualización ahora").uppercased() + " ›") {
                 Task { await updates.check(force: true) }
             }
             .buttonStyle(HudButtonStyle(.line))
@@ -209,7 +209,7 @@ struct NewsView: View {
     }
 
     private var licenseLink: some View {
-        Button("Licencia") {
+        Button(T("Licencia")) {
             showLicense = true
         }
         .buttonStyle(.plain)
@@ -224,12 +224,12 @@ struct NewsView: View {
 
     private var commandsCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HudLabel("COMANDOS")
-            Text("Lo que le puedes pedir a Capri: escríbele o dicta en su chat, cambia de traje en Trajes y ajusta el modo bajo consumo y la voz en Ajustes.")
+            HudLabel(T("Comandos"))
+            Text(T("Lo que le puedes pedir a Capri: escríbele o dicta en su chat, cambia de traje en Trajes y ajusta el modo bajo consumo y la voz en Ajustes."))
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("VER TODOS LOS COMANDOS ›") {
+            Button(T("Ver todos los comandos").uppercased() + " ›") {
                 showCommands = true
             }
             .buttonStyle(HudButtonStyle(.green))
@@ -319,7 +319,7 @@ struct NewsView: View {
                 }
             } label: {
                 HStack {
-                    HudLabel("COMUNIDAD", color: Hud.red)
+                    HudLabel(T("Comunidad"), color: Hud.red)
                     Spacer(minLength: 8)
                     Text(showCommunity ? "–" : "+")
                         .font(HudFont.head(20))
@@ -333,7 +333,7 @@ struct NewsView: View {
                     .font(HudFont.body(14))
                     .foregroundStyle(Hud.paper2)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Entrar al Discord ↗") {
+                Button(T("Entrar al Discord") + " ↗") {
                     UIApplication.shared.open(discordURL)
                 }
                 .buttonStyle(HudButtonStyle(.line))
@@ -343,7 +343,7 @@ struct NewsView: View {
                 Button {
                     UIApplication.shared.open(donateURL)
                 } label: {
-                    Label("DONAR", systemImage: "heart")
+                    Label(T("Donar").uppercased(), systemImage: "heart")
                 }
                 .buttonStyle(HudButtonStyle(.green))
                 .frame(maxWidth: .infinity)
@@ -359,12 +359,12 @@ struct NewsView: View {
                 .buttonStyle(HudButtonStyle(.line))
                 .frame(maxWidth: .infinity)
                 #endif
-                Button("Seguir en TikTok ↗") {
+                Button(T("Seguir en TikTok") + " ↗") {
                     UIApplication.shared.open(tiktokURL)
                 }
                 .buttonStyle(HudButtonStyle(.line))
                 .frame(maxWidth: .infinity)
-                Button("Seguir en X (Twitter) ↗") {
+                Button(T("Seguir en X (Twitter)") + " ↗") {
                     UIApplication.shared.open(xURL)
                 }
                 .buttonStyle(HudButtonStyle(.line))
@@ -379,21 +379,21 @@ struct NewsView: View {
     /// Su historial de chat y sus neurodanzas (textos de values-es: p_chatlog_how, p_neuro_how).
     private var memoriesCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HudLabel("HISTORIAL Y NEURODANZAS")
-            Text("Todas tus pláticas con ella.")
+            HudLabel(T("Historial y neurodanzas"))
+            Text(T("Todas tus pláticas con ella."))
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("HISTORIAL ›") {
+            Button(T("Historial").uppercased() + " ›") {
                 AppNavigator.shared.open("chatlog", extra: [:])
             }
             .buttonStyle(HudButtonStyle(.line))
             .frame(maxWidth: .infinity)
-            Text("Las neurodanzas que graba para ti.")
+            Text(T("Las neurodanzas que graba para ti."))
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("NEURODANZAS ›") {
+            Button(T("Neurodanzas").uppercased() + " ›") {
                 AppNavigator.shared.open("neuro", extra: [:])
             }
             .buttonStyle(HudButtonStyle(.green))
@@ -443,7 +443,7 @@ private struct NewsLicenseView: View {
     private var text: String {
         guard let url = Bundle.main.resourceURL?.appendingPathComponent("assets/capri/LICENSE"),
               let body = try? String(contentsOf: url, encoding: .utf8) else {
-            return "La licencia no está en esta versión de la app."
+            return T("La licencia no está en esta versión de la app.")
         }
         return body
     }
@@ -452,12 +452,12 @@ private struct NewsLicenseView: View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HudLabel("LICENCIA")
+                    HudLabel(T("Licencia"))
                     Text(verbatim: text)
                         .font(HudFont.mono(11))
                         .foregroundStyle(Hud.paper2)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Button("CERRAR") {
+                    Button(T("Cerrar").uppercased()) {
                         dismiss()
                     }
                     .buttonStyle(HudButtonStyle(.line))

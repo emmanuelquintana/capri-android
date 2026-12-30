@@ -18,7 +18,7 @@ struct SettingsView: View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    HudLabel("AJUSTES")
+                    HudLabel(T("Ajustes"))
                         .padding(.top, 12)
 
                     Text(Ui17Text.text(.setIntro))
@@ -116,6 +116,9 @@ struct SettingsView: View {
         }
         .navigationTitle(T("Ajustes"))
         .navigationBarTitleDisplayMode(.inline)
+        // (1.18) el título del sistema sale claro sobre el fondo oscuro (antes salía negro sobre negro)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .navigationBar)
     }
 
     /// (1.18) «Modo fácil»: el interruptor y su explicación. Al cambiarlo, toda la app se vuelve a dibujar (RootView).
@@ -144,7 +147,7 @@ struct SettingsView: View {
             YouSettingsView()
         } label: {
             VStack(alignment: .leading, spacing: 6) {
-                Text(cfg.string("userName") ?? "Tu nombre")
+                Text(cfg.string("userName") ?? T("Tu nombre"))
                     .font(HudFont.head(20))
                     .foregroundStyle(Hud.paper)
                     .lineLimit(1)
@@ -326,7 +329,7 @@ struct HudSettingsToggle: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if title != "Activado" {
+            if title != "Activado" && title != T("Activado") {
                 Text(title)
                     .font(HudFont.body(16))
                     .foregroundStyle(Hud.paper)
@@ -394,7 +397,7 @@ struct HudSettingsChoice<Value: Hashable>: View {
                 }
                 .buttonStyle(HudButtonStyle(options[index].1 == selected ? .main : .line))
                 .accessibilityLabel(options[index].0)
-                .accessibilityValue(options[index].1 == selected ? "seleccionada" : "")
+                .accessibilityValue(options[index].1 == selected ? T("seleccionada") : "")
             }
         }
     }

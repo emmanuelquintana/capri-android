@@ -141,6 +141,18 @@ final class ShotsTests: XCTestCase {
         }
     }
 
+    /// (1.18) Ánimo guardando y deshaciendo, dentro de la página (guion de DebugShotScripts): el cuadro de arriba dice qué pasó.
+    @MainActor
+    func testMoodScript() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-capriShots", "-capriShotsOpen", "mood", "-capriShotsScript", "mood"]
+        app.launch()
+        pause(9)
+        shot("40-animo-guion-a")
+        pause(8)
+        shot("41-animo-guion-b")
+    }
+
     /// (1.18) El Modo fácil: «-capriEasy» lo enciende al iniciar; se ve Novedades con sus tres botones grandes y la barra de tres.
     @MainActor
     func testEasyMode() throws {
