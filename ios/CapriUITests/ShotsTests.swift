@@ -29,14 +29,32 @@ final class ShotsTests: XCTestCase {
         if tap(app, ["Mi Capri", "My Capri"]) {
             pause(2)
             shot("03-mi-capri")
+            for suffix in ["b", "c", "d"] {
+                app.swipeUp()
+                pause(1.5)
+                shot("03-\(suffix)")
+            }
+            app.swipeDown(); app.swipeDown(); app.swipeDown()
         }
         if tap(app, ["Ocio", "Fun"]) {
             pause(2)
             shot("04-ocio")
+            for suffix in ["b", "c", "d"] {
+                app.swipeUp()
+                pause(1.5)
+                shot("04-\(suffix)")
+            }
+            app.swipeDown(); app.swipeDown(); app.swipeDown()
         }
         if tap(app, ["Ajustes", "Settings"]) {
             pause(2)
             shot("05-ajustes")
+            for suffix in ["b", "c", "d"] {
+                app.swipeUp()
+                pause(1.5)
+                shot("05-\(suffix)")
+            }
+            app.swipeDown(); app.swipeDown(); app.swipeDown()
             // Ajustes › Ajustes de voz › Sus oídos (si se encuentra cada paso)
             if let voice = element(app, containing: "Ajustes de voz") {
                 voice.tap()
@@ -65,6 +83,20 @@ final class ShotsTests: XCTestCase {
             app.launch()
             pause(9)
             shot(page.shot)
+            // (1.18) más abajo en la página y, si hay un campo de texto, con el teclado arriba (se ve si algo queda tapado)
+            if page.arg != "room" {
+                for suffix in ["-b", "-c"] {
+                    app.swipeUp()
+                    pause(1.5)
+                    shot(page.shot + suffix)
+                }
+                let field = app.webViews.textViews.firstMatch.exists ? app.webViews.textViews.firstMatch : app.webViews.textFields.firstMatch
+                if field.waitForExistence(timeout: 2), field.isHittable {
+                    field.tap()
+                    pause(2)
+                    shot(page.shot + "-teclado")
+                }
+            }
             if page.arg == "room" {
                 // «Más» abre la hoja con lo demás; «Editar cuarto» la barra de edición. Se busca por el texto del botón.
                 for (labels, name) in [(["More", "Más"], "10b-cuarto-mas"), (["Edit room", "Editar cuarto"], "10c-cuarto-editar")] {
