@@ -73,7 +73,9 @@ const T = Object.fromEntries(Object.entries({
   selected: 'Elegido: {x}.|Selected: {x}.|Choisi : {x}.|Escolhido: {x}.|Выбрано: {x}.|Đã chọn: {x}.|選択中：{x}。|Ausgewählt: {x}.|Selezionato: {x}.',
   artSoon: 'Hay piezas que aparecen cuando llegan sus dibujos nuevos.|Some pieces appear when their new drawings arrive.|Certaines pièces apparaissent quand leurs nouveaux dessins arrivent.|Algumas peças aparecem quando chegam os desenhos novos.|Некоторые предметы появятся, когда придут новые рисунки.|Một số món sẽ xuất hiện khi có hình vẽ mới.|新しい絵が届くと出てくるものもあるよ。|Manche Teile erscheinen, wenn ihre neuen Zeichnungen da sind.|Alcuni pezzi compaiono quando arrivano i nuovi disegni.',
 }).map(([k, v]) => [k, row(v)[lang]]));
-const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+const ONE_DAY = { 'días': 'día', 'dias': 'dia', 'days': 'day', 'jours': 'jour', 'Tagen': 'Tag', 'giorni': 'giorno' };
+const oneDay = (s) => s.replace(/\b1 (días|dias|days|jours|Tagen|giorni)\b/g, (_, w) => `1 ${ONE_DAY[w]}`);
+const fill = (t, o) => oneDay(t.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? ''));
 const $ = (s) => document.querySelector(s);
 const POSE = (p) => `../capri/assets/capri/poses/pose-${p}.png`;
 const ART = '../capri/assets/capri/room/';
@@ -167,6 +169,7 @@ function drawStage() {
   $('#skyNow').textContent = sky ? fill(T.skyNow, { s: T[`sky_${sky}`] || T.sky_clear }) : '';
 }
 
+const openGroups = new Set();
 function renderPicker() {
   const d = days();
   const st = state();
@@ -184,11 +187,14 @@ function renderPicker() {
     const shown = list.filter((it) => available(it, art));
     hidden += list.length - shown.length;
     if (!shown.length) continue;
-    const sec = document.createElement('div');
+    const sec = document.createElement('details');
     sec.className = 'slot';
-    const tag = document.createElement('div');
+    sec.dataset.group = group;
+    sec.open = openGroups.size ? openGroups.has(group) : group === (GROUPS[0] || group);
+    sec.addEventListener('toggle', () => { if (sec.open) openGroups.add(group); else openGroups.delete(group); });
+    const tag = document.createElement('summary');
     tag.className = 'tag';
-    tag.textContent = slotName(group, lang);
+    tag.textContent = `${slotName(group, lang)} · ${shown.length}`;
     const box = document.createElement('div');
     box.className = 'choices';
     box.setAttribute('role', 'group');
@@ -201,6 +207,7 @@ function renderPicker() {
       if (it.kind === 'view') btn.setAttribute('aria-pressed', String(st.view === it.id));
       btn.innerHTML = drawThing(it, { art, src: srcOf });
       const label = document.createElement('span');
+      label.className = 'txt';
       label.textContent = nameOf2(it);
       btn.append(label);
       if (locked) {
@@ -208,7 +215,7 @@ function renderPicker() {
         btn.style.opacity = '.55';
         const sm = document.createElement('small');
         sm.textContent = fill(T.lockedDay, { n: it.days });
-        btn.append(sm);
+        label.append(sm);
       }
       btn.addEventListener('click', () => choose(it));
       box.append(btn);

@@ -18,11 +18,24 @@ out=$(adb install -r "$apk" 2>&1); echo "$out" | tail -3
 echo "$out" | grep -q Success || fail=1
 
 echo "=== 2) abrir la app y esperar"
+# the watch goes back to its face when the screen times out: keep it on while the test looks at the app
+# the emulator says it is on a charger: Wear OS 4 then covers everything with its charging clock
+adb shell dumpsys battery unplug >/dev/null 2>&1
+adb shell svc power stayon true >/dev/null 2>&1
+adb shell settings put system screen_off_timeout 1800000 >/dev/null 2>&1
 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
 adb shell wm dismiss-keyguard >/dev/null 2>&1
+# the app asks for these on first use; Wear OS 4 puts its dialog in front: grant them as someone who already said yes
+for perm in RECORD_AUDIO POST_NOTIFICATIONS; do adb shell pm grant $pkg android.permission.$perm >/dev/null 2>&1; done
 adb logcat -c
 adb shell am start -n $act
 sleep 8
+# a slow emulator is still on the system's «Starting…» and keeps the system UI in front: ask for the app again (up to 5 times, 20 s apart) until it is the one on screen
+for try in 1 2 3 4 5; do
+  adb shell dumpsys activity activities | grep -iE "ResumedActivity" | grep -q wear.MainActivity && break
+  echo "intento $try: Capri aún no está al frente, se vuelve a abrir"
+  sleep 20; adb shell am start -n $act >/dev/null; sleep 6
+done
 adb exec-out screencap -p > wear-main.png 2>/dev/null
 # (1.18) the shot also goes into the log, small, so it can be looked at without downloading the artifact
 convert wear-main.png -resize 360x wear-small.png 2>/dev/null || cp wear-main.png wear-small.png
@@ -34,10 +47,12 @@ convert wear-late.png -resize 360x wear-late-small.png 2>/dev/null || cp wear-la
 echo "===SHOT wear-late==="; base64 -w0 wear-late-small.png; echo; echo "===END wear-late==="
 
 echo "=== 3) que la actividad siga en pantalla"
-if adb shell dumpsys activity activities | grep -q wear.MainActivity; then
-  echo "la actividad está abierta: sí"
+# (in front, not just alive: a stopped one also shows up in the dump) and say what the screen shows if it isn't
+adb shell dumpsys activity activities | grep -iE "ResumedActivity" | head -2 | cut -c1-180
+if adb shell dumpsys activity activities | grep -iE "ResumedActivity" | grep -q wear.MainActivity; then
+  echo "la actividad está abierta y al frente: sí"
 else
-  echo "la actividad está abierta: NO"; fail=1
+  echo "la actividad está abierta y al frente: NO (se fue al fondo)"; fail=1
 fi
 
 echo "=== 4) crashes de la app"

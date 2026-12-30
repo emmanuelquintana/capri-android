@@ -18,7 +18,7 @@
     .tag { color:var(--h-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
     .muted { color:var(--h-mute); line-height:1.45; }
     .warn { color:var(--h-pink); line-height:1.45; }
-    .lead,.panel,.card { position:relative; background:var(--h-panel); border:1px solid var(--h-line); padding:16px; margin:0 0 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+    .lead,.panel,.card { position:relative; width:auto; background:var(--h-panel); border:1px solid var(--h-line); padding:16px; margin:0 0 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
     .lead p { margin-top:8px; }
     .btn { min-height:44px; min-width:44px; border:1px solid var(--h-cyan); background:var(--h-panel); padding:10px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
     .btn.primary { color:var(--h-ink); border-color:var(--h-green); background:var(--h-green); font-weight:700; }
@@ -38,6 +38,7 @@
     .card .actions { margin-top:auto; }
     .card .btn { flex:1; padding:8px 10px; }
     @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+    [role="status"]:empty { display:none; }
   </style>
 </head>
 <body>
