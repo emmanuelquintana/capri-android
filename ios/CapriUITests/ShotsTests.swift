@@ -25,6 +25,12 @@ final class ShotsTests: XCTestCase {
         if tap(app, ["Inicio", "Home"]) {
             pause(2)
             shot("02-inicio")
+            for suffix in ["b", "c", "d"] {
+                app.swipeUp()
+                pause(1.5)
+                shot("02-\(suffix)")
+            }
+            app.swipeDown(); app.swipeDown(); app.swipeDown()
         }
         if tap(app, ["Mi Capri", "My Capri"]) {
             pause(2)
