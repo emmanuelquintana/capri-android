@@ -25,6 +25,8 @@ adb shell svc power stayon true >/dev/null 2>&1
 adb shell settings put system screen_off_timeout 1800000 >/dev/null 2>&1
 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
 adb shell wm dismiss-keyguard >/dev/null 2>&1
+# the app asks for these on first use; Wear OS 4 puts its dialog in front: grant them as someone who already said yes
+for perm in RECORD_AUDIO POST_NOTIFICATIONS; do adb shell pm grant $pkg android.permission.$perm >/dev/null 2>&1; done
 adb logcat -c
 adb shell am start -n $act
 sleep 8
