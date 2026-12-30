@@ -125,7 +125,15 @@ for sub in personal her; do
   if has "lupita"; then echo "el nombre sigue (Ajustes › $sub): sí"; found=1; break; fi
 done
 [ "${found:-0}" = 1 ] || echo "(el nombre solo sale en la bienvenida; no se exige en Ajustes)"
-# (1.18) nada de lo que había se perdió ni cambió de valor
+# (1.18) nada de lo que había se perdió ni cambió de valor (se mira en dos momentos: a los ~25 s y un minuto más tarde)
+adb shell "cat /data/data/$PKG/files/config.json" > mid-config.json 2>/dev/null
+python3 - <<'PY'
+import json
+for n in ('old-config.json', 'mid-config.json'):
+    try: c = json.load(open(n)); print(n, 'bills =', json.dumps(c.get('bills', '«no está»'))[:120], '| claves', len(c))
+    except Exception as e: print(n, 'ilegible', e)
+PY
+sleep 60
 adb shell "cat /data/data/$PKG/files/config.json" > new-config.json 2>/dev/null
 adb shell "cat /data/data/$PKG/files/memory.json" > new-memory.json 2>/dev/null
 adb shell "ls /data/data/$PKG/shared_prefs" > new-prefs.txt 2>/dev/null
