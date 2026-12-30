@@ -61,6 +61,8 @@ struct RootView: View {
     /// (1.17) El último segmento de Mi Capri (Personalizar o Funciones) y de Ocio (Música o Juegos), como AppTab.rawValue.
     @AppStorage("capri.lastMine") private var lastMine = AppTab.closet.rawValue
     @AppStorage("capri.lastFun") private var lastFun = AppTab.music.rawValue
+    /// (1.18) «Modo fácil» (EasyMode.swift): con él encendido, la barra deja Chat, Inicio y Ajustes, y las letras crecen.
+    @AppStorage(EasyMode.key) private var easy = false
     /// La bienvenida de la primera vez (como OnboardingActivity en Android).
     @State private var showWelcome = OnboardingView.shouldShow
     /// La oferta del oído neuronal («Oye Capri»), una vez al abrir si aún no lo tiene.
@@ -87,14 +89,17 @@ struct RootView: View {
 
     /// (1.17) La barra muestra cinco botones con nombre (como Android): Chat, Inicio, Mi Capri, Ocio y Ajustes.
     /// Los ids son los de cada botón (0 … 4); las ocho pantallas (AppTab) siguen igual.
+    /// (1.18) Con el modo fácil solo quedan los botones de EasyMode.barSlots (0 Chat, 1 Inicio, 4 Ajustes).
     private var tabs: [PillTab] {
-        [
+        let all = [
             PillTab(id: 0, icon: "bubble.left.and.bubble.right", title: Ui17Text.text(.tabChat)),
             PillTab(id: 1, icon: "house", title: Ui17Text.text(.tabNews)),
             PillTab(id: 2, icon: "tshirt", title: Ui17Text.text(.tabMine)),
             PillTab(id: 3, icon: "music.note", title: Ui17Text.text(.tabFun)),
             PillTab(id: 4, icon: "slider.horizontal.3", title: Ui17Text.text(.tabSettings)),
         ]
+        let slots = EasyMode.barSlots(on: easy)
+        return all.filter { slots.contains($0.id) }
     }
 
     /// El botón de la barra donde cae una pantalla (0 Chat, 1 Inicio, 2 Mi Capri, 3 Ocio, 4 Ajustes).
@@ -154,19 +159,24 @@ struct RootView: View {
                 CapriWebView(page: .renderer, bridge: CapriBridge.shared)
                     .ignoresSafeArea(edges: .top)
             }
-            // Solo la pestaña cambia (con transición). El WebView de arriba NO lleva .id: no se recrea.
-            currentTab
-                .id(selection)
-                .transition(tabTransition)
-            // El rayo de la transición: encima del contenido, debajo de la píldora, sin tocar nada.
-            BoltWipe(progress: boltProgress, direction: boltDirection)
-            // (1.16, Emma: «mejora explícitamente la experiencia de usuario y la UI») un fundido oscuro detrás de la píldora:
-            // el texto de la pestaña ya no corre justo debajo de la barra. No toca nada.
-            LinearGradient(colors: [Hud.ink.opacity(0), Hud.ink.opacity(0.85), Hud.ink], startPoint: .top, endPoint: .bottom)
-                .frame(height: 84)
-                .ignoresSafeArea(edges: .bottom)
-                .allowsHitTesting(false)
-            PillTabBar(tabs: tabs, selection: selectionIndex, motionLevel: motionLevel)
+            // (1.18) Modo fácil: la pestaña, el rayo y la barra se reconstruyen al cambiar el interruptor (letras nuevas).
+            // El cerebro de arriba NO se reconstruye (la voz depende de él).
+            ZStack(alignment: .bottom) {
+                // Solo la pestaña cambia (con transición). El WebView de arriba NO lleva .id: no se recrea.
+                currentTab
+                    .id(selection)
+                    .transition(tabTransition)
+                // El rayo de la transición: encima del contenido, debajo de la píldora, sin tocar nada.
+                BoltWipe(progress: boltProgress, direction: boltDirection)
+                // (1.16, Emma: «mejora explícitamente la experiencia de usuario y la UI») un fundido oscuro detrás de la píldora:
+                // el texto de la pestaña ya no corre justo debajo de la barra. No toca nada.
+                LinearGradient(colors: [Hud.ink.opacity(0), Hud.ink.opacity(0.85), Hud.ink], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 84)
+                    .ignoresSafeArea(edges: .bottom)
+                    .allowsHitTesting(false)
+                PillTabBar(tabs: tabs, selection: selectionIndex, motionLevel: motionLevel)
+            }
+            .id(easy)
         }
         // Un solo muelle para todo lo que cambia con la pestaña; la píldora tiene el suyo dentro (PillTabBar).
         // (1.16, Emma: «más fluidas») un resorte suave que se asienta solo; en ligero, un fundido corto; en ultra ligero, nada
@@ -225,6 +235,12 @@ struct RootView: View {
             guard let tab else { return }
             selection = tab
             navigator.requestedTab = nil
+        }
+        // (1.18) Modo fácil: si la pantalla que se ve ya no tiene botón en la barra, se va a Inicio (Novedades)
+        .onChange(of: easy) { _, on in
+            if !EasyMode.barSlots(on: on).contains(barSlot(for: selection)) {
+                selection = .news
+            }
         }
         .fullScreenCover(isPresented: $showWelcome) {
             OnboardingView(

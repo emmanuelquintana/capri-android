@@ -1,3 +1,4 @@
+import CapriCore
 import Foundation
 import OSLog
 import UIKit
@@ -204,6 +205,9 @@ enum PageInfo {
             "motion": cfg["motion"] as? String ?? "auto",
             "name": cfg["userName"] as? String ?? "",
             "game": game,
+            // (1.18) «Modo fácil»: a11y.js (la misma página de Android) sube el zoom de la página; pageZoom lo dice en números
+            "easy": EasyMode.isOn,
+            "pageZoom": EasyMode.isOn ? EasyMode.pageZoom : 1.0,
         ]
         for (key, value) in extra {
             out[key] = value

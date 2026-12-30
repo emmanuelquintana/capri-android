@@ -21,6 +21,17 @@
 "ru": " · на этом языке использует голос другого языка",
 "vi": " · với ngôn ngữ này dùng giọng của ngôn ngữ khác"
 },
+"%1$d de %2$d probadas": {
+"de": "%1$d von %2$d ausprobiert",
+"en": "%1$d of %2$d tried",
+"es": "%1$d de %2$d probadas",
+"fr": "%1$d sur %2$d essayées",
+"it": "%1$d su %2$d provate",
+"ja": "%2$d個中%1$d個を試しました",
+"pt": "%1$d de %2$d experimentadas",
+"ru": "Опробовано: %1$d из %2$d",
+"vi": "Đã thử %1$d trên %2$d"
+},
 "1 día": {
 "de": "1 Tag",
 "en": "1 day",
@@ -747,6 +758,17 @@
 "ru": "Уведомления от будильника, таймера и нейротанцев.",
 "vi": "Thông báo từ báo thức, hẹn giờ và neurodance."
 },
+"Ayuda": {
+"de": "Hilfe",
+"en": "Help",
+"es": "Ayuda",
+"fr": "Aide",
+"it": "Aiuto",
+"ja": "ヘルプ",
+"pt": "Ajuda",
+"ru": "Помощь",
+"vi": "Trợ giúp"
+},
 "Añadir, editar o quitar, y Empezar ahora.": {
 "de": "Hinzufügen, bearbeiten oder entfernen, und Jetzt starten.",
 "en": "Add, edit or remove, and Start now.",
@@ -1000,6 +1022,17 @@
 "ru": "Капри",
 "vi": "Capri"
 },
+"Capri celebra tus fechas especiales y su aniversario contigo, y guarda un álbum de tus recuerdos, solo en tu teléfono.": {
+"de": "Capri feiert deine besonderen Tage und euren Jahrestag mit dir und bewahrt ein Album deiner Erinnerungen, nur auf deinem Handy.",
+"en": "Capri celebrates your special dates and your anniversary together, and keeps an album of your memories on this phone.",
+"es": "Capri celebra tus fechas especiales y su aniversario contigo, y guarda un álbum de tus recuerdos, solo en tu teléfono.",
+"fr": "Capri célèbre tes dates spéciales et votre anniversaire ensemble, et garde un album de vos souvenirs, uniquement sur ton téléphone.",
+"it": "Capri festeggia le tue date speciali e il vostro anniversario insieme, e conserva un album dei tuoi ricordi, solo sul tuo telefono.",
+"ja": "カプリは大切な日と、あなたとの記念日をお祝いし、思い出のアルバムを、あなたの携帯の中だけに残しておくよ。",
+"pt": "A Capri celebra suas datas especiais e o aniversário de vocês juntas, e guarda um álbum das suas lembranças, só no seu celular.",
+"ru": "Капри отмечает твои памятные даты и годовщину вместе с тобой и хранит альбом твоих воспоминаний, только на твоём телефоне.",
+"vi": "Capri cùng bạn kỷ niệm những ngày đặc biệt và ngày kỷ niệm của hai bạn, và giữ một album những kỷ niệm của bạn, chỉ trên điện thoại này."
+},
 "Capri duerme contigo y, si quieres, te despierta.": {
 "de": "Capri schläft mit dir und weckt dich, wenn du willst.",
 "en": "Capri sleeps with you and, if you want, wakes you up.",
@@ -1054,6 +1087,17 @@
 "pt": "Capri flutuante enquanto você joga",
 "ru": "Летающая Капри во время игры",
 "vi": "Capri nổi khi bạn chơi"
+},
+"Capri inventa un cuento suave para dormir y te lo lee, y luego se apaga sola. Di «Capri, cuéntame un cuento para dormir» o «léeme un cuento de dragones».": {
+"de": "Capri erfindet eine sanfte Gute-Nacht-Geschichte, liest sie dir vor und schaltet sich dann selbst ab. Sag „Capri, erzähl mir eine Gute-Nacht-Geschichte“ oder „lies mir eine Drachengeschichte vor“.",
+"en": "Capri invents a gentle bedtime story and reads it to you, then switches itself off. Say “Capri, tell me a bedtime story” or “read me a story about dragons”.",
+"es": "Capri inventa un cuento suave para dormir y te lo lee, y luego se apaga sola. Di «Capri, cuéntame un cuento para dormir» o «léeme un cuento de dragones».",
+"fr": "Capri invente une histoire douce pour dormir et te la lit, puis s’éteint toute seule. Dis « Capri, raconte-moi une histoire pour dormir » ou « lis-moi une histoire de dragons ».",
+"it": "Capri inventa una storia dolce della buonanotte, te la legge e poi si spegne da sola. Di’ «Capri, raccontami una storia della buonanotte» o «leggimi una storia di draghi».",
+"ja": "Capriがやさしい寝る前のお話を作って読んであげて、そのあと自分で消えるよ。「Capri、寝る前のお話して」や「ドラゴンのお話を読んで」と言ってね。",
+"pt": "A Capri inventa um conto suave para dormir, lê para você e depois se desliga sozinha. Diga «Capri, conta uma história para dormir» ou «lê um conto de dragões».",
+"ru": "Капри придумывает мягкую сказку на ночь, читает её тебе вслух и сама выключается. Скажи «Капри, расскажи сказку на ночь» или «почитай сказку про драконов».",
+"vi": "Capri tự nghĩ ra một câu chuyện ru ngủ nhẹ nhàng, đọc cho bạn nghe rồi tự tắt. Hãy nói «Capri, kể chuyện ru ngủ cho mình» hoặc «đọc cho mình chuyện về rồng»."
 },
 "Capri no tiene permiso del micrófono. Actívalo en Ajustes de iPhone › Capri.": {
 "de": "Capri hat keine Mikrofon-Berechtigung. Aktiviere sie unter Einstellungen des iPhones › Capri.",
@@ -1296,6 +1340,28 @@
 "pt": "Client ID do Spotify",
 "ru": "Client ID Spotify",
 "vi": "Client ID của Spotify"
+},
+"Cocina": {
+"de": "Kochen",
+"en": "Cooking",
+"es": "Cocina",
+"fr": "Cuisine",
+"it": "Cucina",
+"ja": "クッキング",
+"pt": "Cozinha",
+"ru": "Кухня",
+"vi": "Nấu ăn"
+},
+"Cocina con Capri paso a paso, con las manos libres: di «Capri, cocinemos tacos» o «Capri, ¿qué cocino?» y te leo cada paso y cuento los tiempos. Todo se queda en este aparato.": {
+"de": "Koch mit Capri Schritt für Schritt, freihändig: Sag „Capri, lass uns Tacos kochen“ oder „Capri, was kann ich kochen?“, und ich lese jeden Schritt vor und zähle die Zeiten. Alles bleibt auf diesem Gerät.",
+"en": "Cook with Capri step by step, hands free: say “Capri, let’s cook tacos” or “Capri, what can I cook?” and I read each step and keep the times. It all stays on this device.",
+"es": "Cocina con Capri paso a paso, con las manos libres: di «Capri, cocinemos tacos» o «Capri, ¿qué cocino?» y te leo cada paso y cuento los tiempos. Todo se queda en este aparato.",
+"fr": "Cuisine avec Capri pas à pas, mains libres : dis « Capri, cuisinons des tacos » ou « Capri, que puis-je cuisiner ? » et je lis chaque étape et je compte les temps. Tout reste sur cet appareil.",
+"it": "Cucina con Capri passo dopo passo, a mani libere: di’ «Capri, cuciniamo dei tacos» o «Capri, cosa posso cucinare?» e leggo ogni passaggio e conto i tempi. Tutto resta su questo dispositivo.",
+"ja": "カプリと一歩ずつ、手を使わずに料理しよう。「カプリ、タコスを作ろう」や「カプリ、何が作れる？」と言うと、手順を読んで時間も数えるよ。すべてこの端末の中だけだよ。",
+"pt": "Cozinhe com a Capri passo a passo, de mãos livres: diga «Capri, vamos cozinhar tacos» ou «Capri, o que posso cozinhar?» e eu leio cada passo e controlo os tempos. Tudo fica neste aparelho.",
+"ru": "Готовь с Капри шаг за шагом, без рук: скажи «Капри, давай приготовим тако» или «Капри, что приготовить?», и я прочитаю каждый шаг и посчитаю время. Всё остаётся на этом устройстве.",
+"vi": "Nấu ăn cùng Capri từng bước, rảnh tay: nói “Capri, cùng nấu tacos” hoặc “Capri, nấu gì đây?”, mình đọc từng bước và đếm thời gian. Mọi thứ nằm lại trên thiết bị này."
 },
 "Cocina contigo con las manos libres: paso a paso, según lo que tengas.": {
 "de": "Sie kocht mit dir, die Hände bleiben frei: Schritt für Schritt, mit dem, was du da hast.",
@@ -1836,6 +1902,17 @@
 "ru": "Когда ты просишь песню, она играет здесь (Spotify — только если он установлен; иначе откроется в браузере).",
 "vi": "Khi bạn yêu cầu một bài hát, bài đó sẽ phát ở đây (Spotify chỉ khi bạn đã cài đặt; nếu không, nó sẽ mở trên web)."
 },
+"Cuando pase algo (audífonos, cargador, batería, una hora), Capri hace lo que elijas.": {
+"de": "Wenn etwas passiert (Kopfhörer, Ladegerät, Akku, eine Uhrzeit), macht Capri, was du gewählt hast.",
+"en": "When something happens (headphones, charger, battery, a time), Capri does what you chose.",
+"es": "Cuando pase algo (audífonos, cargador, batería, una hora), Capri hace lo que elijas.",
+"fr": "Quand quelque chose arrive (écouteurs, chargeur, batterie, une heure), Capri fait ce que tu as choisi.",
+"it": "Quando succede qualcosa (cuffie, caricatore, batteria, un orario), Capri fa ciò che hai scelto.",
+"ja": "何かが起きたとき（イヤホン、充電、バッテリー、時刻）、Capriが選んだことをするよ。",
+"pt": "Quando algo acontecer (fones, carregador, bateria, um horário), a Capri faz o que você escolheu.",
+"ru": "Когда что-то происходит (наушники, зарядка, батарея, время), Capri делает то, что ты выбрал(а).",
+"vi": "Khi có việc xảy ra (tai nghe, sạc, pin, một giờ), Capri làm điều bạn chọn."
+},
 "Cuando pase algo, Capri hace lo que elijas. En iPhone solo mientras Capri esté abierta.": {
 "de": "Wenn etwas passiert, macht Capri, was du wählst. Auf dem iPhone nur, solange Capri geöffnet ist.",
 "en": "When something happens, Capri does what you choose. On iPhone only while Capri is open.",
@@ -2078,6 +2155,17 @@
 "ru": "Время от времени она сама озвучивает заголовок дня (Google Новости на твоём языке; ничего твоего не отправляется). Выкл.: только её обычные реплики.",
 "vi": "Thỉnh thoảng cô ấy tự đọc to một tiêu đề trong ngày (Google News bằng ngôn ngữ của bạn; không gửi gì của bạn). Tắt: chỉ những câu quen thuộc."
 },
+"Decora el cuarto de Capri; con los días juntas se abren cosas nuevas, y si quieres se viste según el clima. Todo queda en tu teléfono.": {
+"de": "Richte Capris Zimmer ein; mit den gemeinsamen Tagen öffnen sich neue Dinge, und auf Wunsch zieht sie sich nach dem Wetter an. Alles bleibt auf deinem Telefon.",
+"en": "Decorate Capri’s room; new things open as the days together add up, and she can dress for the weather if you want. It all stays on your phone.",
+"es": "Decora el cuarto de Capri; con los días juntas se abren cosas nuevas, y si quieres se viste según el clima. Todo queda en tu teléfono.",
+"fr": "Décore la chambre de Capri ; de nouvelles choses s’ouvrent avec les jours ensemble, et elle peut s’habiller selon la météo si tu veux. Tout reste sur ton téléphone.",
+"it": "Arreda la stanza di Capri; con i giorni insieme si aprono cose nuove e, se vuoi, si veste in base al meteo. Tutto resta sul tuo telefono.",
+"ja": "Capriの部屋を飾ろう。いっしょの日が増えると新しいものが開くよ。お望みなら天気に合わせて着替えるよ。すべてあなたの端末に残るよ。",
+"pt": "Decore o quarto da Capri; coisas novas se abrem com os dias juntas, e ela pode se vestir pelo clima se você quiser. Tudo fica no seu telefone.",
+"ru": "Обставь комнату Capri: с каждым днём вместе открываются новые вещи, а по желанию она одевается по погоде. Всё остаётся на твоём телефоне.",
+"vi": "Trang trí phòng của Capri; càng nhiều ngày bên nhau càng mở ra đồ mới, và nếu muốn cô ấy mặc đồ theo thời tiết. Mọi thứ ở trên điện thoại của bạn."
+},
 "Deezer ↗": {
 "de": "Deezer ↗",
 "en": "Deezer ↗",
@@ -2220,6 +2308,17 @@
 "pt": "Desconectar",
 "ru": "Отключить",
 "vi": "Ngắt kết nối"
+},
+"Descríbeselos a Capri y ella los arma": {
+"de": "Beschreib sie Capri, und sie baut sie für dich.",
+"en": "Describe a widget to Capri and she builds it for you.",
+"es": "Descríbeselos a Capri y ella los arma",
+"fr": "Décris-les à Capri et elle les fabrique",
+"it": "Descrivili a Capri e lei li costruisce",
+"ja": "Capriに説明すると、彼女が作ってくれます",
+"pt": "Descreva-os para a Capri e ela os monta",
+"ru": "Опиши их Капри, и она их соберёт",
+"vi": "Mô tả cho Capri, cô ấy sẽ làm widget cho bạn"
 },
 "Después de decir su nombre, lo que le pides lo escribe un modelo Whisper en la nube, con tu clave de Groq (gratis) o de OpenAI. Solo se envía el sonido de esa petición, y solo después de su nombre.": {
 "de": "Nachdem du ihren Namen gesagt hast, wird deine Anfrage von einem Whisper-Modell in der Cloud transkribiert, mit deinem Groq-Schlüssel (kostenlos) oder OpenAI-Schlüssel. Nur der Ton dieser Anfrage wird gesendet, und nur nach ihrem Namen.",
@@ -3332,6 +3431,17 @@
 "ru": "Этот список для Android. Команды, которые открывают приложения, включают фонарик, меняют громкость или управляют телефоном за тебя, пока не работают на iPhone.",
 "vi": "Danh sách này dành cho Android. Các lệnh mở ứng dụng, bật đèn pin, đổi âm lượng hoặc dùng điện thoại thay bạn hiện chưa chạy trên iPhone."
 },
+"Esta semana en Capri": {
+"de": "Diese Woche bei Capri",
+"en": "This week in Capri",
+"es": "Esta semana en Capri",
+"fr": "Cette semaine dans Capri",
+"it": "Questa settimana in Capri",
+"ja": "今週のカプリ",
+"pt": "Esta semana na Capri",
+"ru": "На этой неделе в Капри",
+"vi": "Tuần này ở Capri"
+},
 "Estado": {
 "de": "Status",
 "en": "Status",
@@ -3772,6 +3882,17 @@
 "ru": "Говорит сама",
 "vi": "Tự nói chuyện"
 },
+"Hablar con Capri": {
+"de": "Mit Capri sprechen",
+"en": "Talk to Capri",
+"es": "Hablar con Capri",
+"fr": "Parler à Capri",
+"it": "Parla con Capri",
+"ja": "カプリと話す",
+"pt": "Falar com a Capri",
+"ru": "Поговорить с Капри",
+"vi": "Nói chuyện với Capri"
+},
 "Historial de chat": {
 "de": "Chatverlauf",
 "en": "Chat history",
@@ -4167,6 +4288,17 @@
 "pt": "Ler em voz alta as respostas do chat",
 "ru": "Озвучивать её ответы в чате",
 "vi": "Đọc to câu trả lời trong chat"
+},
+"Letra más grande y solo los botones que necesitas. Todo sigue ahí cuando lo apagas.": {
+"de": "Größere Schrift und nur die Tasten, die du brauchst. Alles ist weiterhin da, wenn du ihn ausschaltest.",
+"en": "Bigger letters and only the buttons you need. Everything is still there when you switch it off.",
+"es": "Letra más grande y solo los botones que necesitas. Todo sigue ahí cuando lo apagas.",
+"fr": "Des lettres plus grandes et seulement les boutons dont tu as besoin. Tout est toujours là quand tu le désactives.",
+"it": "Lettere più grandi e solo i pulsanti che ti servono. Tutto resta lì quando la spegni.",
+"ja": "文字を大きくして、必要なボタンだけにします。オフにすればすべて元に戻ります。",
+"pt": "Letras maiores e só os botões de que você precisa. Tudo continua lá quando você desliga.",
+"ru": "Крупные буквы и только нужные кнопки. Всё остаётся на месте, когда вы его выключите.",
+"vi": "Chữ to hơn và chỉ có những nút bạn cần. Mọi thứ vẫn còn đó khi bạn tắt nó đi."
 },
 "Ligero": {
 "de": "Leicht",
@@ -4816,6 +4948,17 @@
 "pt": "Modo fantasma",
 "ru": "Режим призрака",
 "vi": "Chế độ bóng ma"
+},
+"Modo fácil": {
+"de": "Einfacher Modus",
+"en": "Easy mode",
+"es": "Modo fácil",
+"fr": "Mode facile",
+"it": "Modalità facile",
+"ja": "かんたんモード",
+"pt": "Modo fácil",
+"ru": "Простой режим",
+"vi": "Chế độ dễ dùng"
 },
 "Modo gamer, sus consejos mientras juegas y el modo streaming.": {
 "de": "Gamer-Modus, ihre Tipps beim Spielen und Streaming-Modus.",
@@ -5872,6 +6015,17 @@
 "pt": "Testar ▶",
 "ru": "Проверить ▶",
 "vi": "Thử ▶"
+},
+"Probarlo": {
+"de": "Ausprobieren",
+"en": "Try it",
+"es": "Probarlo",
+"fr": "Essayer",
+"it": "Provala",
+"ja": "試す",
+"pt": "Experimentar",
+"ru": "Попробовать",
+"vi": "Thử"
 },
 "Proyectar a otra pantalla": {
 "de": "Auf anderen Bildschirm projizieren",
@@ -7567,6 +7721,17 @@
 "ru": "Голосовой дневник: скажи «дорогой дневник, сегодня…». Он остаётся на этом телефоне.",
 "vi": "Nhật ký bằng giọng nói: bạn nói «nhật ký thân yêu, hôm nay…». Nội dung được giữ trên điện thoại này."
 },
+"Tu diario: di «Capri, querido diario, hoy me fue bien» y se queda solo en este teléfono. Di «mi diario» para leerlo o editarlo.": {
+"de": "Dein Tagebuch: Sag „Capri, liebes Tagebuch, heute war es gut“, und es bleibt nur auf diesem Handy. Sag „mein Tagebuch“, um es zu lesen oder zu ändern.",
+"en": "Your diary: say “Capri, dear diary, today I felt good” and it is kept on this phone only. Say “my diary” to read or edit it.",
+"es": "Tu diario: di «Capri, querido diario, hoy me fue bien» y se queda solo en este teléfono. Di «mi diario» para leerlo o editarlo.",
+"fr": "Ton journal : dis « Capri, cher journal, aujourd’hui je me suis senti bien » et il reste uniquement sur ce téléphone. Dis « mon journal » pour le lire ou le modifier.",
+"it": "Il tuo diario: di’ «Capri, caro diario, oggi mi sono sentita bene» e resta solo su questo telefono. Di’ «il mio diario» per leggerlo o modificarlo.",
+"ja": "あなたの日記：「カプリ、日記に書いて、今日は良かった」と言うと、この端末にだけ残るよ。「私の日記」と言うと読んだり直したりできるよ。",
+"pt": "Seu diário: diga «Capri, querido diário, hoje me senti bem» e ele fica só neste celular. Diga «meu diário» para ler ou editar.",
+"ru": "Твой дневник: скажи «Капри, дорогой дневник, сегодня мне было хорошо», и он останется только на этом телефоне. Скажи «мой дневник», чтобы прочитать или изменить.",
+"vi": "Nhật ký của bạn: nói «Capri, nhật ký thân mến, hôm nay mình thấy vui» và nó chỉ được giữ trên điện thoại này. Nói «nhật ký của tôi» để đọc hoặc sửa."
+},
 "Tu día": {
 "de": "Dein Tag",
 "en": "Your day",
@@ -7666,6 +7831,17 @@
 "ru": "Свой сервер",
 "vi": "Máy chủ riêng của bạn"
 },
+"Tu recap": {
+"de": "Dein Rückblick",
+"en": "Your recap",
+"es": "Tu recap",
+"fr": "Ton récap",
+"it": "Il tuo recap",
+"ja": "あなたのふりかえり",
+"pt": "Seu recap",
+"ru": "Ваш итог",
+"vi": "Tổng kết của bạn"
+},
 "Tu secreto": {
 "de": "Dein Geheimnis",
 "en": "Your secret",
@@ -7721,6 +7897,17 @@
 "ru": "На телефоне нет голосов для этого языка.",
 "vi": "Điện thoại không có giọng cho ngôn ngữ này."
 },
+"Tu tiempo con Capri, como un anuario: lo que hicieron juntas y cómo creció.": {
+"de": "Deine Zeit mit Capri wie ein Jahrbuch: was ihr zusammen gemacht habt und wie sie gewachsen ist.",
+"en": "Your time with Capri, like a yearbook: what you did together and how it grew.",
+"es": "Tu tiempo con Capri, como un anuario: lo que hicieron juntas y cómo creció.",
+"fr": "Ton temps avec Capri, comme un album souvenir : ce que vous avez fait ensemble et comment elle a grandi.",
+"it": "Il tuo tempo con Capri, come un annuario: cosa avete fatto insieme e come è cresciuta.",
+"ja": "カプリと過ごした時間を卒業アルバムのように。いっしょにしたことと、カプリの成長を見られます。",
+"pt": "Seu tempo com a Capri, como um anuário: o que vocês fizeram juntas e como ela cresceu.",
+"ru": "Ваше время с Капри, как школьный альбом: что вы делали вместе и как она росла.",
+"vi": "Thời gian của bạn với Capri, như một cuốn kỷ yếu: những gì hai người đã làm và cô ấy lớn lên thế nào."
+},
 "Tu volumen multimedia está en 0: súbelo y prueba otra vez.": {
 "de": "Deine Medienlautstärke steht auf 0: Dreh sie auf und versuch es nochmal.",
 "en": "Your media volume is at 0: turn it up and try again.",
@@ -7742,6 +7929,17 @@
 "pt": "Seu ânimo",
 "ru": "Твоё настроение",
 "vi": "Tâm trạng của bạn"
+},
+"Tu ánimo, guardado solo en este teléfono: marca cómo estás cada día con una cara y mira el mes como calendario. Di «Capri, hoy me siento bien».": {
+"de": "Deine Stimmung, nur auf diesem Gerät gespeichert: Markiere jeden Tag mit einem Gesicht, wie es dir geht, und sieh den Monat als Kalender. Sag „Capri, heute fühle ich mich gut“.",
+"en": "Your mood, kept on this phone only: mark how you feel each day with a face and see the month as a calendar. Say “Capri, I feel good today”.",
+"es": "Tu ánimo, guardado solo en este teléfono: marca cómo estás cada día con una cara y mira el mes como calendario. Di «Capri, hoy me siento bien».",
+"fr": "Ton humeur, gardée uniquement sur ce téléphone : note chaque jour comment tu vas avec un visage et vois le mois en calendrier. Dis « Capri, aujourd’hui je me sens bien ».",
+"it": "Il tuo umore, salvato solo su questo telefono: ogni giorno segna con una faccina come stai e guarda il mese come calendario. Di’ «Capri, oggi mi sento bene».",
+"ja": "気分は、このスマホだけに保存されるよ。毎日顔を選んで今の気持ちを記録して、1か月をカレンダーで見られるよ。「Capri、今日は気分がいい」と言ってね。",
+"pt": "Seu ânimo, guardado só neste celular: marque como você está a cada dia com uma carinha e veja o mês como calendário. Diga «Capri, hoje me sinto bem».",
+"ru": "Твоё настроение, хранится только на этом телефоне: отмечай каждый день лицом, как ты себя чувствуешь, и смотри месяц как календарь. Скажи «Капри, сегодня я чувствую себя хорошо».",
+"vi": "Tâm trạng của bạn, chỉ lưu trên điện thoại này: mỗi ngày chọn một gương mặt thể hiện bạn thế nào và xem cả tháng dưới dạng lịch. Nói «Capri, hôm nay mình cảm thấy tốt»."
 },
 "Tus actividades": {
 "de": "Deine Aktivitäten",
@@ -7852,6 +8050,17 @@
 "pt": "Seus pagamentos fixos e seu orçamento por categoria.",
 "ru": "Твои постоянные платежи и бюджет по категориям.",
 "vi": "Các khoản thanh toán cố định và ngân sách theo danh mục."
+},
+"Tus pagos fijos y tu presupuesto por categoría. Capri te avisa antes de que cobren.": {
+"de": "Deine festen Zahlungen und dein Budget pro Kategorie. Capri warnt dich vor der Abbuchung.",
+"en": "Your fixed payments and your budget by category. Capri warns you before a charge.",
+"es": "Tus pagos fijos y tu presupuesto por categoría. Capri te avisa antes de que cobren.",
+"fr": "Tes paiements fixes et ton budget par catégorie. Capri te prévient avant un prélèvement.",
+"it": "I tuoi pagamenti fissi e il budget per categoria. Capri ti avvisa prima dell’addebito.",
+"ja": "毎月の固定の支払いと、カテゴリごとの予算だよ。引き落としの前にCapriが知らせるよ。",
+"pt": "Seus pagamentos fixos e seu orçamento por categoria. A Capri avisa antes de cobrar.",
+"ru": "Твои постоянные платежи и бюджет по категориям. Capri предупредит до списания.",
+"vi": "Các khoản thanh toán cố định và ngân sách theo danh mục. Capri báo trước khi trừ tiền."
 },
 "Tus pronombres": {
 "de": "Deine Pronomen",
@@ -7996,6 +8205,17 @@
 "ru": "Адрес, совместимый с OpenAI, например https://твой-сервер/v1. Если нужен ключ, введи его ниже.",
 "vi": "Địa chỉ tương thích OpenAI, như https://may-chu-cua-ban/v1. Nếu cần khóa, hãy nhập bên dưới."
 },
+"Una pausa para calmarte con un ritmo visible. Di «Capri, respiremos».": {
+"de": "Eine Pause zum Beruhigen mit sichtbarem Rhythmus. Sag „Capri, atmen wir“.",
+"en": "Breathe together: a calm pause with a visible rhythm. Say “Capri, let’s breathe”.",
+"es": "Una pausa para calmarte con un ritmo visible. Di «Capri, respiremos».",
+"fr": "Une pause pour te calmer, au rythme visible. Dis « Capri, respirons ».",
+"it": "Una pausa per calmarti con un ritmo visibile. Di «Capri, respiriamo».",
+"ja": "見えるリズムで気持ちを落ち着ける一休み。「Capri、一緒に深呼吸しよう」と言ってね。",
+"pt": "Uma pausa para se acalmar, com ritmo visível. Diga «Capri, vamos respirar».",
+"ru": "Пауза, чтобы успокоиться, с видимым ритмом. Скажи «Капри, подышим».",
+"vi": "Một lúc nghỉ để bình tĩnh, có nhịp thở rõ ràng. Nói «Capri, hãy thở»."
+},
 "Usa el mismo secreto que tu copia privada.": {
 "de": "Verwende dasselbe Geheimnis wie deine Privatkopie.",
 "en": "Use the same secret as your private copy.",
@@ -8116,6 +8336,17 @@
 "pt": "Volume das frases",
 "ru": "Громкость фраз",
 "vi": "Âm lượng câu nói"
+},
+"Volver a la app completa": {
+"de": "Zurück zur ganzen App",
+"en": "Back to the full app",
+"es": "Volver a la app completa",
+"fr": "Revenir à l'appli complète",
+"it": "Torna all'app completa",
+"ja": "通常の画面に戻る",
+"pt": "Voltar ao app completo",
+"ru": "Вернуться к полному приложению",
+"vi": "Quay lại ứng dụng đầy đủ"
 },
 "Voz de ElevenLabs": {
 "de": "ElevenLabs-Stimme",
@@ -8238,6 +8469,17 @@
 "ru": "В аккаунте уже есть копия. «Загрузить мою копию» перенесёт её на этот iPhone; «Сохранить сейчас» сохранит данные отсюда и объединит чат с облаком.",
 "vi": "Tài khoản đã có bản sao. «Lấy bản sao của tôi» sẽ đưa bản đó về iPhone này; «Lưu ngay» sẽ lưu những gì có ở đây và gộp trò chuyện với đám mây."
 },
+"Ya la uso": {
+"de": "Nutze ich schon",
+"en": "I already use it",
+"es": "Ya la uso",
+"fr": "Je l'utilise déjà",
+"it": "La uso già",
+"ja": "もう使っています",
+"pt": "Eu já uso",
+"ru": "Я уже пользуюсь",
+"vi": "Tôi đã dùng rồi"
+},
 "Ya lo guardé": {
 "de": "Ich habe ihn gespeichert",
 "en": "I've saved it",
@@ -8336,6 +8578,17 @@
 "pt": "ainda não",
 "ru": "пока нет",
 "vi": "chưa có"
+},
+"¡Ya probaste todo lo que Capri te enseñó! Muy bien.": {
+"de": "Du hast alles ausprobiert, was Capri dir gezeigt hat. Super!",
+"en": "You've tried everything Capri showed you. Well done!",
+"es": "¡Ya probaste todo lo que Capri te enseñó! Muy bien.",
+"fr": "Tu as tout essayé de ce que Capri t'a montré. Bravo !",
+"it": "Hai provato tutto quello che Capri ti ha mostrato. Bravo!",
+"ja": "カプリが紹介した機能をすべて試しました。すばらしい!",
+"pt": "Você experimentou tudo o que a Capri mostrou. Muito bem!",
+"ru": "Вы попробовали всё, что показала Капри. Отлично!",
+"vi": "Bạn đã thử hết những gì Capri giới thiệu. Giỏi lắm!"
 },
 "«Capri, abre WhatsApp»": {
 "de": "«Capri, öffne WhatsApp»",

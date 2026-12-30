@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 
 // Ajustes (Android: settingsPage() de MainActivity.kt). El menú sigue el mismo orden que Android: primero la tarjeta de
@@ -9,6 +10,8 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject private var cfg = AppConfig.shared
+    /// (1.18) «Modo fácil» (EasyMode.swift): el mismo interruptor que el de Android, arriba de los grupos.
+    @AppStorage(EasyMode.key) private var easy = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -27,6 +30,9 @@ struct SettingsView: View {
                         sectionTitle(.secYou)
                         profileCard
                     }
+
+                    // (1.18) Modo fácil: letras más grandes y solo los botones que se necesitan (easy_title, easy_how)
+                    easyCard
 
                     // (1.17) Los siete grupos de Android, en su orden. Cada grupo es una sola placa con filas compactas.
                     group(.secVoice) {
@@ -110,6 +116,20 @@ struct SettingsView: View {
         }
         .navigationTitle(T("Ajustes"))
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// (1.18) «Modo fácil»: el interruptor y su explicación. Al cambiarlo, toda la app se vuelve a dibujar (RootView).
+    private var easyCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HudSettingsToggle(T("Modo fácil"), isOn: $easy)
+            Text(T("Letra más grande y solo los botones que necesitas. Todo sigue ahí cuando lo apagas."))
+                .font(HudFont.body(13))
+                .foregroundStyle(Hud.paper2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .hudPlate(frame: Hud.yellow)
     }
 
     /// Versión de la app (CFBundleShortVersionString) al final de la pantalla.

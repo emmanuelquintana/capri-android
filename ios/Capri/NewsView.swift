@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 import UIKit
 
@@ -18,6 +19,8 @@ struct NewsView: View {
     @State private var showAllTips = false
     /// (1.17) La comunidad plegada al final de Inicio.
     @State private var showCommunity = false
+    /// (1.18) «Modo fácil» (EasyMode.swift): con él encendido, Inicio deja tres botones grandes y oculta algunos bloques.
+    @AppStorage(EasyMode.key) private var easy = false
 
     private let donateURL = URL(string: "https://paypal.me/Joseemmanuelq")!
     private let coffeeURL = URL(string: "https://buymeacoffee.com/capri_emma")!
@@ -36,38 +39,54 @@ struct NewsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
+                    // (1.18) «Modo fácil»: arriba de todo lo que se queda, tres botones grandes (como easyHome() en Android)
+                    if easy {
+                        easyButtons
+                    }
                     // (1.16.3, Emma) Tu recap, justo bajo la cabecera: lo primero que se pulsa (como en Android)
-                    Button(RecapText.text(.button).uppercased() + " ›") {
-                        AppNavigator.shared.open("recap", extra: [:])
+                    if EasyMode.homeKeeps("recap", on: easy) {
+                        Button(RecapText.text(.button).uppercased() + " ›") {
+                            AppNavigator.shared.open("recap", extra: [:])
+                        }
+                        .buttonStyle(HudButtonStyle(.main))
+                        .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(HudButtonStyle(.main))
-                    .frame(maxWidth: .infinity)
                     // (1.17) Descubre: lo que Capri puede hacer, tres consejos al día (ocho en total)
-                    discoverCard
-                    commandsCard
-                    memoriesCard
-
-                    // Igual que la búsqueda de «voz» (pestaña Ajustes).
-                    Button("¿CÓMO LE PONGO SU VOZ?") {
-                        go(4)
+                    if !easy { discoverCard }
+                    if EasyMode.homeKeeps("commands", on: easy) {
+                        commandsCard
                     }
-                    .buttonStyle(HudButtonStyle(.line))
-                    .frame(maxWidth: .infinity)
+                    if !easy {
+                        memoriesCard
+
+                        // Igual que la búsqueda de «voz» (pestaña Ajustes).
+                        Button("¿CÓMO LE PONGO SU VOZ?") {
+                            go(4)
+                        }
+                        .buttonStyle(HudButtonStyle(.line))
+                        .frame(maxWidth: .infinity)
+                    }
 
                     // Actualizaciones, recorrido y lo nuevo por versión
                     UpdateBanner()
-                    #if !STORE
-                    versionCard
-                    #endif
-                    Button("VER LO NUEVO (RECORRIDO)") {
-                        if let newest = releases.first?.id { openReleases.insert(newest) }
+                    // (1.18) Esta semana en Capri: una cosa que aún no has probado (Discover.swift), sin avisos
+                    DiscoverCard()
+                    if !easy {
+                        #if !STORE
+                        versionCard
+                        #endif
+                        Button("VER LO NUEVO (RECORRIDO)") {
+                            if let newest = releases.first?.id { openReleases.insert(newest) }
+                        }
+                        .buttonStyle(HudButtonStyle(.line))
+                        .frame(maxWidth: .infinity)
+                        NewsReleaseList(releases: releases, openReleases: $openReleases)
                     }
-                    .buttonStyle(HudButtonStyle(.line))
-                    .frame(maxWidth: .infinity)
-                    NewsReleaseList(releases: releases, openReleases: $openReleases)
 
                     // (1.17) la comunidad, plegada en una sola tarjeta al final: Discord, donar, TikTok y X
-                    communitySection
+                    if EasyMode.homeKeeps("community", on: easy) {
+                        communitySection
+                    }
 
                     licenseLink
                 }
@@ -85,6 +104,35 @@ struct NewsView: View {
         .sheet(isPresented: $showLicense) {
             NewsLicenseView()
         }
+    }
+
+    // MARK: - Modo fácil
+
+    /// (1.18) «Modo fácil»: tres botones grandes (Android easyHome()): hablar con Capri, la ayuda (el recorrido de lo nuevo)
+    /// y volver a la app completa. Los textos son los de Android (easy_talk, easy_help, easy_off).
+    private var easyButtons: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            easyButton(T("Hablar con Capri"), .main) {
+                AppNavigator.shared.requestedTab = .chat
+            }
+            easyButton(T("Ayuda"), .line) {
+                AppNavigator.shared.sheet = .tour
+            }
+            easyButton(T("Volver a la app completa"), .line) {
+                EasyMode.set(false)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Un botón de Inicio en modo fácil: 25 % más alto que los de siempre (el dedo lo encuentra mejor).
+    private func easyButton(_ title: String, _ kind: HudButtonStyle.Kind, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .frame(maxWidth: .infinity, minHeight: 62)
+        }
+        .buttonStyle(HudButtonStyle(kind))
+        .frame(maxWidth: .infinity)
     }
 
     // MARK: - Cabecera
