@@ -126,6 +126,10 @@ class ClosetActivity : Activity() {
     }
 
     private inner class Bridge {
+    /** (1.18) Betas only: «acceso maestro» (master.js). The public/Play build never says yes. */
+    @JavascriptInterface
+    fun beta(): Boolean = Beta.isBetaBuild()
+
         /** Her saved look and secrets (what the wedding unlocked), and the app's language. */
         @JavascriptInterface
         fun config(): String {

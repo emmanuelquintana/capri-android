@@ -15,4 +15,16 @@
     <string name="watch_reply_title">カプリ</string>
     <string name="watch_hidden">カプリから返事が来たよ</string>
     <string name="watch_test_text">こんにちは、手首のカプリだよ</string>
+    <string name="watch_open_phone">スマホでカプリを開いて、もう一度試してね</string>
+    <string name="watch_install_btn">時計にインストール</string>
+    <string name="watch_status_none">時計が見つかりません</string>
+    <string name="watch_status_linked">時計に接続中: %1$s</string>
+    <string name="watch_status_ready">カプリは時計に入っています</string>
+    <string name="watch_install_failed">時計でストアを開けませんでした。adbで入れる方法は docs/reloj-1-18.md を見てね</string>
+    <string name="watch_music_ok">できたよ</string>
+    <string name="watch_music_needs_access">音楽を操作するには、カプリの通知へのアクセスをオンにしてね</string>
+    <string name="watch_manual_title">パソコンなしで時計に入れる</string>
+    <string name="watch_manual_how">Galaxy Watch 4 などの Wear OS 時計向けです。時計とスマホがあれば大丈夫。</string>
+    <string name="watch_manual_steps">1) 時計で: 設定 › 時計について › ソフトウェア情報 を開き、「ソフトウェアバージョン」を7回タップ。\n2) 設定 › 開発者向けオプション: 「ADBデバッグ」と「Wi-Fiデバッグ」をオンに。\n3) 時計とスマホを同じWi-Fiにつなぐ（「ゲスト」ネットワークは不可）。\n4) スマホに「Wear Installer 2」（Play ストア）を入れ、「Pair new」をタップ。時計に表示された IP アドレス、ペアリングコード、ポートを入力。\n5) Wear Installer 2 で、カプリの時計用APK（下のボタン）を開く。</string>
+    <string name="watch_download_btn">時計用アプリをダウンロード</string>
 </resources>

@@ -9,10 +9,14 @@ import './icons.js';
 import { rival, record } from './brain.js';
 import { rpgGame } from './rpg.js';
 import { RPG_TEXT } from './rpg-text.js';
+import { breachGame } from './breach.js';
+import { BREACH_TEXT } from './breach-text.js';
 import { sudokuMake, sudokuConflicts, hitRect, towerHit, nextGap } from './games-core.js';
-import { CHALLENGE_GAMES, cleanResult, seeded, makeChallengeCode, makeReplyCode, putChallenge, markSeen, standing } from './friends-core.js'; // (1.18) retos con amigos
+import { CHALLENGE_GAMES, cleanResult, seeded, makeChallengeCode, makeReplyCode, putChallenge, markSeen, standing } from './friends-core.js';
+import { rtext as roomText } from './friends-room-words.js';
+import { gameSide } from './friends-live.js'; // (1.18) retos con amigos
 import { ui as friendsUi } from './friends-words.js';
-import { takePlay, loadBook as loadFriends, saveBook as saveFriends } from './friends-store.js';
+import { takePlay, loadBook as loadFriends, saveBook as saveFriends, getHere, setPrank } from "./friends-store.js";
 
 applyPageMotion();
 const stillMotion = () => document.documentElement.dataset.motion === 'off';
@@ -941,6 +945,7 @@ const played = (game, result, count = 0) => {
 // The Amigos screen sets what to play (friends-store.js takePlay) and opens this page; the game is dealt with a seeded dice
 // (only while it is being set up, so what the friend sees is the same secret code, the same lit cells, the same grid), and at the
 // end the result becomes a short code to send back by any chat. Nothing is uploaded.
+let live = null, liveMine = null;
 let chal = null; // { game, level, seed, nonce, mode:'make'|'accept', who?, theirs?, start, done }
 let chalLevelBefore = null;
 const copyText = (t) => { try { if (bridge?.friendsShare?.(t)) return true; } catch {} try { return bridge?.recapCopy?.(t) === true; } catch { return false; } };
@@ -951,16 +956,22 @@ function chalEnd(game, result, count) {
   const mine = cleanResult({ win: result === 'you', count, secs: (Date.now() - c.start) / 1000 });
   let book = loadFriends();
   const nonceNum = parseInt(c.nonce, 16) >>> 0;
+  if (c.mode === 'live') { // (1.18) live over Wi-Fi: my result goes to my friend and theirs comes back; nothing is saved or sent through a chat
+    liveMine = mine;
+    setTimeout(() => live?.finish(mine), stillMotion() ? 0 : 1400);
+    return;
+  }
   let code, text, theirs = c.theirs || null, verdict = null;
   if (c.mode === 'make') {
-    book = putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'me', who: '', at: Date.now(), mine, theirs: null });
-    code = makeChallengeCode({ game, level: c.level, seed: c.seed, result: mine, me: book.me, nonce: nonceNum });
+    book = putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'me', who: '', at: Date.now(), raid: c.raid === true, mine, theirs: null });
+    code = makeChallengeCode({ game, level: c.level, seed: c.seed, raid: c.raid === true, result: mine, me: book.me, nonce: nonceNum });
     text = friendsUi(lang, 'msgChallenge', { game: W[game], code });
   } else {
-    book = markSeen(putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'them', who: c.who || '', at: Date.now(), mine, theirs }), c.nonce);
+    book = markSeen(putChallenge(book, { nonce: c.nonce, game, level: c.level, seed: c.seed, by: 'them', who: c.who || '', at: Date.now(), raid: c.raid === true, mine, theirs }), c.nonce);
     code = makeReplyCode({ nonce: nonceNum, result: mine, me: book.me });
     text = friendsUi(lang, 'msgReply', { code });
     verdict = standing({ mine, theirs });
+    if (c.raid && verdict === 'them') setPrank(book.friends[c.who]?.name || '', 10); // the raider won: my room looks messed up for 10 minutes (on screen only)
   }
   saveFriends(book);
   setTimeout(() => showChalPanel({ mine, theirs, verdict, text, mode: c.mode }), stillMotion() ? 0 : 1400);
@@ -977,8 +988,10 @@ function showChalPanel({ mine, theirs, verdict, text, mode }) {
   const box2 = el('section', 'chal cut');
   box2.append(el('p', 'tag', `// ${u('title')}`), row(u('you'), mine));
   if (theirs) box2.append(row(u('them'), theirs));
-  box2.append(el('p', 'chal__verdict', mode === 'make' ? u('waiting') : verdict === 'me' ? u('wonMe') : verdict === 'them' ? u('wonThem') : u('drawn')));
+  box2.append(el('p', 'chal__verdict', mode === 'make' || (mode === 'live' && !verdict) ? u('waiting') : verdict === 'me' ? u('wonMe') : verdict === 'them' ? u('wonThem') : u('drawn')));
+  if (chal?.raid && mode !== 'make' && verdict) box2.append(el('p', 'chal__verdict', roomText(lang, verdict === 'them' ? 'raidLost' : 'raidSafe')));
   const acts = el('div', 'bar');
+  if (mode === 'live') { const back = el('button', 'pill', u('seeFriends')); back.addEventListener('click', () => { buzz(); if (bridge?.done) bridge.done(); else menu(); }); acts.append(back); box2.append(acts); stage.append(box2); return; }
   const send = el('button', 'pill', mode === 'make' ? u('shareChallenge') : u('shareReply'));
   send.addEventListener('click', () => { buzz(); const ok = copyText(text) || false; send.textContent = ok ? u('copied') : (mode === 'make' ? u('shareChallenge') : u('shareReply')); });
   const copy = el('button', 'pill', u('copy'));
@@ -1010,6 +1023,7 @@ const GAMES = [
   { id: 'merge', icon: 'quad', how: 'mergeHow', run: mergeGame },
   { id: 'dice', icon: 'die', how: 'diceHow', run: diceRace },
   { id: 'rpg', icon: 'blade', how: 'rpgHow', run: (box) => rpgGame(box, rpgHelpers()) },
+  { id: 'breach', icon: 'matrix', how: 'breachHow', run: (box) => breachGame(box, breachHelpers()) },
   { id: 'hack', icon: 'brackets', how: 'hackHow', run: hackGame },
   { id: 'snake', icon: 'wave', how: 'snakeHow', run: snakeGame },
   { id: 'lights', icon: 'sun', how: 'lightsHow', run: lightsGame },
@@ -1025,10 +1039,10 @@ const GAMES = [
 const GROUPS = [
   { id: 'strategy', title: 'grpStrategy', ids: ['rpg', 'chess', 'c4', 'ttt', 'cards', 'merge'] },
   { id: 'arcade', title: 'grpArcade', ids: ['pong', 'snake', 'tetris', 'pinball', 'breakout', 'flap', 'gifts'] },
-  { id: 'mind', title: 'grpMind', ids: ['mines', 'memo', 'simon', 'guess', 'hack', 'lights', 'sudoku', 'hangman'] },
+  { id: 'mind', title: 'grpMind', ids: ['mines', 'memo', 'simon', 'guess', 'hack', 'breach', 'lights', 'sudoku', 'hangman'] },
   { id: 'quick', title: 'grpQuick', ids: ['rps', 'dice', 'react', 'hilo'] },
 ];
-const NEW_GAMES = new Set(['rpg']);
+const NEW_GAMES = new Set(['rpg', 'breach']);
 const FOLDED_KEY = 'capri.games.folded';
 let folded = (() => { try { return JSON.parse(localStorage.getItem(FOLDED_KEY) || '[]'); } catch { return []; } })();
 let level = (() => { try { return localStorage.getItem('capri.games.level') || 'normal'; } catch { return 'normal'; } })();
@@ -1042,6 +1056,28 @@ const halt = () => { try { stopGame?.(); } catch {} stopGame = null; brain?.stop
 // (1.17) what Cobalto (rpg.js) borrows from this page
 const rpgHelpers = () => ({
   el, iconSpan, buzz, say, fill, pick, level, lang, FACES, played, stillMotion,
+  setStop: (fn) => { stopGame = fn; },
+});
+
+
+// (1.18) a friend's Capri is visiting: she sits by the title while you play (friends.js sets who is here)
+const WARD = new URL('../capri/assets/capri/wardrobe/', import.meta.url).href;
+function visitorChip() {
+  $('.visitor')?.remove();
+  const v = getHere();
+  if (!v) return;
+  const row = el('div', 'visitor');
+  const img = new Image();
+  img.alt = '';
+  img.onerror = () => { img.onerror = null; img.src = new URL('../capri/assets/capri/capri-full.png', import.meta.url).href; };
+  img.src = v.outfit === 'default' ? new URL('../capri/assets/capri/capri-full.png', import.meta.url).href : `${WARD}outfit-${v.outfit}.png`;
+  row.append(img, el('span', '', friendsUi(lang, 'withVisitor', { name: v.name })));
+  stage.prepend(row);
+}
+
+// (1.18) what Intrusión (breach.js) borrows from this page
+const breachHelpers = () => ({
+  el, iconSpan, buzz, say, fill, pick, level, lang, played, stillMotion,
   setStop: (fn) => { stopGame = fn; },
 });
 
@@ -1060,6 +1096,7 @@ function menu() {
     b.addEventListener('click', () => { buzz(); open(g); });
     return b;
   };
+  visitorChip();
   stage.append(el('p', 'tag', `// ${W.pick}`));
   for (const grp of GROUPS) {
     const shut = folded.includes(grp.id);
@@ -1131,7 +1168,7 @@ function menu() {
 function open(g, c = null) {
   halt();
   current = g;
-  if (c) { chal = { ...c, start: Date.now(), done: false }; chalLevelBefore = level; level = c.level; }
+  if (c) { chal = { ...c, start: Date.now(), done: false }; chalLevelBefore = level; level = c.level; live = c.mode === 'live' ? gameSide(bridge, (theirs, verdict) => { if (liveMine) showChalPanel({ mine: liveMine, theirs, verdict, text: '', mode: 'live' }); }) : null; } // (1.18) the friend's result may arrive while I still play
   stage.innerHTML = '';
   $('#title').textContent = W[g.id];
   const bar = el('div', 'bar');
@@ -1156,6 +1193,7 @@ function open(g, c = null) {
   if (chal) bar.append(back); else bar.append(back, lvl, again); // (1.18) a challenge is played once, at the level it was made
   const box = el('div', 'box');
   stage.append(bar, box);
+  visitorChip();
   brain = rival({ game: g.id, level, lang, talk: (text, mood, key) => { say(text, mood); if (LINE_ACTS[key]) act(LINE_ACTS[key], 2600); } });
   brain.start();
   pose(g.id === 'pong' ? 'pong' : 'play');
@@ -2889,6 +2927,8 @@ fr: { hack: 'Piratage', hackHow: 'Déchiffre le code à 4 symboles. ● bien pla
 Object.assign(W, W_115[lang] || W_115.es);
 // (1.17) Cobalto, the cyberpunk RPG: its name and one line for the menu (the rest of its words are rpg-text.js)
 Object.assign(W, { rpg: (RPG_TEXT[lang] || RPG_TEXT.es).name, rpgHow: (RPG_TEXT[lang] || RPG_TEXT.es).how });
+// (1.18) Intrusión, the code-matrix hacking game: its name and one line for the menu (the rest is breach-text.js)
+Object.assign(W, { breach: (BREACH_TEXT[lang] || BREACH_TEXT.es).name, breachHow: (BREACH_TEXT[lang] || BREACH_TEXT.es).how });
 
 // (1.16.0, Emma: "agrupa los minijuegos, añade 3 más") the menu's sections and Rompe-muros, Vuelo neón, Sudoku mini.
 // {n} and {name} are filled in as in the other games.

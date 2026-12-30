@@ -27,6 +27,20 @@
             </intent-filter>
         </activity>
 
+        <!-- the tile («mosaico»): a «Talk» button and her last answer (CapriTileService) -->
+        <service
+            android:name=".CapriTileService"
+            android:exported="true"
+            android:label="@string/talk"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter>
+                <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" />
+            </intent-filter>
+            <meta-data
+                android:name="androidx.wear.tiles.PREVIEW"
+                android:resource="@drawable/tile_preview" />
+        </service>
+
         <!-- the phone's answers and its «ready» come in here (WearReplyService) -->
         <service
             android:name=".WearReplyService"

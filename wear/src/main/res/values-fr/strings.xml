@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Capri</string>
+    <string name="talk">Parler à Capri</string>
+    <string name="talk_prompt">Dites quelque chose à Capri</string>
+    <string name="status_looking">Recherche de Capri sur le téléphone…</string>
+    <string name="status_ready">Capri est prête</string>
+    <string name="status_setup">Activez Réglages › Montre dans Capri</string>
+    <string name="status_no_phone">Aucun téléphone à proximité</string>
+    <string name="status_thinking">Capri réfléchit…</string>
+    <string name="status_timeout">Capri n\'a pas répondu ; est-elle activée sur le téléphone ? (Réglages › Montre)</string>
+    <string name="status_no_speech">Cette montre ne peut pas dicter</string>
+    <string name="channel_name">Capri</string>
+    <string name="notif_title">Capri</string>
+    <string name="tile_talk">Parler</string>
+    <string name="tile_empty">Capri n\'a pas encore répondu</string>
+    <!-- (1.18, the face) the watch's face and its functions -->
+    <string name="face_desc">Capri, touche pour parler</string>
+    <string name="functions_title">Fonctions</string>
+    <string name="type_button">Écrire</string>
+    <string name="type_prompt">Écris à Capri</string>
+    <string name="music_prev_desc">Précédent</string>
+    <string name="music_toggle_desc">Lecture ou pause</string>
+    <string name="music_next_desc">Suivant</string>
+    <string name="fn_today_label">Qu\'ai-je aujourd\'hui ?</string>
+    <string name="fn_today_say">Qu\'ai-je aujourd\'hui ?</string>
+    <string name="fn_reminders_label">Mes rappels</string>
+    <string name="fn_reminders_say">Quels sont mes rappels ?</string>
+    <string name="fn_shopping_label">Ma liste de courses</string>
+    <string name="fn_shopping_say">Lis ma liste de courses</string>
+    <string name="fn_plan_label">Plan de ma journée</string>
+    <string name="fn_plan_say">Fais un plan pour ma journée</string>
+    <string name="fn_missed_label">Qu\'ai-je raté ?</string>
+    <string name="fn_missed_say">Qu\'ai-je raté ?</string>
+</resources>

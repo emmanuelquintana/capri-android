@@ -152,4 +152,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
     // (1.18, layer 2) the watch app (module :wear) talks to the phone over the Data Layer (WearBridge.kt)
     implementation("com.google.android.gms:play-services-wearable:18.2.0")
+    // (1.18) «Instalar en el reloj» (WatchNodes.kt): opens the store page on the watch
+    implementation("androidx.wear:wear-remote-interactions:1.1.0")
 }

@@ -11,7 +11,7 @@ class SettingsLayoutTest {
     }
 
     @Test fun nothingRemoved() {
-        val original = listOf("voice", "ai", "persona", "her", "screen", "modes", "perms", "phone", "player", "news", "home", "watch", "guides", "report")
+        val original = listOf("voice", "lockscreen", "ai", "persona", "her", "screen", "modes", "perms", "phone", "player", "news", "home", "watch", "guides", "report")
         assertEquals(original.sorted(), all.sorted())
     }
 

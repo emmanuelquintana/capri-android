@@ -34,6 +34,7 @@ import org.json.JSONObject
  * - "places": where you left things, as you told her (1.17.0, assets/android/places.html), kept in localStorage capri.places.
  * - "habits": your habits with streaks (1.17.0, assets/android/habits.html), kept in localStorage capri.habits.
  * - "moments": special dates, days together and your album of memories (1.18.0, assets/android/moments.html), kept in localStorage capri.moments.
+ * - "decor": the community's decorations for her room (1.18, assets/android/decor.html, Decor.kt): the store's list, add and remove.
  * - "room": her room (1.18.0, assets/android/room.html): decoration, weather clothes and what the days together open, kept in localStorage capri.room.
  * - "journal", "mood", "breathe", "stories": diary, mood, breathing and bedtime stories (1.18, assets/android/<id>.html); diary and mood are kept in localStorage capri.journal / capri.mood and ask for the lock.
  * - "friends": visits and challenges with friends (1.18, assets/android/friends.html), codes sent through any chat, kept in localStorage capri.friends.
@@ -56,6 +57,7 @@ class PageActivity : Activity() {
         page = intent.getStringExtra(EXTRA_PAGE)?.takeIf { it in PAGES } ?: return finish()
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
+        if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true) // (CI only: tools/ci/room-cdp.mjs drives the room page in the emulator; never in the release)
         val view = WebView(this).apply {
             setBackgroundColor(Hud.INK)
             settings.javaScriptEnabled = true
@@ -155,7 +157,7 @@ class PageActivity : Activity() {
         }
     }
 
-    private fun serve(path: String) = serveAsset(assets, path)
+    private fun serve(path: String) = Decor.serve(this, path) ?: serveAsset(assets, path) // (1.18) her kept community decorations are served too
 
     // ---- (1.16.2, Tu recap) her recorded phrases, played here on the UI thread (a player per phrase, as the app's voice)
     private var recapPhrase: CapriVoiceClipPlayer? = null
@@ -319,6 +321,10 @@ class PageActivity : Activity() {
     }
 
     private inner class Bridge {
+    /** (1.18) Betas only: «acceso maestro» (master.js). The public/Play build never says yes. */
+    @JavascriptInterface
+    fun beta(): Boolean = Beta.isBetaBuild()
+
         /**
          * (1.18) «Compartir en la tienda» (routines.html): her own website opened in the browser, with the routine written into the form
          * (the text only; she reads it and sends it herself). Only https://capri-web-sdkn.vercel.app/…, nothing else.
@@ -347,6 +353,31 @@ class PageActivity : Activity() {
             .toString()
 
         /** Your chat history, oldest first. */
+        // ---- (1.18) the community's decorations for her room (decor.html, Decor.kt) ----
+
+        @JavascriptInterface
+        fun decorList(): String = Decor.list(this@PageActivity).toString()
+
+        /** Downloads and keeps one the store listed; answers window.__capriDecorDone(id, error). */
+        @JavascriptInterface
+        fun decorAdd(entry: String) {
+            val meta = runCatching { JSONObject(entry) }.getOrNull() ?: return
+            val id = meta.optString("id")
+            Threads.make {
+                val error = runCatching { Decor.add(this@PageActivity, meta) }.getOrElse { "error" }
+                runOnUiThread {
+                    web?.evaluateJavascript("window.__capriDecorDone && window.__capriDecorDone(${JSONObject.quote(id)}, ${if (error == null) "null" else JSONObject.quote(error)})", null)
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun decorDrop(id: String) = Decor.drop(this@PageActivity, id)
+
+        /** The installation's id for the hearts (not the phone's). */
+        @JavascriptInterface
+        fun decorDevice(): String = Skins.device(this@PageActivity)
+
         @JavascriptInterface
         fun chatlog(): String = ChatLog.all(this@PageActivity).toString()
 
@@ -573,6 +604,18 @@ class PageActivity : Activity() {
             getSystemService(android.content.ClipboardManager::class.java)?.primaryClip?.getItemAt(0)?.coerceToText(this@PageActivity)?.toString()?.take(1000).orEmpty()
         }.getOrDefault("")
 
+        // ---- (1.18) Amigos en vivo por Wi-Fi (Lan.kt, lan-core.js): only the friends page may use it, only when the person taps ----
+        private fun lanOk() = page == "friends" || page == "games"
+        @JavascriptInterface fun lanIp(): String = if (lanOk()) Lan.ip() else ""
+        @JavascriptInterface fun lanHost(): Boolean = lanOk() && Lan.host({ l -> lanTell("line", l) }, { e -> lanTell("event", e) })
+        @JavascriptInterface fun lanJoin(ip: String): Boolean = lanOk() && Lan.join(ip.trim().take(15), { l -> lanTell("line", l) }, { e -> lanTell("event", e) })
+        @JavascriptInterface fun lanSend(line: String): Boolean = lanOk() && Lan.send(line)
+        @JavascriptInterface fun lanOpen(): Boolean = lanOk() && Lan.isOpen.also { if (it) Lan.attach({ l -> lanTell("line", l) }, { e -> lanTell("event", e) }) }
+        @JavascriptInterface fun lanClose() { if (lanOk()) Lan.close() }
+        private fun lanTell(kind: String, value: String) {
+            runOnUiThread { web?.evaluateJavascript("window.__capriLan && window.__capriLan(${JSONObject.quote(kind)}, ${JSONObject.quote(value)})", null) }
+        }
+
         /** (1.16.0) The text of the share to the clipboard (the «Copiar @» button and the caption). */
         @JavascriptInterface
         fun recapCopy(text: String): Boolean = runCatching {
@@ -606,7 +649,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings", "room", "care", "journal", "mood", "breathe", "stories", "cook", "school", "friends", "meds", "leave", "breaks")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings", "room", "decor", "care", "journal", "mood", "breathe", "stories", "cook", "school", "friends", "meds", "leave", "breaks")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

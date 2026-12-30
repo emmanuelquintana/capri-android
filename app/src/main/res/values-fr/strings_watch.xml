@@ -15,4 +15,16 @@
     <string name="watch_reply_title">Capri</string>
     <string name="watch_hidden">Capri t\'a répondu</string>
     <string name="watch_test_text">Salut, c\'est Capri à ton poignet</string>
+    <string name="watch_open_phone">Ouvre Capri sur le téléphone et réessaie</string>
+    <string name="watch_install_btn">Installer sur la montre</string>
+    <string name="watch_status_none">Je ne vois aucune montre</string>
+    <string name="watch_status_linked">Montre connectée : %1$s</string>
+    <string name="watch_status_ready">Capri est déjà sur ta montre</string>
+    <string name="watch_install_failed">Impossible d\'ouvrir la boutique sur la montre. Pour l\'installer avec adb, voir docs/reloj-1-18.md</string>
+    <string name="watch_music_ok">C’est fait</string>
+    <string name="watch_music_needs_access">Active l’accès aux notifications de Capri pour contrôler la musique</string>
+    <string name="watch_manual_title">Installer sur ta montre sans ordinateur</string>
+    <string name="watch_manual_how">Pour Galaxy Watch 4 et les autres montres Wear OS. Il suffit de la montre et du téléphone.</string>
+    <string name="watch_manual_steps">1) Sur la montre : Réglages › À propos de la montre › Informations logicielles, puis touche 7 fois « Version logicielle ».\n2) Réglages › Options pour les développeurs : active « Débogage ADB » et « Débogage Wi-Fi ».\n3) La montre et le téléphone sur le même réseau Wi-Fi (pas un réseau « invité »).\n4) Sur le téléphone, installe « Wear Installer 2 » (Play Store), touche « Pair new », saisis l’IP, puis le code et le port d’appairage affichés par la montre.\n5) Ouvre l’APK de Capri pour montre (bouton ci-dessous) avec Wear Installer 2.</string>
+    <string name="watch_download_btn">Télécharger l’app de la montre</string>
 </resources>

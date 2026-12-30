@@ -15,4 +15,16 @@
     <string name="watch_reply_title">Capri</string>
     <string name="watch_hidden">Capri đã trả lời bạn</string>
     <string name="watch_test_text">Xin chào, mình là Capri trên cổ tay bạn</string>
+    <string name="watch_open_phone">Mở Capri trên điện thoại rồi thử lại</string>
+    <string name="watch_install_btn">Cài lên đồng hồ</string>
+    <string name="watch_status_none">Không thấy đồng hồ nào</string>
+    <string name="watch_status_linked">Đã kết nối đồng hồ: %1$s</string>
+    <string name="watch_status_ready">Capri đã có trên đồng hồ của bạn</string>
+    <string name="watch_install_failed">Không mở được cửa hàng trên đồng hồ. Để cài bằng adb, xem docs/reloj-1-18.md</string>
+    <string name="watch_music_ok">Xong</string>
+    <string name="watch_music_needs_access">Bật quyền truy cập thông báo cho Capri để điều khiển nhạc</string>
+    <string name="watch_manual_title">Cài lên đồng hồ không cần máy tính</string>
+    <string name="watch_manual_how">Dành cho Galaxy Watch 4 và các đồng hồ Wear OS khác. Chỉ cần đồng hồ và điện thoại.</string>
+    <string name="watch_manual_steps">1) Trên đồng hồ: Cài đặt › Giới thiệu về đồng hồ › Thông tin phần mềm, rồi chạm 7 lần vào «Phiên bản phần mềm».\n2) Cài đặt › Tùy chọn nhà phát triển: bật «Gỡ lỗi ADB» và «Gỡ lỗi qua Wi-Fi».\n3) Đồng hồ và điện thoại cùng mạng Wi-Fi (không dùng mạng «khách»).\n4) Trên điện thoại, cài «Wear Installer 2» (Play Store), chạm «Pair new», nhập IP, rồi nhập mã và cổng ghép nối đồng hồ hiển thị.\n5) Mở APK Capri cho đồng hồ (nút bên dưới) bằng Wear Installer 2.</string>
+    <string name="watch_download_btn">Tải ứng dụng cho đồng hồ</string>
 </resources>

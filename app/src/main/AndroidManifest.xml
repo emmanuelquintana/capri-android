@@ -510,6 +510,13 @@
         <receiver
             android:name=".Weekly$Fire"
             android:exported="false" />
+        <!-- (LockScreen.kt) «Pantalla bloqueada»: her screen over the lock screen, only when Emma turns it on -->
+        <activity
+            android:name=".LockScreen$Screen"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true" />
         <activity
             android:name=".Sleep$WakeActivity"
             android:exported="false"

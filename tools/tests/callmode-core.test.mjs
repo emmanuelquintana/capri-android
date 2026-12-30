@@ -38,3 +38,13 @@ test('note carries recent lines and initiative; fixed lines avoid repeats', () =
   const a = C.fixed('check', 'es', [C.LINES.es.check[0], C.LINES.es.check[1]]);
   assert.equal(a, C.LINES.es.check[2]);
 });
+
+test('a call that cannot hear you says why, in every language', () => {
+  assert.equal(C.whyDeaf('nomic'), 'nomic');
+  assert.equal(C.whyDeaf('needmodel'), 'nomodel');
+  assert.equal(C.whyDeaf('norecognizer'), 'nomodel');
+  assert.equal(C.whyDeaf('error:5'), 'error');
+  assert.equal(C.whyDeaf('busy'), 'busy');
+  for (const ok of ['listening', 'heard', 'media', 'screenoff', '', undefined, null]) assert.equal(C.whyDeaf(ok), '', String(ok));
+  for (const l of Object.keys(C.LINES)) for (const k of ['nomic', 'nomodel', 'error', 'busy']) assert.ok(C.fixed(k, l), `${l}.${k}`);
+});

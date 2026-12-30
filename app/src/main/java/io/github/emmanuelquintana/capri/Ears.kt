@@ -100,8 +100,11 @@ class Ears(private val service: CapriService) {
         if (android.os.Build.VERSION.SDK_INT >= 31) runCatching {
             service.getSystemService(AudioManager::class.java)?.addOnModeChangedListener({ it.run() }) { mode ->
                 main.post {
-                    if (MicGuard.blockingMode(mode)) {
-                        Diag.add("I", "ears: a call started, the mic is let go")
+                    if (MicGuard.blockingMode(mode) && !MicGuard.foreignCall(mode, MicGuard.ownOpenedAt, android.os.SystemClock.elapsedRealtime())) {
+                        // (1.17.3) the phone switched to «communication» because her own call-type capture opened: not a call
+                        Diag.add("I", "ears: audio mode $mode came with her own capture, the mic stays")
+                    } else if (MicGuard.blockingMode(mode)) {
+                        Diag.add("I", "ears: a call started (audio mode $mode), the mic is let go")
                         closeFollowUp()
                         passive.stop()
                         disposePlatform()
@@ -869,6 +872,7 @@ class Ears(private val service: CapriService) {
         val event = JSONObject().put("text", text).put("alts", guesses)
             .put("live", conversation).put("conv", Conversations.active(service))
         service.overlay?.emit("capri:heard", event.toString())
+        LockScreen.heard(service, text, named != null || conversation) // (1.18) «Pantalla bloqueada»: shown over the lock screen when it is on
     }
 
     // (1.11.0) Capri Voice V8 (CapriVoice.kt): one voice at a time, her recorded phrase when there's one for
@@ -940,6 +944,7 @@ class Ears(private val service: CapriService) {
      *  phrases, shown only if it can't play), clip (that phrase's id). */
     fun say(text: String, lang: String, opts: JSONObject = JSONObject()) = main.post {
         val part = opts.optString("part")
+        if (opts.optString("kind", "answer") == "answer" && part.isEmpty()) LockScreen.said(service, text) // (1.18) «Pantalla bloqueada»
         // (what she's saying, for the echo check: all of an answer that comes in parts, not only its last sentence)
         spokenText = (if (part.isNotEmpty() && streamId.isNotEmpty() && opts.optString("id") == streamId) "$spokenText $text" else text).takeLast(2000)
         if (part.isNotEmpty()) sayPart(text, lang, opts, part == "last") else sayNow(text, lang, opts)

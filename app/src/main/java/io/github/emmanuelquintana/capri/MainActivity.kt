@@ -390,6 +390,7 @@ class MainActivity : Activity() {
     private var madeIn: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (BuildConfig.DEBUG) android.webkit.WebView.setWebContentsDebuggingEnabled(true) // (CI only: tools/ci/breach-cdp.mjs drives the games tab in the emulator; never in the release)
         super.onCreate(savedInstanceState)
         madeIn = Lang.get(this)
         Diag.init(this)
@@ -461,6 +462,7 @@ class MainActivity : Activity() {
         groups += Group("phone", "phone", Hud.YELLOW, R.string.g_phone, R.string.g_phone_how, foldAll(phonePage()))
         groups += Group("home", "home", Hud.CYAN, R.string.g_home, R.string.g_home_short, foldAll(homePage())) // (1.14.0) Home Assistant: her house, by voice
         groups += Group("watch", "bell", Hud.CYAN, R.string.g_watch, R.string.g_watch_short, foldAll(watchPage())) // (1.18) her notifications and a chat from any paired watch (WatchTalk.kt)
+        groups += Group("lockscreen", "phone", Hud.CYAN, R.string.g_lockscreen, R.string.g_lockscreen_short, foldAll(lockScreenPage())) // (1.18) her screen over the lock screen (LockScreen.kt)
         groups += Group("report", "warn", Hud.RED, R.string.g_report, R.string.g_report_how, foldAll(reportPage()))
         groups += Group("guides", "spark", Hud.CYAN, R.string.guides_row, R.string.guides_row_how, guidesPage()) // (1.17) Ayuda: the setup guides, started by a tap only
         music = MusicTab(this)
@@ -1343,6 +1345,8 @@ class MainActivity : Activity() {
         // (1.17) Tu recap, right under the Start button
         // (one main button per screen: Iniciar is it; her recap is the second voice, an outline)
         if (Easy.homeKeeps("recap", ui.easy)) addView(ui.button(getString(R.string.recap_top_button), Ui.Kind.LINE) { PageActivity.open(this@MainActivity, "recap") }, ui.block(14))
+        // (1.18) Su cuarto: always one tap from Inicio (also in easy mode, where Mi Capri is not in the bar)
+        addView(ui.button(getString(R.string.room_title), Ui.Kind.LINE) { PageActivity.open(this@MainActivity, "room") }, ui.block(14))
         // (1.17) Te falta: what is still not set up (her ears, her own AI), each one a tap away; gone when there is nothing
         todoBox = ui.card(Hud.YELLOW)
         if (Easy.homeKeeps("todo", ui.easy)) addView(todoBox, ui.block(14))
@@ -2123,6 +2127,7 @@ class MainActivity : Activity() {
             addView(ui.button(getString(R.string.settings_save), Ui.Kind.GREEN) { saveName() }, ui.block(12))
         }, ui.block(16))
 
+            addView(entry("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how) { PageActivity.open(this@MainActivity, "room") }, ui.block(10)) // (1.18.0) her room: decoration, weather and what the days together open
             addView(ui.label(getString(R.string.you_g_self)), ui.block(6))
             addView(entry("person", Hud.CYAN, R.string.account_title, R.string.p_account_how) { openSub(account) }, ui.block(10))
             addView(entry("eye", Hud.MANE, R.string.settings_memory, R.string.p_memory_how) { openSub(memoryPage) }, ui.block(10))
@@ -2141,7 +2146,6 @@ class MainActivity : Activity() {
             addView(entry("spark", Hud.GREEN, R.string.breaks_title, R.string.p_breaks_how) { PageActivity.open(this@MainActivity, "breaks") }, ui.block(10)) // (1.18) active breaks
             addView(entry("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how) { PageActivity.open(this@MainActivity, "habits") }, ui.block(10)) // (1.17.0) habits with streaks
             addView(entry("spark", Hud.RED, R.string.moments_title, R.string.p_moments_how) { PageActivity.open(this@MainActivity, "moments") }, ui.block(10)) // (1.18.0) special dates and the album of memories
-            addView(entry("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how) { PageActivity.open(this@MainActivity, "room") }, ui.block(10)) // (1.18.0) her room: decoration, weather and what the days together open
             addView(entry("chat", Hud.CYAN, R.string.journal_title, R.string.p_journal_how) { PageActivity.open(this@MainActivity, "journal") }, ui.block(10)) // (1.18) voice diary
             addView(entry("spark", Hud.YELLOW, R.string.mood_title, R.string.p_mood_how) { PageActivity.open(this@MainActivity, "mood") }, ui.block(10)) // (1.18) your mood
             addView(entry("spark", Hud.GREEN, R.string.breathe_title, R.string.p_breathe_how) { PageActivity.open(this@MainActivity, "breathe") }, ui.block(10)) // (1.18) breathing together
@@ -3288,6 +3292,8 @@ class MainActivity : Activity() {
             return r
         }
         fun hair() = View(this@MainActivity).apply { setBackgroundColor(Hud.LINE_STRONG) }
+        panel.addView(row("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how) { PageActivity.open(this@MainActivity, "room") })
+        panel.addView(hair(), LinearLayout.LayoutParams(MATCH_PARENT, ui.dpi(1)))
         panel.addView(row("sparkle", Hud.CYAN, R.string.store_title, R.string.store_how) {
             startActivity(android.content.Intent(this@MainActivity, ClosetActivity::class.java).putExtra(ClosetActivity.EXTRA_STORE, true))
         }.also { spots["style:store"] = it })
@@ -6697,6 +6703,66 @@ class MainActivity : Activity() {
                 Threads.make { WatchTalk.test(this@MainActivity.applicationContext) }.start()
                 Toast.makeText(this@MainActivity, R.string.watch_test_ok, Toast.LENGTH_LONG).show()
             }, ui.block(10))
+            // (1.18, layer 2) is there a watch, and has it the Capri app? Then the store page opens on the watch (WatchNodes.kt)
+            val status = ui.text("", 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }
+            addView(status, ui.block(14))
+            var found: WatchNodes.State = WatchNodes.State.NoWatch
+            val install = ui.button(getString(R.string.watch_install_btn), Ui.Kind.LINE) {
+                (found as? WatchNodes.State.WithoutApp)?.let { s ->
+                    WatchNodes.install(this@MainActivity, s.nodeId) {
+                        Toast.makeText(this@MainActivity, R.string.watch_install_failed, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+            install.visibility = View.GONE
+            addView(install, ui.block(8))
+            WatchNodes.status(this@MainActivity) { s ->
+                found = s
+                status.text = when (s) {
+                    WatchNodes.State.NoWatch -> getString(R.string.watch_status_none)
+                    is WatchNodes.State.WithoutApp -> getString(R.string.watch_status_linked, s.name)
+                    is WatchNodes.State.Ready -> getString(R.string.watch_status_ready)
+                }
+                install.visibility = if (s is WatchNodes.State.WithoutApp) View.VISIBLE else View.GONE
+            }
+        }, ui.block(8))
+        // (1.18, Emma: Galaxy Watch 4) installing Capri on the watch without a computer: the steps, and the APK's page
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.text(getString(R.string.watch_manual_title), 15f, Hud.PAPER, ui.head))
+            addView(ui.text(getString(R.string.watch_manual_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(6))
+            addView(ui.text(getString(R.string.watch_manual_steps), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.button(getString(R.string.watch_download_btn) + " ▶", Ui.Kind.LINE) {
+                runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/emmanuelquintana/capri-android/releases/latest"))) }
+            }, ui.block(10))
+        }, ui.block(8))
+    }
+
+    // (1.18, Emma: «un modo para pantalla bloqueada») her own screen over the lock screen, off until you turn it on (LockScreen.kt)
+    private fun lockScreenPage() = page {
+        addView(backRow())
+        addView(ui.label(getString(R.string.g_lockscreen)))
+        addView(ui.card(Hud.CYAN).apply {
+            addView(ui.row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.lockscreen_title), 15f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { LockScreen.enabled(this@MainActivity) }) { on ->
+                    LockScreen.setEnabled(this@MainActivity, on)
+                    if (on && !Settings.canDrawOverlays(this@MainActivity)) {
+                        Toast.makeText(this@MainActivity, R.string.lockscreen_need_draw, Toast.LENGTH_LONG).show()
+                        Vendor.overlay(this@MainActivity)
+                    }
+                }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            })
+            addView(ui.text(getString(R.string.lockscreen_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(8))
+            addView(ui.row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = ui.dpi(48)
+                addView(ui.text(getString(R.string.lockscreen_always), 14f, Hud.PAPER, ui.head), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+                addView(switchRow(true, false, { LockScreen.always(this@MainActivity) }) { on -> LockScreen.setAlways(this@MainActivity, on) },
+                    LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+            }, ui.block(12))
+            addView(ui.text(getString(R.string.lockscreen_always_how), 13f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f) }, ui.block(4))
         }, ui.block(8))
     }
 
@@ -7093,25 +7159,25 @@ class MainActivity : Activity() {
     private val gameGroups = listOf(
         GameGroup("strategy", R.string.g16_group_strategy, listOf("rpg", "chess", "c4", "ttt", "cards", "merge")),
         GameGroup("arcade", R.string.g16_group_arcade, listOf("pong", "snake", "tetris", "pinball", "breakout", "flap", "gifts")),
-        GameGroup("mind", R.string.g16_group_mind, listOf("mines", "memo", "simon", "guess", "hack", "lights", "sudoku", "hangman")),
+        GameGroup("mind", R.string.g16_group_mind, listOf("mines", "memo", "simon", "guess", "hack", "breach", "lights", "sudoku", "hangman")),
         GameGroup("quick", R.string.g16_group_quick, listOf("rps", "dice", "react", "hilo")),
     )
     private val gameIcon = mapOf(
         "chess" to "♞", "mines" to "✹", "cards" to "♠", "ttt" to "✕", "pong" to "◐", "rps" to "✊", "c4" to "◉", "memo" to "▣",
-        "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄", "hack" to "⌬",
+        "simon" to "◈", "react" to "⚡", "guess" to "#", "hilo" to "⇅", "gifts" to "✦", "merge" to "▦", "dice" to "⚄", "hack" to "⌬", "breach" to "⌗",
         "snake" to "∿", "lights" to "☼", "hangman" to "⌁", "tetris" to "▤", "pinball" to "●", "breakout" to "▭", "flap" to "≋", "sudoku" to "⊞", "rpg" to "⚔",
     )
     private val gameName = mapOf(
         "chess" to R.string.g16_game_chess, "mines" to R.string.g16_game_mines, "cards" to R.string.g16_game_cards, "ttt" to R.string.g16_game_ttt,
         "pong" to R.string.g16_game_pong, "rps" to R.string.g16_game_rps, "c4" to R.string.g16_game_c4, "memo" to R.string.g16_game_memo,
         "simon" to R.string.g16_game_simon, "react" to R.string.g16_game_react, "guess" to R.string.g16_game_guess, "hilo" to R.string.g16_game_hilo,
-        "gifts" to R.string.g16_game_gifts, "merge" to R.string.g16_game_merge, "dice" to R.string.g16_game_dice, "hack" to R.string.g16_game_hack,
+        "gifts" to R.string.g16_game_gifts, "merge" to R.string.g16_game_merge, "dice" to R.string.g16_game_dice, "hack" to R.string.g16_game_hack, "breach" to R.string.g16_game_breach,
         "snake" to R.string.g16_game_snake, "lights" to R.string.g16_game_lights, "hangman" to R.string.g16_game_hangman,
         "tetris" to R.string.g16_game_tetris, "pinball" to R.string.g16_game_pinball, "breakout" to R.string.g16_game_breakout,
         "flap" to R.string.g16_game_flap, "sudoku" to R.string.g16_game_sudoku, "rpg" to R.string.g16_game_rpg,
     )
     /** (1.16.0) the games of this version: they carry NUEVO (1.15.0's hack, snake and lights are old now). */
-    private val gameFresh = setOf("rpg")
+    private val gameFresh = setOf("rpg", "breach")
 
     /** (1.17) the games you played last (ids, newest first, at most 3): kept on this phone, shown as a row at the top of Juegos. */
     private fun recentGames(): List<String> =
@@ -7264,6 +7330,76 @@ class MainActivity : Activity() {
             addView(foldCalm(scanCard(), Hud.GREEN, icon = "shield").also { spots["funcs:scan"] = it })
             funcsCare()
         }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_voice)), ui.block(22))
+        addView(groupPanel {
+            addView(actionRow("chat", Hud.CYAN, R.string.interp_title, R.string.interp_how) { show(TAB_CHAT) })
+            addView(actionRow("chat", Hud.GREEN, R.string.practice_title, R.string.practice_how) { show(TAB_CHAT) })
+            addView(actionRow("shield", Hud.RED, R.string.scam_title, R.string.scam_how) { show(TAB_CHAT) })
+            addView(actionRow("edit", Hud.MANE, R.string.vidideas_title, R.string.vidideas_how) { show(TAB_CHAT) })
+            addView(actionRow("sparkle", Hud.CYAN, R.string.subs_title, R.string.subs_how) { show(TAB_CHAT) })
+            addView(actionRow("pad", Hud.YELLOW, R.string.gamesum_title, R.string.gamesum_how) { openGroup("modes") })
+            addView(actionRow("person", Hud.MANE, R.string.vip_title, R.string.vip_how) { openGroup("her") })
+            addView(actionRow("spark", Hud.CYAN, R.string.parcels_title, R.string.parcels_how) { openGroup("her") })
+            addView(actionRow("phone", Hud.CYAN, R.string.lockscreen_title, R.string.g_lockscreen_short) { openGroup("lockscreen") })
+        }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_capri)), ui.block(22))
+        addView(groupPanel {
+            addView(pageRow("spark", Hud.CYAN, R.string.room_title, R.string.p_room_how, "room"))
+            addView(pageRow("spark", Hud.CYAN, R.string.friends_title, R.string.p_friends_how, "friends"))
+            addView(pageRow("chat", Hud.CYAN, R.string.widgets_title, R.string.p_widgets_how, "widgets"))
+            addView(pageRow("spark", Hud.RED, R.string.moments_title, R.string.p_moments_how, "moments"))
+        }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_wellbeing)), ui.block(22))
+        addView(groupPanel {
+            addView(pageRow("chat", Hud.CYAN, R.string.journal_title, R.string.p_journal_how, "journal"))
+            addView(pageRow("spark", Hud.YELLOW, R.string.mood_title, R.string.p_mood_how, "mood"))
+            addView(pageRow("spark", Hud.GREEN, R.string.breathe_title, R.string.p_breathe_how, "breathe"))
+            addView(pageRow("eye", Hud.RED, R.string.stories_title, R.string.p_stories_how, "stories"))
+        }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_home_work)), ui.block(22))
+        addView(groupPanel {
+            addView(pageRow("spark", Hud.YELLOW, R.string.cook_title, R.string.p_cook_how, "cook"))
+            addView(pageRow("spark", Hud.CYAN, R.string.school_title, R.string.p_school_how, "school"))
+            addView(pageRow("chat", Hud.GREEN, R.string.meetings_title, R.string.p_meetings_how, "meetings"))
+            addView(pageRow("spark", Hud.GREEN, R.string.money_care_title, R.string.p_money_care_how, "care"))
+            addView(pageRow("spark", Hud.YELLOW, R.string.bills_title, R.string.p_bills_how, "bills"))
+            addView(pageRow("spark", Hud.RED, R.string.meds_title, R.string.p_meds_how, "meds"))
+            addView(pageRow("spark", Hud.CYAN, R.string.leave_title, R.string.p_leave_how, "leave"))
+            addView(pageRow("spark", Hud.GREEN, R.string.breaks_title, R.string.p_breaks_how, "breaks"))
+        }, ui.block(6))
+        addView(groupTitle(getString(R.string.funcs_group_yours)), ui.block(22))
+        addView(groupPanel {
+            addView(pageRow("spark", Hud.CYAN, R.string.calendar_title, R.string.p_calendar_how, "calendar"))
+            addView(pageRow("chat", Hud.CYAN, R.string.lists_title, R.string.p_lists_how, "lists"))
+            addView(pageRow("spark", Hud.GREEN, R.string.habits_title, R.string.p_habits_how, "habits"))
+            addView(pageRow("spark", Hud.GREEN, R.string.routines_title, R.string.p_routines_how, "routines"))
+            addView(pageRow("spark", Hud.GREEN, R.string.automations_title, R.string.p_automations_how, "automations"))
+            addView(pageRow("eye", Hud.CYAN, R.string.places_title, R.string.p_places_how, "places"))
+        }, ui.block(6))
+    }
+
+    /** (1.18) A quiet row of Funciones that opens one of her own pages (the same screens Ajustes › Personal lists). */
+    private fun pageRow(icon: String, color: Int, title: Int, how: Int, page: String): LinearLayout =
+        actionRow(icon, color, title, how) { PageActivity.open(this, page) }
+
+    /** (1.18) The same row with any tap (an Ajustes screen, or her chat for what you ask by voice). */
+    private fun actionRow(icon: String, color: Int, title: Int, how: Int, tap: () -> Unit): LinearLayout {
+        val r = ui.row().apply {
+            minimumHeight = ui.dpi(56)
+            setPadding(ui.dpi(12), ui.dpi(8), ui.dpi(12), ui.dpi(8))
+            gravity = Gravity.CENTER_VERTICAL
+            isClickable = true
+            isFocusable = true
+        }
+        r.addView(View(this).apply { background = Ui.Icon(icon, color) }, LinearLayout.LayoutParams(ui.dpi(22), ui.dpi(22)).apply { rightMargin = ui.dpi(12) })
+        val texts = ui.col()
+        texts.addView(ui.text(getString(title), 15f, Hud.PAPER, ui.head))
+        texts.addView(ui.text(shortHow(getString(how)), 12f, Hud.PAPER_2, ui.body).apply { setLineSpacing(0f, 1.15f); maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END }, ui.block(2))
+        r.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        r.addView(ui.text("›", 22f, color, ui.head).apply { setPadding(ui.dpi(10), 0, 0, 0) })
+        ui.pressRow(r)
+        r.setOnClickListener { tap() }
+        return r
     }
 
     /** (1.17 audit) The first whole sentence of a description (what a closed row shows instead of a cut «…»). */

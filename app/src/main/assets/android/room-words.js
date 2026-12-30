@@ -6,6 +6,20 @@ const row = (s) => Object.fromEntries(s.split('|').map((v, i) => [LANGS[i], v]))
 const L = (lang) => (LANGS.includes(lang) ? lang : 'en');
 
 export const NAMES = Object.fromEntries(Object.entries({
+  bed: 'Cama|Bed|Lit|Cama|Кровать|Giường|ベッド|Bett|Letto',
+  desk: 'Escritorio|Desk|Bureau|Escrivaninha|Письменный стол|Bàn làm việc|机|Schreibtisch|Scrivania',
+  chair: 'Silla gamer|Gaming chair|Chaise gamer|Cadeira gamer|Геймерское кресло|Ghế game|ゲーミングチェア|Gaming-Stuhl|Sedia gaming',
+  bookcase: 'Librero|Bookcase|Bibliothèque|Estante de livros|Книжный шкаф|Tủ sách|本棚|Bücherregal|Libreria',
+  beanbag: 'Puf|Beanbag|Pouf|Pufe|Кресло-мешок|Ghế lười|ビーズクッション|Sitzsack|Pouf morbido',
+  wardrobe: 'Ropero|Wardrobe|Armoire|Guarda-roupa|Шкаф|Tủ quần áo|クローゼット|Kleiderschrank|Armadio',
+  'wall-shelf': 'Repisa|Wall shelf|Étagère murale|Prateleira|Настенная полка|Kệ treo tường|壁の棚|Wandregal|Mensola',
+  clock: 'Reloj de pared|Wall clock|Horloge murale|Relógio de parede|Настенные часы|Đồng hồ treo tường|壁掛け時計|Wanduhr|Orologio da parete',
+  curtains: 'Cortinas|Curtains|Rideaux|Cortinas|Шторы|Rèm cửa|カーテン|Vorhänge|Tende',
+  lights: 'Luces colgantes|String lights|Guirlande lumineuse|Luzinhas|Гирлянда|Dây đèn|イルミネーション|Lichterkette|Luci a filo',
+  sign: 'Letrero de neón|Neon sign|Enseigne néon|Letreiro de neon|Неоновая вывеска|Biển neon|ネオンサイン|Neonschild|Insegna al neon',
+  hangplant: 'Planta colgante|Hanging plant|Plante suspendue|Planta pendente|Подвесное растение|Cây treo|ハンギングプランツ|Hängepflanze|Pianta pendente',
+  mirror: 'Espejo|Mirror|Miroir|Espelho|Зеркало|Gương|鏡|Spiegel|Specchio',
+  banner: 'Estandarte|Banner|Bannière|Estandarte|Баннер|Cờ treo|タペストリー|Banner|Stendardo',
   'poster-neon': 'Póster neón|Neon poster|Affiche néon|Pôster neon|Неоновый постер|Áp phích neon|ネオンポスター|Neon-Poster|Poster al neon',
   'poster-city': 'Póster de la ciudad|City poster|Affiche de la ville|Pôster da cidade|Постер города|Áp phích thành phố|街のポスター|Stadt-Poster|Poster della città',
   'poster-moon': 'Póster de la luna|Moon poster|Affiche de la lune|Pôster da lua|Постер луны|Áp phích mặt trăng|月のポスター|Mond-Poster|Poster della luna',
@@ -17,6 +31,12 @@ export const NAMES = Object.fromEntries(Object.entries({
   plant: 'Planta|Plant|Plante|Planta|Растение|Cây cảnh|観葉植物|Pflanze|Pianta',
   cactus: 'Cactus neón|Neon cactus|Cactus néon|Cacto neon|Неоновый кактус|Xương rồng neon|ネオンサボテン|Neon-Kaktus|Cactus al neon',
   robot: 'Robot amigo|Robot buddy|Robot copain|Robô amigo|Робот-друг|Robot bạn|ロボットの友だち|Roboter-Freund|Robot amico',
+  'plush-heart': 'Peluche con corazón|Heart plush|Peluche avec un cœur|Pelúcia com coração|Плюш с сердцем|Gấu bông ôm trái tim|ハートのぬいぐるみ|Plüsch mit Herz|Peluche con cuore',
+  'plush-gamer': 'Peluche gamer|Gamer plush|Peluche gamer|Pelúcia gamer|Плюш-геймер|Gấu bông game thủ|ゲーマーぬいぐるみ|Gamer-Plüsch|Peluche gamer',
+  'plush-sleepy': 'Peluche dormida|Sleepy plush|Peluche endormie|Pelúcia dormindo|Спящий плюш|Gấu bông đang ngủ|ねむねむぬいぐるみ|Schlafender Plüsch|Peluche addormentata',
+  'plush-witch': 'Peluche brujita|Little witch plush|Peluche petite sorcière|Pelúcia bruxinha|Плюш-ведьмочка|Gấu bông phù thủy nhỏ|魔女っ子ぬいぐるみ|Hexen-Plüsch|Peluche streghetta',
+  'plush-guitar': 'Peluche guitarrista|Guitarist plush|Peluche guitariste|Pelúcia guitarrista|Плюш-гитарист|Gấu bông guitar|ギタリストぬいぐるみ|Gitarristen-Plüsch|Peluche chitarrista',
+  'plush-dragon': 'Peluche dragón|Dragon plush|Peluche dragon|Pelúcia dragão|Плюш-дракон|Gấu bông rồng|ドラゴンぬいぐるみ|Drachen-Plüsch|Peluche drago',
   plush: 'Mini peluche de Capri|Mini Capri plush|Mini peluche de Capri|Mini pelúcia da Capri|Мини-плюш Capri|Gấu bông Capri mini|ミニCapriぬいぐるみ|Mini-Capri-Plüsch|Mini peluche di Capri',
   books: 'Libros|Books|Livres|Livros|Книги|Sách|本|Bücher|Libri',
   figures: 'Figuritas|Figurines|Figurines|Bonequinhos|Фигурки|Mô hình|フィギュア|Figuren|Statuine',
@@ -33,12 +53,13 @@ export const NAMES = Object.fromEntries(Object.entries({
 }).map(([k, v]) => [k, row(v)]));
 
 export const SLOT_NAMES = Object.fromEntries(Object.entries({
+  furniture: 'Muebles|Furniture|Meubles|Móveis|Мебель|Nội thất|家具|Möbel|Mobili',
+  floor: 'Alfombras|Rugs|Tapis|Tapetes|Ковры|Thảm|ラグ|Teppiche|Tappeti',
   wall: 'Pared|Wall|Mur|Parede|Стена|Tường|壁|Wand|Parete',
-  floor: 'Piso|Floor|Sol|Chão|Пол|Sàn|床|Boden|Pavimento',
-  corner: 'Rincón|Corner|Coin|Canto|Угол|Góc|すみ|Ecke|Angolo',
-  shelf: 'Estante|Shelf|Étagère|Estante|Полка|Kệ|棚|Regal|Scaffale',
-  lamp: 'Luz|Light|Lumière|Luz|Свет|Đèn|あかり|Licht|Luce',
+  objects: 'Objetos|Objects|Objets|Objetos|Предметы|Đồ vật|小物|Dinge|Oggetti',
+  lights: 'Luz|Light|Lumière|Luz|Свет|Đèn|あかり|Licht|Luce',
   view: 'Ventana|Window|Fenêtre|Janela|Окно|Cửa sổ|窓|Fenster|Finestra',
+  custom: 'De la comunidad|From the community|De la communauté|Da comunidade|От сообщества|Từ cộng đồng|コミュニティ作|Von der Community|Dalla community',
 }).map(([k, v]) => [k, row(v)]));
 
 export const RANK_NAMES = Object.fromEntries(Object.entries({

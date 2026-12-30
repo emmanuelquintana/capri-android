@@ -8,7 +8,7 @@ const C = await import('../../app/src/main/assets/android/room-core.js');
 test('cada cosa, lugar, rango y actividad tiene su nombre en los 9 idiomas', () => {
   const need = (o, what) => W.LANGS.forEach((l) => assert.ok(o?.[l] && o[l].length > 0, `${what} ${l}`));
   C.ITEMS.forEach((i) => need(W.NAMES[i.id], i.id));
-  C.SLOTS.forEach((s) => need(W.SLOT_NAMES[s], s));
+  C.GROUPS.forEach((s) => need(W.SLOT_NAMES[s], s)); need(W.SLOT_NAMES.custom, 'custom');
   C.RANKS.forEach((r) => need(W.RANK_NAMES[r.id], r.id));
   for (let h = 0; h < 24; h++) need(W.DOING[C.doingAt(h).what], `doing ${h}`);
   assert.equal(Object.keys(W.NAMES).length, C.ITEMS.length);
@@ -50,4 +50,19 @@ test('lo que entiende, en los 9 idiomas', () => {
 test('lo que NO es suyo: el clima, el cuarto de otra persona, charla normal', () => {
   for (const said of ['¿qué clima hace?', 'what is the weather', 'mi cuarto está sucio', 'limpia tu cuarto de correo', 'pon una alarma', 'show me the room service menu', 'my room is a mess', '', null,
     'abre tu cuarto de baño y también el garaje y luego la cocina y después el jardín de atrás por favor ahora mismo']) assert.equal(W.parse(said), null, String(said));
+});
+
+test('los textos de la pantalla del cuarto (room-page.js) están completos en los 9 idiomas', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../../app/src/main/assets/android/room-page.js', import.meta.url), 'utf8');
+  const block = src.slice(src.indexOf('const T = Object.fromEntries'), src.indexOf('}).map(([k, v]) => [k, row(v)[lang]]));'));
+  const rows = [...block.matchAll(/^ {2}(\w+): '((?:[^'\\]|\\.)*)',?$/gm)];
+  assert.ok(rows.length > 45, `filas leídas: ${rows.length}`);
+  for (const [, key, text] of rows) {
+    const parts = text.split('|');
+    assert.equal(parts.length, 9, `${key}: ${parts.length} idiomas`);
+    parts.forEach((p, i) => assert.ok(p.trim().length > 0, `${key} idioma ${i}`));
+    const vars = (t) => [...t.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join();
+    parts.forEach((p, i) => assert.equal(vars(p), vars(parts[0]), `${key}: variables en el idioma ${i}`));
+  }
 });
