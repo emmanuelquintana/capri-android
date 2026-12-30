@@ -59,6 +59,8 @@ class ClosetActivity : Activity() {
                     return Skins.serve(this@ClosetActivity, path) ?: serve(path)
                 }
 
+                override fun onPageFinished(view: WebView, url: String?) { Hud.xmasInto(this@ClosetActivity, view) }
+
                 // nothing but her own page here
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
