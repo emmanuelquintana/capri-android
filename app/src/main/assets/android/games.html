@@ -196,6 +196,8 @@
     .her-body { position: fixed; right: 4px; bottom: 0; width: 90px; height: 150px; background-repeat: no-repeat; pointer-events: none; z-index: 5;
       filter: drop-shadow(0 0 8px rgba(255, 32, 82, 0.45)) brightness(1.15); image-rendering: auto; }
     .her-body.is-new { animation: glitch 300ms steps(3, end) 1; }
+    /* (1.18) Intrusión: its board and buffer use the whole bottom of a small phone; her portrait at the top already reacts, so the corner figure steps out */
+    body:has(.breach) .her-body { display: none; }
     /* the end of a game: a stamp across the screen */
     .stamp { position: fixed; left: 0; right: 0; top: 40%; z-index: 9; pointer-events: none; text-align: center; padding: 14px 0; font: 700 30px/1 var(--font-display); letter-spacing: 0.18em; text-transform: uppercase;
       background: rgba(7, 6, 10, 0.86); box-shadow: 0 2px 0 var(--g-cyan), 0 -2px 0 var(--g-red); animation: stamp 2.4s ease-out forwards; }
