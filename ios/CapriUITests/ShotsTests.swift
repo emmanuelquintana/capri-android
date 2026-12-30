@@ -107,9 +107,9 @@ final class ShotsTests: XCTestCase {
                 // «Más» abre la hoja con lo demás; «Editar cuarto» la barra de edición. Se busca por el texto del botón.
                 for (labels, name) in [(["More", "Más"], "10b-cuarto-mas"), (["Edit room", "Editar cuarto"], "10c-cuarto-editar")] {
                     for label in labels {
-                        let predicate = NSPredicate(format: "label CONTAINS[c] %@", label)
-                        let button = app.descendants(matching: .any).matching(predicate).firstMatch
-                        if button.waitForExistence(timeout: 4) {
+                        // solo dentro de la página web (detrás está Novedades, con botones que también dicen «more»)
+                        let button = app.webViews.buttons.matching(NSPredicate(format: "label ==[c] %@", label)).firstMatch
+                        if button.waitForExistence(timeout: 4), button.isHittable {
                             button.tap()
                             pause(4)
                             shot(name)
