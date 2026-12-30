@@ -167,9 +167,12 @@ adb shell run-as $PKG sh -c 'mkdir -p shared_prefs; cat > shared_prefs/capri_loc
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <map><boolean name="on" value="true" /><boolean name="always" value="true" /></map>
 X' 2>&1 | head -2
-adb shell am force-stop $PKG; sleep 1; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 8
+echo "prefs: $(adb shell run-as $PKG cat shared_prefs/capri_lockscreen.xml 2>&1 | tr -d '\n' | cut -c1-300)"
+adb shell am force-stop $PKG; sleep 1; adb logcat -c; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 10
+echo "service: $(adb shell dumpsys activity services $PKG | grep -c ServiceRecord) records; canDraw: $(adb shell appops get $PKG SYSTEM_ALERT_WINDOW)"
 adb shell input keyevent KEYCODE_SLEEP; sleep 3; adb shell input keyevent KEYCODE_WAKEUP; sleep 6
 R=$(resumed); echo "on -> $R"
 if echo "$R" | grep -q "LockScreen"; then echo "LOCK ok: on and locked, her screen opened"; else echo "LOCK FAIL: on and locked but her screen did not open"; fi
 shot 72-locked-on 1
+echo "--- logcat (lockscreen / background start)"; adb logcat -d -t 400 2>&1 | grep -i -E "lockscreen|LockScreen|Background activity|BAL_|CapriService" | tail -15 | cut -c1-220
 adb shell locksettings clear --old 1234 >/dev/null 2>&1
