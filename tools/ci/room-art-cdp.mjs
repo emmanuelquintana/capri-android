@@ -19,7 +19,7 @@ let bad = 0;
 const check = (name, ok, extra = '') => { console.log(`ART ${ok ? 'ok  ' : 'FAIL'} ${name} ${extra}`); if (!ok) bad++; };
 await send('Runtime.enable'); await send('Page.enable');
 let shim = null;
-for (const [hour, want] of [[11, 'day'], [19, 'dusk'], [23, 'night'], [7, 'day']]) {
+for (const [hour, want] of [[12, 'day'], [19, 'dusk'], [23, 'night'], [7, 'day']]) {
   if (shim) await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: shim });
   const src = `(()=>{const R=Date;const h=${hour};const fix=(d)=>{const x=new R(d.getTime());x.setHours(h,15,0,0);return x};class D extends R{constructor(...a){if(a.length){super(...a)}else{const n=fix(new R());super(n.getTime())}}static now(){return fix(new R()).getTime()}};window.Date=D})()`;
   const r = await send('Page.addScriptToEvaluateOnNewDocument', { source: src });
@@ -31,6 +31,7 @@ for (const [hour, want] of [[11, 'day'], [19, 'dusk'], [23, 'night'], [7, 'day']
   check(`hour ${hour}: the page sees it as ${hour}`, info && info.h === hour);
   check(`hour ${hour}: background drawing for ${want} is loaded`, info && Array.isArray(info.bg) && info.bg.some((x) => x.includes(want)), JSON.stringify(info?.bg));
   check(`hour ${hour}: no picture failed to load`, info && info.broken === 0, `(${info?.broken})`);
+  if (hour === 12) check('hour 12: the Capri in the middle is one of Emma\'s new room drawings', info && info.poses && info.poses.some((x) => /^pose-room-/.test(x)), JSON.stringify(info?.poses));
   check(`hour ${hour}: her pose is drawn`, info && info.poses && info.poses.length > 0, JSON.stringify(info?.poses));
   const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 55, clip: { x: 0, y: 0, width: 412, height: 700, scale: 0.55 } });
   if (shot.result?.data) console.log(`===SHOT room-art-${hour}===\n${shot.result.data}\n===END room-art-${hour}===`);
