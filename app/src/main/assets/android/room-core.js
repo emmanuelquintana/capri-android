@@ -94,9 +94,9 @@ export function validateDecoration(d) {
 }
 
 // ---------- the state ----------
-const DEFAULT_PIECES = [ // a first room, only with what exists from day 0: [id, x, y, scale]
+const DEFAULT_PIECES = [ // a first room, only with what exists from day 0: [id, x, y, scale, layer?]
   ['rug-grid', 0.5, 0.93, 1], ['bed', 0.25, 0.9, 1], ['desk', 0.8, 0.9, 1], ['chair', 0.64, 0.93, 1], ['poster-neon', 0.14, 0.3, 1],
-  ['plant', 0.07, 0.96, 1], ['books', 0.86, 0.735, 0.8], ['lamp-cyan', 0.97, 0.88, 0.85],
+  ['plant', 0.07, 0.96, 1], ['books', 0.76, 0.83, 0.8, 24], ['lamp-cyan', 0.97, 0.88, 0.85],
 ];
 let seq = 0;
 const uid = () => `p${Date.now().toString(36)}${(seq++).toString(36)}`;
@@ -104,7 +104,7 @@ export function makePiece(it, x, y, over = {}) {
   return { u: over.u || uid(), id: it.id, x: clamp(num(x, 0.5), 0, 1), y: clamp(num(y, 0.9), 0, 1), s: clamp(num(over.s, 1), SCALE_MIN, SCALE_MAX), r: clamp(Math.round(num(over.r, 0)), -180, 180), f: over.f === true, z: clamp(Math.round(num(over.z, defaultZ(it))), -20, 40) };
 }
 export function makeState() {
-  const pieces = DEFAULT_PIECES.map(([id, x, y, s], k) => makePiece(base.get(id), x, y, { s, u: `d${k}` }));
+  const pieces = DEFAULT_PIECES.map(([id, x, y, s, z], k) => makePiece(base.get(id), x, y, { s, u: `d${k}`, ...(z ? { z } : {}) }));
   return { v: 2, pieces, view: 'view-city', seen: ITEMS.filter((i) => i.days === 0).map((i) => i.id), weatherOn: false, asked: false, swap: null, last: null, customs: [] };
 }
 /** The catalog with the community's decorations on this phone: Map id → entry. */
@@ -161,6 +161,8 @@ export function normalize(raw) {
     }
     out.pieces = have.pieces.slice(0, MAX_PIECES);
   }
+  // (1.18) the factory books were set for a lower desk than the drawn one and floated on the wall: the ones nobody has touched move onto the desk
+  for (const p of out.pieces) if (p.u === 'd6' && p.id === 'books' && p.x === 0.86 && p.y === 0.735 && p.s === 0.8) { p.x = 0.76; p.y = 0.83; p.z = 24; }
   const view = s.view || s.placed?.view;
   if (base.get(view)?.kind === 'view') out.view = view;
   if (Array.isArray(s.seen)) out.seen = [...new Set([...out.seen, ...s.seen.filter((id) => base.has(id))])];
@@ -260,6 +262,12 @@ const DOES = [
   { from: 16, to: 20, pose: 'prone-watch', what: 'watch', alts: ['pose-room-laptop', 'pose-room-tea'] },
   { from: 20, to: 23, pose: 'prone-kick', what: 'chill', alts: ['pose-room-console'] },
 ];
+/** Which drawing of her to show: the new room poses (the six Emma drew) whenever one exists for this hour, taking turns when there are two;
+ * her older poses only when no new one is drawn (sleeping on the bed has no new one). art = Set of 'pose:<file>'. → { file } (new) or { old } (the older name). */
+export function poseChoice(scene, art, hour = 0) {
+  const have = (scene?.alts || []).filter((a) => art?.has?.(`pose:${a}`));
+  return have.length ? { file: have[Math.abs(Math.floor(hour)) % have.length] } : { old: scene?.pose };
+}
 export function doingAt(hour) {
   const h = ((Math.floor(Number(hour)) % 24) + 24) % 24;
   return DOES.find((d) => (d.from > d.to ? h >= d.from || h < d.to : h >= d.from && h < d.to)) || DOES[3];

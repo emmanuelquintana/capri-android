@@ -264,3 +264,30 @@ test('los 6 peluches nuevos: en el catálogo con su dibujo, nombre en 9 idiomas 
   }
   assert.deepEqual(days, [...days].sort((a, b) => a - b));
 });
+
+test('su dibujo en el cuarto: siempre uno de los 6 nuevos si existe para esa hora; los viejos solo si falta el nuevo (dormida en la cama)', () => {
+  const art = new Set(['pose:pose-room-stretch', 'pose:pose-room-window', 'pose:pose-room-read', 'pose:pose-room-laptop', 'pose:pose-room-tea', 'pose:pose-room-console']);
+  const seen = new Set();
+  for (let h = 0; h < 24; h++) {
+    const sc = C.sceneFor(new Date(2026, 11, 30, h, 5));
+    const c = C.poseChoice(sc, art, h);
+    if (sc.what === 'sleep') assert.deepEqual(c, { old: 'curl-sleep' }, `h${h}`);
+    else { assert.ok(c.file && c.file.startsWith('pose-room-'), `h${h} ${JSON.stringify(c)}`); seen.add(c.file); }
+  }
+  assert.equal(seen.size, 6, 'salen los seis');
+  assert.deepEqual(C.poseChoice(C.sceneFor(new Date(2026, 11, 30, 12)), new Set(), 12), { old: 'lean' }, 'sin dibujos nuevos: el de antes');
+});
+
+test('los libros de fábrica van sobre el escritorio; los que ya movió ella no se tocan', () => {
+  const st = C.makeState();
+  const b = st.pieces.find((p) => p.id === 'books');
+  assert.ok(b.x < 0.8 && b.y > 0.8);
+  const old = JSON.parse(JSON.stringify(st));
+  Object.assign(old.pieces.find((p) => p.id === 'books'), { x: 0.86, y: 0.735 });
+  const m = C.normalize(old).pieces.find((p) => p.id === 'books');
+  assert.deepEqual([m.x, m.y, m.z], [0.76, 0.83, 24], 'los de fábrica sin tocar se bajan al escritorio');
+  const hers = JSON.parse(JSON.stringify(st));
+  Object.assign(hers.pieces.find((p) => p.id === 'books'), { x: 0.3, y: 0.5 });
+  const k = C.normalize(hers).pieces.find((p) => p.id === 'books');
+  assert.deepEqual([k.x, k.y], [0.3, 0.5]);
+});

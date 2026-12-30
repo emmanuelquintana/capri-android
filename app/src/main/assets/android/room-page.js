@@ -5,7 +5,7 @@ import { loadBook } from './moments.js';
 import { daysTogether } from './moments-core.js';
 import { unlockDays } from './master.js';
 import { loadState, saveState } from './room.js';
-import { GROUPS, ITEMS, catalogOf, syncStore, itemsIn, addPiece, setView, updatePiece, layer, removePiece, resetRoom, rankOf, nextUnlock, sceneFor, unlocked, newlyUnlocked, markSeen, MAX_PIECES, WEATHER_STALE } from './room-core.js';
+import { GROUPS, ITEMS, catalogOf, syncStore, poseChoice, itemsIn, addPiece, setView, updatePiece, layer, removePiece, resetRoom, rankOf, nextUnlock, sceneFor, unlocked, newlyUnlocked, markSeen, MAX_PIECES, WEATHER_STALE } from './room-core.js';
 import { nameOf, slotName, rankName, doingLine } from './room-words.js';
 import { drawRoom, drawThing, available, pieceTransform } from './room-art.js';
 import { getPrank } from './friends-store.js';
@@ -119,7 +119,7 @@ let armTimer;
 const state = () => loadState();
 const nameOf2 = (it) => (it.custom ? (it.name?.[lang] || it.name?.en || Object.values(it.name || {})[0] || it.id) : nameOf(it.id, lang));
 // (her room poses, when drawn, take turns with the ones she already had: by the hour)
-const poseFor = (scene) => { const alts = (scene.alts || []).filter((a) => art.has(`pose:${a}`)); const pick = [scene.pose, ...alts]; const k = new Date().getHours() % pick.length; return k === 0 ? POSE(scene.pose) : `${ART}${pick[k]}.png`; };
+const poseFor = (scene) => { const c = poseChoice(scene, art, new Date().getHours()); return c.file ? `${ART}${c.file}.png` : POSE(c.old); };
 const pics = new Map(); // id → picture of the decorations of the community
 const decorSrc = (id) => {
   try { const u = bridge?.decorPicture?.(id); if (typeof u === 'string' && u.startsWith('data:image/png')) return u; } catch { /* the url one */ }
