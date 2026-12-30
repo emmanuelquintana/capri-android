@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Catálogo de la pestaña Juegos: las mismas 4 secciones y el mismo orden que MainActivity.gamesPage() (Android 1.16)
-/// y que GROUPS de app/src/main/assets/android/games.js. Los ids son los de GAMES en games.js (los 24 juegos), que es
+/// y que GROUPS de app/src/main/assets/android/games.js. Los ids son los de GAMES en games.js (los 26 juegos, con Cobalto e Intrusión de la 1.18), que es
 /// lo que games.html abre al recibir `game` (Navigation.swift → GamesPage). NUEVO: los de esta versión (gameFresh).
 enum GameCatalog {
     struct Game: Identifiable, Equatable {
@@ -18,7 +18,7 @@ enum GameCatalog {
     }
 
     /// Juegos de esta versión (1.16): llevan NUEVO. Hack, Cable neural y Apagón son de 1.15 y ya no.
-    private static let freshIds: Set<String> = ["hangman", "tetris", "pinball", "breakout", "flap", "sudoku"]
+    private static let freshIds: Set<String> = ["hangman", "tetris", "pinball", "breakout", "flap", "sudoku", "rpg", "breach"]
 
     private static func game(_ id: String, _ icon: String, _ name: String) -> Game {
         Game(id: id, icon: icon, name: name, isNew: freshIds.contains(id))
@@ -26,6 +26,7 @@ enum GameCatalog {
 
     static let groups: [GameSection] = [
         GameSection(id: "strategy", title: "Estrategia y mesa", games: [
+            game("rpg", "shield.lefthalf.filled", "Cobalto"),
             game("chess", "crown", "Ajedrez"),
             game("c4", "circle.grid.2x2", "Conecta 4"),
             game("ttt", "xmark", "Tres en raya"),
@@ -47,6 +48,7 @@ enum GameCatalog {
             game("simon", "circle.grid.cross", "Secuencia neural"),
             game("guess", "number", "Adivina el número"),
             game("hack", "cpu", "Hackeo"),
+            game("breach", "lock.open", "Intrusión"),
             game("lights", "sun.max", "Apagón"),
             game("sudoku", "square.grid.3x3", "Sudoku mini"),
             game("hangman", "textformat.abc", "Ahorcado"),
