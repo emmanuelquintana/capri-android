@@ -147,7 +147,7 @@ done
 adb shell input keyevent KEYCODE_BACK; sleep 1
 # ---- the guided tour of what's new, from the bell: «Ver lo nuevo (recorrido)» → «Sí, muéstrame» → 5× «Siguiente» → «Listo» ----
 adb shell am start -n $PKG/.MainActivity --ei tab 0 >/dev/null; sleep 4
-tap "novedades y actualizaciones"; sleep 2
+adb shell input tap 991 206; sleep 2 # the bell (campanita), top right of the Chat tab (its label is not in the view tree)
 shot 90-bell 1
 tapdown "Ver lo nuevo (recorrido)" 6; sleep 2
 shot 91-tour-ask 1
