@@ -33,6 +33,12 @@ check('the room fills the screen (stage at least 60% of the height, above the co
 check('edit button', (await click('#editBtn')) === 'ok');
 await sleep(400);
 check('edit mode on', (await ev(`document.querySelector('#editBtn').getAttribute('aria-pressed')`)) === 'true');
+// 2b · the edit toolbar: every button inside the screen (nothing cut off on the right), plus a shot of it
+const tb = await ev(`(()=>{const t=document.querySelector('#tools');const r=t.getBoundingClientRect();const bs=[...t.querySelectorAll('button,.btn')].map(b=>{const q=b.getBoundingClientRect();return {t:(b.getAttribute('aria-label')||b.textContent||'').trim().slice(0,14),l:Math.round(q.left),r:Math.round(q.right),w:Math.round(q.width)}});return {vw:innerWidth,tl:Math.round(r.left),tr:Math.round(r.right),sw:t.scrollWidth,cw:t.clientWidth,ox:getComputedStyle(t).overflowX,bs}})()`);
+console.log('ROOM toolbar', JSON.stringify(tb));
+check('edit toolbar: every button on screen, none cut off or hidden behind a scroll', tb && tb.bs && tb.bs.length > 0 && tb.bs.every((b) => b.r <= tb.vw + 1 && b.l >= -1) && tb.sw <= tb.cw + 1, JSON.stringify(tb && tb.bs && tb.bs.filter((b) => b.r > tb.vw + 1)));
+const shT = await send('Page.captureScreenshot', { format: 'jpeg', quality: 60, scale: 0.6 });
+if (shT.result?.data) console.log(`===SHOT room-edit-toolbar===\n${shT.result.data}\n===END room-edit-toolbar===`);
 // 3 · add a piece
 const before0 = await uids();
 check('add button', (await click('#addBtn')) === 'ok');

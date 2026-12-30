@@ -114,7 +114,9 @@ export function words(lang) {
   return T[LANG_LIST.includes(l) ? l : 'es'];
 }
 const langOf = (lang) => (LANG_LIST.includes(String(lang ?? '').slice(0, 2).toLowerCase()) ? String(lang).slice(0, 2).toLowerCase() : 'es');
-const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? '') + '');
+const ONE_DAY = { 'días': 'día', 'dias': 'dia', 'days': 'day', 'jours': 'jour', 'Tagen': 'Tag', 'giorni': 'giorno' };
+const oneDay = (s) => s.replace(/\b1 (días|dias|days|jours|Tagen|giorni)\b/g, (_, w) => `1 ${ONE_DAY[w]}`);
+const fill = (tpl, vars) => oneDay(tpl.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? '') + ''));
 const capital = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 // ---------- the words of a sentence (folded: no accents, lower case) ----------

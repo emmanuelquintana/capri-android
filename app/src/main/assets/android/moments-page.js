@@ -23,7 +23,9 @@ const I18N = {
 const W = I18N[lang];
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls = '') => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
-const fill = (tpl, o) => tpl.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
+const ONE_DAY = { 'días': 'día', 'dias': 'dia', 'days': 'day', 'jours': 'jour', 'Tagen': 'Tag', 'giorni': 'giorno' };
+const oneDay = (s) => s.replace(/\b1 (días|dias|days|jours|Tagen|giorni)\b/g, (_, w) => `1 ${ONE_DAY[w]}`);
+const fill = (tpl, o) => oneDay(tpl.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? ''));
 const DAY = 86400000;
 const ARM_MS = 4000;
 const KIND_LABEL = { birthday: W.kBirthday, anniv: W.kAnniv, milestone: W.kMilestone, date: W.kDate, memory: W.kMemory };
