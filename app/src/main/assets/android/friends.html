@@ -81,6 +81,7 @@
       *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
     }
     html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion] *::after { animation:none !important; }
+    [role="status"]:empty { display:none; }
   </style>
   <style>
     .kind { display:inline-block; font:700 10px var(--font-mono); letter-spacing:.14em; color:var(--h-ink); background:var(--h-cyan); padding:2px 6px; }

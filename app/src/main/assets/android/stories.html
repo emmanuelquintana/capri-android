@@ -28,8 +28,9 @@
     .sbtn:disabled { opacity:.5; cursor:default; }
     .sbtn.big { width:100%; min-height:56px; font:700 17px var(--font-mono); letter-spacing:.06em; }
     .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-    .group { display:flex; gap:8px; flex-wrap:wrap; }
-    .group .sbtn { flex:1 1 auto; }
+    .group { display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:8px; }
+    .group .sbtn { width:100%; overflow-wrap:anywhere; }
+    .group .sbtn:last-child:nth-child(3n+1) { grid-column:1 / -1; }
     label,.label { display:block; margin:14px 0 6px; color:var(--s-cyan); font:600 11px var(--font-mono); letter-spacing:.12em; text-transform:uppercase; }
     #notice { min-height:1.4em; margin:0 0 12px; color:var(--s-green); line-height:1.4; }
     .warn { color:var(--s-gold); font-size:13px; line-height:1.4; min-height:1.2em; }
@@ -62,6 +63,7 @@
       *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
     }
     html[data-a11y-motion] *,html[data-a11y-motion] *::before,html[data-a11y-motion] *::after { animation:none !important; }
+    [role="status"]:empty { display:none; }
   </style>
 </head>
 <body>
