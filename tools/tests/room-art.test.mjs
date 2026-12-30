@@ -85,3 +85,11 @@ test('una decoración de la tienda se dibuja con la imagen que da la pantalla', 
   assert.match(A.pieceInner(it, { src: (x) => `https://h/decor/${x.id}.png` }), /href="https:\/\/h\/decor\/dc-uno\.png"/);
   assert.equal(A.pieceInner(it, {}), '');
 });
+
+test('de madrugada (dawn) se usa el dibujo del día, no las formas', () => {
+  const st = C.makeState();
+  const art = new Set(['bg-day', 'bg-dusk', 'bg-night']);
+  const svg = A.drawRoom(st, { ...SCENE, phase: 'dawn' }, { art, bgSrc: (ph) => `r-${ph}.png`, poseSrc: 'p.png' });
+  assert.ok(svg.includes('href="r-day.png"'));
+  assert.ok(!svg.includes('r-dawn.png'));
+});
