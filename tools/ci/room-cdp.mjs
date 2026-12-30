@@ -39,6 +39,20 @@ console.log('ROOM toolbar', JSON.stringify(tb));
 check('edit toolbar: every button on screen, none cut off or hidden behind a scroll', tb && tb.bs && tb.bs.length > 0 && tb.bs.every((b) => b.r <= tb.vw + 1 && b.l >= -1) && tb.sw <= tb.cw + 1, JSON.stringify(tb && tb.bs && tb.bs.filter((b) => b.r > tb.vw + 1)));
 const shT = await send('Page.captureScreenshot', { format: 'jpeg', quality: 60, scale: 0.6 });
 if (shT.result?.data) console.log(`===SHOT room-edit-toolbar===\n${shT.result.data}\n===END room-edit-toolbar===`);
+// 2c · Christmas mode: its snow is a canvas BEHIND the page (the same script the app injects when the mode is on)
+import fs from 'node:fs';
+const hud = fs.readFileSync(new URL('../../app/src/main/java/io/github/emmanuelquintana/capri/Hud.kt', import.meta.url), 'utf8');
+const xjs = (hud.match(/XMAS_JS = """([\s\S]*?)"""/) || [])[1];
+check('the Christmas script is in Hud.kt', !!xjs);
+if (xjs) {
+  await ev(xjs); await sleep(1200);
+  const xs = await ev(`(()=>{const c=document.querySelector('#capri-xmas');if(!c)return null;const z=getComputedStyle(c).zIndex;const top=document.elementFromPoint(innerWidth/2,innerHeight-30);return {z,pe:getComputedStyle(c).pointerEvents,topIsCanvas:top===c,w:c.getBoundingClientRect().width,vw:innerWidth}})()`);
+  console.log('ROOM xmas', JSON.stringify(xs));
+  check('Christmas snow is behind the page (z-index -1) and takes no tap', xs && xs.z === '-1' && xs.pe === 'none' && !xs.topIsCanvas);
+  const shX = await send('Page.captureScreenshot', { format: 'jpeg', quality: 60, scale: 0.6 });
+  if (shX.result?.data) console.log(`===SHOT room-xmas===\n${shX.result.data}\n===END room-xmas===`);
+  await ev(`document.querySelector('#capri-xmas').remove()`);
+}
 // 3 · add a piece
 const before0 = await uids();
 check('add button', (await click('#addBtn')) === 'ok');

@@ -18,6 +18,9 @@ out=$(adb install -r "$apk" 2>&1); echo "$out" | tail -3
 echo "$out" | grep -q Success || fail=1
 
 echo "=== 2) abrir la app y esperar"
+# the watch goes back to its face when the screen times out: keep it on while the test looks at the app
+adb shell svc power stayon true >/dev/null 2>&1
+adb shell settings put system screen_off_timeout 1800000 >/dev/null 2>&1
 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
 adb shell wm dismiss-keyguard >/dev/null 2>&1
 adb logcat -c
@@ -34,10 +37,12 @@ convert wear-late.png -resize 360x wear-late-small.png 2>/dev/null || cp wear-la
 echo "===SHOT wear-late==="; base64 -w0 wear-late-small.png; echo; echo "===END wear-late==="
 
 echo "=== 3) que la actividad siga en pantalla"
-if adb shell dumpsys activity activities | grep -q wear.MainActivity; then
-  echo "la actividad está abierta: sí"
+# (in front, not just alive: a stopped one also shows up in the dump) and say what the screen shows if it isn't
+adb shell dumpsys activity activities | grep -iE "ResumedActivity" | head -2 | cut -c1-180
+if adb shell dumpsys activity activities | grep -iE "ResumedActivity" | grep -q wear.MainActivity; then
+  echo "la actividad está abierta y al frente: sí"
 else
-  echo "la actividad está abierta: NO"; fail=1
+  echo "la actividad está abierta y al frente: NO (se fue al fondo)"; fail=1
 fi
 
 echo "=== 4) crashes de la app"
