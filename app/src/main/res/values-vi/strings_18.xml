@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="followup_title">Tiếp tục trò chuyện</string>
+    <string name="followup_how">Sau khi cô ấy trả lời điều bạn nói thành tiếng, cô ấy tiếp tục lắng nghe vài giây, để bạn nói câu tiếp theo mà không cần gọi tên. Nói «cảm ơn» hoặc «không có gì» sẽ đóng lại.</string>
+    <string name="followup_short">Ngắn</string>
+    <string name="followup_normal">Thường</string>
+    <string name="followup_long">Dài</string>
+    <string name="bargein_title">Ngắt lời cô ấy khi cô ấy nói</string>
+    <string name="bargein_how">Khi cô ấy đang nói, bạn nói «dừng lại», «đợi đã» hoặc «thôi» và cô ấy sẽ dừng. Hoạt động nếu điện thoại có thể khử tiếng của chính cô ấy; nếu không, cô ấy nghe khi nói xong.</string>
+</resources>

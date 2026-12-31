@@ -104,3 +104,39 @@ export async function weatherLine(text, lang) {
     return { ok: false, line: s.none };
   }
 }
+
+/**
+ * (1.18) The chance of rain on a day ahead (0 today, 1 tomorrow, 2 the day after), for «prepárame para mañana» (errand.js):
+ * { p, max, min, city } or null on any failure (no connection, no place, no day). Same Open-Meteo host as weatherLine; no key.
+ */
+export async function rainChance(dayOffset = 0, lang = 'en') {
+  try {
+    const d = Math.max(0, Math.min(2, Math.round(Number(dayOffset) || 0)));
+    const place = await whereAmI(lang);
+    if (!place) return null;
+    const w = await json(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3`);
+    const p = w?.daily?.precipitation_probability_max?.[d];
+    const max = w?.daily?.temperature_2m_max?.[d];
+    const min = w?.daily?.temperature_2m_min?.[d];
+    if (![p, max, min].every(Number.isFinite)) return null;
+    return { p: Math.round(p), max: Math.round(max), min: Math.round(min), city: place.name || '' };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * (1.18, «Su cuarto») What the weather is like right now where you are, for Capri's clothes and her window:
+ * { code, t, a, p, city } or null on any failure. Same Open-Meteo host and the same place as weatherLine; nothing else leaves.
+ */
+export async function currentWeather(lang = 'en') {
+  try {
+    const place = await whereAmI(lang);
+    if (!place) return null;
+    const w = await json(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,apparent_temperature,weather_code&daily=precipitation_probability_max&timezone=auto&forecast_days=1`);
+    const out = { code: Number(w?.current?.weather_code), t: Number(w?.current?.temperature_2m), a: Number(w?.current?.apparent_temperature), p: Number(w?.daily?.precipitation_probability_max?.[0] ?? 0), city: place.name || '' };
+    return [out.code, out.t, out.a].every(Number.isFinite) ? out : null;
+  } catch {
+    return null;
+  }
+}

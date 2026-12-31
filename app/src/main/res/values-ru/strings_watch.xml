@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Часы</string>
+    <string name="g_watch_short">Уведомления и чат с Капри на часах</string>
+    <string name="watch_switch">Уведомления и чат на часах</string>
+    <string name="watch_how">Работает с любыми часами, подключёнными к телефону: Android передаёт на часы уведомления телефона. Приложение на часах устанавливать не нужно. Капри держит закреплённое уведомление «Поговорить с Капри» с кнопкой ответа: ваш ответ приходит как уведомление, то, что вы скажете, уходит в чат Капри, а её ответ возвращается на часы. Если включена блокировка приложения, текст скрыт на заблокированном экране.</string>
+    <string name="watch_test_btn">Проверить</string>
+    <string name="watch_test_ok">Посмотрите на часы или в панель уведомлений</string>
+    <string name="watch_channel">Капри на часах</string>
+    <string name="watch_reply_channel">Ответы Капри на часах</string>
+    <string name="watch_title">Поговорить с Капри</string>
+    <string name="watch_text">Ответьте ей с часов</string>
+    <string name="watch_action">Скажите Капри что-нибудь</string>
+    <string name="watch_reply_action">Ответить</string>
+    <string name="watch_reply_title">Капри</string>
+    <string name="watch_hidden">Капри ответила вам</string>
+    <string name="watch_test_text">Привет, это Капри на вашем запястье</string>
+    <string name="watch_open_phone">Откройте Капри на телефоне и попробуйте снова</string>
+    <string name="watch_install_btn">Установить на часы</string>
+    <string name="watch_status_none">Часов не видно</string>
+    <string name="watch_status_linked">Часы подключены: %1$s</string>
+    <string name="watch_status_ready">Капри уже на ваших часах</string>
+    <string name="watch_install_failed">Не удалось открыть магазин на часах. Чтобы установить через adb, см. docs/reloj-1-18.md</string>
+    <string name="watch_music_ok">Готово</string>
+    <string name="watch_music_needs_access">Включите доступ к уведомлениям для Капри, чтобы управлять музыкой</string>
+    <string name="watch_manual_title">Установка на часы без компьютера</string>
+    <string name="watch_manual_how">Для Galaxy Watch 4 и других часов Wear OS. Нужны только часы и телефон.</string>
+    <string name="watch_manual_steps">1) На часах: Настройки › О часах › Информация о ПО, и 7 раз нажмите «Версия ПО».\n2) Настройки › Для разработчиков: включите «Отладку по ADB» и «Отладку по Wi-Fi».\n3) Часы и телефон в одной сети Wi-Fi (не «гостевой»).\n4) На телефоне установите «Wear Installer 2» (Play Store), нажмите «Pair new», введите IP, а также код и порт сопряжения, которые показывают часы.\n5) Откройте APK Капри для часов (кнопка ниже) через Wear Installer 2.</string>
+    <string name="watch_download_btn">Скачать приложение для часов</string>
+</resources>

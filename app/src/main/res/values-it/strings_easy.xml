@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.18) «Modo fácil» y «Descubre a Capri» -->
+<resources>
+    <string name="easy_title">Modalità facile</string>
+    <string name="easy_how">Lettere più grandi e solo i pulsanti che ti servono. Tutto resta lì quando la spegni.</string>
+    <string name="easy_talk">Parla con Capri</string>
+    <string name="easy_help">Aiuto</string>
+    <string name="easy_off">Torna all\'app completa</string>
+    <string name="disc_week">Questa settimana in Capri</string>
+    <string name="disc_known">La uso già</string>
+    <string name="disc_count">%1$d su %2$d provate</string>
+    <string name="disc_done">Hai provato tutto quello che Capri ti ha mostrato. Bravo!</string>
+    <string name="disc_selfcheck_how">Capri controlla il microfono, le sue orecchie, i permessi, internet e l\'IA, e si offre di sistemare ciò che non va.</string>
+    <string name="disc_recap">Il tuo recap</string>
+    <string name="disc_recap_how">Il tuo tempo con Capri, come un annuario: cosa avete fatto insieme e come è cresciuta.</string>
+</resources>

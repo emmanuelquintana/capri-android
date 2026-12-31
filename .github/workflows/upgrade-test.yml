@@ -1,4 +1,4 @@
-name: Prueba de actualización (1.16 → esta rama)
+name: Prueba de actualización (publicada → esta rama)
 
 # Instala la última versión pública, hace la bienvenida con datos, instala encima la de esta rama y comprueba que
 # nada se pierda y que Capri arranque. Capturas en el registro (===SHOT===).
@@ -8,6 +8,10 @@ on:
     branches: ['claude/**']
     paths: ['.github/workflows/upgrade-test.yml', 'tools/ci/upgrade-test.sh']
   workflow_dispatch:
+    inputs:
+      from:
+        description: 'Versión publicada de partida (etiqueta)'
+        default: 'v1.17.2'
 
 jobs:
   apk:
@@ -39,11 +43,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: capri-apk }
-      - name: Última 1.16 pública
+      - name: Versión publicada de partida
         env:
           GH_TOKEN: ${{ github.token }}
+          FROM: ${{ inputs.from }}
         run: |
-          url=$(gh release view v1.16.9 -R ${{ github.repository }} --json assets -q '.assets[] | select(.name|endswith(".apk")) | .url')
+          url=$(gh release view "${FROM:-v1.17.2}" -R ${{ github.repository }} --json assets -q '.assets[] | select(.name|endswith(".apk")) | .url')
           curl -sSL -o old.apk "$url" && ls -l old.apk
       - name: KVM
         run: |

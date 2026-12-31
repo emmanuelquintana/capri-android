@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Verschmelzen</string>
     <string name="g16_game_dice">Würfelrennen</string>
     <string name="g16_game_hack">Hack</string>
+    <string name="g16_game_breach">Einbruch</string>
     <string name="g16_game_snake">Neuralkabel</string>
     <string name="g16_game_lights">Blackout</string>
     <string name="g16_game_hangman">Galgenmännchen</string>

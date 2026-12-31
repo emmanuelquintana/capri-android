@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_group">Фото и стикеры</string>
+    <string name="photo_title">Фото с Капри</string>
+    <string name="photo_how">Сделай фото или выбери из галереи, и Капри появится на нём. Открывается камера твоего телефона, поэтому Капри не просит разрешения на камеру. Ничего не покидает телефон, пока ты не поделишься.</string>
+    <string name="photo_take">Сделать фото</string>
+    <string name="photo_pick">Выбрать фото</string>
+    <string name="photo_skin_note">В картинки, которыми ты делишься, попадают только её собственные наряды: скин сообщества нарисовал другой человек, поэтому вместо него её обычный вид.</string>
+    <string name="photo_left">Слева</string>
+    <string name="photo_center">По центру</string>
+    <string name="photo_right">Справа</string>
+    <string name="photo_smaller">Меньше</string>
+    <string name="photo_bigger">Больше</string>
+    <string name="photo_flip">Отзеркалить</string>
+    <string name="photo_share">Поделиться</string>
+    <string name="photo_save">Сохранить картинку</string>
+    <string name="photo_saved">Сохранено в Загрузки/Capri</string>
+    <string name="photo_fail">Не удалось создать картинку</string>
+    <string name="photo_text">Я и Капри</string>
+    <string name="photo_community_used">На тебе скин сообщества: на этой картинке она в обычном виде.</string>
+    <string name="sticker_title">Стикеры для WhatsApp</string>
+    <string name="sticker_how">Восемь стикеров Капри в наряде, который на ней сейчас, с фразами на твоём языке. Они создаются на телефоне и передаются в WhatsApp.</string>
+    <string name="sticker_add">Добавить в WhatsApp</string>
+    <string name="sticker_fail">Не удалось создать стикеры</string>
+    <string name="sticker_no_wa">WhatsApp не установлен на этом телефоне</string>
+    <string name="sticker_pack_name">Capri</string>
+    <string name="sticker_alt">Стикер Капри: %1$s</string>
+    <string name="sticker_t1">Привет!</string>
+    <string name="sticker_t2">Спасибо</string>
+    <string name="sticker_t3">Хахаха</string>
+    <string name="sticker_t4">Люблю тебя</string>
+    <string name="sticker_t5">Ок</string>
+    <string name="sticker_t6">Спокойной ночи</string>
+    <string name="sticker_t7">Уже иду</string>
+    <string name="sticker_t8">У тебя получится!</string>
+</resources>

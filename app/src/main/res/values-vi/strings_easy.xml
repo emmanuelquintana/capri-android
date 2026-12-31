@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.18) «Modo fácil» y «Descubre a Capri» -->
+<resources>
+    <string name="easy_title">Chế độ dễ dùng</string>
+    <string name="easy_how">Chữ to hơn và chỉ có những nút bạn cần. Mọi thứ vẫn còn đó khi bạn tắt nó đi.</string>
+    <string name="easy_talk">Nói chuyện với Capri</string>
+    <string name="easy_help">Trợ giúp</string>
+    <string name="easy_off">Quay lại ứng dụng đầy đủ</string>
+    <string name="disc_week">Tuần này ở Capri</string>
+    <string name="disc_known">Tôi đã dùng rồi</string>
+    <string name="disc_count">Đã thử %1$d trên %2$d</string>
+    <string name="disc_done">Bạn đã thử hết những gì Capri giới thiệu. Giỏi lắm!</string>
+    <string name="disc_selfcheck_how">Capri kiểm tra micro, đôi tai, quyền, internet và AI, rồi đề nghị sửa những gì bị lỗi.</string>
+    <string name="disc_recap">Tổng kết của bạn</string>
+    <string name="disc_recap_how">Thời gian của bạn với Capri, như một cuốn kỷ yếu: những gì hai người đã làm và cô ấy lớn lên thế nào.</string>
+</resources>

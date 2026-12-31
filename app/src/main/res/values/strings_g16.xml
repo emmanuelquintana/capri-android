@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Merge</string>
     <string name="g16_game_dice">Dice race</string>
     <string name="g16_game_hack">Hack</string>
+    <string name="g16_game_breach">Breach</string>
     <string name="g16_game_snake">Neural cable</string>
     <string name="g16_game_lights">Blackout</string>
     <string name="g16_game_hangman">Hangman</string>

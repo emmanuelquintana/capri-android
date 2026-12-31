@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Fusão</string>
     <string name="g16_game_dice">Corrida de dados</string>
     <string name="g16_game_hack">Invasão</string>
+    <string name="g16_game_breach">Invasão</string>
     <string name="g16_game_snake">Cabo neural</string>
     <string name="g16_game_lights">Apagão</string>
     <string name="g16_game_hangman">Forca</string>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meds_title">Thuốc</string>
+    <string name="p_meds_how">Thuốc của bạn kèm giờ uống: Capri nhắc vào từng giờ và đếm số còn lại. Nói «Capri, thêm thuốc X lúc 8 giờ». Capri không đưa ra lời khuyên y tế.</string>
+</resources>

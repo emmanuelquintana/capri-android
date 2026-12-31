@@ -569,7 +569,8 @@ test('applyTextures skips a texture that does not pass the check', () => {
 
 // build() of this spec, with rand and now fixed, was hashed before texture-core.js existed (minecraft-core.js only
 // got `export` keywords since then). If this hash changes, an addon that already worked would come out different.
-const BUILD_SHA256_BEFORE = '0347cff328e5f34272b50d2780c728a4152b3841b4be4ba9cf4e2971685eae10';
+// updated 2026-12-29: the only change is the new pack_icon.png in each pack
+const BUILD_SHA256_BEFORE = '7bfbe94909929176f6ee0d13a89a135a2fe2c2ed00911513916ec18457434b52';
 
 test('non-regression: build() of an untouched spec gives the same bytes as before, with fixed rand and now', () => {
   const spec = {

@@ -8,14 +8,14 @@ package io.github.emmanuelquintana.capri
 object SettingsLayout {
     /** The sections shown first: each inner list is one card, under its heading (voice, AI, screen, phone). */
     val common: List<List<String>> = listOf(
-        listOf("voice"),
+        listOf("voice", "lockscreen"),
         listOf("ai"),
         listOf("her", "screen"),
         listOf("perms")
     )
 
     /** The rows under the folded «Avanzado» card, in this order. */
-    val advanced: List<String> = listOf("persona", "modes", "phone", "player", "news", "home")
+    val advanced: List<String> = listOf("persona", "modes", "phone", "player", "news", "home", "watch")
 
     /** Ayuda: the setup guides and the report. */
     val help: List<String> = listOf("guides", "report")

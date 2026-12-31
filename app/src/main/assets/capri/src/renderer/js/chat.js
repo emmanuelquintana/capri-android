@@ -8,6 +8,7 @@
 import { parseCall } from '../../../../android/call-core.js';
 import { parseClock } from '../../../../android/clock-core.js';
 import { whenOf } from '../../../../android/file-when-core.js'; // (1.17) «el PDF de la factura de octubre», «el último»
+import { offlineGate, offlineLine, askedOffline, capabilitiesLine, isOffline } from '../../../../android/offline-core.js'; // (1.18) «modo sin internet»: no internet and no local AI, she says so
 import { tidy } from './speech-clean.js'; // (1.14.0) politeness and spelled-out names, said plainly
 import { REAL_HONESTY, REAL_IDENTITY, realPlaceLines } from './real-mode.js'; // (1.16.0) realMode: talks as if she were real
 import { stripTone } from './tone.js'; // (1.16.0) her tone tag, taken out of anything she says
@@ -301,6 +302,22 @@ export class Chat {
     }
     capri.wake();
     const status = await host.chatStatus();
+    this.localAi = Boolean(status.local); // (1.18) a model on this PC answers: no «modo sin internet»
+    // (1.18) no internet and no local AI: she says so here, instead of the setup that would need the net
+    const gate = offlineGate({ text: '', lang: this.brain.lang, local: this.localAi });
+    if (!status.ok && gate) {
+      this.panel.say({
+        kind: 'info',
+        face: 'aside',
+        guide: true,
+        line: offlineLine(this.brain.lang, 'ai'),
+        quote: '',
+        actions: [{ id: 'ok', label: t.ok, primary: true }],
+        onAction: () => this.panel.hide(),
+        hold: null,
+      });
+      return;
+    }
     if (!status.ok && this.onSetup) {
       this.onSetup(status); // nothing to talk with yet: she sets it up with you, with buttons (setup.js)
       return;
@@ -423,6 +440,19 @@ export class Chat {
     const slow = wait && setTimeout(() => {
       if (this.turn === id && !this.answer) this.panel.stream(wait);
     }, LOADING_AFTER_MS);
+    // (1.18) no internet and no local AI: what she can't do now, and what still works (offline-core.js); online, nothing changes
+    // (1.18) «¿qué puedes hacer sin internet?»: the full answer here too (on Android extraAsk answers it first), online or not
+    const capsAsked = askedOffline(text);
+    const gate = capsAsked ? { line: capabilitiesLine(this.brain.lang, isOffline()) } : offlineGate({ text, lang: this.brain.lang, local: this.localAi });
+    if (gate) {
+      clearTimeout(slow);
+      this.history.pop();
+      this.turn = 0;
+      this.panel.stream(gate.line, { done: true });
+      this.panel.setFace('aside');
+      this.panel.setChatBusy(false);
+      return;
+    }
     const res = await this.host.chatSend({ id, messages });
     clearTimeout(slow);
     if (this.turn !== id) {
@@ -536,6 +566,9 @@ export class Chat {
     // (1.14.0) "hazme un addon de Minecraft con una espada de fuego": she builds it with your AI (minecraft.js)
     const mc = window.dev?.minecraft?.asked?.(text);
     if (mc) return mc;
+    // (1.18) "hazme un widget con la hora en rosa", "ponlo en mi pantalla" (widgets.js)
+    const wd = window.dev?.widgets?.asked?.(text);
+    if (wd) return wd;
     // (1.14.0) "llama a mamá", typed: the same as said (listen.js placeCall)
     if (window.dev?.callFromText && count <= 10 && parseCall(text)) return { kind: 'call', text };
     // (1.14.0) an alarm or a timer, typed: the phone's clock app (listen.js placeClock)
@@ -761,6 +794,7 @@ export class Chat {
     if (asked.kind === 'pc') return this.pcNow(asked);
     if (asked.kind === 'home') return window.dev.home.run(asked);
     if (asked.kind === 'minecraft') return window.dev.minecraft.run(asked); // (1.14.0) minecraft.js
+    if (asked.kind === 'widgets') return window.dev.widgets.run(asked); // (1.18) widgets.js
     if (asked.kind === 'call') return window.dev.callFromText(asked.text, this.brain.lang);
     if (asked.kind === 'clock') return window.dev.clockFromText(asked.text, this.brain.lang);
     const { t } = this;

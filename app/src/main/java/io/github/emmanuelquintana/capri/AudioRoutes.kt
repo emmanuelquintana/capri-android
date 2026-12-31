@@ -95,6 +95,7 @@ internal object AudioRoutes {
                 @Suppress("DEPRECATION") audio.startBluetoothSco()
                 scoOn = true
             }
+            if (commSet || scoOn) MicGuard.noteOwnCapture() // (1.17.3) opening the link can switch the audio mode: hers
             // the link takes a moment: up to 2 s for the headset's microphone to show up
             var waited = 0
             while (waited < 2000 && audio.getDevices(AudioManager.GET_DEVICES_INPUTS).none { it.isSource && it.type != AudioDeviceInfo.TYPE_BUILTIN_MIC && priority(it.type) > 0 }) {
@@ -162,7 +163,8 @@ internal object AudioRoutes {
             else -> null
         }
     }
-    private val HEADPHONES = setOf(AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_USB_HEADSET,
+    /** Output types that count as headphones: shared by the headset route and AudioWatch (headphone connect/disconnect). */
+    internal val HEADPHONES = setOf(AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_USB_HEADSET,
         AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_BLUETOOTH_SCO, AudioDeviceInfo.TYPE_BLE_HEADSET)
 
     /** Her streamed voice (Fish, ElevenLabs, local neural) goes where it was asked to; "auto" leaves it to Android. */

@@ -21,6 +21,7 @@
     <string name="g16_game_merge">マージ</string>
     <string name="g16_game_dice">ダイスレース</string>
     <string name="g16_game_hack">ハッキング</string>
+    <string name="g16_game_breach">侵入</string>
     <string name="g16_game_snake">ニューラルケーブル</string>
     <string name="g16_game_lights">停電</string>
     <string name="g16_game_hangman">ハングマン</string>

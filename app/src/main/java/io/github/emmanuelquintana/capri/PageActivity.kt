@@ -33,9 +33,15 @@ import org.json.JSONObject
  * - "routines": your own routines by name (1.17.0, assets/android/routines.html), kept in localStorage capri.routines.
  * - "places": where you left things, as you told her (1.17.0, assets/android/places.html), kept in localStorage capri.places.
  * - "habits": your habits with streaks (1.17.0, assets/android/habits.html), kept in localStorage capri.habits.
+ * - "moments": special dates, days together and your album of memories (1.18.0, assets/android/moments.html), kept in localStorage capri.moments.
+ * - "decor": the community's decorations for her room (1.18, assets/android/decor.html, Decor.kt): the store's list, add and remove.
+ * - "room": her room (1.18.0, assets/android/room.html): decoration, weather clothes and what the days together open, kept in localStorage capri.room.
+ * - "journal", "mood", "breathe", "stories": diary, mood, breathing and bedtime stories (1.18, assets/android/<id>.html); diary and mood are kept in localStorage capri.journal / capri.mood and ask for the lock.
+ * - "friends": visits and challenges with friends (1.18, assets/android/friends.html), codes sent through any chat, kept in localStorage capri.friends.
  * - "lists": your voice lists (1.17.0, assets/android/lists.html), kept in localStorage capri.lists.
  * - "bills": your fixed payments and budgets (1.17.0, assets/android/bills.html), kept in localStorage capri.bills and capri.expenses.
  * - "calendar": Mi agenda (1.17.0, assets/android/calendar.html): tus eventos, el calendario del teléfono (solo lectura) y el plan del día.
+ * - "widgets": Mis widgets (1.18, assets/android/widgets.html): los widgets a tu medida que le describiste, y cómo ponerlos en tu pantalla.
  * - "recap": Tu recap (1.16.0, Recap.kt, assets/android/recap.html), your year with her in slides to share.
  * Only her own files are served; nothing here goes on the internet.
  */
@@ -51,6 +57,7 @@ class PageActivity : Activity() {
         page = intent.getStringExtra(EXTRA_PAGE)?.takeIf { it in PAGES } ?: return finish()
         window.statusBarColor = Hud.INK
         window.navigationBarColor = Hud.INK
+        if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true) // (CI only: tools/ci/room-cdp.mjs drives the room page in the emulator; never in the release)
         val view = WebView(this).apply {
             setBackgroundColor(Hud.INK)
             settings.javaScriptEnabled = true
@@ -65,6 +72,8 @@ class PageActivity : Activity() {
                 }
 
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+
+                override fun onPageFinished(view: WebView, url: String?) { Hud.xmasInto(this@PageActivity, view) }
 
                 // its page crashed or was killed for memory: this screen closes, not the whole app
                 @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
@@ -87,6 +96,7 @@ class PageActivity : Activity() {
         }
         web = view
         setContentView(Hud.clearOfBars(this, view))
+        if (page == "cook") window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) // (1.18) the kitchen page: the screen stays on while you cook
         view.loadUrl("https://$HOST/android/$page.html")
         if (page == "recap") Recap.markSeen(this) // (1.16.0) the campanita's card goes away once you've opened it
     }
@@ -96,7 +106,7 @@ class PageActivity : Activity() {
     private var gameFrom = 0L
 
     // (1.17) the pages that show what you said to her or your year with her ask for the lock like the app does
-    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "lists", "bills", "calendar")
+    private val sensitive get() = page in setOf("chatlog", "recap", "places", "habits", "moments", "lists", "bills", "calendar", "meetings", "care", "journal", "mood", "school", "friends", "meds")
     private var counted = false
     override fun onStart() {
         super.onStart()
@@ -149,7 +159,7 @@ class PageActivity : Activity() {
         }
     }
 
-    private fun serve(path: String) = serveAsset(assets, path)
+    private fun serve(path: String) = Decor.serve(this, path) ?: serveAsset(assets, path) // (1.18) her kept community decorations are served too
 
     // ---- (1.16.2, Tu recap) her recorded phrases, played here on the UI thread (a player per phrase, as the app's voice)
     private var recapPhrase: CapriVoiceClipPlayer? = null
@@ -313,16 +323,63 @@ class PageActivity : Activity() {
     }
 
     private inner class Bridge {
+    /** (1.18) Betas only: «acceso maestro» (master.js). The public/Play build never says yes. */
+    @JavascriptInterface
+    fun beta(): Boolean = Beta.isBetaBuild()
+
+        /**
+         * (1.18) «Compartir en la tienda» (routines.html): her own website opened in the browser, with the routine written into the form
+         * (the text only; she reads it and sends it herself). Only https://capri-web-sdkn.vercel.app/…, nothing else.
+         */
+        @JavascriptInterface
+        fun openUrl(url: String): Boolean {
+            if (!url.startsWith("https://capri-web-sdkn.vercel.app/")) return false
+            runOnUiThread { runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))) } }
+            return true
+        }
+
+        /** (1.18) «Ponerlo en mi pantalla» on Mis widgets: asks the launcher to pin that design; false when it can't (the page then shows the manual steps). */
+        @JavascriptInterface
+        fun widgetPin(id: String): Boolean = runCatching {
+            CustomWidgets.pin(this@PageActivity, id).optBoolean("ok")
+        }.getOrDefault(false)
+
         /** The app's language and what she calls you. */
         @JavascriptInterface
         fun info(): String = JSONObject()
             .put("lang", Lang.current(this@PageActivity))
             .put("motion", Store(this@PageActivity).configString("motion") ?: "auto")
             .put("name", CapriSettings.name(this@PageActivity))
+            .put("easy", Easy.on(this@PageActivity)) // (1.18) «Modo fácil»: a11y.js zooms the page in
             .put("game", intent.getStringExtra(EXTRA_GAME) ?: "")
             .toString()
 
         /** Your chat history, oldest first. */
+        // ---- (1.18) the community's decorations for her room (decor.html, Decor.kt) ----
+
+        @JavascriptInterface
+        fun decorList(): String = Decor.list(this@PageActivity).toString()
+
+        /** Downloads and keeps one the store listed; answers window.__capriDecorDone(id, error). */
+        @JavascriptInterface
+        fun decorAdd(entry: String) {
+            val meta = runCatching { JSONObject(entry) }.getOrNull() ?: return
+            val id = meta.optString("id")
+            Threads.make {
+                val error = runCatching { Decor.add(this@PageActivity, meta) }.getOrElse { "error" }
+                runOnUiThread {
+                    web?.evaluateJavascript("window.__capriDecorDone && window.__capriDecorDone(${JSONObject.quote(id)}, ${if (error == null) "null" else JSONObject.quote(error)})", null)
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun decorDrop(id: String) = Decor.drop(this@PageActivity, id)
+
+        /** The installation's id for the hearts (not the phone's). */
+        @JavascriptInterface
+        fun decorDevice(): String = Skins.device(this@PageActivity)
+
         @JavascriptInterface
         fun chatlog(): String = ChatLog.all(this@PageActivity).toString()
 
@@ -530,6 +587,37 @@ class PageActivity : Activity() {
             return true
         }
 
+        /** (1.18) Amigos: a visit or challenge message (it carries a code) to the share sheet, so you send it through any chat. false when there is none. */
+        @JavascriptInterface
+        fun friendsShare(text: String): Boolean = runCatching {
+            val msg = text.take(1000)
+            if (msg.contains("CAPRI-AMIGOS-")) { // only what this screen makes
+                runOnUiThread {
+                    getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Capri", msg))
+                    startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg), null))
+                }
+                true
+            } else false
+        }.getOrDefault(false)
+
+        /** (1.18) Amigos: what you copied (the page is in front, so Android lets it read the clipboard). Only text, at most 1000 characters. */
+        @JavascriptInterface
+        fun friendsPaste(): String = runCatching {
+            getSystemService(android.content.ClipboardManager::class.java)?.primaryClip?.getItemAt(0)?.coerceToText(this@PageActivity)?.toString()?.take(1000).orEmpty()
+        }.getOrDefault("")
+
+        // ---- (1.18) Amigos en vivo por Wi-Fi (Lan.kt, lan-core.js): only the friends page may use it, only when the person taps ----
+        private fun lanOk() = page == "friends" || page == "games"
+        @JavascriptInterface fun lanIp(): String = if (lanOk()) Lan.ip() else ""
+        @JavascriptInterface fun lanHost(): Boolean = lanOk() && Lan.host({ l -> lanTell("line", l) }, { e -> lanTell("event", e) })
+        @JavascriptInterface fun lanJoin(ip: String): Boolean = lanOk() && Lan.join(ip.trim().take(15), { l -> lanTell("line", l) }, { e -> lanTell("event", e) })
+        @JavascriptInterface fun lanSend(line: String): Boolean = lanOk() && Lan.send(line)
+        @JavascriptInterface fun lanOpen(): Boolean = lanOk() && Lan.isOpen.also { if (it) Lan.attach({ l -> lanTell("line", l) }, { e -> lanTell("event", e) }) }
+        @JavascriptInterface fun lanClose() { if (lanOk()) Lan.close() }
+        private fun lanTell(kind: String, value: String) {
+            runOnUiThread { web?.evaluateJavascript("window.__capriLan && window.__capriLan(${JSONObject.quote(kind)}, ${JSONObject.quote(value)})", null) }
+        }
+
         /** (1.16.0) The text of the share to the clipboard (the «Copiar @» button and the caption). */
         @JavascriptInterface
         fun recapCopy(text: String): Boolean = runCatching {
@@ -563,7 +651,7 @@ class PageActivity : Activity() {
         const val EXTRA_GAME = "game"
         const val PICK_MUSIC = 407 // (the music tab, MainActivity)
         const val PICK_MUSIC_FOLDER = 409
-        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "places", "habits", "lists", "bills", "calendar")
+        private val PAGES = setOf("chatlog", "games", "minecraft", "neuro", "circle", "recap", "routines", "automations", "places", "habits", "moments", "lists", "bills", "calendar", "widgets", "meetings", "room", "decor", "care", "journal", "mood", "breathe", "stories", "cook", "school", "friends", "meds", "leave", "breaks")
 
         /** (1.13.0) the frozen screen the «círculo para buscar» page draws on (taken before the page opens) */
         @Volatile var shot: String? = null

@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "capri-android"
 include(":app")
+include(":wear")
