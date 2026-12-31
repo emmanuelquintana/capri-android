@@ -50,7 +50,25 @@ object Compat {
 
     /** Starts a foreground service (26+); on 7.x a plain start, the service calls startForeground itself. */
     fun startForeground(c: Context, intent: Intent) {
-        if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(intent) else c.startService(intent)
+        // (1.18.1, Play vitals: crashes up on Android 14-17) Android refuses this from the background
+        // (ForegroundServiceStartNotAllowedException, or a plain start when the app is restricted): it must never take the app down.
+        try {
+            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(intent) else c.startService(intent)
+        } catch (e: Exception) {
+            Diag.add("W", "service start refused: ${e.javaClass.simpleName} ${e.message}")
+        }
+    }
+
+    /**
+     * (1.18.1) The type a foreground service falls back to when the typed start is refused. Untyped startForeground() means
+     * «every type of the manifest» (microphone, screen capture…), which Android refuses again without those permissions, and
+     * then the service never goes foreground and the system kills the app («did not then call startForeground»).
+     * Android 14+: special use only (the service's base type). Android 10-13: no type. Below: the plain call (-1 = none).
+     */
+    fun fallbackForegroundType(sdk: Int): Int = when {
+        sdk >= 34 -> android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        sdk >= 29 -> 0
+        else -> -1
     }
 
     /** A font from res/font (Resources.getFont is 26+; ResourcesCompat reads it on 7 too); the system face if it fails. */

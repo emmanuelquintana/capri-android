@@ -2,6 +2,11 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.18.1
+
+- **🛠️ Corrections**
+- **Moins de fermetures inattendues :** Capri ne se ferme plus quand Android 14 ou plus récent refuse de démarrer son service (musique, micro ou notification fixe) en arrière-plan ; elle essaie autrement et le note, sans fermer l'appli.
+
 ## 1.18.0
 
 - **✨ Nouveautés**

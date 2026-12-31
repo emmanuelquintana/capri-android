@@ -84,7 +84,14 @@ class MusicService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        startForeground(NOTIFICATION, notification())
+        // (1.18.1) a refused foreground start (Android 12+ from the background, 14+ types) must not crash the app
+        try {
+            startForeground(NOTIFICATION, notification())
+        } catch (e: Exception) {
+            Diag.add("W", "music: foreground refused ${e.javaClass.simpleName}")
+            stopSelf()
+            return START_NOT_STICKY
+        }
         when (intent?.action) {
             "play" -> intent.getStringExtra("id")?.let { id ->
                 val ids = intent.getStringArrayListExtra("queue")

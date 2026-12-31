@@ -433,7 +433,11 @@ class CapriService : Service() {
             startForegroundTyped()
         } catch (e: Exception) {
             Diag.add("E", "foreground refused: ${e.javaClass.simpleName} ${e.message}")
-            runCatching { startForeground(NOTIFICATION_ID, buildNotification()) }.onFailure { Diag.add("E", "foreground failed again: ${it.message}") }
+            // (1.18.1) never the untyped call on 29+: it asks for every type in the manifest and fails again
+            runCatching {
+                val type = Compat.fallbackForegroundType(Build.VERSION.SDK_INT)
+                if (type >= 0) startForeground(NOTIFICATION_ID, buildNotification(), type) else startForeground(NOTIFICATION_ID, buildNotification())
+            }.onFailure { Diag.add("E", "foreground failed again: ${it.message}") }
         }
     }
 
