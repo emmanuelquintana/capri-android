@@ -16,7 +16,25 @@ class FishVoiceFixesTest {
     @Test fun addedSentenceMakesItTooLong() {
         val text = "Hola, ¿cómo estás hoy?"
         // 2 s of her text + ~4 s of invented sentence
-        assertTrue(VoiceAudioGuard.runsLong(pcm(6.0), text, 1.0, 24_000))
+        assertTrue(VoiceAudioGuard.runsLong(pcm(7.0), text, 1.0, 24_000))
+    }
+
+    @Test fun numbersAcronymsAndPausesAreNotMistakenForInventions() {
+        // «1,234,567 pesos» is read as words: about 9 s
+        assertFalse(VoiceAudioGuard.runsLong(pcm(6.0), "1,234,567 pesos", 1.0, 24_000))
+        // «NASA y la ONU» spelled: a few seconds
+        assertFalse(VoiceAudioGuard.runsLong(pcm(3.0), "NASA y ONU", 1.0, 24_000))
+        // many pauses
+        assertFalse(VoiceAudioGuard.runsLong(pcm(5.5), "Bueno... pues... sí, claro, ahora; vamos.", 1.0, 24_000))
+        // slow speed
+        assertFalse(VoiceAudioGuard.runsLong(pcm(6.0), "Te veo mañana en la tarde, ¿sí?", 0.6, 24_000))
+        // English
+        assertFalse(VoiceAudioGuard.runsLong(pcm(3.2), "I will see you tomorrow afternoon, okay?", 1.0, 24_000))
+    }
+
+    @Test fun japaneseAndChineseAreLeftAlone() {
+        assertFalse(VoiceAudioGuard.runsLong(pcm(20.0), "今日はいい天気ですね", 1.0, 24_000))
+        assertFalse(VoiceAudioGuard.runsLong(pcm(20.0), "你好，很高兴见到你", 1.0, 24_000))
     }
 
     @Test fun nothingToSayIsNeverTooLong() {

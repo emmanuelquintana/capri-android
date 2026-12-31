@@ -318,7 +318,7 @@ object FishVoice {
                         // and her cloud voice rested, so the next answers came in the phone's voice
                         var attempt = 0
                         // (1.18.2, community: «dice cosas que no están en el texto») audio far longer than this sentence can take
-                        // has words of its own in it: asked again (up to twice) and the shortest take is the one she says
+                        // has words of its own in it: asked again once (a few cents at most, about one more second) and the shortest take is the one she says
                         var again = false
                         var longTries = 0
                         var shortest: ByteArray? = null
@@ -355,7 +355,7 @@ object FishVoice {
                                 if (!eleven && VoiceAudioGuard.runsLong(bytes, sentence, speed, RATE)) {
                                     val keep = shortest
                                     if (keep == null || bytes.size < keep.size) shortest = bytes
-                                    if (++longTries <= 2) {
+                                    if (++longTries <= 1) {
                                         Diag.add("W", "voice $ID: sentence ${n + 1} came out too long (${bytes.size / 2 * 1000L / RATE} ms for ${sentence.length} letters), asking again")
                                         again = true
                                     } else bytes = shortest!!

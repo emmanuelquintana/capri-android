@@ -30,12 +30,34 @@ internal object VoiceAudioGuard {
      * long for [text]. Generous on purpose (slow readers and pauses pass), so it only catches a clear invention.
      */
     fun runsLong(pcm: ByteArray, text: String, speed: Double, rate: Int): Boolean {
-        val letters = text.count { it.isLetterOrDigit() }
-        if (letters == 0) return false
+        val weight = spokenWeight(text) ?: return false
+        if (weight <= 0.0) return false
         val seconds = pcm.size / 2.0 / rate
-        val limit = letters / (9.5 * speed.coerceIn(0.5, 2.0)) + 1.2
+        val pauses = text.count { it in ",;:.!?…—–¿¡" } * 0.25
+        val limit = weight / (8.0 * speed.coerceIn(0.5, 2.0)) + 1.5 + pauses
         return seconds > limit
     }
+
+    /**
+     * How much speech [text] holds, in «letters» of an ordinary word: a digit takes about five (a number is read as words),
+     * a short word in capitals is spelled out (about three each). Null for writing systems where a character is a whole
+     * syllable or word (Japanese, Chinese, Korean, Thai): letters can't measure those, so the guard stays out.
+     */
+    internal fun spokenWeight(text: String): Double? {
+        var total = 0.0
+        for (word in text.split(Regex("[\\s]+"))) {
+            val letters = word.filter { it.isLetter() }
+            if (letters.any { Character.UnicodeScript.of(it.code) in NO_COUNT }) return null
+            val spelled = letters.length in 2..6 && letters.all { it.isUpperCase() }
+            total += letters.length * (if (spelled) 3.0 else 1.0) + word.count { it.isDigit() } * 5.0
+        }
+        return total
+    }
+
+    private val NO_COUNT = setOf(
+        Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA,
+        Character.UnicodeScript.HANGUL, Character.UnicodeScript.THAI,
+    )
 
     fun safePcm16(pcm: ByteArray): Boolean {
         if (pcm.isEmpty() || pcm.size % 2 != 0) return false
