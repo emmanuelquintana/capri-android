@@ -214,15 +214,13 @@
                     android:clipChildren="false"
                     android:clipToPadding="false"
                     android:gravity="center"
-                    android:orientation="horizontal"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp">
+                    android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/music_prev"
                         style="@android:style/Widget.Button"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_music_button"
                         android:contentDescription="@string/music_prev_desc"
                         android:minHeight="0dp"
@@ -230,16 +228,16 @@
                         android:padding="0dp"
                         android:textAllCaps="false"
                         android:textColor="#FFFFFF"
-                        android:textSize="16sp"
+                        android:textSize="14sp"
                         android:text="⏮" />
 
                     <Button
                         android:id="@+id/music_toggle"
                         style="@android:style/Widget.Button"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="8dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp"
                         android:background="@drawable/bg_music_button"
                         android:contentDescription="@string/music_toggle_desc"
                         android:minHeight="0dp"
@@ -247,14 +245,14 @@
                         android:padding="0dp"
                         android:textAllCaps="false"
                         android:textColor="#FFFFFF"
-                        android:textSize="16sp"
+                        android:textSize="14sp"
                         android:text="⏯" />
 
                     <Button
                         android:id="@+id/music_next"
                         style="@android:style/Widget.Button"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_music_button"
                         android:contentDescription="@string/music_next_desc"
                         android:minHeight="0dp"
@@ -262,7 +260,7 @@
                         android:padding="0dp"
                         android:textAllCaps="false"
                         android:textColor="#FFFFFF"
-                        android:textSize="16sp"
+                        android:textSize="14sp"
                         android:text="⏭" />
                 </LinearLayout>
             </LinearLayout>

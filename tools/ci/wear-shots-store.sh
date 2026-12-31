@@ -35,10 +35,11 @@ run() {  # $1 idioma, $2 respuesta 1, $3 respuesta 2
   adb shell cmd locale set-app-locales $pkg --locales $lang; echo "idioma $lang: $?"
   adb shell am force-stop $pkg
   adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; echo "--- límites de la música"; adb shell cat /sdcard/u.xml | grep -oE "content-desc=\"[^\"]*\"[^>]*bounds=\"[^\"]*\"" | head -8
-  for y in 5000; do take $lang-6-lista-y$y bash -c "$(declare -f demo st); D=$D pkg=$pkg; st ready; st scroll --ei y $y"; done
+  for y in 0 120 5000; do take $lang-6-lista-y$y bash -c "$(declare -f demo st); D=$D pkg=$pkg; st ready; st scroll --ei y $y"; done
 }
 run es "Hoy tienes dentista a las 5 y la entrega del proyecto es mañana." "¡Listo! Te acompaño con música tranquila mientras estudias."
 run en-US "You have the dentist at 5 today, and the project is due tomorrow." "Done! I will keep you company with calm music while you study."
 exit 0
 # (ajuste fino de la posición de la respuesta)
 # (botones de música más chicos y espacio arriba/abajo en la lista)
+# (botones de 38 dp: la pantalla de 384 px mide 192 dp)
