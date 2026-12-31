@@ -18,6 +18,9 @@ object AppChat {
     private val pending = mutableListOf<String>()
     @Volatile var listener: ((Reply) -> Unit)? = null
 
+    /** (1.18) The app's context, from the last question: a question from a smartwatch gets its answer there too (WatchTalk.kt). */
+    @Volatile var appContext: Context? = null
+
     // UI only. Recognition already routed this turn, never submit it again as a typed command.
     var spokenListener: ((String, String, String, String) -> Unit)? = null
     fun spoken(json: JSONObject) {
@@ -28,6 +31,7 @@ object AppChat {
     }
 
     fun ask(context: Context, text: String): String {
+        appContext = context.applicationContext
         val id = System.currentTimeMillis().toString()
         val json = JSONObject().put("id", id).put("text", text).put("conv", Conversations.active(context)).toString()
         val svc = CapriService.current
@@ -57,6 +61,8 @@ object AppChat {
         val r = Reply(json.optString("id"), json.optString("text"), json.optString("face", "smug"), json.optBoolean("ok", true), json.optString("image"),
             json.optString("undo"), json.optString("undoId"))
         main.post { listener?.invoke(r) }
+        // (1.18) and on the smartwatch, if that question came from one (WatchTalk.onReply ignores the others)
+        appContext?.let { c -> runCatching { WatchTalk.onReply(c, r) }.onFailure { Diag.add("W", "watch: ${it.message}") } }
     }
 
     /** (1.17) The Chat tab's «Deshacer» was taken: what she says about it, under the answer it undoes (id, text, face). */

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mood_title">Ton humeur</string>
+    <string name="p_mood_how">Ton humeur, gardée uniquement sur ce téléphone : note chaque jour comment tu vas avec un visage et vois le mois en calendrier. Dis « Capri, aujourd’hui je me sens bien ».</string>
+</resources>

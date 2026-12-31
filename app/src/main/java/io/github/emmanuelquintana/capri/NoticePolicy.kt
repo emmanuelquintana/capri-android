@@ -55,5 +55,9 @@ internal class NoticePolicy(context: Context) {
     var callPc: Boolean
         get() = prefs.getBoolean("call_pc", false)
         set(value) { prefs.edit().putBoolean("call_pc", value).apply() }
+    /** (1.18, «Seguir mis paquetes») keep the shipping notices on the phone (parcels.js) so she can say what arrives today. Off unless you choose. */
+    var parcels: Boolean
+        get() = prefs.getBoolean("parcels", false)
+        set(value) { prefs.edit().putBoolean("parcels", value).apply() }
     fun permits(pkg: String) = NoticeFilter.permits(pkg, quiet, selectedOnly, selected)
 }

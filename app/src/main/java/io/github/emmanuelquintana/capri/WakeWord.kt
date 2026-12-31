@@ -158,6 +158,7 @@ class WakeWord(private val context: Context, private val isAwake: () -> Boolean,
             }
             // (1.14.0) quiet voices from across the table: the phone's automatic gain brings them up before they are heard
             if (android.media.audiofx.AutomaticGainControl.isAvailable()) runCatching { gain = android.media.audiofx.AutomaticGainControl.create(mic.audioSessionId)?.also { it.enabled = true } }
+            if (cleaning) MicGuard.noteOwnCapture() // (1.17.3) the phone may switch to «communication» now: hers, not a call
             mic.startRecording()
             othersPlaying = context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true
             val buf = ShortArray(RATE / 10) // 100 ms

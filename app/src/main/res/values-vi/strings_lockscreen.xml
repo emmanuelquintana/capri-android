@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_lockscreen">Màn hình khóa</string>
+    <string name="g_lockscreen_short">Dùng khi điện thoại đang khóa</string>
+    <string name="lockscreen_title">Capri trên màn hình khóa</string>
+    <string name="lockscreen_face">Gương mặt của Capri</string>
+    <string name="lockscreen_listening">Mình đang nghe…</string>
+    <string name="lockscreen_thinking">Đang nghĩ…</string>
+    <string name="lockscreen_hint">Hãy nói «Này Capri» rồi hỏi. Nhạc, âm lượng, hẹn giờ, giờ và thời tiết vẫn dùng được khi điện thoại khóa. Tin nhắn, lịch, thư, chi tiêu và lịch sử của bạn chờ bạn mở khóa.</string>
+    <string name="lockscreen_talk">Nói</string>
+    <string name="lockscreen_unlock">Mở khóa</string>
+    <string name="lockscreen_close">Đóng</string>
+    <string name="lockscreen_speak">Nói đi…</string>
+    <string name="lockscreen_cant">Bây giờ mình không nghe được</string>
+    <string name="lockscreen_voice_line">Hãy mở khóa điện thoại rồi mình giúp bạn việc đó.</string>
+    <string name="lockscreen_always">Hiện mỗi khi màn hình khóa sáng lên</string>
+    <string name="lockscreen_always_how">Tắt: cô ấy xuất hiện khi bạn gọi tên. Bật: cô ấy có mặt mỗi khi màn hình khóa sáng (trên bàn, đang sạc, trên giá đỡ).</string>
+    <string name="lockscreen_need_draw">Capri cần quyền «Hiển thị trên các ứng dụng khác» để xuất hiện trên màn hình khóa. Hãy bật trong cài đặt điện thoại.</string>
+    <string name="lockscreen_how">Khi điện thoại khóa, Capri hiện màn hình riêng trên màn hình khóa và trả lời bằng giọng nói. Những gì của bạn (tin nhắn, lịch, thư, chi tiêu, lịch sử, AI của cô ấy, khóa của bạn) chờ bạn mở khóa; nhạc, âm lượng, hẹn giờ, giờ, thời tiết và các cử động vẫn như thường. Khi tắt màn hình cô ấy không nghe. Không lưu gì và không cần quyền mới.</string>
+</resources>

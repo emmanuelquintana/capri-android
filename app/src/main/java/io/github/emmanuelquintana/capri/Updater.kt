@@ -134,7 +134,8 @@ object Updater {
                 val assets = json.optJSONArray("assets") ?: continue
                 for (i in 0 until assets.length()) {
                     val a = assets.getJSONObject(i)
-                    if (a.optString("name").endsWith(".apk")) {
+                    // (the watch app is a release asset too, Capri-Wear-*.apk: it is never the phone’s update)
+                    if (a.optString("name").endsWith(".apk") && !a.optString("name").startsWith("Capri-Wear")) {
                         return Release(tag, a.optString("browser_download_url"), a.optLong("size"), json.optString("html_url"), plain(json.optString("body")), sha256 = a.optString("digest").removePrefix("sha256:"))
                     }
                 }

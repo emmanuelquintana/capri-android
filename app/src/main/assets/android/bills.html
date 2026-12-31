@@ -66,6 +66,7 @@
     .foot { margin-top:30px; }
     .say { font:600 13px var(--font-mono); color:var(--m-green); margin:8px 0 0; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
+    [role="status"]:empty { display:none; }
   </style>
 </head>
 <body>
@@ -85,7 +86,7 @@
   <div id="notice" role="status"></div>
 
   <section class="block" aria-labelledby="budgetsTitle">
-    <div class="rowhead"><div class="tag" id="budgetsTitle"></div><button id="budgetAdd" class="btn small" type="button" aria-controls="chooser"></button></div>
+    <div class="rowhead"><div class="tag" id="budgetsTitle"></div><button id="budgetAdd" class="btn primary small" type="button" aria-controls="chooser"></button></div>
     <p class="muted" id="chooseTitle" hidden></p>
     <div id="chooser" class="opts chooser" hidden></div>
     <div id="budgets"></div>

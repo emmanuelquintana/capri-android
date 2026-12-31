@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mood_title">Deine Stimmung</string>
+    <string name="p_mood_how">Deine Stimmung, nur auf diesem Gerät gespeichert: Markiere jeden Tag mit einem Gesicht, wie es dir geht, und sieh den Monat als Kalender. Sag „Capri, heute fühle ich mich gut“.</string>
+</resources>

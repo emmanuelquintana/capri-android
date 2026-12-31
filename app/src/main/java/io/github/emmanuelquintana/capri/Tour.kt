@@ -206,7 +206,8 @@ class Tour(
             val list = json.getJSONArray("steps")
             json.getString("id") to (0 until list.length()).map { i ->
                 val s = list.getJSONObject(i)
-                Step(s.getString("target"), word(s.getJSONObject("title")), word(s.getJSONObject("text")))
+                // (1.18) a step may name its own phrase id ("say"); without one it keeps tour.sN of the 1.17 recordings
+                Step(s.getString("target"), word(s.getJSONObject("title")), word(s.getJSONObject("text")), id = s.optString("say"))
             }
         }.getOrNull()?.takeIf { it.second.isNotEmpty() }
 

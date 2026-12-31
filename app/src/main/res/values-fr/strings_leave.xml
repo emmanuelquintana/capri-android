@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="leave_title">Heure de départ</string>
+    <string name="p_leave_how">Je te dis quand partir pour ton rendez-vous, avec les trajets que tu me donnes par lieu. C\'est toujours une estimation, pas le trafic en direct.</string>
+</resources>

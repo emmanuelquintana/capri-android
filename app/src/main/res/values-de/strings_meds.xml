@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meds_title">Medikamente</string>
+    <string name="p_meds_how">Deine Medikamente mit Uhrzeiten: Capri erinnert dich zu jeder Zeit und zählt, was noch übrig ist. Sag „Capri, füge mein Medikament X um 8 hinzu“. Es gibt keine medizinischen Ratschläge.</string>
+</resources>
