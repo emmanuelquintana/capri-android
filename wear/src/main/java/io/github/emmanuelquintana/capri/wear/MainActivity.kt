@@ -69,7 +69,11 @@ class MainActivity : Activity(), WearInbox.Listener {
         val w = resources.displayMetrics.widthPixels
         val h = resources.displayMetrics.heightPixels
         val d = (minOf(w, h) * 0.8f).toInt()
-        findViewById<View>(R.id.page_face).layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, h)
+        // (1.18) at least the whole screen, but never a fixed height: with one, her answer under the face was cut off and never seen
+        findViewById<View>(R.id.page_face).apply {
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            minimumHeight = h
+        }
         face.layoutParams = LinearLayout.LayoutParams(d, d)
         showFace(GRIN, animate = false)
 
@@ -218,6 +222,7 @@ class MainActivity : Activity(), WearInbox.Listener {
         main.postDelayed(timeout, 60_000L)
         showFace(THINKING)
         status.text = getString(R.string.status_thinking)
+        scroll.smoothScrollTo(0, 0)
         withNodes { nodes ->
             if (nodes.isEmpty()) noPhone()
             else nodes.forEach { send(it, PATH_ASK, text.toByteArray(Charsets.UTF_8)) }
@@ -253,6 +258,8 @@ class MainActivity : Activity(), WearInbox.Listener {
         answer.text = text
         showFace(face)
         status.text = getString(R.string.status_ready)
+        // bring her answer into view (the face above it stays partly visible)
+        scroll.post { scroll.smoothScrollTo(0, maxOf(0, answer.bottom + 12 - resources.displayMetrics.heightPixels * 7 / 10)) }
     }
 
     private fun noPhone() {
