@@ -5,6 +5,9 @@ name: Reloj para la tienda
 
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/project-thread-kkjepc]
+    paths: ['.github/workflows/reloj-tienda.yml']
 
 permissions:
   contents: write
