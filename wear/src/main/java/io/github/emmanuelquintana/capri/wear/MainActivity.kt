@@ -29,15 +29,16 @@ import java.util.Locale
  */
 class MainActivity : Activity(), WearInbox.Listener {
     private val main = Handler(Looper.getMainLooper())
-    private lateinit var scroll: ScrollView
+    // (internal, not private: the debug-only demo hook in src/debug sets screen states for the store shots)
+    internal lateinit var scroll: ScrollView
     private lateinit var face: ImageView
-    private lateinit var status: TextView
-    private lateinit var answer: TextView
-    private lateinit var functions: View
+    internal lateinit var status: TextView
+    internal lateinit var answer: TextView
+    internal lateinit var functions: View
     private lateinit var overlay: ScrollView
     private lateinit var fullAnswer: TextView
     private var ready = false
-    private var thinking = false
+    internal var thinking = false
     // the drawable on screen (0 before the first face) and the one the last request asked for
     private var faceId = 0
     private var wantedFaceId = 0
@@ -135,7 +136,7 @@ class MainActivity : Activity(), WearInbox.Listener {
      * Shows a face. The name is FaceMap's (smug, look, ...; unknown or null is the grin). A change fades the old face out
      * and the new one in, 75 ms each (150 ms in all).
      */
-    private fun showFace(name: String?, animate: Boolean = true) {
+    internal fun showFace(name: String?, animate: Boolean = true) {
         val id = resources.getIdentifier(FaceMap.resName(name), "drawable", packageName)
         if (id == 0 || id == wantedFaceId) return
         wantedFaceId = id
