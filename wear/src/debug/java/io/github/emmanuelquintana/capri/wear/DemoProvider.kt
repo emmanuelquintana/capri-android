@@ -41,7 +41,7 @@ class DemoProvider : ContentProvider() {
                     "listening" -> { a.thinking = false; a.showFace("look"); a.status.text = a.getString(R.string.talk_prompt) }
                     "thinking" -> { a.thinking = true; a.showFace("thinking"); a.status.text = a.getString(R.string.status_thinking) }
                     "reply" -> { a.thinking = false; a.answer.text = text; a.showFace(i.getStringExtra("face")); a.status.text = a.getString(R.string.status_ready) }
-                    "scroll" -> a.scroll.scrollTo(0, a.functions.top + i.getIntExtra("y", 0))
+                    "scroll" -> a.scroll.scrollTo(0, if (i.hasExtra("abs")) i.getIntExtra("abs", 0) else a.functions.top + i.getIntExtra("y", 0))
                 }
             }
         }

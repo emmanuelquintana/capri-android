@@ -20,10 +20,9 @@ run() {  # $1 idioma, $2 texto de la respuesta 1, $3 texto de la respuesta 2
   demo --es s ready;               shot $lang-1-lista
   demo --es s listening;           shot $lang-2-escuchando
   demo --es s thinking;            shot $lang-3-pensando
-  demo --es s reply --es face smug --es text "$2";  shot $lang-4-respuesta
-  demo --es s reply --es face laugh --es text "$3"; shot $lang-5-respuesta-risa
-  demo --es s ready; demo --es s scroll --ei y 0;    shot $lang-6-funciones
-  demo --es s scroll --ei y 330;   shot $lang-7-musica
+  demo --es s reply --es face smug --es text "$2";  demo --es s scroll --ei abs 230; shot $lang-4-respuesta
+  demo --es s reply --es face laugh --es text "$3"; demo --es s scroll --ei abs 230; shot $lang-5-respuesta-risa
+  demo --es s ready; for y in 480 600 720 840 960 1080; do demo --es s scroll --ei abs $y; shot $lang-6-scroll$y; done
 }
 run es "Hoy tienes dentista a las 5 y la entrega del proyecto es mañana." "¡Listo! Te acompaño con música tranquila mientras estudias."
 run en-US "You have the dentist at 5 today, and the project is due tomorrow." "Done! I'll keep you company with some calm music while you study."
