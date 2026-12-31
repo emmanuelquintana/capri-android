@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meds_title">Лекарства</string>
+    <string name="p_meds_how">Твои лекарства с часами приёма: Капри напоминает в каждое время и считает, сколько осталось. Скажи «Капри, добавь лекарство X в 8». Медицинских советов она не даёт.</string>
+</resources>

@@ -74,4 +74,5 @@ window.capriBack=()=>{if(pts.length){$('again').onclick();return true}return fal
 const shot=CapriPage.shot();
 if(!shot){$('hint').textContent=t.none;setTimeout(()=>CapriPage.done(),1800)}
 else{img.onload=fit;img.src='data:image/jpeg;base64,'+shot;addEventListener('resize',fit)}
-</script></body></html>
+</script><script src="a11y.js"></script>
+</body></html>

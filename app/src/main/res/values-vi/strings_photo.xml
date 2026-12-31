@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_group">Ảnh và sticker</string>
+    <string name="photo_title">Ảnh với Capri</string>
+    <string name="photo_how">Chụp ảnh, hoặc chọn một ảnh trong thư viện, và Capri sẽ xuất hiện trong đó. Camera mở ra là camera của điện thoại bạn, nên Capri không xin quyền camera. Không có gì rời khỏi điện thoại cho đến khi bạn chia sẻ.</string>
+    <string name="photo_take">Chụp ảnh</string>
+    <string name="photo_pick">Chọn ảnh</string>
+    <string name="photo_skin_note">Chỉ trang phục của chính cô ấy được đưa vào ảnh bạn chia sẻ: skin cộng đồng do người khác vẽ, nên sẽ dùng diện mạo quen thuộc của cô ấy.</string>
+    <string name="photo_left">Trái</string>
+    <string name="photo_center">Giữa</string>
+    <string name="photo_right">Phải</string>
+    <string name="photo_smaller">Nhỏ hơn</string>
+    <string name="photo_bigger">Lớn hơn</string>
+    <string name="photo_flip">Lật</string>
+    <string name="photo_share">Chia sẻ</string>
+    <string name="photo_save">Lưu ảnh</string>
+    <string name="photo_saved">Đã lưu trong Downloads/Capri</string>
+    <string name="photo_fail">Không tạo được ảnh</string>
+    <string name="photo_text">Tôi và Capri</string>
+    <string name="photo_community_used">Bạn đang mặc skin cộng đồng: trong ảnh này cô ấy mặc diện mạo quen thuộc.</string>
+    <string name="sticker_title">Sticker cho WhatsApp</string>
+    <string name="sticker_how">Tám sticker Capri với bộ đồ cô ấy đang mặc, có câu nói bằng ngôn ngữ của bạn. Chúng được tạo trên điện thoại và gửi cho WhatsApp.</string>
+    <string name="sticker_add">Thêm vào WhatsApp</string>
+    <string name="sticker_fail">Không tạo được sticker</string>
+    <string name="sticker_no_wa">WhatsApp chưa được cài trên điện thoại này</string>
+    <string name="sticker_pack_name">Capri</string>
+    <string name="sticker_alt">Sticker Capri: %1$s</string>
+    <string name="sticker_t1">Xin chào!</string>
+    <string name="sticker_t2">Cảm ơn</string>
+    <string name="sticker_t3">Hahaha</string>
+    <string name="sticker_t4">Yêu bạn</string>
+    <string name="sticker_t5">Ok</string>
+    <string name="sticker_t6">Chúc ngủ ngon</string>
+    <string name="sticker_t7">Mình tới liền</string>
+    <string name="sticker_t8">Bạn làm được mà!</string>
+</resources>

@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Merge</string>
     <string name="g16_game_dice">Dice race</string>
     <string name="g16_game_hack">Hack</string>
+    <string name="g16_game_breach">Breach</string>
     <string name="g16_game_snake">Neural cable</string>
     <string name="g16_game_lights">Blackout</string>
     <string name="g16_game_hangman">Hangman</string>
@@ -29,4 +30,6 @@
     <string name="g16_game_breakout">Breakout</string>
     <string name="g16_game_flap">Neon flight</string>
     <string name="g16_game_sudoku">Mini sudoku</string>
+    <!-- 1.17: Cobalto, the cyberpunk RPG -->
+    <string name="g16_game_rpg">Cobalt</string>
 </resources>

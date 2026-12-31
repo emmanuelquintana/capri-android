@@ -22,6 +22,25 @@ class UtteranceTrackerTest {
     }
 
     @Test
+    fun delayedKeywordInTrailingSilenceStillCapturesOnce() {
+        for (delay in listOf(0, 10, 21)) {
+            val feeder = Feeder(UtteranceTracker())
+            feeder.feed(50, true)
+            feeder.feed(120, false, keywordAt = 50 + delay)
+            val (at, cmd) = feeder.captures.single()
+            assertEquals(71, at)
+            assertEquals("capri", cmd.keyword)
+        }
+    }
+
+    @Test
+    fun aWakeWithNoSpeechCannotTriggerAtTheMusicLimit() {
+        val feeder = Feeder(UtteranceTracker(maxUtteranceMs = 4500))
+        feeder.feed(250, false, keywordAt = 120)
+        assertTrue(feeder.captures.isEmpty())
+    }
+
+    @Test
     fun ambientSpeechWithoutKeywordNeverCaptures() {
         val feeder = Feeder(UtteranceTracker())
         repeat(30) {

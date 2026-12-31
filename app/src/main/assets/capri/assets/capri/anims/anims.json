@@ -544,5 +544,37 @@
   "fps": 3,
   "loop": true,
   "kind": "stand"
+ },
+ "float": {
+  "n": 4,
+  "w": 150,
+  "h": 360,
+  "fps": 5,
+  "loop": true,
+  "kind": "stand"
+ },
+ "command": {
+  "n": 4,
+  "w": 168,
+  "h": 360,
+  "fps": 6,
+  "loop": true,
+  "kind": "stand"
+ },
+ "tap-glass": {
+  "n": 4,
+  "w": 150,
+  "h": 360,
+  "fps": 4,
+  "loop": true,
+  "kind": "stand"
+ },
+ "ok": {
+  "n": 4,
+  "w": 146,
+  "h": 360,
+  "fps": 6,
+  "loop": false,
+  "kind": "stand"
  }
 }

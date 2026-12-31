@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_g_self">Toi et ton compte</string>
+    <string name="you_g_day">Ta journée</string>
+    <string name="you_g_things">Ce qu’elle garde</string>
+    <string name="you_g_you">Toi et elle</string>
+</resources>

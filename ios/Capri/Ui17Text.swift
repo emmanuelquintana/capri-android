@@ -16,6 +16,9 @@ enum Ui17Text {
         case tabFuncs
         case tabMusic
         case tabGames
+        // (1.17.1) Interruptores: Activado / Desactivado (strings on/off de Android)
+        case on
+        case off
         // Inicio: Descubre
         case discoverTitle
         case discoverMore
@@ -65,6 +68,14 @@ enum Ui17Text {
     }
 
     private static let table: [Key: [String: String]] = [
+        .on: [
+            "es": "Activado", "en": "On", "fr": "Activé", "pt": "Ligado", "ru": "Вкл.", "vi": "Bật",
+            "ja": "オン", "de": "An", "it": "Attivo",
+        ],
+        .off: [
+            "es": "Desactivado", "en": "Off", "fr": "Désactivé", "pt": "Desligado", "ru": "Выкл.", "vi": "Tắt",
+            "ja": "オフ", "de": "Aus", "it": "Spento",
+        ],
         .tabChat: [
             "es": "Chat", "en": "Chat", "fr": "Chat", "pt": "Chat", "ru": "Чат", "vi": "Chat",
             "ja": "チャット", "de": "Chat", "it": "Chat",

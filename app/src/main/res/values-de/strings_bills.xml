@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_title">Zahlungen und Budget</string>
+    <string name="p_bills_how">Deine festen Zahlungen und dein Budget pro Kategorie. Capri warnt dich vor der Abbuchung.</string>
+    <string name="bill_title">💳 Feste Zahlung</string>
+    <string name="bill_today">Heute wird %1$s abgebucht.</string>
+    <string name="bill_tomorrow">Morgen wird %1$s abgebucht.</string>
+    <string name="bill_in_days">In %2$d Tagen wird %1$s abgebucht.</string>
+    <string name="bill_text_amount">%1$s (%2$s)</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="habits_title">Habits</string>
+    <string name="p_habits_how">Your habits with streaks: count what you do each day (water, exercise, reading…) and say “Capri, I drank a glass of water”.</string>
+</resources>

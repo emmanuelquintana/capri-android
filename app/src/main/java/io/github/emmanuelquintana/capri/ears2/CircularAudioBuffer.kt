@@ -52,6 +52,14 @@ class CircularAudioBuffer(val capacitySamples: Int) {
         return ShortArray((end - start).toInt()) { i -> samples[((start + i) % cap).toInt()] }
     }
 
+    /** Never include a previous turn or audio queued after the frame that ended this one. */
+    @Synchronized
+    fun utterance(previousEnd: Long, end: Long, framesAgo: Int, frameSamples: Int): ShortArray {
+        val from = maxOf(previousEnd, end - (framesAgo + 1L) * frameSamples)
+        if (from < written - capacitySamples || end > written) return ShortArray(0)
+        return readRange(from, end)
+    }
+
     /**
      * Devuelve los últimos [ms] milisegundos de audio a la frecuencia [rate] (por defecto 16 kHz).
      * Si hay menos audio retenido, devuelve solo lo que existe.

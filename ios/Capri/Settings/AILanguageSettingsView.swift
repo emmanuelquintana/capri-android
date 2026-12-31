@@ -18,9 +18,9 @@ enum UnifiedAI {
 
     /// Los servicios con clave, en el orden de Android (CapriSettings.KEYED). Groq, Gemini y NVIDIA tienen plan gratis.
     static let keyed: [Service] = [
-        Service(id: "groq", name: "Groq", url: "https://api.groq.com/openai/v1",
+        Service(id: "groq", name: T("Groq"), url: "https://api.groq.com/openai/v1",
                 keyPage: "https://console.groq.com/keys", fallbackModel: "llama-3.3-70b-versatile"),
-        Service(id: "gemini", name: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai",
+        Service(id: "gemini", name: T("Gemini"), url: "https://generativelanguage.googleapis.com/v1beta/openai",
                 keyPage: "https://aistudio.google.com/apikey", fallbackModel: "gemini-2.5-flash"),
         Service(id: "nvidia", name: "NVIDIA", url: "https://integrate.api.nvidia.com/v1",
                 keyPage: "https://build.nvidia.com/settings/api-keys", fallbackModel: "meta/llama-3.1-70b-instruct"),
@@ -28,9 +28,9 @@ enum UnifiedAI {
                 keyPage: "https://openrouter.ai/keys", fallbackModel: "openai/gpt-4o-mini"),
         Service(id: "openai", name: "OpenAI", url: "https://api.openai.com/v1",
                 keyPage: "https://platform.openai.com/api-keys", fallbackModel: "gpt-4o-mini"),
-        Service(id: "mistral", name: "Mistral", url: "https://api.mistral.ai/v1",
+        Service(id: "mistral", name: T("Mistral"), url: "https://api.mistral.ai/v1",
                 keyPage: "https://console.mistral.ai/api-keys", fallbackModel: "mistral-small-latest"),
-        Service(id: "anthropic", name: "Claude (Anthropic)", url: "https://api.anthropic.com/v1",
+        Service(id: "anthropic", name: T("Claude (Anthropic)"), url: "https://api.anthropic.com/v1",
                 keyPage: "https://console.anthropic.com/settings/keys", fallbackModel: "claude-3-5-haiku-latest"),
         Service(id: "deepseek", name: "DeepSeek", url: "https://api.deepseek.com/v1",
                 keyPage: "https://platform.deepseek.com/api_keys", fallbackModel: "deepseek-chat"),
@@ -166,7 +166,7 @@ enum UnifiedAI {
 
     static func authHeaders(_ provider: String, key: String?) -> [String: String] {
         guard let key, !key.isEmpty else { return [:] }
-        var headers = ["Authorization": "Bearer \(key)"]
+        var headers = [T("Authorization"): "Bearer \(key)"]
         if provider == "anthropic" {
             headers["x-api-key"] = key
             headers["anthropic-version"] = "2023-06-01"
@@ -179,7 +179,7 @@ enum UnifiedAI {
         guard let url = URL(string: urlString) else { throw UnifiedAIError.badURL }
         var request = URLRequest(url: url)
         request.timeoutInterval = 12
-        request.setValue("Capri", forHTTPHeaderField: "User-Agent")
+        request.setValue(T("Capri"), forHTTPHeaderField: "User-Agent")
         for (name, value) in headers {
             request.setValue(value, forHTTPHeaderField: name)
         }
@@ -255,13 +255,13 @@ enum UnifiedAIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .badURL:
-            return "La dirección no es válida."
+            return T("La dirección no es válida.")
         case .badKey:
-            return "Esa clave no funciona."
+            return T("Esa clave no funciona.")
         case .noKey:
-            return "Pega una clave primero."
+            return T("Pega una clave primero.")
         case .offline:
-            return "No contesta en esa dirección."
+            return T("No contesta en esa dirección.")
         case .http(let code):
             return code == 401 || code == 403 ? "Esa clave no funciona." : "El servidor respondió \(code)."
         }
@@ -283,23 +283,23 @@ struct AILanguageSettingsView: View {
 
     /// Las opciones en el orden de la página web: gratis, las de clave, Ollama de tu PC y tu propio servidor.
     private var options: [(String, String)] {
-        [("pollinations", "Gratis en línea, sin cuenta")]
+        [("pollinations", T("Gratis en línea, sin cuenta"))]
             + UnifiedAI.keyed.map { ($0.id, $0.name) }
-            + [("ollama", "Ollama de tu PC"), ("custom", "Tu propio servidor")]
+            + [("ollama", T("Ollama de tu PC")), ("custom", T("Tu propio servidor"))]
     }
 
     var body: some View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    HudLabel("Idioma y su IA")
+                    HudLabel(T("Idioma y su IA"))
                         .padding(.top, 12)
 
-                    Text("El idioma de la app y el suyo, y qué IA te contesta.")
+                    Text(T("El idioma de la app y el suyo, y qué IA te contesta."))
                         .font(HudFont.body(13))
                         .foregroundStyle(Hud.paper2)
 
-                    HudSettingsSection("Idioma · Language", color: Hud.mane) {
+                    HudSettingsSection(T("Idioma · Language"), color: Hud.mane) {
                         HudAppLanguagePicker()
                     }
 
@@ -307,11 +307,11 @@ struct AILanguageSettingsView: View {
                         Text("Ahora: \(currentName)")
                             .font(HudFont.head(16))
                             .foregroundStyle(Hud.paper)
-                        Text("Abre su panel sobre tu pantalla: gratis sin cuenta, con una clave (Groq, Gemini y NVIDIA son gratis) o el Ollama de tu PC por Wi-Fi. Sin terminal.")
+                        Text(T("Abre su panel sobre tu pantalla: gratis sin cuenta, con una clave (Groq, Gemini y NVIDIA son gratis) o el Ollama de tu PC por Wi-Fi. Sin terminal."))
                             .font(HudFont.body(13))
                             .foregroundStyle(Hud.paper2)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text("👁 = puede ver tu pantalla. Ven: Gemini, OpenAI, Groq, OpenRouter, Mistral y NVIDIA (ella elige uno de sus modelos que ven). No ven: DeepSeek y la IA gratis. Con Ollama, solo los modelos de visión (llava, gemma3, qwen-vl).")
+                        Text(T("👁 = puede ver tu pantalla. Ven: Gemini, OpenAI, Groq, OpenRouter, Mistral y NVIDIA (ella elige uno de sus modelos que ven). No ven: DeepSeek y la IA gratis. Con Ollama, solo los modelos de visión (llava, gemma3, qwen-vl)."))
                             .font(HudFont.body(13))
                             .foregroundStyle(Hud.green)
                             .fixedSize(horizontal: false, vertical: true)
@@ -337,7 +337,7 @@ struct AILanguageSettingsView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .navigationTitle("Idioma y su IA")
+        .navigationTitle(T("Idioma y su IA"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             pick = cfg.string("provider") ?? "pollinations"
@@ -350,11 +350,11 @@ struct AILanguageSettingsView: View {
         let id = cfg.string("provider") ?? "pollinations"
         switch id {
         case "pollinations":
-            return "Gratis en línea, sin cuenta"
+            return T("Gratis en línea, sin cuenta")
         case "ollama":
             return "Ollama de tu PC · \(UnifiedAI.ollamaBase)"
         case "custom":
-            return "Tu propio servidor"
+            return T("Tu propio servidor")
         default:
             return UnifiedAI.service(id)?.name ?? id
         }
@@ -387,17 +387,17 @@ struct AILanguageSettingsView: View {
         switch pick {
         case "pollinations":
             VStack(alignment: .leading, spacing: 12) {
-                Button("USAR LA IA GRATIS") {
+                Button(T("USAR LA IA GRATIS")) {
                     cfg.set("provider", "pollinations")
-                    status = "Listo: usas la IA gratis."
+                    status = T("Listo: usas la IA gratis.")
                 }
                 .buttonStyle(HudButtonStyle(.main))
             }
         case "ollama":
             VStack(alignment: .leading, spacing: 12) {
                 HudSettingsHeading(
-                    "¿Cuál es la IP de tu PC?",
-                    how: "En tu PC: abre Ollama, en sus ajustes activa «Expose Ollama to the network», y escribe aquí la IP del PC. Los dos en el mismo Wi-Fi. La IP sale en el PC en Configuración › Red. Algo como 192.168.1.20.")
+                    T("¿Cuál es la IP de tu PC?"),
+                    how: T("En tu PC: abre Ollama, en sus ajustes activa «Expose Ollama to the network», y escribe aquí la IP del PC. Los dos en el mismo Wi-Fi. La IP sale en el PC en Configuración › Red. Algo como 192.168.1.20."))
                 TextField("192.168.1.20", text: $addressText)
                     .font(HudFont.body(16))
                     .foregroundStyle(Hud.paper)
@@ -412,8 +412,8 @@ struct AILanguageSettingsView: View {
         case "custom":
             VStack(alignment: .leading, spacing: 12) {
                 HudSettingsHeading(
-                    "Dirección de tu servidor",
-                    how: "Una dirección compatible con OpenAI, como https://tu-servidor/v1. Si necesita clave, ponla abajo.")
+                    T("Dirección de tu servidor"),
+                    how: T("Una dirección compatible con OpenAI, como https://tu-servidor/v1. Si necesita clave, ponla abajo."))
                 TextField("https://tu-servidor/v1", text: $addressText)
                     .font(HudFont.body(16))
                     .foregroundStyle(Hud.paper)
@@ -423,12 +423,12 @@ struct AILanguageSettingsView: View {
                     .autocorrectionDisabled()
                     .hudUnderline()
                 if UnifiedAI.keysLost("custom") {
-                    Text("No se pudo leer tu clave guardada en este dispositivo. Pégala otra vez.")
+                    Text(T("No se pudo leer tu clave guardada en este dispositivo. Pégala otra vez."))
                         .font(HudFont.body(13))
                         .foregroundStyle(Hud.yellow)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                SecureField("Clave (opcional)", text: $keyText)
+                SecureField(T("Clave (opcional)"), text: $keyText)
                     .font(HudFont.body(16))
                     .foregroundStyle(Hud.paper)
                     .tint(Hud.yellow)
@@ -451,14 +451,14 @@ struct AILanguageSettingsView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HudSettingsHeading(
                 "Clave de \(service.name)",
-                how: "Toca «¿Dónde la consigo?», crea la clave en el navegador, cópiala y pégala aquí. La guardo cifrada en este teléfono.")
+                how: T("Toca «¿Dónde la consigo?», crea la clave en el navegador, cópiala y pégala aquí. La guardo cifrada en este teléfono."))
             if lost {
-                Text("No se pudo leer tu clave guardada en este dispositivo. Pégala otra vez.")
+                Text(T("No se pudo leer tu clave guardada en este dispositivo. Pégala otra vez."))
                     .font(HudFont.body(13))
                     .foregroundStyle(Hud.yellow)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            SecureField(saved ? "Clave guardada (escribe para añadir otra)" : "Clave de API",
+            SecureField(saved ? T("Clave guardada (escribe para añadir otra)") : T("Clave de API"),
                         text: $keyText)
                 .font(HudFont.body(16))
                 .foregroundStyle(Hud.paper)
@@ -466,7 +466,7 @@ struct AILanguageSettingsView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .hudUnderline()
-            Button("¿DÓNDE LA CONSIGO?") {
+            Button(T("¿DÓNDE LA CONSIGO?")) {
                 if let url = URL(string: service.keyPage) {
                     openURL(url)
                 }
@@ -474,13 +474,13 @@ struct AILanguageSettingsView: View {
             .buttonStyle(HudButtonStyle(.line))
             connectButton
             if saved || lost {
-                Button("QUITAR CLAVES") {
+                Button(T("QUITAR CLAVES")) {
                     UnifiedAI.forgetKeys(service.id)
                     if cfg.string("provider") == service.id {
                         cfg.set("provider", "pollinations")
                     }
                     models = []
-                    status = "Claves quitadas."
+                    status = T("Claves quitadas.")
                 }
                 .buttonStyle(HudButtonStyle(.line))
             }
@@ -489,7 +489,7 @@ struct AILanguageSettingsView: View {
     }
 
     private var connectButton: some View {
-        Button("PROBAR Y USAR") {
+        Button(T("PROBAR Y USAR")) {
             connect()
         }
         .buttonStyle(HudButtonStyle(.main))
@@ -502,8 +502,8 @@ struct AILanguageSettingsView: View {
         if !models.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 HudSettingsHeading(
-                    "Modelo",
-                    how: "Elige el que usa Capri con esta IA. Sin elegir, ella escoge.")
+                    T("Modelo"),
+                    how: T("Elige el que usa Capri con esta IA. Sin elegir, ella escoge."))
                 HudSettingsChoice(
                     Array(models.prefix(40)).map { ($0, $0) },
                     selected: UnifiedAI.model(for: pick) ?? ""
@@ -556,8 +556,8 @@ struct AILanguageSettingsView: View {
                     cfg.set("provider", id)
                     models = names
                     status = names.isEmpty
-                        ? "Ollama responde, pero aún no tiene ningún modelo."
-                        : "Listo: el Ollama de tu PC responde."
+                        ? T("Ollama responde, pero aún no tiene ningún modelo.")
+                        : T("Listo: el Ollama de tu PC responde.")
 
                 case "custom":
                     guard let url = URL(string: address),
@@ -575,7 +575,7 @@ struct AILanguageSettingsView: View {
                     cfg.set("customUrl", base)
                     cfg.set("provider", id)
                     models = UnifiedAI.parseModels(data, provider: id)
-                    status = "Listo: tu servidor responde."
+                    status = T("Listo: tu servidor responde.")
 
                 default:
                     guard let service = UnifiedAI.service(id) else { return }

@@ -119,7 +119,7 @@ export function feelings({ cfg, setConfig }) {
     chat.send = (text, ...rest) => { heard(text); return send(text, ...rest); };
   }
   on('app:chat', (m) => heard(m?.text));
-  on('capri:heard', (h) => { if (!dev?.chat?.open) heard(h?.text); });
+  on('capri:heard', (h) => { if (!dev?.chat?.open && !window.capriDictating) heard(h?.text); }); // (1.17: not what you dictate)
 
   // petted (app.js: capri.onPet 'start', double tap too: community.js)
   if (capri?.onPet) {

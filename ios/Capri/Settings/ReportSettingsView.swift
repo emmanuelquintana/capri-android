@@ -12,10 +12,16 @@ struct ReportSettingsView: View {
     @State private var noteIsGood = false
 
     var body: some View {
-        SettingsScreen(title: "Reportar un fallo", intro: "Cuéntale a Emma qué pasó, directo a Discord.") {
+        SettingsScreen(title: T("Reportar un fallo"), intro: T("Cuéntale a Emma qué pasó, directo a Discord.")) {
+            // (1.18) «Reportar con un toque»: lo que va se ve antes de enviarlo (Report/QuickReportSheet.swift)
+            Button(T("Reportar con un toque ›")) {
+                QuickReport.shared.request(kind: "manual", code: "")
+            }
+            .buttonStyle(HudButtonStyle(.main))
+
             SettingsCard(frame: Hud.mane, echo: Hud.cyan) {
-                SettingsTitle(text: "Reportar un fallo", color: Hud.mane)
-                SettingsBody(text: "Cuéntanos qué pasó y le llega a Emma por Discord. Con el texto van la versión de la app, tu iPhone y tu versión de iOS. Los correos se quitan antes de enviarlo.")
+                SettingsTitle(text: T("Reportar un fallo"), color: Hud.mane)
+                SettingsBody(text: T("Cuéntanos qué pasó y le llega a Emma por Discord. Con el texto van la versión de la app, tu iPhone y tu versión de iOS. Los correos se quitan antes de enviarlo."))
 
                 ZStack(alignment: .topLeading) {
                     TextEditor(text: $text)
@@ -30,7 +36,7 @@ struct ReportSettingsView: View {
                             }
                         }
                     if text.isEmpty {
-                        Text("¿Qué pasó? ¿Qué estabas haciendo?")
+                        Text(T("¿Qué pasó? ¿Qué estabas haciendo?"))
                             .font(HudFont.body(15))
                             .foregroundStyle(Hud.paper3)
                             .padding(.top, 8)
@@ -40,9 +46,9 @@ struct ReportSettingsView: View {
                 }
                 .padding(8)
                 .overlay(Rectangle().stroke(Hud.lineStrong, lineWidth: 1))
-                .accessibilityLabel("Qué pasó")
+                .accessibilityLabel(T("Qué pasó"))
 
-                Button(sending ? "Enviando…" : "Enviar ›") {
+                Button(sending ? "Enviando…" : T("Enviar ›")) {
                     send()
                 }
                 .buttonStyle(HudButtonStyle(.green))
@@ -58,7 +64,7 @@ struct ReportSettingsView: View {
     private func send() {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.count >= Self.minText else {
-            show("Cuéntanos un poco más de lo que pasó.", good: false)
+            show(T("Cuéntanos un poco más de lo que pasó."), good: false)
             return
         }
         sending = true
@@ -69,15 +75,15 @@ struct ReportSettingsView: View {
             switch result {
             case "ok":
                 text = ""
-                show("Enviado. Gracias, choom: Emma lo va a revisar.", good: true)
+                show(T("Enviado. Gracias, choom: Emma lo va a revisar."), good: true)
             case "rate":
-                show("Ya enviaste varios. Prueba de nuevo en una hora.", good: false)
+                show(T("Ya enviaste varios. Prueba de nuevo en una hora."), good: false)
             case "off":
-                show("Ahora mismo no se están recibiendo reportes. Prueba más tarde.", good: false)
+                show(T("Ahora mismo no se están recibiendo reportes. Prueba más tarde."), good: false)
             case "net":
-                show("Sin conexión. Revisa tu internet y prueba otra vez.", good: false)
+                show(T("Sin conexión. Revisa tu internet y prueba otra vez."), good: false)
             default:
-                show("No se pudo enviar. Prueba más tarde.", good: false)
+                show(T("No se pudo enviar. Prueba más tarde."), good: false)
             }
         }
     }

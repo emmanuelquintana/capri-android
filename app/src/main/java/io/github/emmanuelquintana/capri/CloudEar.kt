@@ -87,6 +87,23 @@ object CloudEar {
         return null
     }
 
+    /**
+     * (1.17.0, «resumir notas de voz») A whole voice note someone shared with her ([pcm]: 16 kHz, 16-bit mono, up to five minutes),
+     * written by the service of YOUR key that [ready] picks. Only when you turned cloud ears on (the sound of this note then leaves
+     * the phone for that service); never otherwise. Returns the text and the service's name, or null (off, no key, no voice, a limit
+     * or a failure: the caller goes on another way). Not on the main thread; waits for the answer (up to 90 s).
+     */
+    fun transcribeNote(context: Context, pcm: ByteArray, tag: String): Pair<String, String>? {
+        if (!enabled(context)) return null
+        val app = context.applicationContext
+        val picked = pick(app) ?: return null
+        if (!hasSpeech(pcm)) return null
+        val text = runCatching { run(app, pcm, tag, emptyList(), Request(), long = true) }
+            .onFailure { lastError = it.message ?: it.javaClass.simpleName; Diag.add("W", "voice note: cloud transcription failed ($lastError)") }
+            .getOrNull()
+        return text?.takeIf { it.isNotBlank() }?.let { it to picked.first.provider }
+    }
+
     /** On, a key for a service that transcribes, and not resting after a limit. */
     fun ready(context: Context) = enabled(context) && pick(context) != null
 
@@ -119,11 +136,11 @@ object CloudEar {
         return request
     }
 
-    private fun run(context: Context, pcm: ByteArray, tag: String, hints: List<String>, request: Request): String? {
+    private fun run(context: Context, pcm: ByteArray, tag: String, hints: List<String>, request: Request, long: Boolean = false): String? {
         val (service, key) = pick(context) ?: return null
         try {
-            return if (service.provider == "gemini") runGemini(key, tag, pcm, hints, request)
-            else runWhisper(service, key, tag, pcm, hints, request)
+            return if (service.provider == "gemini") runGemini(key, tag, pcm, hints, request, long)
+            else runWhisper(service, key, tag, pcm, hints, request, long)
         } catch (e: Exception) {
             // (1.16.8) any other failure (not a cancel) rests this service 30 s, so a broken one doesn't delay every command
             if (!request.cancelled()) rest(service.provider, 30_000)
@@ -143,7 +160,7 @@ object CloudEar {
     }
 
     /** Whisper-style multipart request (Groq, OpenAI, Mistral). */
-    private fun runWhisper(service: Service, key: String, tag: String, pcm: ByteArray, hints: List<String>, request: Request): String? {
+    private fun runWhisper(service: Service, key: String, tag: String, pcm: ByteArray, hints: List<String>, request: Request, long: Boolean = false): String? {
         val base = CapriSettings.KEYED.first { it.id == service.provider }.url
         val boundary = "capri" + System.nanoTime()
         val body = ByteArrayOutputStream()
@@ -153,22 +170,22 @@ object CloudEar {
         // (1.16.8) Mistral's endpoint may reject the extra fields: only model, language and file go to it
         val mistral = service.provider == "mistral"
         field("model", service.model)
-        field("language", tag.substringBefore('-').lowercase())
+        if (!long) field("language", tag.substringBefore('-').lowercase()) // (a shared note may be in any language: the service tells)
         if (!mistral) field("temperature", "0")
         // (1.13.4) Groq says how sure it is that there was no speech in each part: those are dropped (OpenAI's model doesn't)
         val verbose = service.provider == "groq"
         if (!mistral) field("response_format", if (verbose) "verbose_json" else "json")
         // her name and requests as people really say them: Whisper reads this as what came before, and the bench
         // (tools/ci/asr_bench.py) halves its mistakes with it (a bare list of words made it write the list back)
-        if (!mistral) field("prompt", prompt(tag))
+        if (!mistral && !long) field("prompt", prompt(tag)) // (a long voice note is not a command: no «Oye Capri» before it)
         body.write("--$boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"said.wav\"\r\nContent-Type: audio/wav\r\n\r\n".toByteArray())
         body.write(wav(pcm))
         body.write("\r\n--$boundary--\r\n".toByteArray())
         val conn = (URL("$base/audio/transcriptions").openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             doOutput = true
-            connectTimeout = 4_000
-            readTimeout = 6_000
+            connectTimeout = if (long) 10_000 else 4_000
+            readTimeout = if (long) 90_000 else 6_000
             setRequestProperty("Authorization", "Bearer $key")
             setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
             setFixedLengthStreamingMode(body.size())
@@ -193,9 +210,11 @@ object CloudEar {
      * (1.16.8) Gemini (free key): the sound goes in a generateContent request with an instruction to write only what
      * was said. The answer's text parts are the transcript; NOSPEECH or nothing means no voice.
      */
-    private fun runGemini(key: String, tag: String, pcm: ByteArray, hints: List<String>, request: Request): String? {
+    private fun runGemini(key: String, tag: String, pcm: ByteArray, hints: List<String>, request: Request, long: Boolean = false): String? {
         val lang = tag.substringBefore('-').lowercase()
-        val instruction = "You are a speech-to-text engine. Transcribe exactly what the person says, in the language with code $lang, " +
+        val instruction = if (long) "You are a speech-to-text engine. Transcribe exactly what is said, in the language spoken, with no comments, " +
+            "no translation and no answer to what is asked. Use short paragraphs. If there is no clear human speech, answer with exactly NOSPEECH."
+        else "You are a speech-to-text engine. Transcribe exactly what the person says, in the language with code $lang, " +
             "with no comments, no quotes, no translation and no answer to what they ask. The audio may start with the name Capri. " +
             "If there is no clear human speech, answer with exactly NOSPEECH."
         val json = JSONObject()
@@ -207,14 +226,14 @@ object CloudEar {
                         .put("mime_type", "audio/wav")
                         .put("data", Base64.encodeToString(wav(pcm), Base64.NO_WRAP))))
                     .put(JSONObject().put("text", "Transcribe.")))))
-            .put("generationConfig", JSONObject().put("temperature", 0).put("maxOutputTokens", 300))
+            .put("generationConfig", JSONObject().put("temperature", 0).put("maxOutputTokens", if (long) 8000 else 300))
         val bytes = json.toString().toByteArray()
         val conn = (URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent")
             .openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             doOutput = true
-            connectTimeout = 4_000
-            readTimeout = 9_000
+            connectTimeout = if (long) 10_000 else 4_000
+            readTimeout = if (long) 90_000 else 9_000
             setRequestProperty("x-goog-api-key", key)
             setRequestProperty("Content-Type", "application/json")
             setFixedLengthStreamingMode(bytes.size)
@@ -341,7 +360,7 @@ object CloudEar {
 
     private val HALLUCINATION = Regex("subt[ií]tulos|amara\\.org|gracias por ver|thanks for watching|thank you for watching|subtitles by|sous-titr|legendas pela|субтитр|ご視聴ありがとう|danke fürs zuschauen|untertitel|sottotitoli|cảm ơn các bạn đã")
 
-    private fun wav(pcm: ByteArray): ByteArray {
+    internal fun wav(pcm: ByteArray): ByteArray {
         val out = ByteArrayOutputStream()
         fun le(v: Int, n: Int) { for (i in 0 until n) out.write((v shr (8 * i)) and 0xff) }
         out.write("RIFF".toByteArray()); le(36 + pcm.size, 4); out.write("WAVEfmt ".toByteArray()); le(16, 4); le(1, 2); le(1, 2)

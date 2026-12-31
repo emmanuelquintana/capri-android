@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob_voice_line">Now her voice. If you want Capri to talk with a real voice, she needs a Fish Audio key.</string>
+    <string name="ob_voice_how">Follow the 3 steps. If you’d rather not, skip it: nothing breaks.</string>
+    <string name="ob_voice_optional">It’s optional: without a key, Capri speaks with her local voice.</string>
+    <string name="ob_voice_steps">1. Create a free account at fish.audio\n2. Copy your API key\n3. Paste it here</string>
+    <string name="ob_voice_get">Get my key</string>
+    <string name="ob_voice_save">Save key</string>
+    <string name="ob_voice_skip">Skip: continue without a key</string>
+    <string name="ob_voice_have">You already have a key saved.</string>
+    <string name="ob_ai_help">Not sure which to pick? Free AI works with nothing; your own key is faster and optional.</string>
+    <string name="ob_ai_recommended">Recommended to start</string>
+    <string name="ob_ai_key_steps">1. Go to %1$s and create your key\n2. Copy all of it\n3. Paste it here</string>
+    <string name="ob_listen">Read aloud</string>
+</resources>

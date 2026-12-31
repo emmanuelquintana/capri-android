@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="followup_title">Conversation suivie</string>
+    <string name="followup_how">Après qu\'elle a répondu à ce que vous avez dit à voix haute, elle continue d\'écouter quelques secondes, pour que vous disiez la suite sans son nom. «Merci» ou «rien» la ferment.</string>
+    <string name="followup_short">Courte</string>
+    <string name="followup_normal">Normale</string>
+    <string name="followup_long">Longue</string>
+    <string name="bargein_title">L\'interrompre en parlant</string>
+    <string name="bargein_how">Pendant qu\'elle parle, dites «arrête», «attends» ou «laisse tomber» et elle s\'arrête. Cela marche si le téléphone peut annuler sa propre voix ; sinon elle vous écoute quand elle a fini.</string>
+</resources>

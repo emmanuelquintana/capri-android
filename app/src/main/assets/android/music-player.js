@@ -333,6 +333,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     return el;
   };
   const orderBar = create('div', '', 'music-row music-order');
+  orderBar.hidden = true;
   const orderSelect = document.createElement('select');
   orderSelect.setAttribute('aria-label', ORDER_TEXT[0]);
   [['name', ORDER_TEXT[1]], ['date', ORDER_TEXT[2]], ['artist', ORDER_TEXT[3]]].forEach(([value, label]) => orderSelect.append(new Option(label, value)));
@@ -628,7 +629,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
   });
 
   // (1.16, Emma: «los filtros salen abajo») the order, shuffle and repeat sit up top, before the playlists, not after them
-  panel.append(header, chips, modes, deviceBtn, setup, form, status, orderBar, grid, collectionsBar, listHead, list, nowWrap, playHint, full);
+  panel.append(header, chips, modes, deviceBtn, setup, form, status, grid, collectionsBar, listHead, orderBar, list, nowWrap, playHint, full);
   root.replaceChildren(panel);
 
   function renderNow() {
@@ -667,7 +668,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     }
     full.classList.toggle('is-playing', Boolean(valid && state.playing));
     panel.classList.toggle('is-playing', Boolean(valid && state.playing));
-    live.textContent = valid && state.playing ? '● ' + t.playing : '○';
+    live.textContent = valid && state.playing ? '● ' + t.playing : '';
     for (const row of list.children) row.classList.toggle('is-on', valid && (row.dataset.id === String(state.id) || titleMatches(row.dataset.key)));
     if (state.error) notify(state.error);
   }
@@ -709,6 +710,15 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     return el;
   };
 
+  // (1.17) the part you land on slides in softly (opacity + a few px, so it stays on the GPU)
+  const enter = (parts) => {
+    for (const el of [].concat(parts)) {
+      el.classList.remove('is-enter');
+      void el.offsetWidth;
+      el.classList.add('is-enter');
+      el.addEventListener('animationend', () => el.classList.remove('is-enter'), { once: true });
+    }
+  };
   const showView = (next) => {
     if (next === 'now' && view !== 'now') prevView = view;
     view = next;
@@ -717,7 +727,10 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
     listHead.hidden = view !== 'list';
     list.hidden = view !== 'list';
     chips.hidden = view === 'now';
-    modes.hidden = view === 'now';
+    // (1.17) only what the view needs: the add-files buttons live on the local home, the sort row on a list
+    modes.hidden = view !== 'home' || streaming();
+    orderBar.hidden = view !== 'list';
+    enter(view === 'home' ? grid : view === 'list' ? [listHead, list] : full);
     header.hidden = view === 'now';
     full.hidden = view !== 'now';
     panel.classList.toggle('is-full', view === 'now');
@@ -770,9 +783,7 @@ export function mountMusic(root, { call, lang, source: initial = 'local', query 
       openLocal(playlist.id, playlist.name);
     }));
     newList.classList.add('is-add');
-    const addFiles = tile('+ ' + t.add, '', '', 'files', () => run(async () => { await call('pick'); await refreshLibrary(); }));
-    addFiles.classList.add('is-add');
-    grid.append(newList, addFiles);
+    grid.append(newList); // (1.17) «Añadir archivos» is the first button of the row above: no second copy here
   }
 
   function openLocal(id, title) {

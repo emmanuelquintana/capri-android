@@ -70,6 +70,8 @@ export function tidy(text) {
       if (to) t = to + t.slice(m[1].length);
     }
   }
+  // (1.17 audit) «no pongas música» / «no apagues la luz» is the opposite order: its «no» is not stray noise, so it is left as said
+  if (/^no\s+\p{L}{2,}(?:as|es)(?![\p{L}])/iu.test(t) && !/^no\s+(?:es|hay|ves|sé)\b/iu.test(t)) return t;
   for (const [re, to] of SPELLED) t = t.replace(re, to);
   // "pon pon música": the recognizer said a word twice in a row
   t = t.replace(/(?<![\p{L}])(\p{L}{2,})\s+\1(?![\p{L}])/giu, '$1');

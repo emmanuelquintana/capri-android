@@ -261,6 +261,11 @@ export class Capri {
     const o = this.flat(P.x, P.y);
     const left = Math.round(o.x - (SPRITE.pad + P.x) * s);
     const top = Math.round(o.y - (SPRITE.pad + P.y) * s);
+    if (!Number.isFinite(left + top)) {
+      // (1.17.1) una posición que no es un número (medidas de pantalla que no llegaron) la dejaba fuera de la pantalla: vuelve al piso
+      this.pos = { x: (this.view?.w || 800) * 0.8, y: this.floor ?? (this.view?.h || 600) - 4 };
+      return;
+    }
     let move = `translate3d(${left}px, ${top}px, 0)`;
     // flattened against a wall or the floor: squashed on screen, around where she hit it
     const sq = this.squashNow();
@@ -1318,6 +1323,23 @@ export class Capri {
   }
 
   // Leave in a column of light, reappear somewhere else.
+  // (1.17.1) Si algo falla a medio camino de su desaparición o su llegada (una imagen rota, un dato raro), ella quedaba
+  // invisible y «ocupada» para siempre: el chat seguía pero Capri no volvía hasta reiniciar. Ahora se arregla sola: vuelve
+  // a verse, queda libre y sigue donde estaba.
+  rescue(why, err) {
+    console.warn('[capri] se recupera tras un fallo:', why, err);
+    const p = this.p;
+    Object.assign(p, { collapse: 0, dissolve: 0, glitch: 0, split: 0, silAmount: 0 });
+    if (!this.stowed && !this.dormant) {
+      p.alpha = this.mode === 'sleep' ? 0.55 : 1;
+      this.hidden = false;
+      this.root.hidden = false;
+    }
+    this.pending = null;
+    this.busy = false;
+    this.onTeleport?.('end');
+  }
+
   async teleport(to, opts = {}) {
     if (this.stowed) return; // put away: she stays in her biochip
     if (this.busy || this.dormant) {
@@ -1326,12 +1348,16 @@ export class Capri {
       return;
     }
     this.busy = true;
-    this.wake();
-    this.onTeleport?.('start');
-    const fromHead = await this.vanish();
-    await sleep(70);
-    await this.arrive(to, { ...opts, fromHead });
-    await this.settle();
+    try {
+      this.wake();
+      this.onTeleport?.('start');
+      const fromHead = await this.vanish();
+      await sleep(70);
+      await this.arrive(to, { ...opts, fromHead });
+      await this.settle();
+    } catch (err) {
+      this.rescue('teleport', err);
+    }
   }
 
   // After a move: free again, stay put a while, the panel back, and the move that was waiting, if any.

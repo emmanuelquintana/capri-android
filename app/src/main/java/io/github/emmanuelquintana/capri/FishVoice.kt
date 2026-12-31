@@ -140,6 +140,32 @@ object FishVoice {
         }
     }
 
+    /**
+     * (1.17.0, «prueba mi configuración») Your saved key tried again, nothing kept: one word to Fish («Hola.», a few cents at most),
+     * ElevenLabs by asking who the key is (free). "none" with no key, "ok", "badkey", "credit", or the error. Network: not on the main thread.
+     */
+    fun testKey(c: Context): String {
+        if (!hasKey(c)) return "none"
+        val k = key(c)
+        if (k.isEmpty()) return "badkey"
+        model(c)
+        if (provider(c) == ELEVEN) {
+            val (code, body) = runCatching {
+                val h = URL("$ELEVEN_API/user").openConnection() as HttpURLConnection
+                h.connectTimeout = 10_000; h.readTimeout = 15_000
+                h.setRequestProperty("xi-api-key", k)
+                h.setRequestProperty("User-Agent", "Capri-Android")
+                try { h.responseCode to (if (h.responseCode == 200) "" else h.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()) } finally { h.disconnect() }
+            }.getOrElse { return it.message ?: "offline" }
+            return if (code == 200 || (code == 401 && body.contains("missing_permissions"))) "ok" else if (code == 401 || code == 403) "badkey" else "HTTP $code"
+        }
+        val code = runCatching {
+            val h = open(k, JSONObject().put("text", "Hola.").put("format", "pcm").put("sample_rate", RATE))
+            try { h.responseCode.also { if (it == 200) h.inputStream.use { s -> s.read(ByteArray(256)) } } } finally { h.disconnect() }
+        }.getOrElse { return it.message ?: "offline" }
+        return when (code) { 200 -> "ok"; 401, 403 -> "badkey"; 402 -> "credit"; else -> "HTTP $code" }
+    }
+
     /** ElevenLabs: the key is checked asking who it is (a key without that permission still counts when it says so). */
     private fun setElevenKey(c: Context, k: String): String? {
         if (k.length < 16) return "badkey"

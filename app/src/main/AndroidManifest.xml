@@ -57,6 +57,9 @@
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
         <package android:name="com.termux" />
+        <!-- (1.18) WhatsApp: Capri's sticker pack is handed to it (StickerProvider.kt) -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
         <package android:name="moe.shizuku.privileged.api" />
         <!-- (1.14.0) the music apps (MusicSession.kt): a song goes to their app, and their player is read -->
         <package android:name="com.spotify.music" />
@@ -64,6 +67,8 @@
         <package android:name="com.google.android.apps.youtube.music" />
         <package android:name="com.apple.android.music" />
         <package android:name="com.amazon.mp3" />
+        <!-- (1.17.0) ibisPaint X: a picture Capri made is handed to it (ImageFiles.kt) -->
+        <package android:name="jp.ne.ibis.ibispaintx.app" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
@@ -160,6 +165,48 @@
             android:noHistory="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!-- (1.17.0) Compartir → Enviar a mi compu: any app's photo, file, link or text to your paired PC (Link.kt). Off until a PC is
+             paired: Link.refreshShareEntry turns it on and off, so with no PC it isn't in the share sheet at all -->
+        <activity
+            android:name=".LinkShareActivity"
+            android:exported="true"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:label="@string/link_share_label"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <!-- (1.18) «Subtítulos»: the system's file window for the video you pick (SubsPickActivity.kt; no permission) -->
+        <activity
+            android:name=".SubsPickActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- (1.17.0) Select text in any app → Capri: fix, translate, summarize or answer it (ProcessTextActivity.kt; no permission) -->
+        <activity
+            android:name=".ProcessTextActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:label="Capri"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".LinkCopyReceiver"
+            android:exported="false" />
+
         <!-- Compartir → Capri: a picture, a video or a text from any app, to her chat -->
         <activity
             android:name=".ShareActivity"
@@ -188,6 +235,12 @@
         <activity
             android:name=".ClosetActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".UnlockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
         <activity
             android:name=".PageActivity"
@@ -222,6 +275,12 @@
                 android:value="Desktop companion character drawn over other apps; listens on 127.0.0.1 for coding-assistant hook events." />
         </service>
 
+        <!-- (1.18) «toma notas de la clase / de la reunión»: the mic while a note is written down (MeetingRecorder.kt); not exported -->
+        <service
+            android:name=".MeetingRecorder"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
         <service
             android:name=".CapriNotifications"
             android:exported="true"
@@ -231,6 +290,14 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- (1.18) Capri's stickers: WhatsApp reads the pack from here (StickerProvider.kt), with its own permission; read-only -->
+        <provider
+            android:name=".StickerProvider"
+            android:authorities="${applicationId}.stickers"
+            android:enabled="true"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
 
         <!-- the downloaded update, for Android's installer screen only (ApkProvider.kt) -->
         <provider
@@ -363,11 +430,70 @@
         <receiver
             android:name=".PomodoroWidget$Tap"
             android:exported="false" />
+        <!-- (1.18, «Widgets a tu medida») the widgets you describe to Capri: 2x2, 4x2, 4x4; their taps are CapriWidget$Tap's -->
+        <receiver
+            android:name=".CapriCustomS"
+            android:exported="true"
+            android:label="@string/widget_custom_s_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/capri_widget_custom_s" />
+        </receiver>
+        <receiver
+            android:name=".CapriCustomM"
+            android:exported="true"
+            android:label="@string/widget_custom_m_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/capri_widget_custom_m" />
+        </receiver>
+        <receiver
+            android:name=".CapriCustomL"
+            android:exported="true"
+            android:label="@string/widget_custom_l_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/capri_widget_custom_l" />
+        </receiver>
+        <!-- (1.18) the configure screen of those widgets: which design this one shows. The launcher starts it, so it is exported;
+             it only binds a widget of yours to one of your designs -->
+        <activity
+            android:name=".WidgetPickActivity"
+            android:exported="true"
+            android:label="@string/widget_custom_pick"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog" />
 
         <!-- her class and calendar reminders: her own alarm only (Agenda.kt) -->
         <receiver
             android:name=".Agenda$Fire"
             android:exported="false" />
+        <!-- (1.17) «Ya lo hice» on a reminder that insists -->
+        <receiver
+            android:name=".Agenda$Done"
+            android:exported="false" />
+        <!-- (1.18) «Capri en tu reloj»: the reply typed on the watch comes back here (WatchTalk.kt) -->
+        <receiver
+            android:name=".WatchReply"
+            android:exported="false" />
+        <!-- (1.18, layer 2) the watch app (module :wear) talks to the phone over the Wearable Data Layer (WearBridge.kt).
+             GMS needs exported for it; WearBridge ignores everything while «Capri en tu reloj» is off -->
+        <service
+            android:name=".WearBridge"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/capri/" />
+            </intent-filter>
+        </service>
 
         <!-- (1.11.0) her sleep mode: her alarm and its buttons, her screen over the lock screen -->
         <receiver
@@ -384,6 +510,13 @@
         <receiver
             android:name=".Weekly$Fire"
             android:exported="false" />
+        <!-- (LockScreen.kt) «Pantalla bloqueada»: her screen over the lock screen, only when Emma turns it on -->
+        <activity
+            android:name=".LockScreen$Screen"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true" />
         <activity
             android:name=".Sleep$WakeActivity"
             android:exported="false"
@@ -398,6 +531,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
     </application>

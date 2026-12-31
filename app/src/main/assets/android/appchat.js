@@ -7,8 +7,14 @@
 import { on, send } from './native.js';
 import { extraAsk } from './asks.js';
 import { clean as cleanMarks, mood } from '../capri/src/renderer/js/chat.js';
+import { wants as scamWants } from './scam-core.js'; // (1.18) «¿esto es estafa?»: she looks for signs in what you paste, never opens it
+import { wantsLink } from './page-core.js'; // (1.17.0) a link pasted in the Chat tab: the phone opens the page and she tells it (reader.js)
+import { videoLink } from './video-core.js';
 import { LIMITS, storedText, fitHistory, parsePart, PartBuffer, RECEIVED, TOO_BIG, cleanKeepingCode } from './longtext.js';
 import { studyMode } from './study.js';
+import { selfAsk } from './selfcheck.js'; // (1.17.0) «revísate»: her mic, ears, permissions, internet and AI, with a fix on your «sí»
+import { imageMaker } from './image.js';
+import { offlineGate } from './offline-core.js'; // (1.18) «modo sin internet»: with no internet and no local AI, she says so instead of asking her AI
 
 // (1.16.x) her answer as she says it, but a code block in it stays as it was written (no `_`, `#` or `*` taken out of code)
 const clean = (text) => cleanKeepingCode(String(text).replace(/<think>[\s\S]*?(<\/think>|$)/g, ''), cleanMarks);
@@ -25,6 +31,7 @@ export function appChat({ lang }) {
   const pick = (dict) => dict[lang()] || dict.en;
   // (study) her exam over a document you shared (study.js): window.dev.study is also what share.js keeps the document in
   const study = studyMode({ lang });
+  const images = imageMaker({ lang }); // (1.17.0) pictures from chat, for the app and ibisPaint
   if (window.dev) window.dev.study = study;
   // (1.13.0) the live voice conversation (the Chat tab's call button) is on or off: her answers get short and spoken
   on('live:call', (msg = {}) => { window.capriLiveCall = Boolean(msg.on); });
@@ -35,6 +42,13 @@ export function appChat({ lang }) {
     }
     waiting++;
     line = line.then(() => guarded(msg)).finally(() => { waiting--; });
+  });
+  // (1.17) the «Deshacer» button of the native Chat tab: undoes the change only if it is still the last one (undo.js undoById)
+  on('app:undo', (msg = {}) => {
+    const id = String(msg.id || '');
+    const did = window.dev?.undo?.undoById?.(id);
+    send('appchat:undone', { id, text: did?.line || '', face: did?.face || 'aside' });
+    if (did && window.dev?.chatVoice) window.dev.chatVoice.say?.(did.line, 'app-undo-' + id);
   });
   // (1.12.0) a file given from the Chat tab's 📎 (share.js): answered here, in the Chat tab
   window.capriAppAnswer = (msg = {}) => {
@@ -68,7 +82,9 @@ export function appChat({ lang }) {
     let lead = '';
     const reply = (line, face = 'smug', ok = true) => {
       if (lead && ok && line) { line = lead + line; lead = ''; }
-      send('appchat:reply', { id, text: String(line || '…'), face, ok });
+      // (1.17) a change she just saved: the native Chat tab shows its «Deshacer» under the answer (undo.js takeFresh, 4 s)
+      const offer = ok && line ? dev?.undo?.takeFresh?.() : null;
+      send('appchat:reply', { id, text: String(line || '…'), face, ok, ...(offer ? { undo: offer.actions[0].label, undoId: String(offer.entry.id) } : {}) });
       // (1.12.0) an answer that failed after her voice began its first sentences: her voice ends there
       if (!ok || !line) dev?.chatVoice?.end?.(`app-${id}`);
       // (1.11.8) with the id of your message: the Chat tab shows its voice's percentage under her answer
@@ -100,20 +116,62 @@ export function appChat({ lang }) {
     // (1.16.x) the quick things (a picture, a game, an app, music) are asked in short messages only: a long text or a file
     // is for her to read, and words in it ("make", "crear"…) are not orders
     const short = !attach && text.length <= 400;
-    const requestedImage = short ? imageRequest(text) : '';
-    if (requestedImage) {
-      const made = await window.host.imageGenerate(requestedImage).catch(() => ({ ok: false, code: 'offline' }));
-      const words = IMAGE_LINES[lang()] || IMAGE_LINES.en;
-      if (!made?.ok) return reply(made?.code === 'unsafe' ? words.unsafe : words.failed, 'aside', false);
-      send('appchat:reply', { id, text: words.done, face: 'laugh', ok: true, image: made.url });
-      dev?.chatVoice?.say?.(words.done, `app-${id}`);
+    // (1.17.0) a link alone, with a few words, or «resume esto: <link>»: the phone opens the page and she tells it in a few lines
+    // (reader.js; a video's link goes on as before). Her AI is asked from there: nothing in the page can make her do anything
+    if (!attach && scamWants(text)) {
+      const taken = await Promise.resolve(dev?.share?.scam(text, id)).catch(() => false);
+      if (taken) return;
+    }
+    // (1.18) «cocinemos tacos», «¿qué cocino?», a recipe or its link while she waits for it, «siguiente» while she cooks (cook.js)
+    if (!attach && dev?.cook?.wants?.(text)) {
+      const cooked = await Promise.resolve(dev.cook.fromChat(text)).catch(() => null);
+      if (cooked?.line) return reply(cooked.line, cooked.face || 'smug', true);
+    }
+    if (!attach && wantsLink(text) && !videoLink(text)) {
+      const taken = await Promise.resolve(dev?.share?.link(text, id)).catch(() => false);
+      if (taken) return;
+    }
+    // (1.17.x) «hazme una textura de espada de fuego»: a pixel-art PNG (texture.js); «más roja» changes the last one
+    const wantsTexture = short ? window.dev?.texture?.asked?.(text) : null;
+    if (wantsTexture) {
+      dev?.capri?.pulse?.();
+      const made = await window.dev.texture.run(wantsTexture).catch(() => ({ line: (IMAGE_FAILED[lang()] || IMAGE_FAILED.en), face: 'aside' }));
+      send('appchat:reply', { id, text: made.line, face: made.face || 'smug', ok: Boolean(made.image), ...(made.image ? { image: made.image } : {}) });
+      if (made.image) dev?.chatVoice?.say?.(made.spoken || made.line, `app-${id}`);
+      else dev?.chatVoice?.end?.(`app-${id}`);
+      return;
+    }
+    // (1.17.0) «dibuja un círculo azul», «crea una imagen de… para ibisPaint»: a simple shape she draws herself, the rest from
+    // the picture AI of your key; saved as PNG (and a layered PSD) in the gallery, opened in ibisPaint on tap (image.js)
+    const wantsImage = short ? images.ask(text) : null;
+    if (wantsImage) {
+      dev?.capri?.pulse?.();
+      const made = await images.run(wantsImage).catch(() => ({ line: (IMAGE_FAILED[lang()] || IMAGE_FAILED.en), face: 'aside' }));
+      send('appchat:reply', { id, text: made.line, face: made.face || 'smug', ok: Boolean(made.image), ...(made.image ? { image: made.image } : {}) });
+      if (made.image) dev?.chatVoice?.say?.(made.spoken || made.line, `app-${id}`);
+      else dev?.chatVoice?.end?.(`app-${id}`);
       return;
     }
     dev?.chatVoice?.warm?.(); // (1.11.8) her voice starts loading while her AI writes
     try {
       dev.capri?.pulse?.(); // (over your screen too: she heard you)
       // what she does right away (games, history, a WhatsApp message, music, an app…), not asked to her AI
+      const checked = short ? await selfAsk(text, lang()) : null;
+      if (checked) return reply(checked.line, checked.face);
       const did = short ? extraAsk(text, lang()) : null;
+      if (did?.later) { did.line = await did.later; delete did.later; did.private = true; } // «¿qué me perdí?»: never in the account copy
+      if (did?.quiet) {
+        // (1.18) school.js / practice.js say it themselves: shown here, kept out of the chat's voice
+        send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
+        send('appchat:reply', { id, text: String(did.line || '…'), face: did.face || 'smug', ok: true });
+        dev?.chatVoice?.end?.(`app-${id}`);
+        return;
+      }
+      if (did?.private) {
+        // (1.17.0) expenses: in this phone's history (to read again), but never in the account copy
+        send('chatlog:add', { q: text, a: did.line, at: Date.now(), c: window.capriConv, p: true });
+        return reply(did.line, did.face);
+      }
       if (did) return reply(did.line, did.face);
       const asked = short ? chat.asked?.(text) : null;
       if (asked && !['look', 'close', 'files', 'shot'].includes(asked.kind)) {
@@ -126,13 +184,20 @@ export function appChat({ lang }) {
         }
       }
       const status = await window.host.chatStatus().catch(() => ({ ok: false }));
+      // (1.18) no internet and no local AI: what she can't do now, and what still works (offline-core.js); online, nothing changes
+      const gate = offlineGate({ text, lang: lang(), local: status.local });
+      if (gate) {
+        chat.history.push({ role: 'user', content: storedText(text) });
+        dev.chatVoiceSkip = true; chat.remember({ role: 'assistant', content: gate.line }); dev.chatVoiceSkip = false;
+        return reply(gate.line, 'aside');
+      }
       if (!status.ok) return reply(NO_AI[lang()] || NO_AI.en, 'aside', false);
       dev.voicelines?.waiting?.(); // (1.12.0) her recorded voice while her AI thinks, now and then
       const messages = [
         { role: 'system', content: chat.persona() },
         // (1.16.x) the newest of the conversation that fit in her room (a long earlier message doesn't push the rest out)
         ...fitHistory(chat.history.slice(-30)),
-        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}${attachment.kind && attachment.kind !== 'text' ? ` (${attachment.kind})` : ''}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})` },
+        { role: 'user', content: `${attachment ? `[Adjunto ${attachment.name}${attachment.kind && attachment.kind !== 'text' ? ` (${attachment.kind})` : ''}, ${attachment.chars} caracteres. Lee todo el contenido.]\n` : ''}${text}\n\n(Note for you, never repeat it: ${chat.languageNote()})${dev?.school?.tutor?.(text) ? `\n(Note for you, never repeat it: ${dev.school.tutor(text)})` : ''}` },
       ];
       // (1.11.8) her voice starts on her answer's first sentence, while her AI is still writing the rest
       const sendId = Date.now();
@@ -163,23 +228,10 @@ export function appChat({ lang }) {
   }
 }
 
-function imageRequest(text) {
-  const value = String(text || '').trim();
-  if (!/\b(?:haz|genera|crea|dibuja|produce|make|create|generate|draw)\b/i.test(value)) return '';
-  const match = value.match(/(?:haz|genera|crea|dibuja|produce|make|create|generate|draw)(?:\s+(?:una?|an?|a)\s+)?(?:imagen|image|foto|picture|dibujo|drawing)?(?:\s+(?:de|of|about))?\s*(.+)$/i);
-  return match?.[1]?.trim() || value;
-}
-
-const IMAGE_LINES = {
-  es: { done: 'Listo: te preparé la imagen.', unsafe: 'No puedo crear esa imagen. Prueba con una idea apta para todo público.', failed: 'No pude crearla ahora. Comprueba tu conexión e inténtalo otra vez.' },
-  en: { done: 'Done — I made the picture for you.', unsafe: 'I can’t make that picture. Try a family-friendly idea.', failed: 'I couldn’t make it this time. Check your connection and try again.' },
-  fr: { done: 'Voilà, je t’ai préparé l’image.', unsafe: 'Je ne peux pas créer cette image. Essaie une idée tout public.', failed: 'Je n’ai pas pu la créer. Vérifie ta connexion et réessaie.' },
-  pt: { done: 'Pronto: preparei a imagem.', unsafe: 'Não posso criar essa imagem. Tente uma ideia para todos.', failed: 'Não consegui criar agora. Confira a conexão e tente de novo.' },
-  ru: { done: 'Готово — я создала картинку.', unsafe: 'Я не могу создать такую картинку. Попробуй безопасную идею.', failed: 'Не получилось создать. Проверь соединение и попробуй ещё раз.' },
-  vi: { done: 'Xong rồi, mình đã tạo ảnh cho bạn.', unsafe: 'Mình không thể tạo ảnh đó. Hãy thử ý tưởng phù hợp mọi người.', failed: 'Mình chưa tạo được. Kiểm tra mạng rồi thử lại nhé.' },
-  ja: { done: 'できたよ。画像を作ったの。', unsafe: 'その画像は作れないよ。みんな向けの案を試してね。', failed: '今は作れなかった。接続を確認してもう一度試してね。' },
-  de: { done: 'Fertig — ich habe das Bild erstellt.', unsafe: 'Dieses Bild kann ich nicht erstellen. Versuch eine jugendfreie Idee.', failed: 'Ich konnte es gerade nicht erstellen. Prüfe die Verbindung und versuch es erneut.' },
-  it: { done: 'Fatto: ho preparato l’immagine.', unsafe: 'Non posso creare quell’immagine. Prova un’idea adatta a tutti.', failed: 'Non sono riuscita a crearla. Controlla la connessione e riprova.' },
+const IMAGE_FAILED = {
+  es: 'No pude crearla ahora. Inténtalo otra vez.', en: 'I couldn’t make it this time. Try again.', fr: 'Je n’ai pas pu la créer. Réessaie.',
+  pt: 'Não consegui criar agora. Tente de novo.', ru: 'Не получилось создать. Попробуй ещё раз.', vi: 'Mình chưa tạo được. Thử lại nhé.',
+  ja: '今は作れなかった。もう一度試してね。', de: 'Ich konnte es gerade nicht erstellen. Versuch es erneut.', it: 'Non sono riuscita a crearla. Riprova.',
 };
 
 const WAIT = {

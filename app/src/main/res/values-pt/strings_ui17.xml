@@ -33,4 +33,15 @@
     <string name="set_intro_short">Tudo, agrupado pelo que você quer fazer. Dica: pesquise acima.</string>
     <string name="set_state_ok">Tudo certo</string>
     <string name="set_state_missing">Falta uma permissão</string>
+    <string name="todo_title">Falta fazer</string>
+    <string name="todo_ears">Ative «Oye Capri»</string>
+    <string name="todo_ears_how">Para falar com ela sem tocar no celular.</string>
+    <string name="todo_ai">Dê a ela sua própria IA</string>
+    <string name="todo_ai_how">Agora usa a grátis. Com sua chave ela responde mais rápido e melhor.</string>
+    <string name="hint_section">Duas telas aqui: %1$s e %2$s. Troque no seletor de cima.</string>
+    <string name="set_quick">Mais usados</string>
+    <string name="todo_account">Guarde sua conta</string>
+    <string name="todo_account_how">Entre para que sua Capri, seus chats e looks fiquem salvos e te sigam em outros celulares.</string>
+    <string name="chat_more">Mais opções</string>
+    <string name="ui17_more">Mais opções</string>
 </resources>

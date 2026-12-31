@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meeting_channel">Ghi chú lớp học và cuộc họp</string>
+    <string name="meeting_notify_title">Capri đang ghi âm một ghi chú</string>
+    <string name="meeting_notify_text">Chỉ ghi trên điện thoại này. Âm thanh không được lưu.</string>
+    <string name="meeting_notify_paused">Tạm dừng: không nghe gì cả.</string>
+    <string name="meeting_notify_stop">Dừng</string>
+</resources>

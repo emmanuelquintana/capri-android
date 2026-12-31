@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Gộp số</string>
     <string name="g16_game_dice">Đua xúc xắc</string>
     <string name="g16_game_hack">Xâm nhập</string>
+    <string name="g16_game_breach">Xâm nhập</string>
     <string name="g16_game_snake">Cáp thần kinh</string>
     <string name="g16_game_lights">Mất điện</string>
     <string name="g16_game_hangman">Treo cổ</string>
@@ -29,4 +30,6 @@
     <string name="g16_game_breakout">Phá tường</string>
     <string name="g16_game_flap">Bay neon</string>
     <string name="g16_game_sudoku">Sudoku mini</string>
+    <!-- 1.17: Cobalto, the cyberpunk RPG -->
+    <string name="g16_game_rpg">Cobalt</string>
 </resources>

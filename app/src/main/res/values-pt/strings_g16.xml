@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Fusão</string>
     <string name="g16_game_dice">Corrida de dados</string>
     <string name="g16_game_hack">Invasão</string>
+    <string name="g16_game_breach">Invasão</string>
     <string name="g16_game_snake">Cabo neural</string>
     <string name="g16_game_lights">Apagão</string>
     <string name="g16_game_hangman">Forca</string>
@@ -29,4 +30,6 @@
     <string name="g16_game_breakout">Quebra-muros</string>
     <string name="g16_game_flap">Voo neon</string>
     <string name="g16_game_sudoku">Sudoku mini</string>
+    <!-- 1.17: Cobalto, the cyberpunk RPG -->
+    <string name="g16_game_rpg">Cobalto</string>
 </resources>

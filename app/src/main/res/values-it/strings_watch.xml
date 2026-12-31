@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_watch">Orologio</string>
+    <string name="g_watch_short">Avvisi e chat con Capri sull\'orologio</string>
+    <string name="watch_switch">Avvisi e chat sull\'orologio</string>
+    <string name="watch_how">Funziona con qualsiasi orologio collegato al telefono: Android invia all\'orologio le notifiche del telefono. Non serve installare l\'app sull\'orologio. Capri tiene una notifica fissa «Parla con Capri» con un pulsante di risposta: la tua risposta viaggia come notifica, quello che dici va nella chat di Capri e la sua risposta torna sull\'orologio. Con il blocco dell\'app attivo, il testo è nascosto sulla schermata di blocco.</string>
+    <string name="watch_test_btn">Prova</string>
+    <string name="watch_test_ok">Guarda l\'orologio o il pannello delle notifiche</string>
+    <string name="watch_channel">Capri sul tuo orologio</string>
+    <string name="watch_reply_channel">Risposte di Capri sul tuo orologio</string>
+    <string name="watch_title">Parla con Capri</string>
+    <string name="watch_text">Rispondile dall\'orologio</string>
+    <string name="watch_action">Dì qualcosa a Capri</string>
+    <string name="watch_reply_action">Rispondi</string>
+    <string name="watch_reply_title">Capri</string>
+    <string name="watch_hidden">Capri ti ha risposto</string>
+    <string name="watch_test_text">Ciao, sono Capri al tuo polso</string>
+    <string name="watch_open_phone">Apri Capri sul telefono e riprova</string>
+    <string name="watch_install_btn">Installa sull\'orologio</string>
+    <string name="watch_status_none">Non vedo nessun orologio</string>
+    <string name="watch_status_linked">Orologio collegato: %1$s</string>
+    <string name="watch_status_ready">Capri è già sul tuo orologio</string>
+    <string name="watch_install_failed">Non sono riuscito ad aprire lo store sull\'orologio. Per installarla con adb, vedi docs/reloj-1-18.md</string>
+    <string name="watch_music_ok">Fatto</string>
+    <string name="watch_music_needs_access">Attiva l’accesso alle notifiche di Capri per controllare la musica</string>
+    <string name="watch_manual_title">Installa sull’orologio senza computer</string>
+    <string name="watch_manual_how">Per Galaxy Watch 4 e altri orologi Wear OS. Bastano l’orologio e il telefono.</string>
+    <string name="watch_manual_steps">1) Sull’orologio: Impostazioni › Info sull’orologio › Informazioni software, e tocca 7 volte «Versione software».\n2) Impostazioni › Opzioni sviluppatore: attiva «Debug ADB» e «Debug Wi-Fi».\n3) Orologio e telefono sulla stessa rete Wi-Fi (non «ospiti»).\n4) Sul telefono installa «Wear Installer 2» (Play Store), tocca «Pair new», scrivi l’IP e il codice e la porta di abbinamento che mostra l’orologio.\n5) Apri l’APK di Capri per orologio (pulsante qui sotto) con Wear Installer 2.</string>
+    <string name="watch_download_btn">Scarica l’app dell’orologio</string>
+</resources>

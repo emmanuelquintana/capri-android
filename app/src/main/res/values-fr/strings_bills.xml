@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_title">Paiements et budget</string>
+    <string name="p_bills_how">Tes paiements fixes et ton budget par catégorie. Capri te prévient avant un prélèvement.</string>
+    <string name="bill_title">💳 Paiement fixe</string>
+    <string name="bill_today">Aujourd’hui on prélève %1$s.</string>
+    <string name="bill_tomorrow">Demain on prélève %1$s.</string>
+    <string name="bill_in_days">Dans %2$d jours on prélève %1$s.</string>
+    <string name="bill_text_amount">%1$s (%2$s)</string>
+</resources>

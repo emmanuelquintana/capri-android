@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ears_route_devices">または接続中のマイクを選ぶ</string>
+    <string name="ears_route_devices_none">今は他のマイクが接続されていません。ヘッドセットをつなぐとここに表示されます。</string>
+</resources>

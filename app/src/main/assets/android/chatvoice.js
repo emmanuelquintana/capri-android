@@ -72,13 +72,15 @@ export function chatVoice({ cfg, lang }) {
     return c.speak !== false && c.speakChat !== false;
   };
   const locale = () => LOCALES[lang()] || 'es-MX';
+  // (`always`: an answer to what you said out loud is spoken even with the chat's voice off)
+  const wanted = (s) => (s?.always ? cfg().speak !== false : on());
   const say = (line, id = `chat-${++seq}`) => {
-    if (!on()) return false;
+    const s = [...streams.values()].find((x) => x.voiceId === id);
+    if (!wanted(s)) return false;
     const text = spokenText(line);
     // (1.11.8) already being said as her AI wrote it: only what's left, and it's the end
-    const s = [...streams.values()].find((x) => x.voiceId === id && x.sent);
-    if (s) {
-      for (const [k, v] of streams) if (v === s) streams.delete(k);
+    if (s) drop(id);
+    if (s?.sent) {
       // (1.12.0) the rest of it, from where her voice is: compared by letters only (spaces or a quote mark
       // written differently in the end don't make her start over). Never said again from the start: if the
       // end is something else, she finishes what she started.
@@ -94,15 +96,19 @@ export function chatVoice({ cfg, lang }) {
 
   // ---- (1.11.8) her answer said while her AI writes it: each finished sentence goes to her voice right away,
   // so her neural voice starts on the first one instead of waiting for the whole answer (Ears.kt sayPart).
-  const streams = new Map(); // her AI's request id → { voiceId, raw, sent }
-  const follow = (chatId, voiceId) => {
-    if (!on() || !chatId) return;
-    streams.set(chatId, { voiceId, raw: '', sent: '' });
+  const streams = new Map(); // her AI's request id → { voiceId, raw, sent, always }
+  // no longer followed, and nothing more said of it (a newer request took its place)
+  const drop = (voiceId) => {
+    for (const [k, v] of streams) if (v.voiceId === voiceId) streams.delete(k);
+  };
+  const follow = (chatId, voiceId, always = false) => {
+    if (!chatId || !wanted({ always })) return;
+    streams.set(chatId, { voiceId, raw: '', sent: '', always });
     if (streams.size > 4) streams.delete(streams.keys().next().value);
   };
   listen('chat:delta', ({ id, text } = {}) => {
     const s = streams.get(id);
-    if (!s || !on()) return;
+    if (!s || !wanted(s)) return;
     s.raw += String(text || '');
     const said = speakable(clean(s.raw));
     // up to the last finished sentence (the rest is still being written)
@@ -220,5 +226,5 @@ export function chatVoice({ cfg, lang }) {
       return out;
     };
   }
-  return { say, warm, follow, end };
+  return { say, warm, follow, end, drop };
 }

@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
@@ -32,7 +31,8 @@ class CapriService : Service() {
     val onScreen get() = visible
     var ears: Ears? = null
         private set
-    private var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
+    var games: GameWatch? = null // gamer mode on its own, when you open a game (GameWatch.kt)
+    private var audioWatch: AudioWatch? = null // headphones plugged in or out, told to her page (AudioWatch.kt)
     val eyes by lazy { eyesMade = true; Eyes(this) } // her look at your screen, only when you ask (Eyes.kt)
     private var eyesMade = false
 
@@ -44,6 +44,7 @@ class CapriService : Service() {
                 Intent.ACTION_SCREEN_OFF -> {
                     screenOffAt = System.currentTimeMillis()
                     Sleep.screenOff(context) // (1.11.0) her sleep mode counts it
+                    LockScreen.screenOff() // (1.18) her screen over the lock screen goes with it
                     overlay?.pause()
                     shake?.set(false)
                     // su mirada en vivo se para con la pantalla apagada (sin pantalla no hay nada que mirar, y la captura
@@ -51,7 +52,8 @@ class CapriService : Service() {
                     if (eyesMade && eyes.live) { eyes.stopLive(); overlay?.emit("look:stopped", "{}") }
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
-                    if (intent.action == Intent.ACTION_SCREEN_ON) Sleep.screenOn(context)
+                    if (intent.action == Intent.ACTION_SCREEN_ON) { Sleep.screenOn(context); LockScreen.screenOn(context) } // (1.18) «Pantalla bloqueada»
+                    if (intent.action == Intent.ACTION_USER_PRESENT) LockScreen.unlocked()
                     if (intent.action == Intent.ACTION_USER_PRESENT) Zen.unlocked(context) // (Zen.kt) an unlock, counted in her zen mode
                     overlay?.resume()
                     shake?.set(true)
@@ -179,8 +181,10 @@ class CapriService : Service() {
         super.onCreate()
         AudioRoutes.loadOut(this)
         Diag.init(this)
+        Perf.noteWebView(this) // (1.17) Android 7: the WebView's version and package, read once
         running = true
         current = this
+        CapriVoice.keepFresh(this) // (1.17) her phrases up to date in the background, even with the app closed
         // (1.16) the notification first: Android gives a few seconds after the start, and a slow first run after an
         // update («la app no responde») must not use them up. «wanted» is set in onStartCommand, not here: a start
         // nobody asked for (an alarm, the app's chat) must not turn her watchdog back on after a «Salir».
@@ -217,6 +221,13 @@ class CapriService : Service() {
             null
         }
         ears = Ears(this).also { it.update() }
+        // (1.18, «Modo coche») the car's Bluetooth: a chosen device connects → car mode (BluetoothWatch.kt, CarMode.kt)
+        runCatching {
+            BluetoothWatch.start(this) { _, _, _ -> CarMode.refresh(this) }
+            CarMode.attach(this)
+        }.onFailure { Diag.add("W", "car: ${it.message}") }
+        // (1.18, «Llegué bien») the home Wi-Fi: when you get back, she offers to tell the person you chose (ArriveWatch.kt)
+        runCatching { ArriveWatch.refresh(this) }.onFailure { Diag.add("W", "arrive: ${it.message}") }
         // (1.12.0) a shake of the phone: she reacts (shake.js)
         shake = Shake(this) { overlay?.emit("phone:shaken", "{}") }.also { it.set(true) }
         games = GameWatch(this).also { it.start() }
@@ -239,6 +250,8 @@ class CapriService : Service() {
         val gone = IntentFilter(Intent.ACTION_PACKAGE_REMOVED).apply { addDataScheme("package") }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) registerReceiver(removed, gone, RECEIVER_EXPORTED)
         else registerReceiver(removed, gone)
+        // (AudioWatch.kt) headphones plugged in or out: her page is told; nothing is said for those already there at start
+        audioWatch = AudioWatch(this) { json -> overlay?.emit("audio:headphones", json) }.also { it.start() }
         rebindNotes()
     }
 
@@ -379,7 +392,13 @@ class CapriService : Service() {
             getSystemService(android.os.PowerManager::class.java)!!.removeThermalStatusListener(thermalListener as android.os.PowerManager.OnThermalStatusChangedListener)
         }
         try { unregisterReceiver(removed) } catch (_: Exception) {}
+        runCatching { audioWatch?.stop() }
+        audioWatch = null
         runCatching { hooks?.stop() }
+        GptLive.stopFor(this)
+        runCatching { CarMode.detach(this) }
+        runCatching { BluetoothWatch.stop(this) }
+        runCatching { ArriveWatch.stop(this) }
         runCatching { ears?.destroy() }
         ears = null
         runCatching { shake?.set(false) }
@@ -395,10 +414,16 @@ class CapriService : Service() {
 
     private fun createChannel() {
         val nm = getSystemService(NotificationManager::class.java)!!
-        val ch = NotificationChannel(CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW)
+        Compat.channel(nm, CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW) {
+            configureChannel(this)
+        }
+    }
+
+    /** Only run from Compat.channel, which calls its configure lambda on 26+ only (NotificationChannel setters are Android 8 API). */
+    @android.annotation.TargetApi(26)
+    private fun configureChannel(ch: android.app.NotificationChannel) {
         ch.description = getString(R.string.channel_desc)
         ch.setShowBadge(false)
-        nm.createNotificationChannel(ch)
     }
 
     /** (1.13.0, community: "la app se cierra sola") Android may refuse a foreground start (a restart from the background,
@@ -415,7 +440,7 @@ class CapriService : Service() {
     private fun startForegroundTyped() {
         val n = buildNotification()
         // the microphone, only while her ears are on (and allowed): Android shows it's in use
-        val mic = Ears.enabled(this) && Ears.allowed(this)
+        val mic = (Ears.requested(this) || ears?.held == true) && Ears.allowed(this)
         // and the screen capture, only while her eyes are open (Eyes.kt)
         val cast = if (Eyes.projecting && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -428,7 +453,7 @@ class CapriService : Service() {
             }
         } else if ((mic || cast != 0) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             startForeground(NOTIFICATION_ID, n, (if (mic) ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else 0) or cast)
-        } else if (cast != 0) {
+        } else if (cast != 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(NOTIFICATION_ID, n, cast)
         } else {
             startForeground(NOTIFICATION_ID, n)
@@ -447,6 +472,8 @@ class CapriService : Service() {
     private fun checkUpdates() {
         Updater.checkInBackground(this) { r -> newRelease(r) }
         watchNews()
+        Link.refreshShareEntry(this)
+        watchLink()
         UpdateJob.schedule(this)
         ticker.removeCallbacks(check)
         ticker.postDelayed(check, Updater.CHECK_EVERY + 60_000)
@@ -459,6 +486,15 @@ class CapriService : Service() {
         NewsWatch.check(this) { items -> newNews(items) }
         ticker.removeCallbacks(newsTick)
         ticker.postDelayed(newsTick, 30L * 60L * 1000L)
+    }
+
+    // (1.17.0) your paired PC: does it have something for this phone? Cheap (it backs off to 10 min when the PC is off)
+    private val linkTick = Runnable { watchLink() }
+
+    private fun watchLink() {
+        Link.poll(this)
+        ticker.removeCallbacks(linkTick)
+        ticker.postDelayed(linkTick, 45_000L)
     }
 
     /** A newer release just found: she says so on screen too (host.js). */
@@ -498,7 +534,7 @@ class CapriService : Service() {
 
     private fun buildNotification(): Notification {
         val said = wink?.takeIf { visible }
-        return Notification.Builder(this, CHANNEL)
+        return Compat.builder(this, CHANNEL, NotificationManager.IMPORTANCE_LOW)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(if (said != null) "Capri" else getString(R.string.notify_title))
             .setContentText(said ?: if (visible) getString(R.string.notify_text) else getString(R.string.notify_text_hidden))
@@ -512,7 +548,7 @@ class CapriService : Service() {
             // her colours: the shade shows her plate in ink, with her yellow (not as a live update:
             // Android 16 only promotes notifications that aren't colorized)
             .setColor(Hud.INK)
-            .setColorized(!LiveBar.wanted(this))
+            .also { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) it.setColorized(!LiveBar.wanted(this)) } // Android 8+ only
             .setContentIntent(pending(ACTION_MENU, 1)) // a tap on it is a click on her tray icon: her menu
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -564,7 +600,7 @@ class CapriService : Service() {
 
         /** (1.16) [auto]: the start wasn't asked for by you (an alarm, a message in the app's Chat): she isn't «wanted» by it. */
         fun start(context: Context, action: String? = null, auto: Boolean = false) {
-            context.startForegroundService(Intent(context, CapriService::class.java).setAction(action).putExtra(EXTRA_AUTO, auto))
+            Compat.startForeground(context, Intent(context, CapriService::class.java).setAction(action).putExtra(EXTRA_AUTO, auto))
         }
 
         fun send(context: Context, action: String) {

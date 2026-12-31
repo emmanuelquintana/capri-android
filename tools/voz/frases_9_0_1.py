@@ -14,7 +14,18 @@ API = "https://api.fish.audio/v1/tts"
 VOICES = {"es-MX": "0a56e85c27c6490caf07bf61d2a229f0", "en-US": "92028b1fbc0348d09ad2d1f4132638b5"}
 VERSION = "9.0.1"
 MODEL = os.environ.get("FISH_MODEL", "s2.1-pro-free")
-KEY = os.environ.get("FISH_API_KEY", "").strip()
+# (9.13.0) dos claves de Fish: FISH_API_KEY (clave 1) y FISH_API_KEY_2 (clave 2). Se usan por turnos (round robin); una
+# clave sin saldo o inválida se da por muerta y el trabajo sigue con la otra. Los logs solo dicen «clave 1» / «clave 2».
+_ENV_CLAVES = ("FISH_API_KEY", "FISH_API_KEY_2")
+_PARES = [(f"clave {i + 1}", os.environ.get(nombre, "").strip()) for i, nombre in enumerate(_ENV_CLAVES)]
+_PARES = [p for p in _PARES if p[1]]
+ETIQUETAS = [p[0] for p in _PARES]
+KEYS = [p[1] for p in _PARES]
+KEY = KEYS[0] if KEYS else ""  # compatibilidad con los generadores de antes
+_MUERTAS = set()
+_TURNO = [0]
+PETICIONES = {e: 0 for e in ETIQUETAS}  # cuántas peticiones (intentos) va a cada clave
+CARACTERES = {e: 0 for e in ETIQUETAS}  # caracteres enviados a cada clave (incluye reintentos)
 LEAD = 0.18  # s de silencio al inicio
 REGRABAR = {
     "es-MX": ["game.pause.soft", "pet.original-06.playful", "morning.original-01.happy", "joy.original-02.happy",
@@ -43,20 +54,59 @@ def heard(pcm_wav: bytes, lang: str) -> str:
     return " ".join(s.text.strip() for s in segs)
 
 
+def _elegir_clave():
+    """Siguiente clave viva por turnos; si ninguna sirve, sale con un error claro (sin imprimir claves)."""
+    if not KEYS:
+        sys.exit("Falta FISH_API_KEY (o FISH_API_KEY_2)")
+    for k in range(len(KEYS)):
+        i = (_TURNO[0] + k) % len(KEYS)
+        if i not in _MUERTAS:
+            _TURNO[0] = i + 1
+            return i
+    sys.exit("Fish Audio: ninguna clave sirve (clave 1 y clave 2 sin saldo o inválidas)")
+
+
+def _muere(i):
+    """Marca la clave como muerta y avisa sin imprimir la clave."""
+    _MUERTAS.add(i)
+    vivas = [k for k in range(len(KEYS)) if k not in _MUERTAS]
+    if vivas:
+        siguiente = ETIQUETAS[vivas[0]].split()[-1]
+        print(f"  {ETIQUETAS[i]} sin saldo o inválida, sigo con la {siguiente}", flush=True)
+    else:
+        print(f"  {ETIQUETAS[i]} sin saldo o inválida; la otra clave también falló", flush=True)
+
+
+def _sin_saldo(code, detalle: str) -> bool:
+    """401/402/403 siempre cuentan como clave muerta; un 429 solo si el mensaje habla de saldo o créditos."""
+    if code in (401, 402, 403):
+        return True
+    return code == 429 and bool(re.search(r"saldo|credit|balance|quota|insufficient", detalle, re.I))
+
+
 def tts(text, voice, lang):
     body = json.dumps({"text": text, "reference_id": voice, "format": "wav", "sample_rate": 44100,
                        "latency": "normal", "normalize": True, "language": lang}).encode()
     for attempt in range(6):
+        i = _elegir_clave()
+        PETICIONES[ETIQUETAS[i]] += 1
+        CARACTERES[ETIQUETAS[i]] += len(text)
         req = urllib.request.Request(API, data=body, method="POST", headers={
-            "Authorization": f"Bearer {KEY}", "Content-Type": "application/json", "model": MODEL, "User-Agent": "Capri-voz"})
+            "Authorization": f"Bearer {KEYS[i]}", "Content-Type": "application/json", "model": MODEL,
+            "User-Agent": "Capri-voz"})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 data = r.read()
             if len(data) > 2000:
                 return data
         except urllib.error.HTTPError as e:
-            if e.code in (401, 402, 403):
-                sys.exit(f"Fish Audio respondió {e.code} (revisa la clave o el saldo)")
+            try:
+                detalle = e.read(400).decode("utf-8", "ignore")
+            except Exception:
+                detalle = ""
+            if _sin_saldo(e.code, detalle):
+                _muere(i)
+                continue  # no cuenta como espera: el siguiente intento usa la otra clave
             print(f"  HTTP {e.code}, otra vez", flush=True)
         except Exception as e:
             print(f"  {type(e).__name__}: {e}, otra vez", flush=True)
@@ -126,8 +176,8 @@ def build(lang, src, out, log):
 
 
 def main():
-    if not KEY:
-        sys.exit("Falta FISH_API_KEY")
+    if not KEYS:
+        sys.exit("Falta FISH_API_KEY (o FISH_API_KEY_2)")
     src, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "informe.txt"), "w") as log:

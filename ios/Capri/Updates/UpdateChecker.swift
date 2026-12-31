@@ -22,7 +22,7 @@ final class UpdateChecker: ObservableObject {
     static let sourceURL = URL(string: "https://raw.githubusercontent.com/emmanuelquintana/capri-android/ios-source/ios-source.json")!
     static let releasesPageURL = URL(string: "https://github.com/emmanuelquintana/capri-android/releases")!
 
-    private static let releasesAPI = URL(string: "https://api.github.com/repos/emmanuelquintana/capri-android/releases?per_page=20")!
+    private static let releasesAPI = URL(string: "https://api.github.com/repos/emmanuelquintana/capri-android/releases?per_page=100")!
     private static let tagPrefix = "ios-v"
     private static let ipaName = "Capri-iOS-Sideload.ipa"
     private static let minInterval: TimeInterval = 3 * 60 * 60

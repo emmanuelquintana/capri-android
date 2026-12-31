@@ -15,14 +15,14 @@ struct HomeSettingsView: View {
 
     var body: some View {
         SettingsScreen(
-            title: "Casa inteligente",
-            intro: "Conecta tu casa y dile «Capri, apaga las luces», «pon el aire a 22 grados» o «abre las persianas», hablando o en su chat. Funciona con Home Assistant, y a él le puedes conectar Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi y casi todo lo demás."
+            title: T("Casa inteligente"),
+            intro: T("Conecta tu casa y dile «Capri, apaga las luces», «pon el aire a 22 grados» o «abre las persianas», hablando o en su chat. Funciona con Home Assistant, y a él le puedes conectar Alexa, Google Home, Hue, IKEA, Tuya, Xiaomi y casi todo lo demás.")
         ) {
             SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: "Home Assistant", color: Hud.cyan)
-                SettingsBody(text: configured ? "Conectada a \(host)." : "Todavía no está conectada.", color: Hud.paper, size: 13)
+                SettingsTitle(text: T("Home Assistant"), color: Hud.cyan)
+                SettingsBody(text: configured ? "Conectada a \(host)." : T("Todavía no está conectada."), color: Hud.paper, size: 13)
 
-                SettingsTitle(text: "Dirección de tu Home Assistant", color: Hud.paper)
+                SettingsTitle(text: T("Dirección de tu Home Assistant"), color: Hud.paper)
                 TextField("http://homeassistant.local:8123", text: $address)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
@@ -35,8 +35,8 @@ struct HomeSettingsView: View {
                         Rectangle().fill(Hud.yellow).frame(height: 1)
                     }
 
-                SettingsTitle(text: "Token de acceso", color: Hud.paper)
-                SecureField("Pega aquí tu token de larga duración", text: $token)
+                SettingsTitle(text: T("Token de acceso"), color: Hud.paper)
+                SecureField(T("Pega aquí tu token de larga duración"), text: $token)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .font(HudFont.body(16))
@@ -47,20 +47,20 @@ struct HomeSettingsView: View {
                         Rectangle().fill(Hud.yellow).frame(height: 1)
                     }
 
-                Button(configured ? "Guardar de nuevo ›" : "Conectar ›") {
+                Button(configured ? T("Guardar de nuevo ›") : T("Conectar ›")) {
                     save()
                 }
                 .buttonStyle(HudButtonStyle(.green))
                 .disabled(busy)
 
                 if configured {
-                    Button("Probar ▶") {
+                    Button(T("Probar ▶")) {
                         test()
                     }
                     .buttonStyle(HudButtonStyle(.line))
                     .disabled(busy)
 
-                    Button("Olvidar mi casa") {
+                    Button(T("Olvidar mi casa")) {
                         forget()
                     }
                     .buttonStyle(HudButtonStyle(.line))
@@ -73,22 +73,22 @@ struct HomeSettingsView: View {
             }
 
             SettingsCard(frame: Hud.lineStrong) {
-                SettingsTitle(text: "Cómo conectarla")
-                SettingsBody(text: "1. Abre Home Assistant (en tu navegador o su app).\n2. Toca tu nombre abajo a la izquierda › Seguridad › Tokens de acceso de larga duración › Crear token.\n3. Cópialo, vuelve aquí, pégalo arriba junto con la dirección y toca Conectar.\nSi estás en tu Wi-Fi usa la dirección de tu red (http://192.168.x.x:8123 o http://homeassistant.local:8123). Para usarla desde fuera de casa necesitas una dirección https (por ejemplo Nabu Casa). Una dirección http solo se acepta dentro de tu propia red.")
-                Button("Instalar Home Assistant ↗") {
+                SettingsTitle(text: T("Cómo conectarla"))
+                SettingsBody(text: T("1. Abre Home Assistant (en tu navegador o su app).\n2. Toca tu nombre abajo a la izquierda › Seguridad › Tokens de acceso de larga duración › Crear token.\n3. Cópialo, vuelve aquí, pégalo arriba junto con la dirección y toca Conectar.\nSi estás en tu Wi-Fi usa la dirección de tu red (http://192.168.x.x:8123 o http://homeassistant.local:8123). Para usarla desde fuera de casa necesitas una dirección https (por ejemplo Nabu Casa). Una dirección http solo se acepta dentro de tu propia red."))
+                Button(T("Instalar Home Assistant ↗")) {
                     SettingsKit.openLink("https://www.home-assistant.io/installation/")
                 }
                 .buttonStyle(HudButtonStyle(.line))
             }
 
             SettingsCard(frame: Hud.yellow) {
-                SettingsTitle(text: "¿Y Alexa o Google Home?")
-                SettingsBody(text: "Amazon y Google no dejan que otras apps controlen sus aparatos directamente. Lo que sí funciona: tus focos, enchufes, aires y teles (los que sean) se agregan a Home Assistant, que habla con casi todas las marcas, y desde ahí yo los controlo. Si ya tienes Alexa o Google Home, tus aparatos suelen poder agregarse también en Home Assistant (Ajustes › Dispositivos y servicios).")
+                SettingsTitle(text: T("¿Y Alexa o Google Home?"))
+                SettingsBody(text: T("Amazon y Google no dejan que otras apps controlen sus aparatos directamente. Lo que sí funciona: tus focos, enchufes, aires y teles (los que sean) se agregan a Home Assistant, que habla con casi todas las marcas, y desde ahí yo los controlo. Si ya tienes Alexa o Google Home, tus aparatos suelen poder agregarse también en Home Assistant (Ajustes › Dispositivos y servicios)."))
             }
 
             SettingsCard(frame: Hud.green) {
-                SettingsTitle(text: "Qué le puedes decir")
-                SettingsBody(text: "• «Capri, apaga las luces» / «enciende la luz de la sala»\n• «pon la luz al 40 %» / «ponla roja» / «más luz»\n• «pon el aire a 22 grados»\n• «apaga la tele» / «abre las persianas»\n• «activa la escena cine»\n• «¿está prendida la luz del cuarto?»\nLos nombres de los cuartos son los que tienes en Home Assistant.")
+                SettingsTitle(text: T("Qué le puedes decir"))
+                SettingsBody(text: T("• «Capri, apaga las luces» / «enciende la luz de la sala»\n• «pon la luz al 40 %» / «ponla roja» / «más luz»\n• «pon el aire a 22 grados»\n• «apaga la tele» / «abre las persianas»\n• «activa la escena cine»\n• «¿está prendida la luz del cuarto?»\nLos nombres de los cuartos son los que tienes en Home Assistant."))
             }
         }
         .task {
@@ -114,7 +114,7 @@ struct HomeSettingsView: View {
         let typedAddress = address
         let typedToken = token
         busy = true
-        note = "Un momento…"
+        note = T("Un momento…")
         Task {
             let why = await HomeStore.save(rawURL: typedAddress, rawToken: typedToken)
             busy = false
@@ -159,17 +159,17 @@ struct HomeSettingsView: View {
     /// Los mensajes de HomeAssistant.kt, según la razón que devuelve HomeStore.save.
     private func explain(_ why: String?) -> String {
         guard let why = why else {
-            return "Listo, mi casa está conectada."
+            return T("Listo, mi casa está conectada.")
         }
         switch why {
         case "badurl":
-            return "Esa dirección no sirve. Ejemplo: http://192.168.1.20:8123"
+            return T("Esa dirección no sirve. Ejemplo: http://192.168.1.20:8123")
         case "badtoken":
-            return "Falta el token, o Home Assistant no lo aceptó."
+            return T("Falta el token, o Home Assistant no lo aceptó.")
         case "offline":
-            return "No pude llegar a Home Assistant. ¿Estás en la misma red Wi-Fi y está encendido?"
+            return T("No pude llegar a Home Assistant. ¿Estás en la misma red Wi-Fi y está encendido?")
         case "notha":
-            return "Esa dirección responde, pero no parece un Home Assistant."
+            return T("Esa dirección responde, pero no parece un Home Assistant.")
         default:
             return "No funcionó: \(why)"
         }

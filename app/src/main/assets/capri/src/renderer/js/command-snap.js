@@ -50,6 +50,8 @@ const bank = (lang) => {
 export function snap(text, lang = 'es') {
   const t = plain(text);
   if (!t || /\d/.test(t)) return null;
+  // (1.17 audit) «no pongas pan en la lista» / «don't play» say the opposite of the command they sound like
+  if (/^(?:no|nunca|ni|don t|dont|do not|never|ne|n|pas|nao|nicht|nie|non|mai|не|khong|chua)\s/.test(t)) return null;
   const words = t.split(' ');
   if (words.length > 7) return null;
   // "alo whatsapp" / "abri spotify": an app's name, nearly right, after a verb that isn't one

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Capri</string>
+    <string name="talk">Nói chuyện với Capri</string>
+    <string name="talk_prompt">Nói gì đó với Capri</string>
+    <string name="status_looking">Đang tìm Capri trên điện thoại…</string>
+    <string name="status_ready">Capri đã sẵn sàng</string>
+    <string name="status_setup">Bật Cài đặt › Đồng hồ trong Capri</string>
+    <string name="status_no_phone">Không có điện thoại gần đây</string>
+    <string name="status_thinking">Capri đang suy nghĩ…</string>
+    <string name="status_timeout">Capri không trả lời. Capri đã bật trên điện thoại chưa? (Cài đặt › Đồng hồ)</string>
+    <string name="status_no_speech">Đồng hồ này không hỗ trợ nhập bằng giọng nói</string>
+    <string name="channel_name">Capri</string>
+    <string name="notif_title">Capri</string>
+    <string name="tile_talk">Nói</string>
+    <string name="tile_empty">Capri chưa trả lời</string>
+    <!-- (1.18, the face) the watch's face and its functions -->
+    <string name="face_desc">Capri, chạm để nói chuyện</string>
+    <string name="functions_title">Chức năng</string>
+    <string name="type_button">Nhập</string>
+    <string name="type_prompt">Nhập cho Capri</string>
+    <string name="music_prev_desc">Bài trước</string>
+    <string name="music_toggle_desc">Phát hoặc tạm dừng</string>
+    <string name="music_next_desc">Bài tiếp theo</string>
+    <string name="fn_today_label">Hôm nay tôi có gì?</string>
+    <string name="fn_today_say">Hôm nay tôi có gì?</string>
+    <string name="fn_reminders_label">Nhắc nhở của tôi</string>
+    <string name="fn_reminders_say">Nhắc nhở của tôi là gì?</string>
+    <string name="fn_shopping_label">Danh sách mua sắm</string>
+    <string name="fn_shopping_say">Đọc danh sách mua sắm của tôi</string>
+    <string name="fn_plan_label">Kế hoạch hôm nay</string>
+    <string name="fn_plan_say">Lập kế hoạch cho hôm nay</string>
+    <string name="fn_missed_label">Tôi đã bỏ lỡ gì?</string>
+    <string name="fn_missed_say">Tôi đã bỏ lỡ gì?</string>
+</resources>

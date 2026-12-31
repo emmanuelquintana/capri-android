@@ -16,6 +16,8 @@ final class ChatViewModel: ObservableObject {
     @Published private(set) var partialSpeech = ""
     /// Aviso local de una línea (p. ej. el canal beta activado). No se guarda en el historial.
     @Published var notice: String?
+    /// (1.17) «Deshacer» bajo la última respuesta: el texto del botón y el id del cambio. Solo la última lo tiene.
+    @Published var undo: (label: String, id: String)?
 
     /// Lo que se muestra si no llega respuesta en este tiempo.
     private static let timeoutSeconds: UInt64 = 90
@@ -31,6 +33,8 @@ final class ChatViewModel: ObservableObject {
     private var pendingId: String?
     private var placeholderIndex: Int?
     private var timeoutTask: Task<Void, Never>?
+    /// (1.17) El id de la última respuesta buena: a esa, y solo a esa, se le puede poner «Deshacer».
+    private var answeredId: String?
 
     /// Se llama al aparecer la vista (cada vez): enlaza los oyentes de AppChatCenter y, si no hay una petición en
     /// curso, carga los mensajes desde chatlog.json.
@@ -42,13 +46,42 @@ final class ChatViewModel: ObservableObject {
         center.onReply = { [weak self] id, text, ok in
             self?.receiveReply(id: id, text: text, ok: ok)
         }
-        if pendingId == nil {
+        center.onReplyUndo = { [weak self] id, label, undoId in
+            self?.receiveUndoOffer(id: id, label: label, undoId: undoId)
+        }
+        center.onUndone = { [weak self] id, text, _ in
+            self?.receiveUndone(id: id, text: text)
+        }
+        // (debug de capturas) Con «-capriShots» solo se muestra la conversación de ejemplo, en memoria.
+        if Self.shotSeed {
+            if messages.isEmpty { seedForShots() }
+        } else if pendingId == nil {
             messages = Self.messagesFromLog()
         }
     }
 
+    /// (debug de capturas) Solo con el argumento «-capriShots» (UI test ShotsTests y el CI ios-shots).
+    static var shotSeed: Bool { CommandLine.arguments.contains("-capriShots") }
+
+    /// (debug de capturas) Una conversación de ejemplo solo en memoria: no lee ni escribe chatlog.json ni pide nada a la página.
+    /// Termina con el globo de espera de una respuesta que no llega nunca (no hay plazo ni petición).
+    private func seedForShots() {
+        messages = [
+            ChatMessage(role: "user", content: "Gasté 120 en comida"),
+            ChatMessage(role: "assistant", content: "Listo, anoté 120 en comida."),
+            ChatMessage(role: "user", content: "¿Cuánto llevo en comida este mes?"),
+            ChatMessage(role: "assistant", content: ""),
+        ]
+        undo = (label: "Deshacer", id: "shot")
+        pendingId = "shot"
+        placeholderIndex = messages.count - 1
+        isStreaming = true
+    }
+
     /// Lo que oyó el oído neuronal («Capri, …»): se manda como si lo hubieras escrito. Vacío = solo dijo su nombre.
     func heard(_ text: String) {
+        // (1.18, modo llamada) «cuelga» y «llámame» se atienden aquí, antes que la IA (como listen.js en Android).
+        if CallModeController.shared.heard(text) { return }
         guard !isStreaming, !isListening else { return }
         let said = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !said.isEmpty else { return }
@@ -82,6 +115,7 @@ final class ChatViewModel: ObservableObject {
         notice = nil
         // Una respuesta anterior que se canceló y aún no llegó: su globo vacío se quita (si llega, el historial la trae).
         dropStalePlaceholder()
+        undo = nil
         draft = ""
         errorText = nil
         // Lo primero que escribes le pone nombre a una conversación sin nombre (como ChatTab.send en Android).
@@ -138,6 +172,9 @@ final class ChatViewModel: ObservableObject {
         guard pendingId == nil else { return }
         messages = Self.messagesFromLog()
         errorText = nil
+        // (1.17) «Deshacer» es de la conversación en la que se guardó el cambio: al cambiar, se quita.
+        undo = nil
+        answeredId = nil
     }
 
     /// Solo para el botón de parar: quita el indicador de escritura. Si la respuesta llega después, aún se muestra.
@@ -164,6 +201,8 @@ final class ChatViewModel: ObservableObject {
         isStreaming = false
         messages = []
         errorText = nil
+        undo = nil
+        answeredId = nil
         try? BridgeStorage.clearChat()
     }
 
@@ -204,6 +243,7 @@ final class ChatViewModel: ObservableObject {
         guard !isStreaming else { return }
         notice = nil
         dropStalePlaceholder()
+        undo = nil
         let note = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         draft = ""
         errorText = nil
@@ -270,6 +310,28 @@ final class ChatViewModel: ObservableObject {
         }
     }
 
+    /// Lo que pide Siri, un atajo o el botón de acción (SiriInbox). «Escúchame» abre el dictado; «pregúntale» espera a
+    /// que la página esté lista y manda el texto como si lo hubieras escrito.
+    func handleSiri(_ request: SiriRequest, language: String) async {
+        switch request {
+        case .listen:
+            if !isListening {
+                toggleDictation(language: language)
+            }
+        case .ask(let text):
+            await SiriInbox.waitForBrain()
+            if isStreaming {
+                showNotice("Espera su respuesta primero.")
+                return
+            }
+            if isListening {
+                stopListening()
+            }
+            draft = text
+            send()
+        }
+    }
+
     // MARK: - Respuestas de la página
 
     /// Lo que va escribiendo ella: el globo de la petición se actualiza y el plazo vuelve a contar.
@@ -287,13 +349,41 @@ final class ChatViewModel: ObservableObject {
         pendingId = nil
         placeholderIndex = nil
         isStreaming = false
+        // (1.17) Solo la última respuesta tiene «Deshacer»: una respuesta nueva sin él lo quita.
+        undo = nil
+        answeredId = nil
         let shown = text.isEmpty ? "…" : text
         messages[index] = ChatMessage(role: "assistant", content: shown)
         guard ok else { return }
+        answeredId = id
         let fresh = Self.messagesFromLog()
         if fresh.last == ChatMessage(role: "assistant", content: shown) {
             messages = fresh
         }
+    }
+
+    /// (1.17) La respuesta buena trae «Deshacer» (llega justo después de receiveReply, con el mismo id).
+    private func receiveUndoOffer(id: String, label: String, undoId: String) {
+        guard id == answeredId, !label.isEmpty, !undoId.isEmpty else { return }
+        undo = (label: label, id: undoId)
+    }
+
+    /// (1.17) «Deshacer» se tocó (o la página lo deshizo): ella dice lo suyo como una respuesta más, bajo el cambio.
+    /// Si el botón era de ese cambio, se quita.
+    private func receiveUndone(id: String, text: String) {
+        if undo?.id == id {
+            undo = nil
+        }
+        let said = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !said.isEmpty else { return }
+        messages.append(ChatMessage(role: "assistant", content: said))
+    }
+
+    /// (1.17) Toca «Deshacer»: la página lo deshace si sigue siendo el último cambio (AppChatCenter.undo, app:undo).
+    func performUndo() {
+        guard let current = undo else { return }
+        undo = nil
+        AppChatCenter.shared.undo(id: current.id)
     }
 
     /// Si no llega respuesta a tiempo, el globo se cambia por la línea de error y se deja de escribir.

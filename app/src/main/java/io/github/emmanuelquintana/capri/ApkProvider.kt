@@ -28,13 +28,18 @@ class ApkProvider : ContentProvider() {
     // (1.17.0) a conversation you exported (ChatExport.kt): content://<pkg>.apk/exports/<file>, read-only, for sharing
     private fun isExport(uri: Uri) = uri.pathSegments.firstOrNull() == "exports"
 
+    // (1.17.0) a picture Capri drew or asked an AI for (ImageFiles.kt): content://<pkg>.apk/images/<file>, read-only
+    private fun isImage(uri: Uri) = uri.pathSegments.firstOrNull() == "images"
+
     private fun addonFile(uri: Uri): File? {
         val segments = uri.pathSegments
         if (segments.size != 2) return null
         val name = segments[1]
         val exp = isExport(uri)
-        if (!(if (exp) EXPORT_NAME else ADDON_NAME).matches(name) || name.contains("..")) return null
-        val dir = File(context!!.cacheDir, if (exp) "exports" else "addons")
+        val img = isImage(uri)
+        val rule = if (exp) EXPORT_NAME else if (img) IMAGE_NAME else ADDON_NAME
+        if (!rule.matches(name) || name.contains("..")) return null
+        val dir = File(context!!.cacheDir, if (exp) "exports" else if (img) "images" else "addons")
         return File(dir, name).takeIf { it.isFile && it.canonicalPath.startsWith(dir.canonicalPath + File.separator) }
     }
 
@@ -44,6 +49,12 @@ class ApkProvider : ContentProvider() {
             "json" -> "application/json"
             else -> "text/plain"
         }
+        isImage(uri) -> when (uri.lastPathSegment?.substringAfterLast('.')) {
+            "png" -> "image/png"
+            "jpg" -> "image/jpeg"
+            "webp" -> "image/webp"
+            else -> "image/vnd.adobe.photoshop"
+        }
         isAddon(uri) -> "application/octet-stream"
         uri.lastPathSegment == "photo.jpg" -> "image/jpeg"
         uri.lastPathSegment == "recap.png" -> "image/png"
@@ -51,7 +62,7 @@ class ApkProvider : ContentProvider() {
     }
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
-        if (isAddon(uri) || isExport(uri)) {
+        if (isAddon(uri) || isExport(uri) || isImage(uri)) {
             val f = addonFile(uri)
             if (f == null || mode.contains('w')) throw FileNotFoundException(uri.toString())
             return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY)
@@ -62,7 +73,7 @@ class ApkProvider : ContentProvider() {
     }
 
     override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, sort: String?): Cursor {
-        if (isAddon(uri) || isExport(uri)) {
+        if (isAddon(uri) || isExport(uri) || isImage(uri)) {
             val f = addonFile(uri)
             return MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE)).apply {
                 if (f != null) addRow(arrayOf<Any>(f.name, f.length()))
@@ -86,6 +97,10 @@ class ApkProvider : ContentProvider() {
         /** (1.14.0) a Minecraft addon in cacheDir/addons (Addons.kt); the file name is encoded as one path segment */
         fun addon(context: android.content.Context, file: String): Uri =
             Uri.Builder().scheme("content").authority("${context.packageName}.apk").appendPath("addons").appendPath(file).build()
+        private val IMAGE_NAME = Regex("^[A-Za-z0-9._-]+\\.(png|jpg|webp|psd)$")
+        /** (1.17.0) a picture in cacheDir/images (ImageFiles.kt) */
+        fun image(context: android.content.Context, file: String): Uri =
+            Uri.Builder().scheme("content").authority("${context.packageName}.apk").appendPath("images").appendPath(file).build()
         private val ADDON_NAME = Regex("^[A-Za-z0-9 ._-]+\\.(mcaddon|mcpack)$")
         /** (1.17.0) a conversation's file name: letters of any language, digits, spaces and . _ ( ) - (no slashes) */
         private val EXPORT_NAME = Regex("^[\\p{L}\\p{N} ._()-]+\\.(md|txt|json)$")

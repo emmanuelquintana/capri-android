@@ -9,3 +9,4 @@ tools/preview/out/
 *.keystore
 app/src/main/jniLibs/
 ios/Frameworks/
+__pycache__/

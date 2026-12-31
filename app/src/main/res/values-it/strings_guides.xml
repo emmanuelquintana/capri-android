@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guides_row">Guide di configurazione</string>
+    <string name="guides_row_how">Passo dopo passo, con la sua voce: IA, voce, permessi, musica e il tuo account.</string>
+    <string name="guides_title">Guide di configurazione</string>
+    <string name="guides_how">Ogni guida ti accompagna in una parte di Capri. Non parte nulla da sola: scegli tu quando.</string>
+    <string name="guides_speak">Leggi ad alta voce</string>
+    <string name="guides_minutes">%d min</string>
+    <string name="guides_done">Fatta</string>
+    <string name="guides_start">Inizia</string>
+    <string name="guide_open_now">Apri ora</string>
+</resources>

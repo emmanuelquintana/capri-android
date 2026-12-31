@@ -45,6 +45,31 @@ object Contacts {
         return out
     }
 
+    /**
+     * (1.17, «Responder correos») the e-mail address of the contact whose name is exactly [name] (ignoring case), and only
+     * when that name has exactly one address. Uses READ_CONTACTS only if you already allowed it (never asked for here); null otherwise.
+     */
+    fun emailFor(c: Context, name: String): String? {
+        val want = name.trim()
+        if (want.isEmpty() || !allowed(c)) return null
+        return runCatching {
+            val found = LinkedHashSet<String>()
+            c.contentResolver.query(
+                ContactsContract.CommonDataKinds.Email.CONTENT_URI,
+                arrayOf(ContactsContract.CommonDataKinds.Email.DISPLAY_NAME, ContactsContract.CommonDataKinds.Email.ADDRESS),
+                null, null, null,
+            )?.use { q ->
+                while (q.moveToNext()) {
+                    if (q.getString(0)?.trim().equals(want, ignoreCase = true)) {
+                        q.getString(1)?.trim()?.takeIf { it.isNotEmpty() }?.let { found.add(it) }
+                        if (found.size > 1) break
+                    }
+                }
+            }
+            found.singleOrNull()
+        }.onFailure { Diag.add("W", "contacts email: ${it.javaClass.simpleName} ${it.message}") }.getOrNull()
+    }
+
     /** The dialer with the number already written (she doesn't press call for you). */
     fun dial(c: Context, number: String): Boolean {
         val n = number.filter { it.isDigit() || it == '+' || it == '*' || it == '#' }

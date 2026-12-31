@@ -19,7 +19,7 @@ final class AnimCatalogTests: XCTestCase {
 
     func testDecodesRealAnimsJSON() throws {
         let specs = try loadRealCatalog()
-        XCTAssertEqual(specs.count, 68)
+        XCTAssertEqual(specs.count, 72) // (1.17) +4 momentos nuevos de Android
     }
 
     func testNameIsFilledFromKey() throws {

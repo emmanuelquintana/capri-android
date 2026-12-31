@@ -1,0 +1,27 @@
+{
+ "format": "cp1",
+ "cases": [
+  {
+   "name": "recovery code",
+   "secretInput": "abcd-efgh-ijkl-mnop-qrst-uvwx-yz",
+   "canonical": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+   "uid": "uid-0001",
+   "plaintextB64": "eyJ2IjoxLCJhdCI6MSwiY29uZmlnIjp7ImxhbmciOiJlcyJ9LCJjaGF0bG9nIjpbeyJxIjoiaG9sYSIsImEiOiJob2xhIn1dfQ",
+   "saltB64": "AAECAwQFBgcICQoLDA0ODw",
+   "nonceB64": "ZGVmZ2hpamtsbW5v",
+   "iterations": 600000,
+   "bytesB64": "Q1AxAAknwAABAgMEBQYHCAkKCwwNDg9kZWZnaGlqa2xtbm9dqNXGScLemRXjlpbKlaxU7sH0XVo5qyer5Sicwbv8OWPxd3w8eBHzECyQBRuowRbcZYsO2H5KYiN26_jmVIroHlB5e_sbDtpyOdog-PndhjYBwB5OPPlKZg"
+  },
+  {
+   "name": "own passphrase with accents",
+   "secretInput": "Contraseña larga ñandú 123",
+   "canonical": "Contraseña larga ñandú 123",
+   "uid": "uid-0002",
+   "plaintextB64": "eyJ2IjoxLCJwdiI6MX0",
+   "saltB64": "EBESExQVFhcYGRobHB0eHw",
+   "nonceB64": "MjM0NTY3ODk6Ozw9",
+   "iterations": 600000,
+   "bytesB64": "Q1AxAAknwBAREhMUFRYXGBkaGxwdHh8yMzQ1Njc4OTo7PD1F3sIg6q4FV6LBULEcN1aJeM43YTGo_J874YthtZo"
+  }
+ ]
+}

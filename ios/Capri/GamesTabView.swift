@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Catálogo de la pestaña Juegos: las mismas 4 secciones y el mismo orden que MainActivity.gamesPage() (Android 1.16)
-/// y que GROUPS de app/src/main/assets/android/games.js. Los ids son los de GAMES en games.js (los 24 juegos), que es
+/// y que GROUPS de app/src/main/assets/android/games.js. Los ids son los de GAMES en games.js (los 26 juegos, con Cobalto e Intrusión de la 1.18), que es
 /// lo que games.html abre al recibir `game` (Navigation.swift → GamesPage). NUEVO: los de esta versión (gameFresh).
 enum GameCatalog {
     struct Game: Identifiable, Equatable {
@@ -18,7 +18,7 @@ enum GameCatalog {
     }
 
     /// Juegos de esta versión (1.16): llevan NUEVO. Hack, Cable neural y Apagón son de 1.15 y ya no.
-    private static let freshIds: Set<String> = ["hangman", "tetris", "pinball", "breakout", "flap", "sudoku"]
+    private static let freshIds: Set<String> = ["hangman", "tetris", "pinball", "breakout", "flap", "sudoku", "rpg", "breach"]
 
     private static func game(_ id: String, _ icon: String, _ name: String) -> Game {
         Game(id: id, icon: icon, name: name, isNew: freshIds.contains(id))
@@ -26,6 +26,7 @@ enum GameCatalog {
 
     static let groups: [GameSection] = [
         GameSection(id: "strategy", title: "Estrategia y mesa", games: [
+            game("rpg", "shield.lefthalf.filled", "Cobalto"),
             game("chess", "crown", "Ajedrez"),
             game("c4", "circle.grid.2x2", "Conecta 4"),
             game("ttt", "xmark", "Tres en raya"),
@@ -47,6 +48,7 @@ enum GameCatalog {
             game("simon", "circle.grid.cross", "Secuencia neural"),
             game("guess", "number", "Adivina el número"),
             game("hack", "cpu", "Hackeo"),
+            game("breach", "lock.open", "Intrusión"),
             game("lights", "sun.max", "Apagón"),
             game("sudoku", "square.grid.3x3", "Sudoku mini"),
             game("hangman", "textformat.abc", "Ahorcado"),
@@ -91,10 +93,10 @@ struct GamesTabView: View {
         HudScreen {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
-                    HudLabel("Juegos")
+                    HudLabel(T("Juegos"))
                         .padding(.top, 12)
 
-                    Text("Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa. También puedes decirle «Capri, juguemos».")
+                    Text(T("Ajedrez, buscaminas, 21, tres en raya, ping pong, piedra papel o tijera, Conecta 4, memorama y la secuencia neural, aquí en tu teléfono y sin internet. Ella juega contra ti y te dice lo que piensa. También puedes decirle «Capri, juguemos»."))
                         .font(HudFont.body(14))
                         .foregroundStyle(Hud.paper2)
                         .fixedSize(horizontal: false, vertical: true)
@@ -102,7 +104,7 @@ struct GamesTabView: View {
                     Button {
                         openRoom()
                     } label: {
-                        Text(verbatim: "ABRIR LA SALA DE JUEGOS")
+                        Text(verbatim: T("Abrir la sala de juegos").uppercased())
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(HudButtonStyle(.main))
@@ -112,9 +114,9 @@ struct GamesTabView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        HudLabel("Capri en el juego", color: Hud.cyan)
+                        HudLabel(T("Capri en el juego"), color: Hud.cyan)
                         // iOS: no disponible (Apple no deja a una app flotar sobre otras ni ocultarse en otra app).
-                        Text("En iPhone Capri no puede flotar sobre otras apps, pero te mira desde la esquina de la sala de juegos.")
+                        Text(T("En iPhone Capri no puede flotar sobre otras apps, pero te mira desde la esquina de la sala de juegos."))
                             .font(HudFont.body(13))
                             .foregroundStyle(Hud.paper2)
                             .fixedSize(horizontal: false, vertical: true)
@@ -138,7 +140,7 @@ struct GamesTabView: View {
                 toggle(group.id)
             } label: {
                 HStack(spacing: 10) {
-                    Text(verbatim: group.title.uppercased())
+                    Text(verbatim: T(group.title).uppercased())
                         .font(HudFont.mono(12))
                         .tracking(1.2)
                         .foregroundStyle(Hud.cyan)
@@ -154,8 +156,8 @@ struct GamesTabView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(group.title)
-            .accessibilityHint(isShut ? "Abrir la sección" : "Plegar la sección")
+            .accessibilityLabel(T(group.title))
+            .accessibilityHint(isShut ? T("Abrir la sección") : T("Plegar la sección"))
 
             if !isShut {
                 LazyVGrid(columns: columns, spacing: 10) {
@@ -184,14 +186,14 @@ struct GamesTabView: View {
                     .foregroundStyle(game.isNew ? Hud.green : Hud.yellow)
                     .frame(height: 30)
                     .accessibilityHidden(true)
-                Text(verbatim: game.name)
+                Text(verbatim: T(game.name))
                     .font(HudFont.mono(12))
                     .foregroundStyle(Hud.paper)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                 if game.isNew {
-                    Text(verbatim: "NUEVO")
+                    Text(verbatim: T("Nuevo").uppercased())
                         .font(HudFont.mono(11))
                         .tracking(1.2)
                         .foregroundStyle(Hud.green)
@@ -204,6 +206,6 @@ struct GamesTabView: View {
             .hudPlate(frame: game.isNew ? Hud.green : Hud.lineStrong, fill: Hud.ink2)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(game.name)
+        .accessibilityLabel(T(game.name))
     }
 }

@@ -27,5 +27,10 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
+	<!-- (1.18) App Group de los widgets (igual que en la app). SideStore/AltStore lo cambian al firmar: WidgetShared.resolvedSuite. -->
+	<key>ALTAppGroups</key>
+	<array>
+		<string>group.io.github.emmanuelquintana.capri.ios</string>
+	</array>
 </dict>
 </plist>

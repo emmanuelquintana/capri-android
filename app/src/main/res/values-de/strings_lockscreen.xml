@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_lockscreen">Sperrbildschirm</string>
+    <string name="g_lockscreen_short">Mit gesperrtem Handy nutzen</string>
+    <string name="lockscreen_title">Capri auf dem Sperrbildschirm</string>
+    <string name="lockscreen_face">Capris Gesicht</string>
+    <string name="lockscreen_listening">Ich höre zu…</string>
+    <string name="lockscreen_thinking">Ich denke nach…</string>
+    <string name="lockscreen_hint">Sag «Hey Capri» und frag. Musik, Lautstärke, Timer, Uhrzeit und Wetter gehen bei gesperrtem Handy. Nachrichten, Kalender, Mail, Ausgaben und dein Verlauf warten, bis du entsperrst.</string>
+    <string name="lockscreen_talk">Sprechen</string>
+    <string name="lockscreen_unlock">Entsperren</string>
+    <string name="lockscreen_close">Schließen</string>
+    <string name="lockscreen_speak">Sprich jetzt…</string>
+    <string name="lockscreen_cant">Ich kann gerade nicht zuhören</string>
+    <string name="lockscreen_voice_line">Entsperre das Handy, dann helfe ich dir dabei.</string>
+    <string name="lockscreen_always">Jedes Mal zeigen, wenn der Sperrbildschirm angeht</string>
+    <string name="lockscreen_always_how">Aus: Sie erscheint, wenn du sie beim Namen rufst. An: Sie ist jedes Mal da, wenn der Sperrbildschirm angeht (auf dem Tisch, beim Laden, im Ständer).</string>
+    <string name="lockscreen_need_draw">Capri braucht «Über anderen Apps anzeigen», um auf dem Sperrbildschirm zu erscheinen. Schalte es in den Handy-Einstellungen ein.</string>
+    <string name="lockscreen_how">Bei gesperrtem Handy zeigt Capri einen eigenen Bildschirm über der Sperre und antwortet per Stimme. Was dir gehört (Nachrichten, Kalender, Mail, Ausgaben, Verlauf, ihre KI, deine Schlüssel) wartet, bis du das Handy entsperrst; Musik, Lautstärke, Timer, Uhrzeit, Wetter und ihre Bewegungen gehen wie immer. Bei ausgeschaltetem Bildschirm hört sie nicht zu. Nichts wird gespeichert, keine neue Berechtigung nötig.</string>
+</resources>

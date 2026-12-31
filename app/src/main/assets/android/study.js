@@ -293,6 +293,7 @@ export function studyMode({ lang }) {
   async function start(conv, doc, n, reply) {
     const s = { conv, text: doc.text, name: doc.name, n, asked: [], results: [], current: null };
     session = s;
+    window.dispatchEvent(new CustomEvent('capri:away'));
     const first = await nextQuestion(s);
     if (!first) {
       reply(t().fail, 'aside', false);
@@ -307,6 +308,7 @@ export function studyMode({ lang }) {
     if (exitIntent(said)) {
       const sc = scoreOf(s.results);
       session = null;
+      window.dispatchEvent(new CustomEvent('capri:activity-end', { detail: { kind: 'study' } }));
       reply(fmt(t().exitManual, { c: sc.correct, t: sc.total }), 'calm');
       return { handled: true };
     }
@@ -338,6 +340,7 @@ export function studyMode({ lang }) {
     const head = `${correct ? t().right : fmt(t().wrong, { a: answerText(cur) })}${note ? `\n${note}` : ''}`;
     if (s.results.length >= s.n) {
       session = null;
+      window.dispatchEvent(new CustomEvent('capri:activity-end', { detail: { kind: 'study' } }));
       reply(`${head}\n\n${finalLine(s)}`, correct ? 'laugh' : 'smug');
       return { handled: true };
     }

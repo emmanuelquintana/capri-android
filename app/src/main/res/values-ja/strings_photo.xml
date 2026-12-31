@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_group">写真とステッカー</string>
+    <string name="photo_title">カプリと写真</string>
+    <string name="photo_how">写真を撮るか、ギャラリーから選ぶと、カプリが写ります。開くのはスマホ自身のカメラなので、カプリはカメラの許可を求めません。共有するまで、何も端末の外には出ません。</string>
+    <string name="photo_take">写真を撮る</string>
+    <string name="photo_pick">写真を選ぶ</string>
+    <string name="photo_skin_note">共有する画像に入るのは彼女自身の衣装だけです。コミュニティのスキンは他の人が描いたものなので、いつもの姿になります。</string>
+    <string name="photo_left">左</string>
+    <string name="photo_center">中央</string>
+    <string name="photo_right">右</string>
+    <string name="photo_smaller">小さく</string>
+    <string name="photo_bigger">大きく</string>
+    <string name="photo_flip">反転</string>
+    <string name="photo_share">共有</string>
+    <string name="photo_save">画像を保存</string>
+    <string name="photo_saved">ダウンロード/Capri に保存しました</string>
+    <string name="photo_fail">画像を作れませんでした</string>
+    <string name="photo_text">わたしとカプリ</string>
+    <string name="photo_community_used">コミュニティのスキンを着ています。この画像ではいつもの姿です。</string>
+    <string name="sticker_title">WhatsApp用ステッカー</string>
+    <string name="sticker_how">今着ている衣装のカプリのステッカー8枚。あなたの言語のひとことつきです。スマホ内で作られ、WhatsAppに渡されます。</string>
+    <string name="sticker_add">WhatsAppに追加</string>
+    <string name="sticker_fail">ステッカーを作れませんでした</string>
+    <string name="sticker_no_wa">このスマホにWhatsAppがありません</string>
+    <string name="sticker_pack_name">Capri</string>
+    <string name="sticker_alt">カプリのステッカー: %1$s</string>
+    <string name="sticker_t1">こんにちは!</string>
+    <string name="sticker_t2">ありがとう</string>
+    <string name="sticker_t3">あはは</string>
+    <string name="sticker_t4">大好き</string>
+    <string name="sticker_t5">オッケー</string>
+    <string name="sticker_t6">おやすみ</string>
+    <string name="sticker_t7">いま行くよ</string>
+    <string name="sticker_t8">きっとできるよ!</string>
+</resources>

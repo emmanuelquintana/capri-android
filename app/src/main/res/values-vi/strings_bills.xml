@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_title">Thanh toán và ngân sách</string>
+    <string name="p_bills_how">Các khoản thanh toán cố định và ngân sách theo danh mục. Capri báo trước khi trừ tiền.</string>
+    <string name="bill_title">💳 Thanh toán cố định</string>
+    <string name="bill_today">Hôm nay trừ tiền %1$s.</string>
+    <string name="bill_tomorrow">Ngày mai trừ tiền %1$s.</string>
+    <string name="bill_in_days">Sau %2$d ngày trừ tiền %1$s.</string>
+    <string name="bill_text_amount">%1$s (%2$s)</string>
+</resources>

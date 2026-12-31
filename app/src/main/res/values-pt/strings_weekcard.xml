@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekcard_head">Minha semana com a Capri</string>
+    <string name="weekcard_sub">O que fizemos juntas · últimos 7 dias</string>
+    <string name="weekcard_mood">Humor dela: %1$s</string>
+    <string name="weekcard_skin">Skin dela: %1$s</string>
+    <string name="weekcard_skin_community">Skin da comunidade</string>
+    <string name="weekcard_messages">mensagens</string>
+    <string name="weekcard_voice">conversas por voz</string>
+    <string name="weekcard_games">jogos</string>
+    <string name="weekcard_music">músicas</string>
+    <string name="weekcard_focus">min de foco</string>
+    <string name="weekcard_days">dias ativos</string>
+    <string name="weekcard_text">Minha semana com a Capri 💛 #Capri</string>
+    <string name="weekcard_share">Compartilhar minha semana</string>
+    <string name="weekcard_save">Salvar imagem</string>
+    <string name="weekcard_saved">Imagem salva em Downloads › Capri</string>
+    <string name="weekcard_fail">Não consegui fazer a imagem</string>
+    <string name="weekcard_priv">A imagem só leva números, o humor dela e a skin: nada dos seus chats nem dos seus dados.</string>
+    <plurals name="weekcard_streak">
+        <item quantity="one">sequência de %d dia</item>
+        <item quantity="other">sequência de %d dias</item>
+    </plurals>
+</resources>

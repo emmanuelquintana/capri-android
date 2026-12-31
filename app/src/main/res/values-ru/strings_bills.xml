@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_title">Платежи и бюджет</string>
+    <string name="p_bills_how">Твои постоянные платежи и бюджет по категориям. Capri предупредит до списания.</string>
+    <string name="bill_title">💳 Постоянный платёж</string>
+    <string name="bill_today">Сегодня списывают %1$s.</string>
+    <string name="bill_tomorrow">Завтра списывают %1$s.</string>
+    <string name="bill_in_days">Через %2$d дн. списывают %1$s.</string>
+    <string name="bill_text_amount">%1$s (%2$s)</string>
+</resources>

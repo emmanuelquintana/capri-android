@@ -2,7 +2,6 @@ package io.github.emmanuelquintana.capri
 
 import android.app.AlarmManager
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -233,7 +232,7 @@ object Weekly {
         if (!on(c)) return
         val s = compute(c)
         val nm = c.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.weekly_channel), NotificationManager.IMPORTANCE_DEFAULT))
+        Compat.channel(nm, CHANNEL, c.getString(R.string.weekly_channel), NotificationManager.IMPORTANCE_DEFAULT)
         val streak = c.resources.getQuantityString(R.plurals.weekly_days, s.streakAct, s.streakAct)
         val text = if (s.avgH == null) c.getString(R.string.weekly_nonight, s.minutes, streak)
         else c.getString(when (s.tone) {
@@ -245,7 +244,7 @@ object Weekly {
             Intent(c, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, MainActivity.TAB_FUNCS)
                 .putExtra(MainActivity.EXTRA_WEEKLY, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(c, CHANNEL)
+        val n = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_DEFAULT)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(c.getString(R.string.weekly_notice_title))
             .setContentText(text)

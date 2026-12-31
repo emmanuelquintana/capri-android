@@ -45,6 +45,10 @@ struct CapriWebView: UIViewRepresentable {
         if let script = session?.userScript() {
             controller.addUserScript(script)
         }
+        // (debug de capturas) un guion de prueba dentro de la página, solo con «-capriShots -capriShotsScript nombre»
+        if let source = DebugShotScripts.source(for: page) {
+            controller.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        }
         configuration.setURLSchemeHandler(context.coordinator.schemeHandler, forURLScheme: AssetSchemeHandler.scheme)
         controller.add(bridge, name: "capri")
         configuration.allowsInlineMediaPlayback = true

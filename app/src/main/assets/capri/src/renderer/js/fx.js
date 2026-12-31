@@ -939,7 +939,22 @@ export class FxLayer {
       return alive;
     });
     if (introOver) this.releaseIntro();
-    for (const it of this.items) this.draw(it, (now - it.born) / it.life, dt, now);
+    for (const it of this.items) {
+      // (1.17.1) un dibujo que falla (una imagen rota, un dato raro) ya no detiene todos los efectos: se descarta, se avisa
+      // a quien lo esperaba (`done`) y el resto sigue. Antes, un solo error dejaba el bucle sin su próximo cuadro para siempre
+      // y todo lo que esperaba un efecto (su llegada, su desaparición) quedaba colgado.
+      try {
+        this.draw(it, (now - it.born) / it.life, dt, now);
+      } catch (err) {
+        it.life = 0;
+        this.failed = (this.failed || 0) + 1;
+        if (this.failed <= 3) console.warn('[fx] efecto descartado:', it.type, err);
+        const dpr = window.devicePixelRatio || 1;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
 
     if (this.items.length) {
       requestAnimationFrame((t) => this.frame(t));

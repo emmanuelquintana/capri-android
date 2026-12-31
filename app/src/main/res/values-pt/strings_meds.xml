@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meds_title">Remédios</string>
+    <string name="p_meds_how">Seus remédios com horários: a Capri lembra em cada horário e conta o que sobra. Diga «Capri, adiciona meu remédio X às 8». Ela não dá conselhos médicos.</string>
+</resources>

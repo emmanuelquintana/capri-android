@@ -2,6 +2,130 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.18.0
+
+- **✨ What's new**
+- **Lock screen mode:** turn it on in Settings › Lock screen. With the phone locked, Capri shows her own screen over the lock screen when you say “Hey Capri” and answers by voice. Music, volume, timers, the time and the weather work as always; messages, agenda, mail, expenses and your history wait until you unlock. No new permissions, and she doesn't listen with the screen off.
+- **Study and prepare your work:** “make flashcards from my notes” and review them by voice (the ones you miss come back sooner), “be my tutor” guides you step by step without giving the answer (also with a photo of the exercise), “let’s rehearse my talk” tells you time, pace and filler words, “give me a practice interview”, and “break down my project for January 20” makes steps with dates that go to your calendar only if you say yes. Everything stays on your phone; find it in You › School.
+- **Medicines:** say “add my medicine ibuprofen at 8 and 20, I have 30 pills” and Capri reminds you of every dose (she keeps nudging until you say “done”), counts how many pills are left and tells you when to buy more. Say “I took my pill” to log it. She only reminds and counts: no doses or medical advice, and it is not a medical device. Everything stays on your phone.
+- **Time to leave:** tell her how long a trip takes (“from here to school is 40 minutes”) and ask “when do I have to leave?”; Capri tells you in time for your appointments. It is a calculation from your own times (plus a rush-hour extra): she cannot see live traffic and always says so.
+- **Active breaks:** turn them on in My Capri › Active breaks or say “turn on active breaks”. Every so often she suggests stretching, drinking water, resting your eyes or straightening up, without bothering you on a call, in a game or while focusing.
+- **Routine store:** in My Capri › Routines open “Community store” and add routines people made and Emma reviewed (study mode, rest, gamer routines…). You see every step before adding, they never run on their own, and there are no steps that send, call, delete, buy or pay. You can also share yours from its card with “Share in the store”.
+- **Is this a scam?:** share a message, paste it in the chat or send a screenshot and ask “is this a scam?”. Capri tells you which suspicious signs she sees (rush, being asked for a code or money, links imitating a bank) and what to do. She never opens links, hides long numbers and passwords before asking, and never tells you something is safe: she only points out signs. Without internet she still flags what she sees in the text.
+- **Special moments:** tell Capri “note a special date: Mom’s birthday is May 3” and she celebrates it with you that day. Your anniversary with her is celebrated too (at 7, 30 and 100 days, and every year), and “save this moment: I passed the exam” fills your album of memories. Say “my album” to see it. Everything stays on your phone.
+- **No internet, no worries:** if you lose your connection, Capri tells you what she can’t do right now and what she still can (reminders, lists, expenses, agenda, habits, talking with her). Ask “what can you do without internet?”.
+- **One-tap report:** if Capri fails or closes by herself, a button appears to let us know. You see exactly what is sent and it only goes if you tap “Send”; never your conversations. It is also in Settings.
+- **Capri remembers your plans:** tell her “tomorrow I have an exam at 9” and she wishes you luck that day, then asks how it went. It turns off with the long memory in Settings.
+- **Widgets made for you:** describe the widget you want (“big clock in pink with the battery”) and Capri builds it for your home screen.
+- **Capri on your watch:** with any paired watch, Capri alerts you on your wrist and you can answer her from there. Turn it on in Settings › Advanced › Watch.
+- **Car mode:** pick your car’s Bluetooth in Settings › Notifications. When you connect, Capri reads your new messages and listens without you saying “Hey Capri”; you answer by voice (“tell her I’m on my way”) and it only sends when you say “yes”.
+- **Talk without repeating her name:** when she answers out loud, Capri keeps listening for a few seconds and what you say goes to her; adjust it in Settings › Voice › Follow-up conversation. And you can interrupt her while she talks with “stop” or “never mind”.
+- **Voice automations:** say “when I plug in my headphones, play my music” or “when I charge at night, turn on do not disturb”. See, pause and delete them in My Capri › Automations. Anything that sends, calls or pays always asks for a “yes”.
+- **Class and meeting notes:** say “take notes of the class” and Capri records with a visible notice, transcribes on your device, never keeps the audio, and at the end gives you the summary, the decisions and the to-dos.
+- **Whole errands:** say “get me ready for tomorrow” and Capri checks your agenda, the weather, your payments and your alarms, proposes a plan and only does it when you say “yes”.
+- **Important people:** say “only tell me if my mom texts” and Capri only alerts you about messages from the people you choose; the rest is kept in the phone’s memory and you hear it with “what did I miss”. Change it in Settings › Notifications.
+- **Answer messages by voice, anywhere:** a new switch next to car mode (off at first): Capri reads you the messages that arrive and you answer by voice at any moment, with no car Bluetooth. Nothing is sent without your “yes”.
+- **“I got home safe”:** when you get back to the Wi-Fi you saved as home, Capri offers to let someone you choose know. She never sends on her own, never uses your location and it comes turned off.
+- **Follow my parcels:** Capri reads your shipping notices, keeps only a list of statuses on the phone and answers “which parcels are coming?” or “does anything arrive today?”. Turn it on in Settings › Notifications.
+- **Watch together:** while you watch a video with her, Capri also hears what is said and reacts. Choose how often she comments (“comment more often”, “be quiet for a while”).
+- **Practice languages:** say “let’s practice English” and you talk by voice at the level you choose; she corrects one thing per turn, calmly, and remembers where you slip to come back to it.
+- **Her room, the weather and what opens with time:** Capri has her own room (My Capri › Her room, or say “show me your room”): decorate it with posters, rugs, lamps, shelves and window views, and watch her do what fits the hour (sleep at night, wave in the morning). New things open as the days together add up and she tells you; what you already had is never locked. If you turn it on, she checks your city’s weather: the window shows it and she puts on a coat when it is cold or rainy, then goes back to her clothes. It starts off and only your city’s name goes out. Tap “Edit room” to move, resize, turn, bring forward or send back and remove each piece; everything is saved.
+- **Discover Capri:** every week, on Home, Capri shows you one thing she can do that you haven’t tried yet, with a button to open it. No alerts or notifications: you decide whether to try it or tap “I already use it”.
+- **Easy mode:** bigger letters and only the buttons you need (Talk to Capri, Help and Settings). Turn it on in Settings and everything is still there when you switch it off.
+- **Savings, subscriptions and warranties:** in My Capri › Money care, note your savings goals, your subscriptions and when the warranty of what you buy runs out. Capri warns you before anything expires.
+- **Diary, mood, breathing and stories:** say “dear diary, today I felt good” and it is kept only on this device; mark how you feel each day, breathe together with a rhythm you can see, and ask for a calm bedtime story.
+- **Cook together:** say “Capri, let’s cook tacos” or “what can I cook?” and she reads you each step hands-free, without her name between steps, and keeps the times.
+- **Ideas for your videos:** ask for ideas, a one-minute script, a title or a description in your channel’s style; everything stays on this device.
+- **Friends:** your friends’ Capris visit you for a while and you can challenge them to mini-games with a short code you send through any chat. No server.
+- **Capri in your photo, and stickers:** take or pick a photo and Capri appears in it; and make Capri stickers with phrases in your language for your chats.
+- **Interpreter mode:** say “Capri, be my interpreter from Spanish to English” and she listens to each person, translates and says it out loud.
+
+## 1.17.1
+
+- **🛠 Bugs fixed**
+- **Voices no longer fail with “error 416”:** when downloading or updating her recorded phrases, the download could get stuck. Now it recovers by itself and picks up where it left off.
+- **Capri recovers if an animation fails:** if something went wrong drawing an animation or moving from one place to another, she could end up invisible or with a broken animation. Now she recovers by herself.
+- **The free AI no longer makes you wait too long:** if all its models were hanging, the chat could take forever. Now it tells you it is too busy in under a minute.
+
+## 1.17.0
+
+- **✨ What's new**
+- **Reminders: a heads-up if they may be late:** if your phone doesn’t let Capri ring on the exact minute, she tells you once when you set a reminder and offers to open “Alarms & reminders”. If you say no, it is saved anyway and she doesn’t ask again.
+- **She never looks stuck:** while waiting for the AI, Capri says what is happening (“thinking”, “the AI is busy, trying another”) and lets you cancel. If something fails (key, internet, microphone), she says it in one sentence and puts the fixing button right there.
+- **“Undo” after every action:** if she misheard an expense, list, reminder, fixed payment, habit or agenda item, say “undo” or tap the button that appears, and the last thing goes back as it was. What can’t be taken back (a sent email, message or call) she tells you.
+- **Holding and petting her, now for real:** keep your finger on Capri and her quick menu opens, no need to let go. To pet her, move a finger back and forth on her head, use two fingers or tap her twice: she purrs and little hearts come up. It works anywhere on her, and also while she floats, sits or is doing something else.
+- **Expenses and payments said backwards:** “I didn’t pay the rent” or “I didn’t spend 200” are no longer logged, and “don’t put…” is no longer taken as “put…”. And “change the last expense to 300” fixes the amount without adding another.
+- **More faithful reminders, alarms and habits:** “remind me on Friday at 3” is that Friday (not today), “in 2 days” works, “every Monday and Thursday…” no longer leaves stray words, the “weekdays” alarm repeats, and “I didn't work out today” no longer counts as done (“I didn't drink that glass” undoes the last one).
+- **The free AI answers much sooner in the chat:** replies to simple messages start in about a second instead of around fifteen; hard questions still go to the big model.
+- **“What e-mails do I have?”:** ask and she tells you who wrote and the subject of the latest ones (never the text; sensitive ones are only counted). It uses the notices she already sees with “Reply to e-mails” on, with no new permissions.
+- **Fewer misheard orders:** “when is my next class?” no longer skips the song, “remind me to pay the light bill” no longer moves your home lights, and “what bills do I have this month” now answers.
+- **Real textures in Minecraft addons:** every item, block and creature comes out with its own pixel-art texture, not a flat square. Ask for one alone ("make a texture of a fire sword"), see it in the chat and change it with “more red”, “darker” or “another version”.
+- **Quicker voice answers:** the answer shows up while it's being written, without waiting for the end. If an AI is busy, she moves on to the next one sooner.
+- **Permissions that never go silent:** if you already refused the microphone or notifications twice, the “Grant” button takes you to Capri's settings; and her recorded phrases retry on their own if there was no internet at the start.
+- **Pick your microphone:** in Settings › Capri's ears you now see the connected microphones (headset, USB, Bluetooth) and pick one. If it's gone, she uses the automatic one.
+- **Better performance on powerful phones:** Capri no longer switches on “Light mode” by mistake on phones with many cores, and changing the microphone in Settings now applies right away.
+- **Looks it up and tells you:** "look up the Eiffel Tower on Wikipedia" or "research photosynthesis" and Capri reads you the answer, with its source, instead of opening the browser.
+- **Open your folders:** "open my downloads", "my photos" or "my files" opens them right away, on the phone and the PC.
+- **Quick math and conversions:** "what is 15% of 340", "12 times 8", "convert 10 miles to kilometers", "roll a die" or "flip a coin", no AI and no connection. Your daily brief now also counts upcoming charges and open habits.
+- **Explain this error:** with an error on screen, say "explain this error" and Capri looks at it (it asks you first) and tells you what it means and how to fix it.
+- **Find your files by date:** "find the invoice PDF from October", "yesterday's files" or "open the latest PDF I downloaded". On the PC, with the newest result or the month you say.
+- **"Why is it slow?":** ask why your computer or phone is slow and she tells you which program uses the most processor and memory, how much space is left and what to do. She closes nothing on her own: closing something asks first.
+- **Summarize your documents:** on the PC say "summarize the latest PDF I downloaded". Capri finds it in your folders, tells you first and asks your AI for the summary; the text goes out only for that.
+- **Selected text:** select text in any program and press Ctrl+Alt+T (on the phone, "Capri" in the menu when you select) to fix, translate, summarize or answer it. The text goes to your AI only when you pick an option.
+- **Example routines:** say "give me some routines" and Capri adds ready-made Study, Work and Break routines (volume and timer), so "study mode" works right away.
+- **Setup guides with voice:** step by step for AI, voice, permissions, music and your account.
+- **When you start, Capri explains how to add your AI key and your Fish key (both optional) to give her a voice:** step by step, read aloud, and you can skip it.
+- **“Where did I leave…?”:** tell her “I put my passport in the drawer” or “I left my keys in the blue bag” and months later ask “where did I put my passport?”. It is kept only on your phone, never sent to any AI or to your account, and while the lock is on she won’t answer until you open the app. Say “what did I put away” for the list, “forget where I put my passport” to remove one; she never saves passwords or numbers. You can also see and edit it in My Capri › Where I left things.
+- **Fixed payments and budget:** tell Capri “Netflix costs 199 every month on the 5th” and she warns you a day before (you choose how many days and at what hour); on the day it's charged she can also note it in your expenses. Set a budget per category (“food budget 3000”) and she warns you at 80% and when you go over. It all stays on your phone: Capri doesn't read your bank, your texts or your notifications for this.
+- **Agenda:** say “Capri, put dentist on Thursday at 5” and she reminds you 30 minutes before, tells you if two things overlap, “what do I have tomorrow” and “am I free…?” answer from your agenda and your phone’s calendar (read only, if you turn it on), and “plan my day” puts your agenda, reminders and to-dos in order. Your events stay on your phone.
+- **More accessible:** buttons have names for screen readers (TalkBack), switches say their name and whether they are on, and Capri's screens follow your phone's text size and “remove animations”. The widget list is also shorter: Capri, Your day and Pomodoro; any other widget you already placed keeps working.
+- **Reminders that repeat and insist:** say “remind me every day at 8 to take my pill and keep reminding me until I say I did it” (or “every 2 hours”, “every Monday and Thursday”, “weekdays”). If you don't answer, she nudges you again every few minutes until you say “I did it” or tap the button; she gives up after a sensible limit and waits while you sleep or are in zen mode (your choice, in the reminders menu). It's only a memory aid, not a medical device: Capri gives no medical advice and never changes a dose.
+- **Dictate and polish:** say “Capri, dictate a message” and talk calmly (it waits through long pauses): she gives it back well written, in your language and your way of talking, without inventing anything. Change it with buttons or your voice: “as is”, “more formal”, “shorter”, “friendlier”, “remove the last part”, “keep dictating”. Copy it, share it, or say “send it to Ana on WhatsApp” (she asks before sending). What you dictate isn’t saved and is never taken as a command. With no AI connected she just tidies it and tells you.
+- **Log expenses with a photo of the receipt:** share it with Capri, or add it with the 📎 in the chat and write "receipt": she reads the photo on your phone, proposes shop, total, date and category, and only logs it when you say "yes" or correct it ("it's 115", "it's food", "it was yesterday"). If there are two totals, another currency or an unclear date, she asks instead of guessing. The photo isn't kept and doesn't leave your phone; if your phone can't read it, she asks your permission (every time) before sending it to your AI.
+- **Cobalt, a new cyberpunk RPG** in Games: guide Capri up 5 neon floors, pick your moves (slash, hack, shield, surge) by seeing what each enemy is preparing, upgrade Capri between floors and take down ORACLE-0. With its own music.
+- **Call mode:** say "Capri, call me" and talk like on a real call: she keeps listening, takes the initiative when you go quiet, never repeats the same lines, and you hang up with "hang up" or "bye".
+- **"Capri, check yourself":** she tests her microphone, permissions, internet and AI, tells you in plain words what's wrong and fixes it with your "yes". There is also a "Check Capri" button on Home. It can now also **really test** your microphone, your AI and your Fish voice for almost nothing: say "test my setup" or tap "Check Capri" on Home.
+- **Understands more ways of talking to her:** "louder", "turn the music down", "change the song", "mute" or a 3-minute timer are handled instantly.
+- **Calls ask first:** before dialing, Capri asks "Should I call Mom?" and waits for your "yes". "No", "cancel" or "stop" and she doesn't call.
+- **Your day in one go:** say "Capri, my daily brief" and she gives you the greeting, the date, the weather and two headlines.
+- **Your keys, safe in your account (optional):** keep your AI and voice keys in your account, locked with a code only you have, and get them back on another device. Not even Capri can read them; if you lose the code they can't be recovered.
+- **Private account (optional):** your chat, memory and settings are saved in your account locked with the same secret as your keys, so not even Capri can read them. If you lose the secret, the cloud copy can't be recovered; what is on your phone is never touched.
+- **Fingerprint or PIN lock (optional):** your chat, expenses and keys ask for your fingerprint, your face or the phone's PIN. With the lock on, Capri still handles music, volume and timers, but her chat and everything of yours waits until you unlock.
+- **Capri makes pictures and files for ibisPaint:** ask «draw a blue circle» and she draws it herself, offline; for elaborate things («make a picture of a dragon») she uses the image AI of your Gemini or OpenAI key. It is saved in your gallery (Capri folder); say «for ibisPaint» or «with layers» and she also makes a layered .psd file, and tapping the picture in the chat opens it in ibisPaint.
+- **“Capri, what did I miss?”:** after a game, study mode or sleep she sums up the notices that came in and tells you which ones matter. Optional and off by default (Settings › Notifications), it never keeps bank notices and the summary is written on your phone; only if you turn it on can an AI word it, from a cleaned copy.
+- **“Capri, reply to that email”:** she writes a short reply to the e-mail that just arrived and leaves it ready in your mail app. You decide: she only sends it when you say yes. Optional, in Settings › Notifications.
+- **Your phone and your PC, connected:** pair them with a code and tell her “Capri, send this to my PC” to move photos, links, texts and files over your Wi-Fi, encrypted and with no servers (also from Share › Send to my PC). It only works with what you pair, and nothing that arrives opens by itself.
+- **Fix what she remembers about you:** in Settings tap a note to correct it, or add your own; you can also say it («forget that…», «I don't work there anymore»). What you write stays as you wrote it and what you forget doesn't come back.
+- **More initiative:** now and then she asks about real things in your life, like «how did the exam go?», once per thing and at a good moment (using your calendar only if you allowed it). You choose how often in Personality, and she never brings up health, grief, money or breakups.
+- **A clearer app:** the bottom bar now has 5 labeled buttons: Chat, Home, My Capri, Fun and Settings.
+- Neural recognition is the default for Spanish and English when listening is enabled.
+- **New Home:** a direct button to grant the permission and a «Discover» card that shows you something Capri can already do, every day.
+- Choose Whisper Base or Parakeet for offline speech recognition.
+- Connect your speech server to CapriAssistant.
+- The chat microphone uses the same recognition as voice commands and works without always-on listening.
+- **Settings in 7 sections**, with the status of everything in view (permissions, AI, voice).
+- **New guided tour** that explains voice, AI keys and your account, step by step.
+- **Easier voice:** when you turn on the voice, Capri downloads everything it needs by itself and picks the best engine for your phone. When you install or update, it suggests the recommended settings so it doesn't run slow, and you can change them right there.
+- **Log your spending by voice:** say "Capri, I spent 120 on food" and she notes it; ask "how much have I spent this month?" or set a limit ("set my limit to 3000") and she warns you when you get close or go over. It's all understood and kept only on your phone: no AI, and it doesn't travel with your account.
+- **Only when you call her:** a new setting so Capri stays hidden (or just her eyes) and only shows up when you call her or ask for something.
+- **What you are to her:** pick friend, best friend, partner or spouse and she treats you that way (optional).
+- New **Relaxed** personality.
+- Gamer mode: you can turn off her speech bubbles so you only hear her.
+- No gravity now works together with gamer mode: she stays where you put her.
+- **Routines with a name:** make your own and say its name: “Capri, study mode” lowers the volume, plays music and starts a timer, one after another. Create them by voice (“Capri, create the routine study mode”) or in My Capri › Routines. Steps that send, call, delete or buy always ask your permission.
+- **Habits with streaks:** count what you do each day (water, exercise, reading) and say “Capri, I drank a glass of water”. She keeps your streak and your last 7 days. Your habits stay on your phone.
+- **Your week, to share:** a picture with what you did together (messages, chats, games, music, focus), her mood and her skin. Share or save it from Features › Your week; nothing from your chats goes on it.
+- **Community animations:** a new «Animations» tab in the community store. Draw your own Capri strips, send them from the website and, once approved, they join the ones she does. There are also new moments to animate: floating without gravity, giving orders to the screen, tapping the glass and a thumbs up when she is done.
+- **Summarize links and voice notes:** share or paste an article's link and Capri opens the page on your phone (public pages only) and tells you what it says in a few lines; if it needs a login, she says so. Share a voice note (WhatsApp, Telegram…) and she tells you what it says, without you listening; she uses your offline ears first and always tells you if the audio left the phone for a service. If she can't understand the audio, she says so instead of making it up.
+- **Voice lists:** say “add milk to the shopping list” or “what do I need?” and she keeps your lists (the grocery one, shopping, to-dos or any you make). Tick off what you have with a tap; if you pair your PC, the lists match on your phone and PC.
+- **Capri talks more (you choose how much):** in the voice settings choose Less, Normal or More. And when she is asleep, in a call, hidden or on Do not disturb, what she says on her own doesn't play.
+- **Capri tells you when someone calls:** when a call comes in she says so out loud, and you can choose whether she says who is calling. It uses the notification access you already gave: it doesn't ask for your phone or your contacts. It's optional, and you can also send the alert to your PC.
+
+- **🛠️ Bug fixes**
+- Capri now installs and works on Android 7 and 7.1 (it used to say “invalid package”).
+- **Spotify tells you what’s wrong:** if the Client ID isn’t valid (32 letters and numbers) it says so, and if Spotify doesn’t finish connecting it reminds you its developer dashboard needs Premium.
+- **Your account saves the quota:** it saves at most once an hour, and a failed read can no longer overwrite your cloud copy.
+
 ## 1.16.9
 
 - **🛠 Bugs fixed**

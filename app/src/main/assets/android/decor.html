@@ -1,0 +1,69 @@
+<!doctype html>
+<html data-a11y-motion lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Decoraciones</title>
+  <link rel="stylesheet" href="../capri/src/renderer/styles/capri.css">
+  <style>
+    :root { --h-green:#ff5fa2; --h-cyan:#00f0ff; --h-pink:#ff2052; --h-gold:#ffcf40; --h-ink:#07060a; --h-panel:rgba(17,16,22,.94); --h-mute:#c4c3bb; --h-line:rgba(0,240,255,.35); }
+    *,*::before,*::after { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--h-ink); color:var(--paper); }
+    body { padding:18px 14px 96px; font-family:var(--font-display); background:repeating-linear-gradient(0deg,rgba(242,241,232,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 70% at 50% 0,rgba(255,95,162,.08),transparent 60%); }
+    main { max-width:560px; margin:0 auto; }
+    button { font:inherit; color:inherit; cursor:pointer; }
+    h1,h2,p { margin:0; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    header h1 { flex:1; color:var(--h-green); font:700 20px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; }
+    .tag { color:var(--h-cyan); font:600 11px var(--font-mono); letter-spacing:.16em; text-transform:uppercase; }
+    .muted { color:var(--h-mute); line-height:1.45; }
+    .warn { color:var(--h-pink); line-height:1.45; }
+    .lead,.panel,.card { position:relative; width:auto; background:var(--h-panel); border:1px solid var(--h-line); padding:16px; margin:0 0 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px)); }
+    .lead p { margin-top:8px; }
+    .btn { min-height:44px; min-width:44px; border:1px solid var(--h-cyan); background:var(--h-panel); padding:10px 14px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+    .btn.primary { color:var(--h-ink); border-color:var(--h-green); background:var(--h-green); font-weight:700; }
+    .btn.danger { border-color:var(--h-pink); color:var(--h-pink); }
+    .btn[aria-pressed="true"] { border-color:var(--h-green); color:var(--h-green); background:rgba(255,95,162,.12); }
+    .btn:disabled { opacity:.5; cursor:default; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .pchips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+    .pchip { min-height:44px; padding:8px 14px; border:1px solid var(--h-line); background:transparent; }
+    .pchip[aria-pressed="true"] { border-color:var(--h-green); color:var(--h-green); background:rgba(255,95,162,.12); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { margin:0; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .pic { height:140px; display:grid; place-items:center; background:repeating-conic-gradient(rgba(255,255,255,.05) 0 25%,transparent 0 50%) 0 0 / 16px 16px; border:1px solid rgba(0,240,255,.2); }
+    .pic img { max-width:100%; max-height:100%; object-fit:contain; }
+    .cname { font-weight:700; overflow-wrap:anywhere; }
+    .meta { font:600 11px var(--font-mono); letter-spacing:.08em; color:var(--h-mute); text-transform:uppercase; }
+    .card .actions { margin-top:auto; }
+    .card .btn { flex:1; padding:8px 10px; }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+    [role="status"]:empty { display:none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><button id="back" class="btn" type="button">‹</button><h1 id="title">Decoraciones</h1></header>
+    <section class="lead" aria-labelledby="title">
+      <div class="tag" id="kicker"></div>
+      <p id="note"></p>
+      <div class="actions"><button class="btn primary" id="create" type="button"></button><button class="btn" id="toRoom" type="button"></button></div>
+    </section>
+    <section aria-labelledby="mineTitle">
+      <div class="tag" id="mineTitle"></div>
+      <p class="muted" id="mineEmpty" hidden></p>
+      <div class="grid" id="mine"></div>
+    </section>
+    <section aria-labelledby="storeTitle" style="margin-top:18px">
+      <div class="tag" id="storeTitle"></div>
+      <div class="pchips" id="kchips" role="group"></div>
+      <div class="pchips" id="chips" role="group"></div>
+      <p class="muted" id="status"></p>
+      <div class="grid" id="store"></div>
+    </section>
+    <p class="muted" id="notice" role="status" aria-live="polite"></p>
+  </main>
+  <script src="a11y.js"></script>
+  <script type="module" src="decor-page.js"></script>
+</body>
+</html>

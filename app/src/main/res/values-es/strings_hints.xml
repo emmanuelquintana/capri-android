@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_label">PISTA</string>
+    <string name="hint_ok">Entendido</string>
+    <string name="hint_menu">Mantenme presionada para abrir mi menú.</string>
+    <string name="hint_size">¿Te parezco muy grande o muy chica? Puedes cambiar mi tamaño en Ajustes.</string>
+    <string name="hint_size_do">Cambiar tamaño</string>
+    <string name="hint_ears">Si quieres, dime «Oye Capri» sin tocar el teléfono. Se activa en Ajustes › Voz.</string>
+    <string name="hint_ears_do">Activar mi oído</string>
+    <string name="hint_notify">Permite mis avisos para que te pueda recordar cosas a tiempo.</string>
+    <string name="hint_notify_do">Permitir avisos</string>
+    <string name="hint_search">Con la lupa encuentras cualquier cosa de Capri.</string>
+</resources>

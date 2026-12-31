@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meetings_title">Class and meeting notes</string>
+    <string name="p_meetings_how">Your class and meeting notes: say “Capri, take notes of the class” and I write them down on this device, with the to-dos at the end. Nothing leaves your device.</string>
+</resources>

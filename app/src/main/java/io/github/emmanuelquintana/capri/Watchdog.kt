@@ -2,7 +2,6 @@ package io.github.emmanuelquintana.capri
 
 import android.app.ActivityManager
 import android.app.AlarmManager
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.job.JobInfo
@@ -77,17 +76,23 @@ object Watchdog {
 
     private fun notify(c: Context) {
         val nm = c.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW))
+        Compat.channel(nm, CHANNEL, c.getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW)
         val open = PendingIntent.getActivity(c, 78, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_notify)
+        val n = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_LOW).setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(c.getString(R.string.watchdog_closed)).setContentIntent(open).setAutoCancel(true).build()
         runCatching { nm.notify(NOTE_ID, n) }
     }
 
+    /** Whether «Modo ligero» was turned on by herself (learnFromExit), so the startup popup can say so. */
+    fun autoLite(c: Context): Boolean = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("lite", false)
+    /** She picked a mode by hand: the «put on by itself» mark no longer applies. */
+    fun clearAutoLite(c: Context) { c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("lite", false).apply() }
+
     /**
-     * Why Android closed her last times (API 30+). Memory or a crash twice in 12 hours on a phone left on «Automático»:
-     * «Modo ligero» turns on by itself (once), which draws her with fewer pixels and uses less memory.
+     * Why Android closed her last times (API 30+). Memory or a crash twice in 12 hours on a modest phone (Perf.modest)
+     * left on «Automático»: «Modo ligero» turns on by itself (once), which draws her with fewer pixels and uses less memory.
+     * Flagships are never moved to lite: a crash there is a bug, not a speed problem.
      */
     fun learnFromExit(c: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
@@ -99,7 +104,7 @@ object Watchdog {
                     it.reason == android.app.ApplicationExitInfo.REASON_EXCESSIVE_RESOURCE_USAGE || it.reason == android.app.ApplicationExitInfo.REASON_SIGNALED)
             } ?: 0
             val p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            if (bad >= 2 && !p.getBoolean("lite", false) && Perf.mode(c) == "auto" && !Perf.lite(c)) {
+            if (bad >= 2 && !p.getBoolean("lite", false) && Perf.mode(c) == "auto" && !Perf.lite(c) && Perf.modest(c)) {
                 p.edit().putBoolean("lite", true).apply()
                 CapriSettings.set(c, "perfMode", "lite")
                 Diag.add("W", "closed $bad times lately by the system: «Modo ligero» turned on by itself")

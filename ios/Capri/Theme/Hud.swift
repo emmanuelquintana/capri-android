@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 
 /// Colores de Capri (los mismos que Hud.kt en Android, en sRGB). Plano: nada de degradados ni sombras suaves.
@@ -20,18 +21,23 @@ enum Hud {
 
 /// Tipografías incluidas en el bundle (UIAppFonts). Los nombres son los PostScript de cada .ttf.
 enum HudFont {
+    /// (1.18) «Modo fácil»: con el interruptor encendido, cada letra es EasyMode.scale veces más grande (lee UserDefaults).
+    private static func size(_ size: CGFloat) -> CGFloat {
+        CGFloat(EasyMode.scaled(Double(size), on: EasyMode.isOn))
+    }
+
     /// Títulos: ChakraPetch-Bold
     static func head(_ size: CGFloat) -> Font {
-        .custom("ChakraPetch-Bold", size: size, relativeTo: .body)
+        .custom("ChakraPetch-Bold", size: self.size(size), relativeTo: .body)
     }
 
     /// Cuerpo: ChakraPetch-SemiBold
     static func body(_ size: CGFloat) -> Font {
-        .custom("ChakraPetch-SemiBold", size: size, relativeTo: .body)
+        .custom("ChakraPetch-SemiBold", size: self.size(size), relativeTo: .body)
     }
 
     /// Etiquetas: JetBrainsMono-Regular
     static func mono(_ size: CGFloat) -> Font {
-        .custom("JetBrainsMono-Regular", size: size, relativeTo: .body)
+        .custom("JetBrainsMono-Regular", size: self.size(size), relativeTo: .body)
     }
 }

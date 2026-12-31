@@ -59,11 +59,14 @@ class ClosetActivity : Activity() {
                     return Skins.serve(this@ClosetActivity, path) ?: serve(path)
                 }
 
+                override fun onPageFinished(view: WebView, url: String?) { Hud.xmasInto(this@ClosetActivity, view) }
+
                 // nothing but her own page here
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
 
                 // (1.9.0) its page crashed or was killed for memory: this screen closes, not the whole app
                 // (without this, Android takes the app down with the page)
+                @android.annotation.TargetApi(26) // Android only calls this on 26+ (RenderProcessGoneDetail is an Android 8 class)
                 override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
                     Diag.add("W", "closet: page gone (crash: ${detail.didCrash()})")
                     if (web === view) web = null
@@ -125,6 +128,10 @@ class ClosetActivity : Activity() {
     }
 
     private inner class Bridge {
+    /** (1.18) Betas only: «acceso maestro» (master.js). The public/Play build never says yes. */
+    @JavascriptInterface
+    fun beta(): Boolean = Beta.isBetaBuild()
+
         /** Her saved look and secrets (what the wedding unlocked), and the app's language. */
         @JavascriptInterface
         fun config(): String {
@@ -217,6 +224,27 @@ class ClosetActivity : Activity() {
 
         @JavascriptInterface
         fun fxDrop(id: String) = Skins.fxDrop(this@ClosetActivity, id)
+
+        // ---- (1.17) the community animations (store.js, Skins.kt): a strip each ----
+
+        @JavascriptInterface
+        fun animList(): String = Skins.animList(this@ClosetActivity).toString()
+
+        /** Downloads and keeps one the store listed; answers window.__capriAnimDone(id, error). */
+        @JavascriptInterface
+        fun animAdd(entry: String) {
+            val meta = runCatching { JSONObject(entry) }.getOrNull() ?: return
+            val id = meta.optString("id")
+            Threads.make {
+                val error = runCatching { Skins.animAdd(this@ClosetActivity, meta) }.getOrElse { "error" }
+                runOnUiThread {
+                    web?.evaluateJavascript("window.__capriAnimDone && window.__capriAnimDone(${JSONObject.quote(id)}, ${if (error == null) "null" else JSONObject.quote(error)})", null)
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun animDrop(id: String) = Skins.animDrop(this@ClosetActivity, id)
 
         /** The installation's id for the hearts (not the phone's). */
         @JavascriptInterface

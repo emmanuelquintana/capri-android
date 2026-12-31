@@ -71,6 +71,20 @@ final class VoiceLibraryTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), PackFixture.clipData)
     }
 
+    /// Los paquetes 9.13.0 traen 1141 y 1143 frases: el lector las aceptaba solo hasta 900.
+    func testLoadsPackWithMoreThan900Phrases() throws {
+        let clips: [[String: Any]] = (0..<1200).map { i in
+            ["id": "e\(i).happy", "eventId": "e\(i)", "language": "es-MX", "emotion": "happy", "animationHint": "wave",
+             "durationMs": 1000, "asset": "es-MX/greeting/e\(i).happy.opus", "bytes": 100,
+             "sha256": String(format: "%064x", i + 1), "text": "Hola", "eventType": "greeting", "status": "approved"]
+        }
+        let manifest: [String: Any] = ["schemaVersion": 1, "id": PackFixture.packId, "language": "es-MX",
+                                       "scope": "production", "version": "9.13.0", "clips": clips]
+        try JSONSerialization.data(withJSONObject: manifest).write(to: dir.appendingPathComponent("manifest.json"))
+        let library = try VoiceClipLibrary(directory: dir)
+        XCTAssertEqual(library.clips.count, 1200)
+    }
+
     func testAlteredManifestShaFails() throws {
         try PackFixture.writeFolder(at: dir, sha: String(repeating: "0", count: 64))
 

@@ -70,7 +70,7 @@ object LiveBar {
         val n = mine.notification
         val promotable = runCatching { n.javaClass.getMethod("hasPromotableCharacteristics").invoke(n) as Boolean }.getOrNull()
         val promoted = n.flags and 0x40000 != 0 // Notification.FLAG_PROMOTED_ONGOING
-        val ch = runCatching { nm.getNotificationChannel(n.channelId)?.importance }.getOrNull()
+        val ch = runCatching { Compat.channelImportance(nm, n.channelId) }.getOrNull()
         return "allowed ${allowed(context)}, promotable $promotable, promoted $promoted, channel importance $ch, " +
             "colorized ${n.extras.getBoolean(Notification.EXTRA_COLORIZED)}, title ${!n.extras.getCharSequence(Notification.EXTRA_TITLE).isNullOrBlank()}"
     }

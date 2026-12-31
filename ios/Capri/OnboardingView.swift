@@ -25,7 +25,9 @@ struct OnboardingView: View {
 
     /// Hay que mostrar la bienvenida si nunca se terminó.
     static var shouldShow: Bool {
-        !UserDefaults.standard.bool(forKey: seenKey)
+        // (debug de capturas) Con «-capriShots» la bienvenida ya está hecha, para que se vean las pestañas.
+        if CommandLine.arguments.contains("-capriShots") { return false }
+        return !UserDefaults.standard.bool(forKey: seenKey)
     }
 
     @Environment(\.scenePhase) private var scenePhase

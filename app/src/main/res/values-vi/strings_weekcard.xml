@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="weekcard_head">Tuần của mình với Capri</string>
+    <string name="weekcard_sub">Những gì tụi mình làm cùng nhau · 7 ngày qua</string>
+    <string name="weekcard_mood">Tâm trạng của cô ấy: %1$s</string>
+    <string name="weekcard_skin">Skin của cô ấy: %1$s</string>
+    <string name="weekcard_skin_community">Skin cộng đồng</string>
+    <string name="weekcard_messages">tin nhắn</string>
+    <string name="weekcard_voice">cuộc trò chuyện bằng giọng nói</string>
+    <string name="weekcard_games">trò chơi</string>
+    <string name="weekcard_music">bài hát</string>
+    <string name="weekcard_focus">phút tập trung</string>
+    <string name="weekcard_days">ngày hoạt động</string>
+    <string name="weekcard_text">Tuần của mình với Capri 💛 #Capri</string>
+    <string name="weekcard_share">Chia sẻ tuần của mình</string>
+    <string name="weekcard_save">Lưu ảnh</string>
+    <string name="weekcard_saved">Đã lưu ảnh vào Tải xuống › Capri</string>
+    <string name="weekcard_fail">Mình không tạo được ảnh</string>
+    <string name="weekcard_priv">Ảnh chỉ có con số, tâm trạng và skin của cô ấy: không có cuộc trò chuyện hay dữ liệu của bạn.</string>
+    <plurals name="weekcard_streak">
+        <item quantity="other">chuỗi %d ngày</item>
+    </plurals>
+</resources>

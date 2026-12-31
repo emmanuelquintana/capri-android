@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_group">Fotos e figurinhas</string>
+    <string name="photo_title">Foto com a Capri</string>
+    <string name="photo_how">Tire uma foto, ou escolha uma da galeria, e a Capri aparece nela. A câmera que abre é a do seu telefone, então a Capri não pede permissão de câmera. Nada sai do seu telefone até você compartilhar.</string>
+    <string name="photo_take">Tirar uma foto</string>
+    <string name="photo_pick">Escolher uma foto</string>
+    <string name="photo_skin_note">Só as roupas dela vão nas imagens que você compartilha: uma skin da comunidade foi desenhada por outra pessoa, então o visual de sempre é usado.</string>
+    <string name="photo_left">Esquerda</string>
+    <string name="photo_center">Centro</string>
+    <string name="photo_right">Direita</string>
+    <string name="photo_smaller">Menor</string>
+    <string name="photo_bigger">Maior</string>
+    <string name="photo_flip">Espelhar</string>
+    <string name="photo_share">Compartilhar</string>
+    <string name="photo_save">Salvar imagem</string>
+    <string name="photo_saved">Salva em Downloads/Capri</string>
+    <string name="photo_fail">Não foi possível criar a imagem</string>
+    <string name="photo_text">Eu e a Capri</string>
+    <string name="photo_community_used">Você está com uma skin da comunidade: nesta imagem ela usa o visual de sempre.</string>
+    <string name="sticker_title">Figurinhas para WhatsApp</string>
+    <string name="sticker_how">Oito figurinhas da Capri com a roupa que ela usa agora, com frases no seu idioma. São feitas no seu telefone e entregues ao WhatsApp.</string>
+    <string name="sticker_add">Adicionar ao WhatsApp</string>
+    <string name="sticker_fail">Não foi possível criar as figurinhas</string>
+    <string name="sticker_no_wa">O WhatsApp não está instalado neste telefone</string>
+    <string name="sticker_pack_name">Capri</string>
+    <string name="sticker_alt">Figurinha da Capri: %1$s</string>
+    <string name="sticker_t1">Oi!</string>
+    <string name="sticker_t2">Obrigada</string>
+    <string name="sticker_t3">Hahaha</string>
+    <string name="sticker_t4">Te amo</string>
+    <string name="sticker_t5">Beleza</string>
+    <string name="sticker_t6">Boa noite</string>
+    <string name="sticker_t7">Já vou</string>
+    <string name="sticker_t8">Você consegue!</string>
+</resources>

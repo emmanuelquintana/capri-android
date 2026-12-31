@@ -25,6 +25,10 @@ import javax.crypto.spec.SecretKeySpec
  * AI or her chat. From then on, and only on that phone, the Updates card has the beta switch.
  */
 object Beta {
+    /** (1.18) This build is one of Emma's betas (versionName "x.y.z-beta.N"), never the public or Play one: «acceso maestro» (master.js). */
+    fun isBetaBuild(): Boolean = isBetaVersion(BuildConfig.VERSION_NAME)
+    fun isBetaVersion(name: String): Boolean = name.contains("-beta.")
+
     private const val PREFS = "canal"
     private fun base(channel: String) = "https://github.com/${Updater.REPO}/releases/download/${when (channel) {
         "codex" -> "beta-codex"

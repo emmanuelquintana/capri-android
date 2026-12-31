@@ -130,3 +130,18 @@ test('frase: ajuste abierto y ajuste que no abrió', () => {
 test('frase: idioma que no conozco cae en inglés', () => {
   assert.equal(phoneLine('xx', { what: 'volume', ok: true, level: 10 }).line, 'Volume at 10.');
 });
+
+// ---- (1.17) «hazte más grande»: su tamaño. El volumen y el brillo siguen siendo suyos, y la frase de tamaño no es volumen
+test('tamaño: «hazte más grande» y sus niveles, no el volumen', () => {
+  assert.deepEqual(askedPhone('hazte más grande'), { what: 'size', dir: 'up', steps: 1 });
+  assert.deepEqual(askedPhone('ponte mucho más chica'), { what: 'size', dir: 'down', steps: 2 });
+  assert.deepEqual(askedPhone('hazte lo más pequeña posible'), { what: 'size', level: 0.35 });
+  assert.deepEqual(askedPhone('tamaño normal'), { what: 'size', level: 0.6 });
+});
+test('volumen y brillo siguen siendo suyos con «tamaño» cerca', () => {
+  assert.deepEqual(askedPhone('sube un poco el volumen'), { what: 'volume', delta: 5 });
+  assert.deepEqual(askedPhone('baja un poco el volumen'), { what: 'volume', delta: -5 });
+  assert.equal(askedPhone('sube el brillo'), null);
+  assert.equal(askedPhone('aumenta el tamaño de la letra'), null);
+  assert.equal(askedPhone('más grande'), null);
+});

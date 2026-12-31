@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_label">MẸO</string>
+    <string name="hint_ok">Đã hiểu</string>
+    <string name="hint_menu">Nhấn giữ tôi để mở menu của tôi.</string>
+    <string name="hint_size">Tôi quá to hoặc quá nhỏ với bạn? Bạn có thể đổi kích thước của tôi trong Cài đặt.</string>
+    <string name="hint_size_do">Đổi kích thước</string>
+    <string name="hint_ears">Nếu muốn, hãy nói «Ê Capri» mà không cần chạm vào điện thoại. Bật trong Cài đặt › Giọng nói.</string>
+    <string name="hint_ears_do">Bật tai nghe của tôi</string>
+    <string name="hint_notify">Cho phép thông báo của tôi để tôi có thể nhắc bạn đúng giờ.</string>
+    <string name="hint_notify_do">Cho phép thông báo</string>
+    <string name="hint_search">Với kính lúp, bạn có thể tìm bất cứ thứ gì trong Capri.</string>
+</resources>

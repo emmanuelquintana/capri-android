@@ -13,7 +13,6 @@ object Bell {
     private const val K_INIT = "init"
     private const val K_NEWS_INIT = "newsInit"
     private const val K_CHANGELOG = "changelog" // the newest changelog version seen
-    private const val K_UPDATE = "update" // the update version seen
     private const val K_NEWS = "news" // the keys of the news seen
 
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -36,7 +35,7 @@ object Bell {
         }
         val idx = versions.indexOf(p.getString(K_CHANGELOG, null).orEmpty())
         val changes = if (idx < 0) versions.size else idx // a version not seen yet (or gone from the list): all of them
-        val updates = if (update != null && update != p.getString(K_UPDATE, null)) 1 else 0
+        val updates = if (update != null) 1 else 0 // (1.17) stays on until it is installed: opening the popup doesn't take it off
         val seen = p.getStringSet(K_NEWS, emptySet()).orEmpty()
         val newsCount = news.count { key(it) !in seen }
         val recap = if (Recap.unseen(c)) 1 else 0 // (1.16.0) Tu recap's first card
@@ -47,7 +46,6 @@ object Bell {
     fun markSeen(c: Context, versions: List<String>, news: List<NewsFeed.Item>, update: String?) {
         val e = prefs(c).edit().putBoolean(K_INIT, true)
         versions.firstOrNull()?.let { e.putString(K_CHANGELOG, it) }
-        update?.let { e.putString(K_UPDATE, it) }
         if (news.isNotEmpty() || NewsFeed.loadedOnce(c)) e.putBoolean(K_NEWS_INIT, true).putStringSet(K_NEWS, news.map { key(it) }.toSet())
         e.apply()
     }

@@ -1,7 +1,6 @@
 package io.github.emmanuelquintana.capri
 
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -18,11 +17,10 @@ object DownloadNote {
     private var last = -2
 
     private fun nm(c: Context): NotificationManager? = c.getSystemService(NotificationManager::class.java)?.also {
-        if (it.getNotificationChannel(CHANNEL) == null)
-            it.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.dl_channel), NotificationManager.IMPORTANCE_LOW))
+        Compat.ensureChannel(it, CHANNEL, c.getString(R.string.dl_channel), NotificationManager.IMPORTANCE_LOW)
     }
 
-    private fun base(c: Context, title: String) = Notification.Builder(c, CHANNEL)
+    private fun base(c: Context, title: String) = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_LOW)
         .setSmallIcon(R.drawable.ic_notify)
         .setColor(Hud.YELLOW)
         .setContentTitle(title)
@@ -42,7 +40,11 @@ object DownloadNote {
         runCatching { nm(c)?.notify(ID, n) }
     }
 
-    fun done(c: Context, title: String, error: String?) {
+    /** (1.17.2) «ya tienes la voz más reciente» is not a failure: the bar said «No se pudo: uptodate». */
+    fun realError(error: String?): String? = error?.takeUnless { it == "uptodate" }
+
+    fun done(c: Context, title: String, rawError: String?) {
+        val error = realError(rawError)
         last = -2
         val n = base(c, title).setAutoCancel(true)
             .setContentText(if (error == null) c.getString(R.string.dl_done) else c.getString(R.string.cv_err, error))

@@ -9,11 +9,13 @@ import android.os.Looper
 import java.io.DataInputStream
 import java.io.File
 import java.io.FileInputStream
-import java.nio.file.Files
+import java.util.UUID
 import java.util.zip.ZipFile
 
 private const val maxClipBytes = 1024 * 1024L
 private const val maxPackBytes = 75 * 1024 * 1024L
+/** (1.17.2) was 900: the 9.13.0 packs have 1141 and 1143 phrases, so every install ended as «Failed requirement.» */
+internal const val MAX_PACK_CLIPS = 4000
 private val clipToken = Regex("[a-z0-9_]+(?:[.-][a-z0-9_]+)*")
 private val checksum = Regex("[a-f0-9]{64}")
 private val packId = Regex("capri-clips-(es-MX|en-US)-(demo|production|private-pilot|private-production)")
@@ -46,7 +48,7 @@ class VoiceClipLibrary(directory: File, allowPrivate: Boolean = false) {
         require(manifest.getInt("schemaVersion") == 1 && packId.matches(id) &&
             id == "capri-clips-$language-$scope" && clipToken.matches(manifest.getString("version")))
         val entries = manifest.getJSONArray("clips")
-        require(entries.length() in 1..900)
+        require(entries.length() in 1..MAX_PACK_CLIPS)
         clips = List(entries.length()) { index ->
             val row = entries.getJSONObject(index)
             val clip = VoiceClip(row.getString("id"), row.getString("eventId"), row.getString("language"),
@@ -83,7 +85,7 @@ class VoiceClipLibrary(directory: File, allowPrivate: Boolean = false) {
 
     internal fun asset(clip: VoiceClip): File {
         val file = File(root, clip.asset).canonicalFile
-        require(file.toPath().startsWith(root.toPath()) && file.isFile &&
+        require(file.path.startsWith(root.canonicalPath + File.separator) && file.isFile &&
             file.length() == clip.bytes && sha256(file) == clip.sha) { "Invalid clip asset: ${clip.id}" }
         return file
     }
@@ -126,11 +128,25 @@ class VoicePackManager(directory: File, private val allowPrivate: Boolean = fals
         check(installed(id).deleteRecursively()) { "Unable to remove pack" }
     }
 
+    /** Moves a file or folder (Files.move is 26+): a rename, or a copy and delete when the rename fails. */
+    private fun moveTree(from: File, to: File) {
+        check(!to.exists()) { "Target already exists: ${to.name}" }
+        if (from.renameTo(to)) return
+        try {
+            from.copyRecursively(to)
+        } catch (error: Exception) {
+            to.deleteRecursively()
+            throw error
+        }
+        check(from.deleteRecursively()) { "Could not remove ${from.name}" }
+    }
+
     private fun extract(archive: File, expectedSha256: String, replace: Boolean): VoiceClipLibrary {
         require(checksum.matches(expectedSha256) && archive.length() in 1..maxPackBytes &&
             sha256(archive) == expectedSha256) { "Invalid archive checksum or size" }
         root.mkdirs()
-        val stage = Files.createTempDirectory(root.toPath(), ".install-").toFile()
+        val stage = File(root, ".install-" + UUID.randomUUID())
+        check(stage.mkdir()) { "Could not make a staging folder" }
         try {
             val library = ZipFile(archive).use { zip ->
                 val entries = zip.entries().toList()
@@ -161,16 +177,16 @@ class VoicePackManager(directory: File, private val allowPrivate: Boolean = fals
                 check(replace) { "Pack already installed" }
                 val backup = File(root, "${library.id}.backup")
                 check(!backup.exists())
-                Files.move(destination.toPath(), backup.toPath())
+                moveTree(destination, backup)
                 try {
-                    Files.move(stage.toPath(), destination.toPath())
+                    moveTree(stage, destination)
                 } catch (error: Exception) {
-                    Files.move(backup.toPath(), destination.toPath())
+                    moveTree(backup, destination)
                     throw error
                 }
                 check(backup.deleteRecursively()) { "Pack installed, but its backup could not be removed" }
             } else {
-                Files.move(stage.toPath(), destination.toPath())
+                moveTree(stage, destination)
             }
             return VoiceClipLibrary(destination, allowPrivate)
         } finally {
@@ -270,7 +286,7 @@ class CapriVoiceClipPlayer(private val library: VoiceClipLibrary) : AutoCloseabl
             player.setOnPreparedListener {
                 if (active === it) {
                     if (it.duration > LEAD_SKIP_MS + 600) {
-                        runCatching { it.seekTo(LEAD_SKIP_MS.toLong(), MediaPlayer.SEEK_CLOSEST) }.onFailure { _ -> begin(it) }
+                        runCatching { io.github.emmanuelquintana.capri.Compat.seekTo(it, LEAD_SKIP_MS.toLong()) }.onFailure { _ -> begin(it) }
                     } else begin(it)
                 }
             }

@@ -46,6 +46,9 @@ jobs:
           restore-keys: |
             swiftpm-${{ runner.os }}-
 
+      - name: Textos de Ajustes en los 9 idiomas (nada fijo en español)
+        run: python3 tools/ios/l10n/check.py
+
       - name: Pruebas de CapriCore (Swift Package)
         run: swift test --package-path ios/CapriCore
 

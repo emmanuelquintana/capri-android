@@ -23,6 +23,8 @@ final class EarsEngine {
     var onHeard: ((String) -> Void)?
     /// Se oyó el nombre (antes de que acabe de pedir): para mostrar que está atenta.
     var onWake: (() -> Void)?
+    /// El motor se apagó porque no pudo volver a abrir el micrófono (en el hilo principal).
+    var onFailed: ((String) -> Void)?
 
     private let lang: String
     private let useParakeet: Bool
@@ -31,6 +33,9 @@ final class EarsEngine {
     private var converter: AVAudioConverter?
     private var running = false
     private var paused = false
+    private var observers: [NSObjectProtocol] = []
+    /// Solo en `queue`: verdadero mientras se reabre el micro.
+    private var reopening = false
 
     private var vad: SherpaOnnxVoiceActivityDetectorWrapper?
     private var spotter: SherpaOnnxKeywordSpotterWrapper?
@@ -46,6 +51,21 @@ final class EarsEngine {
     private var silentFrames = 0
     private var frameCount = 0
     private var quietUntilFrame = 0
+    /// (1.18, modo llamada) Tras hablar Capri, lo que digas se atiende SIN su nombre. Solo en `queue`.
+    private var conversation = false
+    /// Solo en `queue`: si la captura en curso la pidió su nombre (así se pone «Capri, » a lo que no lo trae).
+    private var captureNamed = true
+    /// (1.18, interrumpirla) Solo en `queue`: mientras ella habla, el oído no busca su nombre; solo recoge frases (onBarge).
+    private var bargeOnly = false
+    /// Solo en `queue`: la captura en curso es de interrupción (se transcribe y va a onBarge, no al chat).
+    private var captureBarge = false
+    /// (1.18, practicar idiomas) Solo en `queue`: el locale que se practica (nil = no). Lo que se oye se transcribe con el
+    /// reconocimiento de Apple en el aparato en ese locale, nunca con Parakeet.
+    private var practiceLocale: String?
+    /// Alguien empieza a hablar en el modo conversación (EarsController cuenta ahí los 3 min de silencio). En el hilo principal.
+    var onSpeech: (() -> Void)?
+    /// (1.18, interrumpirla) Lo que se oyó mientras ella habla (setBarge): sin nombre, tal cual. En el hilo principal.
+    var onBarge: ((String) -> Void)?
 
     private static let rate = 16_000
     private static let frame = 512
@@ -67,15 +87,50 @@ final class EarsEngine {
     func start() throws {
         guard !running else { return }
         guard let kws = EarsPacks.kws(for: lang), EarsPacks.installed(.silero), EarsPacks.installed(kws) else { throw Failure.notReady }
+        if MicInput.permission() == .denied { throw Failure.micDenied }
         try loadModels(kws: kws)
 
-        let session = AVAudioSession.sharedInstance()
         do {
-            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers])
-            try session.setActive(true)
+            try EarsSession.configure()
         } catch {
             throw Failure.audio(error.localizedDescription)
         }
+        try installTap()
+        running = true
+        EarsSession.active = true
+        observeRoute()
+        queue.async { [weak self] in self?.resetState() }
+    }
+
+    func stop() {
+        guard running else { return }
+        running = false
+        removeObservers()
+        audio.inputNode.removeTap(onBus: 0)
+        audio.stop()
+        // (1.18) la cancelación de eco solo vive mientras ella habla: al parar el motor, se quita
+        if audio.inputNode.isVoiceProcessingEnabled { try? audio.inputNode.setVoiceProcessingEnabled(false) }
+        EarsSession.active = false
+        // el audio de la app vuelve a ser el de antes (solo sonar, mezclándose con lo demás)
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        queue.async { [weak self] in
+            self?.vad = nil
+            self?.spotter = nil
+            self?.parakeet = nil
+        }
+    }
+
+    /// Vuelve a dejar la sesión de escucha (tras hablar Capri o dictar) y reabre el micro si se cayó.
+    func refreshSession() {
+        EarsSession.restoreIfActive()
+        queue.async { [weak self] in
+            guard let self, self.running, !self.audio.isRunning else { return }
+            self.recover()
+        }
+    }
+
+    /// Lee el formato del micro, pone el conversor y el tap, y arranca el motor de audio.
+    private func installTap() throws {
         let input = audio.inputNode
         let format = input.outputFormat(forBus: 0)
         guard format.sampleRate > 0, let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(Self.rate), channels: 1, interleaved: false),
@@ -92,22 +147,82 @@ final class EarsEngine {
             input.removeTap(onBus: 0)
             throw Failure.audio(error.localizedDescription)
         }
-        running = true
-        queue.async { [weak self] in self?.resetState() }
     }
 
-    func stop() {
-        guard running else { return }
-        running = false
+    // MARK: - Interrupciones y cambios de micro
+
+    /// Llamadas, Siri, audífonos que se conectan o se van: iOS para el motor, y aquí se vuelve a abrir.
+    private func observeRoute() {
+        removeObservers()
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: nil) { [weak self] note in
+            guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: raw) == .ended else { return }
+            self?.queue.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.recover() }
+        })
+        observers.append(center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: nil) { [weak self] note in
+            guard let raw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                  let reason = AVAudioSession.RouteChangeReason(rawValue: raw) else { return }
+            let relevant: [AVAudioSession.RouteChangeReason] = [.newDeviceAvailable, .oldDeviceUnavailable, .override, .categoryChange, .routeConfigurationChange]
+            guard relevant.contains(reason) else { return }
+            MicInput.apply()
+            self?.queue.async { [weak self] in
+                guard let self, self.running, !self.audio.isRunning else { return }
+                self.recover()
+            }
+        })
+        observers.append(center.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: nil) { [weak self] _ in
+            self?.queue.async { [weak self] in self?.recover() }
+        })
+        observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: audio, queue: nil) { [weak self] _ in
+            self?.queue.async { [weak self] in self?.recover() }
+        })
+    }
+
+    private func removeObservers() {
+        for token in observers {
+            NotificationCenter.default.removeObserver(token)
+        }
+        observers.removeAll()
+    }
+
+    /// Vuelve a abrir el micro (solo en `queue`). Si ya lo está reabriendo, no hace nada.
+    private func recover() {
+        guard running, !reopening else { return }
+        reopening = true
+        reopen(attempt: 1)
+    }
+
+    private func reopen(attempt: Int) {
+        guard running else {
+            reopening = false
+            return
+        }
         audio.inputNode.removeTap(onBus: 0)
         audio.stop()
-        // el audio de la app vuelve a ser el de antes (solo sonar, mezclándose con lo demás)
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
-        queue.async { [weak self] in
-            self?.vad = nil
-            self?.spotter = nil
-            self?.parakeet = nil
+        do {
+            try EarsSession.configure()
+            try installTap()
+            reopening = false
+        } catch {
+            if attempt < 3 {
+                queue.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.reopen(attempt: attempt + 1) }
+            } else {
+                reopening = false
+                fail()
+            }
         }
+    }
+
+    /// No se pudo volver a abrir el micro: se apaga y se avisa (en el hilo principal).
+    private func fail() {
+        running = false
+        removeObservers()
+        audio.inputNode.removeTap(onBus: 0)
+        audio.stop()
+        EarsSession.active = false
+        let message = "No pude volver a abrir el micrófono"
+        DispatchQueue.main.async { [weak self] in self?.onFailed?(message) }
     }
 
     /// En pausa no oye (Capri está hablando o escribiendo, o hay dictado): se descarta lo que llega.
@@ -117,6 +232,44 @@ final class EarsEngine {
             self.paused = value
             if value { self.resetState() }
         }
+    }
+
+    /// (1.18, interrumpirla hablando) Mientras ella habla: el oído solo recoge frases tuyas (onBarge), sin buscar su nombre,
+    /// y la cancelación de eco del micro (procesamiento de voz de AVAudioEngine) se enciende solo entonces. `done` dice, en el
+    /// hilo principal, si el teléfono pudo; si no, el oído sigue como antes (sin interrumpir).
+    func setBarge(_ on: Bool, done: @escaping (Bool) -> Void) {
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.bargeOnly = on
+            self.resetState()
+            let ok = self.setVoiceProcessing(on)
+            DispatchQueue.main.async { done(ok) }
+        }
+    }
+
+    /// Solo en `queue`. Reabre el micro con o sin el procesamiento de voz (hay que parar el motor para cambiarlo).
+    /// Falso si el teléfono no lo da: entonces el micro queda como antes, sin cancelar eco.
+    private func setVoiceProcessing(_ on: Bool) -> Bool {
+        guard running else { return false }
+        if audio.inputNode.isVoiceProcessingEnabled == on { return true }
+        audio.inputNode.removeTap(onBus: 0)
+        audio.stop()
+        var ok = true
+        do {
+            try EarsSession.configure()
+            try audio.inputNode.setVoiceProcessingEnabled(on)
+        } catch {
+            ok = false
+            try? audio.inputNode.setVoiceProcessingEnabled(false)
+        }
+        do {
+            try installTap()
+        } catch {
+            // el micro no volvió a abrir: se reintenta como cuando iOS lo cierra
+            recover()
+            return false
+        }
+        return ok
     }
 
     // MARK: - Modelos
@@ -143,19 +296,25 @@ final class EarsEngine {
             keywordsFile: keywordsURL.path, keywordsScore: 2.0, keywordsThreshold: 0.05)
         spotter = SherpaOnnxKeywordSpotterWrapper(config: &kwsConfig)
 
-        if useParakeet, EarsPacks.installed(.parakeet) {
-            var asr = sherpaOnnxOfflineRecognizerConfig(
-                featConfig: sherpaOnnxFeatureConfig(sampleRate: Self.rate, featureDim: 80),
-                modelConfig: sherpaOnnxOfflineModelConfig(
-                    tokens: EarsPacks.path(.parakeet, "tokens.txt"),
-                    transducer: sherpaOnnxOfflineTransducerModelConfig(
-                        encoder: EarsPacks.path(.parakeet, "encoder.int8.onnx"),
-                        decoder: EarsPacks.path(.parakeet, "decoder.int8.onnx"),
-                        joiner: EarsPacks.path(.parakeet, "joiner.int8.onnx")),
-                    numThreads: 2, provider: "cpu", debug: 0, modelType: "nemo_transducer"),
-                decodingMethod: "greedy_search")
-            parakeet = SherpaOnnxOfflineRecognizer(config: &asr)
+        if useParakeet {
+            parakeet = Self.makeParakeet()
         }
+    }
+
+    /// El reconocedor Parakeet, si está bajado. Lo usan el oído y las notas de clase (MeetingTranscriber): un solo sitio.
+    static func makeParakeet() -> SherpaOnnxOfflineRecognizer? {
+        guard EarsPacks.installed(.parakeet) else { return nil }
+        var asr = sherpaOnnxOfflineRecognizerConfig(
+            featConfig: sherpaOnnxFeatureConfig(sampleRate: rate, featureDim: 80),
+            modelConfig: sherpaOnnxOfflineModelConfig(
+                tokens: EarsPacks.path(.parakeet, "tokens.txt"),
+                transducer: sherpaOnnxOfflineTransducerModelConfig(
+                    encoder: EarsPacks.path(.parakeet, "encoder.int8.onnx"),
+                    decoder: EarsPacks.path(.parakeet, "decoder.int8.onnx"),
+                    joiner: EarsPacks.path(.parakeet, "joiner.int8.onnx")),
+                numThreads: 2, provider: "cpu", debug: 0, modelType: "nemo_transducer"),
+            decodingMethod: "greedy_search")
+        return SherpaOnnxOfflineRecognizer(config: &asr)
     }
 
     /// Las palabras de activación (los mismos que en Android: assets/ears2/keywords-*.txt).
@@ -207,6 +366,7 @@ final class EarsEngine {
         history.removeAll(keepingCapacity: true)
         capture.removeAll(keepingCapacity: true)
         capturing = false
+        captureBarge = false
         sawSpeech = false
         silentFrames = 0
         vad?.reset()
@@ -251,6 +411,31 @@ final class EarsEngine {
         if history.count > keep { history.removeFirst(history.count - keep) }
         if frameCount < quietUntilFrame { return }
 
+        // (1.18, interrumpirla) ella habla: solo se recoge lo que empiece a decirse (no su nombre ni su propia voz como orden)
+        if bargeOnly {
+            if speaking {
+                capturing = true
+                captureStartedAt = frameCount
+                sawSpeech = true
+                silentFrames = 0
+                captureBarge = true
+                capture = history
+            }
+            return
+        }
+
+        // (1.18, modo conversación) se empieza a hablar sin su nombre: la petición arranca con lo que se acaba de oír
+        if conversation, speaking {
+            capturing = true
+            captureStartedAt = frameCount
+            sawSpeech = true
+            silentFrames = 0
+            captureNamed = false
+            capture = history
+            DispatchQueue.main.async { [weak self] in self?.onSpeech?() }
+            return
+        }
+
         spotter.acceptWaveform(samples: frame)
         var hit = ""
         while spotter.isReady() {
@@ -270,12 +455,15 @@ final class EarsEngine {
         captureStartedAt = frameCount
         sawSpeech = speaking
         silentFrames = 0
+        captureNamed = true
         capture = history
         DispatchQueue.main.async { [weak self] in self?.onWake?() }
     }
 
     private func finishCapture(nameOnly: Bool) {
         let samples = capture
+        let barge = captureBarge
+        captureBarge = false
         capturing = false
         capture.removeAll(keepingCapacity: true)
         history.removeAll(keepingCapacity: true)
@@ -283,36 +471,101 @@ final class EarsEngine {
         spotter?.reset()
         quietUntilFrame = frameCount + 60 // ~2 s sin oír de nuevo, para no repetirse
         if nameOnly {
-            DispatchQueue.main.async { [weak self] in self?.onHeard?("") }
+            if !barge { DispatchQueue.main.async { [weak self] in self?.onHeard?("") } }
             return
         }
         let lang = self.lang
+        let addName = captureNamed
+        // (1.18, practicar idiomas) lo que se practica: Apple en el aparato, en su locale (el audio no sale del teléfono)
+        if let locale = practiceLocale {
+            Task { [weak self] in
+                let text = await EarsEngine.appleTranscribe(samples, lang: lang, onDeviceOnly: true, localeId: locale)
+                self?.queue.async { self?.practiceHeard(text, barge: barge) }
+            }
+            return
+        }
+        if barge {
+            if let parakeet {
+                let text = parakeet.decode(samples: samples, sampleRate: Self.rate).text.trimmingCharacters(in: .whitespacesAndNewlines)
+                deliverBarge(text)
+            } else {
+                Task { [weak self] in
+                    let text = await EarsEngine.appleTranscribe(samples, lang: lang)
+                    self?.queue.async { self?.deliverBarge(text) }
+                }
+            }
+            return
+        }
         if let parakeet {
             let text = parakeet.decode(samples: samples, sampleRate: Self.rate).text.trimmingCharacters(in: .whitespacesAndNewlines)
-            deliver(text)
+            deliver(text, addName: addName)
         } else {
             Task { [weak self] in
                 let text = await EarsEngine.appleTranscribe(samples, lang: lang)
-                self?.queue.async { self?.deliver(text) }
+                self?.queue.async { self?.deliver(text, addName: addName) }
             }
         }
     }
 
-    private func deliver(_ text: String) {
+    /// (1.18) Modo conversación encendido o apagado (en `queue`). Apagado, lo siguiente vuelve a pedir su nombre.
+    func setConversation(_ on: Bool) {
+        queue.async { [weak self] in
+            self?.conversation = on
+        }
+    }
+
+    /// (1.18, practicar idiomas) El locale que se practica (nil = se acabó). Lo que se oye después va a `onHeard` tal cual,
+    /// sin «Capri, », y se transcribe en ese locale (en `queue`).
+    func setPractice(_ locale: String?) {
+        queue.async { [weak self] in
+            guard let self, self.practiceLocale != locale else { return }
+            self.practiceLocale = locale
+            self.resetState()
+        }
+    }
+
+    /// (1.18, practicar idiomas) Lo transcrito en la práctica (en `queue`): con barge, es una interrupción; si no, lo que dijiste.
+    private func practiceHeard(_ text: String, barge: Bool) {
+        if barge {
+            deliverBarge(text)
+        } else {
+            deliver(text, addName: false)
+        }
+    }
+
+    /// (1.18, interrumpirla) Lo oído mientras ella habla, sin nombre añadido: EarsController decide si es parar o cambiar.
+    private func deliverBarge(_ text: String) {
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !clean.isEmpty else { return }
-        // si el texto no trae su nombre, se le pone (el detector ya oyó que la llamaste)
+        DispatchQueue.main.async { [weak self] in self?.onBarge?(clean) }
+    }
+
+    private func deliver(_ text: String, addName: Bool = true) {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return }
+        // si el texto no trae su nombre, se le pone (el detector ya oyó que la llamaste); en el modo conversación no hace falta
         let named = clean.lowercased().contains("capri")
-        let heard = named ? clean : "Capri, \(clean)"
+        let heard = (named || !addName) ? clean : "Capri, \(clean)"
         DispatchQueue.main.async { [weak self] in self?.onHeard?(heard) }
     }
 
     // MARK: - Reconocimiento de Apple (teléfonos con poca memoria)
 
-    private static func appleTranscribe(_ samples: [Float], lang: String) async -> String {
+    /// (1.18, practicar idiomas) Si el teléfono reconoce `localeId` en el aparato, sin mandar el audio a Apple, y si el
+    /// permiso de voz no está negado. Sin esto la práctica no empieza: el audio no debe salir del teléfono.
+    static func practiceOnDevice(_ localeId: String) -> Bool {
+        guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: localeId)) else { return false }
+        let status = SFSpeechRecognizer.authorizationStatus()
+        return recognizer.supportsOnDeviceRecognition && status != .denied && status != .restricted
+    }
+
+    /// `onDeviceOnly` (notas de clase, práctica): si el teléfono no lo hace en su propio reconocedor, no se manda nada a Apple: "".
+    /// `localeId` (práctica) elige el idioma; si no, el de `lang`.
+    static func appleTranscribe(_ samples: [Float], lang: String, onDeviceOnly: Bool = false, localeId: String? = nil) async -> String {
         guard await AppleSpeechRecognizer.requestSpeechAuthorization(),
-              let recognizer = SFSpeechRecognizer(locale: Locale(identifier: lang == "en" ? "en-US" : "es-MX")),
+              let recognizer = SFSpeechRecognizer(locale: Locale(identifier: localeId ?? (lang == "en" ? "en-US" : "es-MX"))),
               recognizer.isAvailable,
+              !onDeviceOnly || recognizer.supportsOnDeviceRecognition,
               let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: Double(rate), channels: 1, interleaved: false),
               let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)),
               let channel = buffer.floatChannelData?[0] else { return "" }

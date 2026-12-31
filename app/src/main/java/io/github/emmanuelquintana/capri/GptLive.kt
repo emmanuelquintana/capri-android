@@ -51,9 +51,10 @@ object GptLive {
         private set
     @Volatile var status = ""
         private set
-    private var ws: WebSocket? = null
+    @Volatile private var ws: WebSocket? = null
     private var rec: AudioRecord? = null
-    private var track: AudioTrack? = null
+    private var echo: AcousticEchoCanceler? = null
+    @Volatile private var track: AudioTrack? = null
     private var mic: Thread? = null
     private var service: CapriService? = null
     private val http by lazy { OkHttpClient.Builder().pingInterval(20, TimeUnit.SECONDS).readTimeout(0, TimeUnit.MILLISECONDS).build() }
@@ -67,18 +68,20 @@ object GptLive {
         if (!hasKey(s)) return "nokey"
         if (s.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return "nomic"
         if (MicGuard.busy(s)) return "busy" // (1.13.4) a call or the car has the mic: no audio mode of her own on top of it
+        if (s.ears?.reserveMic() != true) return "busy"
+        if (Ears.conversation) Ears.setConversation(s, false)
         service = s
         running = true
         status = "connecting"
-        s.ears?.hold(true)
         val lang = Lang.current(s)
         val persona = instructions.ifBlank {
             "You are Capri, a warm, playful anime-style desktop companion. Speak naturally and briefly, like a friend, in the user's language ($lang). Never say you are an AI model from OpenAI."
         }
         val req = Request.Builder().url("wss://api.openai.com/v1/realtime?model=$MODEL")
             .header("Authorization", "Bearer ${key(s)}").build()
-        ws = http.newWebSocket(req, object : WebSocketListener() {
+        ws = runCatching { http.newWebSocket(req, object : WebSocketListener() {
             override fun onOpen(w: WebSocket, r: Response) {
+                if (!current(w)) return
                 val fmt = JSONObject().put("type", "audio/pcm").put("rate", RATE)
                 w.send(JSONObject().put("type", "session.update").put("session", JSONObject()
                     .put("type", "realtime").put("model", MODEL).put("instructions", persona)
@@ -87,11 +90,13 @@ object GptLive {
                         .put("input", JSONObject().put("format", fmt)
                             .put("turn_detection", JSONObject().put("type", "server_vad").put("interrupt_response", true)))
                         .put("output", JSONObject().put("format", fmt).put("voice", voice(s))))).toString())
-                status = "live"
-                Diag.add("I", "gpt live: connected")
-                startAudio(w)
+                runCatching {
+                    if (s.ears?.awaitMic() != true) return finish(w, "busy")
+                    startAudio(w)
+                }.onFailure { finish(w, "busy") }
             }
             override fun onMessage(w: WebSocket, text: String) {
+                if (!current(w)) return
                 val e = runCatching { JSONObject(text) }.getOrNull() ?: return
                 when (e.optString("type")) {
                     "response.output_audio.delta", "response.audio.delta" -> {
@@ -103,52 +108,80 @@ object GptLive {
                 }
             }
             override fun onFailure(w: WebSocket, t: Throwable, r: Response?) {
-                Diag.add("W", "gpt live: ${r?.code ?: ""} ${t.message}")
-                status = if (r?.code == 401) "badkey" else "error"
-                end()
+                finish(w, if (r?.code == 401) "badkey" else "error")
             }
-            override fun onClosed(w: WebSocket, code: Int, reason: String) = end()
-        })
+            override fun onClosed(w: WebSocket, code: Int, reason: String) = finish(w, "")
+        }) }.getOrElse {
+            status = "error"
+            end()
+            return "error"
+        }
         return "ok"
     }
 
-    private fun startAudio(w: WebSocket) {
+    @Synchronized private fun current(w: WebSocket) = running && ws === w
+
+    @Synchronized private fun finish(w: WebSocket, reason: String) {
+        if (!current(w)) return
+        status = reason
+        end()
+    }
+
+    @Synchronized private fun startAudio(w: WebSocket) {
+        if (!current(w)) return
         val s = service ?: return
         val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val r = AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION, RATE, AudioFormat.CHANNEL_IN_MONO,
             AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE / 5))
+        rec = r
         if (r.state != AudioRecord.STATE_INITIALIZED) { Diag.add("W", "gpt live: mic busy"); status = "busy"; end(); return }
-        if (AcousticEchoCanceler.isAvailable()) runCatching { AcousticEchoCanceler.create(r.audioSessionId)?.enabled = true }
+        AudioRoutes.preferHeadset(s, r)
+        if (AcousticEchoCanceler.isAvailable()) runCatching {
+            echo = AcousticEchoCanceler.create(r.audioSessionId)
+            echo?.enabled = true
+        }
         val t = AudioTrack.Builder()
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(RATE).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
             .setBufferSizeInBytes(RATE * 2).setTransferMode(AudioTrack.MODE_STREAM).build()
+        track = t
+        AudioRoutes.preferOutput(t)
         t.play(); r.startRecording()
-        rec = r; track = t
+        check(r.recordingState == AudioRecord.RECORDSTATE_RECORDING)
+        status = "live"
         mic = Thread {
             val buf = ByteArray(RATE / 10 * 2)
-            while (running) {
-                val n = r.read(buf, 0, buf.size)
-                if (n <= 0) continue
+            while (running && ws === w) {
+                val n = runCatching { r.read(buf, 0, buf.size) }.getOrDefault(-1)
+                if (n <= 0) { finish(w, "busy"); break }
+                if (ws !== w || !running) break
                 w.send("{\"type\":\"input_audio_buffer.append\",\"audio\":\"" + Base64.encodeToString(buf, 0, n, Base64.NO_WRAP) + "\"}")
             }
         }.also { it.isDaemon = true; it.start() }
         (s.getSystemService(Context.AUDIO_SERVICE) as AudioManager).mode = AudioManager.MODE_IN_COMMUNICATION
     }
 
-    fun stop() { ws?.close(1000, "bye"); end() }
+    @Synchronized fun stopFor(s: CapriService) { if (service === s) stop() }
+
+    @Synchronized fun stop() { ws?.close(1000, "bye"); end() }
 
     @Synchronized
     private fun end() {
         if (!running) return
         running = false
-        runCatching { rec?.stop(); rec?.release() }; rec = null
-        runCatching { track?.stop(); track?.release() }; track = null
+        runCatching { echo?.release() }; echo = null
+        runCatching { rec?.stop() }
+        runCatching { rec?.release() }; rec = null
+        runCatching { track?.stop() }
+        runCatching { track?.release() }; track = null
+        mic = null
         runCatching { ws?.cancel() }; ws = null
         service?.let {
             runCatching { (it.getSystemService(Context.AUDIO_SERVICE) as AudioManager).mode = AudioManager.MODE_NORMAL }
-            it.ears?.hold(false)
+            runCatching { AudioRoutes.closeHeadsetLink(it) }
+            it.ears?.returnMic()
         }
+        service = null
         if (status == "live" || status == "connecting") status = ""
         Diag.add("I", "gpt live: ended")
     }

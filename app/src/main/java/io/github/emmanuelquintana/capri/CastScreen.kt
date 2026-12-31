@@ -99,7 +99,7 @@ object CastScreen {
         val p = object : Presentation(service, display) {
             override fun onCreate(savedInstanceState: Bundle?) {
                 super.onCreate(savedInstanceState)
-                window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY) // (from her service, with her "draw over apps")
+                window?.setType(Compat.overlayType()) // (from her service, with her "draw over apps")
                 val view = WebView(context).apply {
                     setBackgroundColor(Hud.INK)
                     settings.javaScriptEnabled = true

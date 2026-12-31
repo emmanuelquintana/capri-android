@@ -3,7 +3,6 @@ package io.github.emmanuelquintana.capri
 import android.app.Activity
 import android.app.AlarmManager
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.usage.UsageEvents
@@ -287,11 +286,9 @@ object Zen {
 
     private fun notify(c: Context, id: Int, title: String, text: String) {
         val nm = c.getSystemService(NotificationManager::class.java) ?: return
-        if (nm.getNotificationChannel(CHANNEL) == null) {
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, c.getString(R.string.zen_channel), NotificationManager.IMPORTANCE_DEFAULT))
-        }
+        Compat.ensureChannel(nm, CHANNEL, c.getString(R.string.zen_channel), NotificationManager.IMPORTANCE_DEFAULT)
         val open = PendingIntent.getActivity(c, 90, Intent(c, MainActivity::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(c, CHANNEL)
+        val n = Compat.builder(c, CHANNEL, NotificationManager.IMPORTANCE_DEFAULT)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(title)
             .setContentText(text)

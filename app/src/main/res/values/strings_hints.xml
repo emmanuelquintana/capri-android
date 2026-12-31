@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_label">TIP</string>
+    <string name="hint_ok">Got it</string>
+    <string name="hint_menu">Long-press me to open my menu.</string>
+    <string name="hint_size">Am I too big or too small for you? You can change my size in Settings.</string>
+    <string name="hint_size_do">Change size</string>
+    <string name="hint_ears">If you want, say “Hey Capri” without touching the phone. It\'s turned on in Settings › Voice.</string>
+    <string name="hint_ears_do">Turn on my ears</string>
+    <string name="hint_notify">Allow my notifications so I can remind you of things on time.</string>
+    <string name="hint_notify_do">Allow notifications</string>
+    <string name="hint_search">With the magnifier you can find anything in Capri.</string>
+</resources>

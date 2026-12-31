@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Fusion</string>
     <string name="g16_game_dice">Course de dés</string>
     <string name="g16_game_hack">Piratage</string>
+    <string name="g16_game_breach">Intrusion</string>
     <string name="g16_game_snake">Câble neural</string>
     <string name="g16_game_lights">Coupure</string>
     <string name="g16_game_hangman">Pendu</string>
@@ -29,4 +30,6 @@
     <string name="g16_game_breakout">Casse-briques</string>
     <string name="g16_game_flap">Vol néon</string>
     <string name="g16_game_sudoku">Sudoku mini</string>
+    <!-- 1.17: Cobalto, the cyberpunk RPG -->
+    <string name="g16_game_rpg">Cobalt</string>
 </resources>

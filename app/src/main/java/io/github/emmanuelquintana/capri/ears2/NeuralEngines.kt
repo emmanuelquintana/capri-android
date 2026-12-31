@@ -182,16 +182,17 @@ class SherpaNameSpotter(context: Context, lang: String = "es") {
 }
 
 /**
- * Motor Parakeet TDT v3 (multilingüe) con sherpa-onnx, en modo offline. El reconocedor se crea la
+ * Motor Whisper Base o Parakeet TDT v3 (multilingüe) con sherpa-onnx, en modo offline. El reconocedor se crea la
  * primera vez que hace falta y las transcripciones se hacen de una en una.
  */
-class ParakeetEngine(private val context: Context) : AsrEngine {
-    override val id: String = "parakeet-v3"
+class NeuralRecognizer(private val context: Context, val pack: ModelPacks.Id, val language: String) : AsrEngine {
+    private val whisper = pack == ModelPacks.Id.WHISPER
+    override val id: String = if (whisper) "whisper-base-int8" else "parakeet-v3"
 
     private val lock = Any()
     private var recognizer: OfflineRecognizer? = null
 
-    override fun isReady(): Boolean = ModelPacks.installed(context, ModelPacks.Id.PARAKEET)
+    override fun isReady(): Boolean = ModelPacks.installed(context, pack)
 
     override fun transcribe(pcm: ShortArray, rate: Int, lang: String, cancelled: () -> Boolean): AsrResult {
         val t0 = System.nanoTime()
@@ -206,7 +207,7 @@ class ParakeetEngine(private val context: Context) : AsrEngine {
 
         val text = synchronized(lock) {
             if (cancelled()) return@synchronized ""
-            guarded("Parakeet", "") {
+            guarded(id, "") {
                 val rec = recognizerLocked()
                 val samples = toFloat16k(pcm, rate)
                 if (cancelled()) return@guarded ""
@@ -214,7 +215,7 @@ class ParakeetEngine(private val context: Context) : AsrEngine {
                 try {
                     stream.acceptWaveform(samples, TARGET_RATE)
                     rec.decode(stream)
-                    rec.getResult(stream).text.trim()
+                    rec.getResult(stream).text.trim().let { if (whisper) WhisperFilter.clean(it) else it }
                 } finally {
                     stream.release()
                 }
@@ -233,7 +234,7 @@ class ParakeetEngine(private val context: Context) : AsrEngine {
             try {
                 recognizerLocked()
             } catch (e: Throwable) {
-                Diag.add("W", "Parakeet warm: ${e.javaClass.simpleName}")
+                Diag.add("W", "$id warm: ${e.javaClass.simpleName}")
             }
         }
     }
@@ -251,7 +252,16 @@ class ParakeetEngine(private val context: Context) : AsrEngine {
         val created = OfflineRecognizer(
             config = OfflineRecognizerConfig(
                 featConfig = FeatureConfig(sampleRate = TARGET_RATE, featureDim = 80),
-                modelConfig = OfflineModelConfig(
+                modelConfig = if (whisper) OfflineModelConfig(
+                    whisper = com.k2fsa.sherpa.onnx.OfflineWhisperModelConfig(
+                        encoder = ModelPacks.path(context, pack, "encoder.int8.onnx"),
+                        decoder = ModelPacks.path(context, pack, "decoder.int8.onnx"),
+                        language = language, task = "transcribe",
+                    ),
+                    tokens = ModelPacks.path(context, pack, "tokens.txt"),
+                    numThreads = minOf(2, Runtime.getRuntime().availableProcessors()),
+                    provider = "cpu", modelType = "whisper",
+                ) else OfflineModelConfig(
                     transducer = OfflineTransducerModelConfig(
                         encoder = ModelPacks.path(context, ModelPacks.Id.PARAKEET, "encoder.int8.onnx"),
                         decoder = ModelPacks.path(context, ModelPacks.Id.PARAKEET, "decoder.int8.onnx"),

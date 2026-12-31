@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_label">TIPP</string>
+    <string name="hint_ok">Verstanden</string>
+    <string name="hint_menu">Halte mich gedrückt, um mein Menü zu öffnen.</string>
+    <string name="hint_size">Bin ich dir zu groß oder zu klein? Du kannst meine Größe in den Einstellungen ändern.</string>
+    <string name="hint_size_do">Größe ändern</string>
+    <string name="hint_ears">Wenn du willst, sag „Hey Capri“, ohne das Handy zu berühren. Einschalten unter Einstellungen › Stimme.</string>
+    <string name="hint_ears_do">Mein Gehör aktivieren</string>
+    <string name="hint_notify">Erlaube meine Benachrichtigungen, damit ich dich rechtzeitig an Dinge erinnern kann.</string>
+    <string name="hint_notify_do">Benachrichtigungen erlauben</string>
+    <string name="hint_search">Mit der Lupe findest du alles von Capri.</string>
+</resources>

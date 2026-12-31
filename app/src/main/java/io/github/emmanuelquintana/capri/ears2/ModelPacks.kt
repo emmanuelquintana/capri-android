@@ -17,11 +17,12 @@ import java.security.MessageDigest
  */
 object ModelPacks {
 
-    enum class Id { SILERO, KWS_ES, KWS_EN, PARAKEET }
+    enum class Id { SILERO, KWS_ES, KWS_EN, PARAKEET, WHISPER }
 
     class Item(val savedAs: String, val url: String, val sha256: String, val bytes: Long)
 
     // Bases y revisiones fijadas: no cambiar sin cambiar también los hashes.
+    private const val WHISPER_BASE = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/"
     private const val SILERO_BASE = "https://huggingface.co/onnx-community/silero-vad/resolve/e71cae966052b992a7eca6b17738916ce0eca4ec/"
     private const val KWS_BASE = "https://huggingface.co/jguerrisi/sherpa-onnx-kws-zipformer-es-3M-2026-08-08/resolve/b55eae785857eba4af1e24b200104354be23a975/"
     private const val KWS_EN_BASE = "https://huggingface.co/mobilebytesensei/sherpa-onnx-kws-zipformer-gigaspeech-3.3M/resolve/e8ca74a794ce66e38a100e7c60c0214189ff4100/"
@@ -51,6 +52,14 @@ object ModelPacks {
                 "eae9da0c7e1e6c6a3f4cc42d167899c388f6c6701b94cb96320e4f55df79624c", 163380L),
             Item("tokens.txt", KWS_EN_BASE + "tokens.txt",
                 "fd2ded4050a55d2b1578870ba8697d02371980217806b7558bd0a5cc60f3ba53", 5006L),
+        ),
+        Id.WHISPER to listOf(
+            Item("encoder.int8.onnx", WHISPER_BASE + "base-encoder.int8.onnx",
+                "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11", 29120534L),
+            Item("decoder.int8.onnx", WHISPER_BASE + "base-decoder.int8.onnx",
+                "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d", 130672026L),
+            Item("tokens.txt", WHISPER_BASE + "base-tokens.txt",
+                "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126", 816730L),
         ),
         Id.PARAKEET to listOf(
             Item("encoder.int8.onnx", PARAKEET_BASE + "encoder.int8.onnx",

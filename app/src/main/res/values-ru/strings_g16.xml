@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Слияние</string>
     <string name="g16_game_dice">Гонка костей</string>
     <string name="g16_game_hack">Взлом</string>
+    <string name="g16_game_breach">Вторжение</string>
     <string name="g16_game_snake">Нейрокабель</string>
     <string name="g16_game_lights">Блэкаут</string>
     <string name="g16_game_hangman">Виселица</string>
@@ -29,4 +30,6 @@
     <string name="g16_game_breakout">Разбей стену</string>
     <string name="g16_game_flap">Неоновый полёт</string>
     <string name="g16_game_sudoku">Мини-судоку</string>
+    <!-- 1.17: Cobalto, the cyberpunk RPG -->
+    <string name="g16_game_rpg">Кобальт</string>
 </resources>
