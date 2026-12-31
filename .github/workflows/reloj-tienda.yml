@@ -7,13 +7,15 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-kkjepc]
-    paths: ['.github/workflows/reloj-tienda.yml']
+    paths: ['.github/workflows/reloj-tienda.yml', 'tools/ci/wear-shots-store.sh']
 
 permissions:
   contents: write
 
 jobs:
   paquete:
+    # solo si el mensaje del commit trae [paquete]: así volver a sacar capturas no rehace el borrador del AAB
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[paquete]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
