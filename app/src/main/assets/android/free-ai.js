@@ -37,6 +37,7 @@ const FIRST_WORD_MS = 5000; // no first word by then from one that doesn't think
 const FIRST_WORD_THINKS_MS = 20000; // the others think first (5-18 s): cut at 7 or 12 s, she started over with another just as slow
 const FIRST_WORD_LAST_MS = 30000; // the last one left gets longer
 const MAX_TRIES = 5;
+const TOTAL_MS = 40000; // (1.17.1) all of it, from her message: after this no new AI is tried and the one in flight is cut, so «muy ocupada» comes in under a minute
 const WAIT_OUT_MS = 30000; // every one resting, but one is back within this: she waits for it instead of giving up
 
 const resting = new Map(); // host or host|model -> until (ms)
@@ -137,13 +138,14 @@ function rest(route, status, text) {
 // One answer, streamed: onDelta(piece) as it comes, resolves with all of it.
 // `streamed()` true once words reached her bubble (then a failure can't move to another AI).
 export async function freeChat(fetch, messages, onDelta, signal, { log } = {}) {
+  const began = Date.now();
   try {
     return await turns(fetch, messages, onDelta, signal, log);
   } catch (err) {
     // (a chatty minute: BlockRun takes 10 asks a minute per network) every one rests, but one is back in
     // a few seconds: she waits for it, once, instead of saying she's busy
     const until = freeRestingUntil(hasPicture(messages));
-    if (signal?.aborted || err.started || !until || until - Date.now() > (hasPicture(messages) ? 2 * WAIT_OUT_MS : WAIT_OUT_MS)) throw err; // (a look may wait a minute)
+    if (signal?.aborted || err.started || !until || Date.now() - began > 20000 || until - Date.now() > (hasPicture(messages) ? 2 * WAIT_OUT_MS : WAIT_OUT_MS)) throw err; // (a look may wait a minute)
     log?.(`free: every one resting, waiting ${Math.ceil((until - Date.now()) / 1000)} s for the first back`);
     await new Promise((resolve) => {
       const t = setTimeout(resolve, until - Date.now() + 300);
@@ -173,6 +175,7 @@ function turns(fetch, messages, onDelta, signal, log) {
   // (with her house or the computer's controls in her prompt, the big one first: «tengo frío» may be an order)
   const weight = Math.max(askWeight(messages), messages.some((m) => m.role === 'system' && /\[\[(?:home|do):/.test(m.content)) ? THINK : LIGHT);
   const counts = asksDates(messages); // counting days: the quick one last, even with the big one full
+  const t0 = Date.now();
   const tried = [];
   const running = new Set(); // one, or two while hedged
   let winner = null; // the one whose words reach her bubble
@@ -201,7 +204,7 @@ function turns(fetch, messages, onDelta, signal, log) {
       for (const one of [...running]) if (one !== winner) drop(one);
       if (err) reject(err); else resolve(text);
     };
-    const next = (extra = false) => (tried.length >= MAX_TRIES ? null : order(picture, weight, counts).find((r) => !tried.includes(r)
+    const next = (extra = false) => (tried.length >= MAX_TRIES || (tried.length && Date.now() - t0 >= TOTAL_MS) ? null : order(picture, weight, counts).find((r) => !tried.includes(r)
       && !(extra && (r.single || (r.host === 'blockrun' && !blockrunRoom())))));
     const giveUp = () => finish(lastErr || Object.assign(new Error(picture ? 'no free AI can see right now' : 'every free AI is busy'), { code: picture ? 'novision' : 'busy' }));
 
@@ -210,7 +213,7 @@ function turns(fetch, messages, onDelta, signal, log) {
       const left = order(picture, weight, counts).filter((r) => !tried.includes(r)).length;
       const me = { route, inner: new AbortController(), at: Date.now(), lost: false, started: false, stuck: false, timer: null };
       running.add(me);
-      me.timer = setTimeout(() => { if (!me.started) { me.stuck = true; me.inner.abort(); } }, left ? (route.quick ? FIRST_WORD_MS : FIRST_WORD_THINKS_MS) : FIRST_WORD_LAST_MS);
+      me.timer = setTimeout(() => { if (!me.started) { me.stuck = true; me.inner.abort(); } }, Math.min(left ? (route.quick ? FIRST_WORD_MS : FIRST_WORD_THINKS_MS) : FIRST_WORD_LAST_MS, Math.max(4000, TOTAL_MS - (Date.now() - t0))));
       if (route.single) singleBusy = true;
       if (route.host === 'blockrun') blockrunAsks.push(Date.now());
       let failed = null;

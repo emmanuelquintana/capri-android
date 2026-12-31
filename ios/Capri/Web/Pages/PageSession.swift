@@ -1,3 +1,4 @@
+import CapriCore
 import Foundation
 import OSLog
 import UIKit
@@ -27,8 +28,43 @@ final class PageSession: ObservableObject {
     /// Métodos de dos argumentos que responden al instante con una tabla [arg1][arg2] (o "") y se reenvían a Swift.
     private var lookups: [String: [String: [String: String]]] = [:]
 
+    /// Observadores del teclado (se sueltan con la sesión).
+    private var keyboardTokens: [NSObjectProtocol] = []
+
     init(page: WebPage) {
         self.page = page
+        watchKeyboard()
+    }
+
+    deinit {
+        for token in keyboardTokens { NotificationCenter.default.removeObserver(token) }
+    }
+
+    /// (1.18) Con el teclado arriba, la página web no se encoge sola como en Android: el campo que escribes queda tapado.
+    /// Se agrega un espacio al final de su zona con desplazamiento (el alto del teclado) y se centra el campo; al bajar
+    /// el teclado se quita el espacio. Solo se toca lo que la página ya tiene: no cambia su diseño.
+    private func watchKeyboard() {
+        guard page.bridgeGlobal != nil else { return }
+        let center = NotificationCenter.default
+        keyboardTokens.append(center.addObserver(forName: UIResponder.keyboardDidShowNotification, object: nil, queue: .main) { [weak self] note in
+            let frame = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
+            let height = Int(frame.height.rounded())
+            guard height > 0 else { return }
+            self?.run("""
+            (function(h){var a=document.activeElement;if(!a||a===document.body||a===document.documentElement)return;
+            var old=document.getElementById('capri-kb-pad');if(old)old.remove();
+            var box=a.parentElement;
+            while(box&&box!==document.body){var o=getComputedStyle(box).overflowY;if((o==='auto'||o==='scroll')&&box.scrollHeight>box.clientHeight)break;box=box.parentElement;}
+            if(!box||box===document.body)box=document.body;
+            var pad=document.createElement('div');pad.id='capri-kb-pad';pad.setAttribute('aria-hidden','true');
+            pad.style.cssText='height:'+h+'px;flex:none;pointer-events:none';box.appendChild(pad);
+            setTimeout(function(){try{a.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){a.scrollIntoView();}},120);
+            })(\(height))
+            """)
+        })
+        keyboardTokens.append(center.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { [weak self] _ in
+            self?.run("var p=document.getElementById('capri-kb-pad');if(p)p.remove();")
+        })
     }
 
     /// Nombre del objeto global de la página.
@@ -156,6 +192,8 @@ final class PageSession: ObservableObject {
             MusicPage.setUp(session)
         case .recap:
             RecapPage.setUp(session)
+        case .tool(let name):
+            ToolPages.setUp(session, name: name)
         }
         return session
     }
@@ -202,6 +240,9 @@ enum PageInfo {
             "motion": cfg["motion"] as? String ?? "auto",
             "name": cfg["userName"] as? String ?? "",
             "game": game,
+            // (1.18) «Modo fácil»: a11y.js (la misma página de Android) sube el zoom de la página; pageZoom lo dice en números
+            "easy": EasyMode.isOn,
+            "pageZoom": EasyMode.isOn ? EasyMode.pageZoom : 1.0,
         ]
         for (key, value) in extra {
             out[key] = value

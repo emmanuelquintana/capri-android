@@ -173,6 +173,8 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
 
     private var cloudRestUntil = Date.distantPast
     private var torchOn = false
+    /// (1.18) Lo que va a decir (la respuesta o la frase), para el oído: no se oye a sí misma y mira si acaba en «?».
+    private var spokenNow = ""
 
     init(root: URL, decoder: AudioClipDecoder) {
         self.root = root
@@ -235,6 +237,10 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         // La cara de Cast (CastPage) también sigue la voz, como CastScreen.voice en Android.
         // (1.16.3) «id» también: Tu recap espera a que acabe su frase antes de decir tu nombre.
         NotificationCenter.default.post(name: CastPage.voiceEvent, object: nil, userInfo: ["state": state, "id": id])
+        // (1.18) Conversación seguida e interrumpirla: el oído sabe cuándo ella empieza y acaba de hablar de verdad.
+        if ["VOICE_STARTED", "VOICE_FINISHED", "VOICE_CANCELLED", "VOICE_ERROR"].contains(state) {
+            EarsController.shared.herVoice(state: state, kind: currentKind, text: spokenNow)
+        }
     }
 
     private func begin(_ id: String, source: String, kind: String, info: [String: Any]) {
@@ -290,6 +296,7 @@ final class VoiceSpeaker: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDe
         }
 
         stopCurrent()
+        spokenNow = spoken
 
         if let match = clipFor(lang: lang, clipId: clipId, text: spoken) {
             playClip(id, kind: kind, match: match)

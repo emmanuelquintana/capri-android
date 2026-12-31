@@ -222,12 +222,77 @@ struct YouSettingsView: View {
             }
             .buttonStyle(.plain)
 
+            // Como youPage de Android: «Tu día» (agenda, listas, pagos, hábitos, rutinas) y «Lo que ella guarda».
+            HudLabel(T("Tu día"), color: Hud.paper2)
+            ToolPageEntry(page: "calendar", title: T("Mi agenda"), how: T("Tus eventos y tu calendario por día, y planea tu día."))
+            ToolPageEntry(page: "lists", title: T("Listas"), how: T("Tus listas por voz: di «agrega leche al súper» y ella las guarda, en tu celular y en tu PC."))
+            ToolPageEntry(page: "bills", title: T("Pagos y presupuesto"), how: T("Tus pagos fijos y tu presupuesto por categoría."))
+            ToolPageEntry(page: "habits", title: T("Hábitos"), how: T("Tus hábitos con racha: cuenta lo que haces cada día (agua, ejercicio, lectura…) y di «Capri, tomé un vaso de agua»."))
+            ToolPageEntry(page: "routines", title: T("Rutinas"), how: T("Tus propias rutinas: dices un nombre y ella hace varias cosas seguidas."))
+            // (1.18) Las páginas nuevas de Android: solo se muestran si su archivo está en el bundle.
+            if ToolPages.isBundled("breaks") {
+                ToolPageEntry(page: "breaks", title: T("Pausas activas"), how: T("Te recuerdo de vez en cuando estirarte, tomar agua o caminar un poco."))
+            }
+            if ToolPages.isBundled("breathe") {
+                ToolPageEntry(page: "breathe", title: T("Respirar juntas"), how: T("Respiramos al ritmo de la pantalla. También di «respiremos»."))
+            }
+            if ToolPages.isBundled("cook") {
+                ToolPageEntry(page: "cook", title: T("Cocinar juntas"), how: T("Cocina contigo con las manos libres: paso a paso, según lo que tengas."))
+            }
+            if ToolPages.isBundled("leave") {
+                ToolPageEntry(page: "leave", title: T("Hora de salir"), how: T("Dime tus trayectos y te digo a qué hora tienes que salir."))
+            }
+            if ToolPages.isBundled("meds") {
+                ToolPageEntry(page: "meds", title: T("Medicinas"), how: T("Tus medicinas y sus horas. Solo te recuerdo y cuento lo que queda."))
+            }
+            if ToolPages.isBundled("school") {
+                ToolPageEntry(page: "school", title: T("Escuela"), how: T("Estudiar y preparar trabajos: tarjetas de repaso y tus apuntes."))
+            }
+            // (1.18) Automatizaciones: solo se muestra si su página está en el bundle (como Momentos y Mis widgets).
+            if ToolPages.isBundled("automations") {
+                ToolPageEntry(page: "automations", title: T("Automatizaciones"), how: T("Cuando pase algo, Capri hace lo que elijas. En iPhone solo mientras Capri esté abierta."))
+            }
+
+            // (1.18) Notas de clase y reuniones: solo si su página está en el bundle.
+            if ToolPages.isBundled("meetings") {
+                ToolPageEntry(page: "meetings", title: T("Notas de clase y reuniones"), how: T("Tus notas de clase y reuniones: di «Capri, toma notas de la clase» y las escribo en este aparato, con los pendientes al final. Nada sale de tu aparato."))
+            }
+
+            HudLabel(T("Lo que ella guarda"), color: Hud.paper2)
+            ToolPageEntry(page: "places", title: T("Dónde dejé mis cosas"), how: T("Dónde dejas las cosas, como me lo dijiste. Se queda en este teléfono."))
+            if ToolPages.isBundled("journal") {
+                ToolPageEntry(page: "journal", title: T("Diario"), how: T("Tu diario por voz: di «querido diario, hoy…». Se queda en este teléfono."))
+            }
+            if ToolPages.isBundled("mood") {
+                ToolPageEntry(page: "mood", title: T("Tu ánimo"), how: T("Marca cómo estás hoy con una cara. El mes se ve como un calendario de colores."))
+            }
+            if ToolPages.isBundled("room") {
+                ToolPageEntry(page: "room", title: T("Su cuarto"), how: T("Su espacio: lo decoras, y el clima le pone paraguas o abrigo."))
+            }
+            if ToolPages.isBundled("care") {
+                ToolPageEntry(page: "care", title: T("Cuidar mi dinero"), how: T("Garantías, vencimientos, suscripciones y metas de ahorro."))
+            }
+            if ToolPages.isBundled("friends") {
+                ToolPageEntry(page: "friends", title: T("Amigos"), how: T("Visitas y retos con los amigos de tu Capri."))
+            }
+            if ToolPages.isBundled("stories") {
+                ToolPageEntry(page: "stories", title: T("Cuentos para dormir"), how: T("Ella inventa un cuento y lo lee en voz alta hasta que te duermes."))
+            }
+            // (1.18) Momentos y Mis widgets llegan con la unión de la 1.18: solo se muestran si su página está en el bundle.
+            if ToolPages.isBundled("moments") {
+                ToolPageEntry(page: "moments", title: T("Momentos"), how: T("Los momentos que guardas con ella."))
+            }
+
             NavigationLink {
                 NeuroSettingsPage()
             } label: {
                 SettingsEntryLabel(title: T("Neurodanzas"), how: T("Las neurodanzas que graba para ti."))
             }
             .buttonStyle(.plain)
+
+            if ToolPages.isBundled("widgets") {
+                ToolPageEntry(page: "widgets", title: T("Mis widgets"), how: T("Los widgets de Capri para tu pantalla."))
+            }
 
             NavigationLink {
                 BirthdaySettingsPage()
@@ -267,6 +332,22 @@ struct YouSettingsView: View {
     }
 }
 
+/// Fila de una página propia de Android (ToolPages): abre su hoja por nombre, como el Intent de Android.
+private struct ToolPageEntry: View {
+    let page: String
+    let title: String
+    let how: String
+
+    var body: some View {
+        Button {
+            SettingsKit.open(page)
+        } label: {
+            SettingsEntryLabel(title: title, how: how)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
 /// «Cómo te llama»: el nombre o apodo (userName), hasta 24 letras.
 private struct NameCard: View {
     @ObservedObject private var config = AppConfig.shared
@@ -296,20 +377,10 @@ private struct NameCard: View {
     }
 }
 
-/// Tú › Tu cuenta. La cuenta (Account.kt) depende del inicio de sesión de Android: en iPhone se ve, pero no funciona.
+/// Tú › Tu cuenta: la pantalla completa (cuenta, copia privada, claves y bloqueo) está en Account/AccountSettingsView.swift.
 private struct AccountSettingsPage: View {
     var body: some View {
-        SettingsScreen(title: T("Tu cuenta")) {
-            SettingsCard(frame: Hud.cyan) {
-                SettingsTitle(text: T("Tu cuenta"), color: Hud.cyan)
-                SettingsBody(text: T("Entra y su memoria de ti, tus ajustes, tus clases y tu chat se guardan en la nube: en un teléfono nuevo o al reinstalar, te sigue recordando. Tus claves de IA nunca salen de este teléfono."))
-                SettingsBody(text: T("Sin cuenta"), color: Hud.paper, size: 14)
-                SettingsUnavailable(text: T("La cuenta todavía no está en iPhone. Por ahora tu memoria, tus ajustes y tus clases se quedan en este teléfono."))
-            }
-
-            // (sin cuenta: la copia en ZIP funciona aquí aunque la cuenta no esté)
-            CopyBackupCard()
-        }
+        AccountSettingsView()
     }
 }
 

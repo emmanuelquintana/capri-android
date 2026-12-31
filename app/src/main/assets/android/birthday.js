@@ -121,6 +121,7 @@ export function birthday({ cfg, setConfig }) {
       if (first === 'birthday' && poses.has('party')) setTimeout(() => poses.cue('party', { hold: 8000 }), 8400);
     } else capri.perform?.('victory', capri.towardCenter?.() || 1);
     void c;
+    window.dev?.moments?.recordBirthday?.(year); // (1.18) her album keeps your birthday, once a year (moments.js)
   }
   async function sayParty(who, line) {
     let said = false;

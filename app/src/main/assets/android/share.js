@@ -9,9 +9,11 @@ import { call, on, send } from './native.js';
 import { listenSeconds, videoLink } from './video-core.js'; // (1.14.0) how long a video's sound, and the links to videos
 import { receiptPhoto } from './receipt.js'; // (1.17.0) «foto del ticket»: read on the device, proposed, saved only after your yes
 import { wantsReceipt } from './receipt-core.js';
+// (1.18) the picture of a warranty's ticket: kept on this device only (care.js, care-photo.js)
 import { LIMITS, clip, decodeText } from './longtext.js'; // (1.16.x) a text file's bytes, decoded; a long one kept to DOC_MAX
 import { reader } from './reader.js'; // (1.17.0) a link's page and a voice note, read and told in a few lines
 import { sharedLink } from './page-core.js';
+import { wants as scamWants, armed as scamArmed, asksScam } from './scam-core.js'; // (1.18) «¿esto es estafa?»
 import { lockedLine } from './lock.js'; // (1.17) the app lock
 
 const SAID = {
@@ -200,14 +202,39 @@ export function sharing() {
       // (1.14.0) a link to a video: she can't open it, so she says how to get her to hear it
       const platform = text ? videoLink(text) : '';
       // (1.17.0) a link to an article or a page: the phone opens it and she tells it in a few lines (a video's link goes on below)
+      // (1.18) she was asked «¿esto es estafa?» (or it is said with the text): she looks for signs, never opens it
+      if (got.kind === 'text' && text && scamWants(text)?.check && await read.scam({ text }, app)) return;
+      // (1.18) she was waiting for a recipe (or you shared it with «cocinemos…»): she cooks it with you, never just tells it
+      if (got.kind === 'text' && text && window.dev?.cook?.wants?.(text)) {
+        const cooked = await Promise.resolve(window.dev.cook.fromChat(text)).catch(() => null);
+        if (cooked?.line) return done(app, cooked.line, true);
+      }
       if (got.kind === 'text' && !platform && sharedLink(text) && await read.link(text, app)) return;
       if (platform) say(`${text}\n\n(Note for you, never repeat it: this message holds a link to a video on ${platform === 'other' ? 'a video site' : platform}. You cannot open links or download videos from platforms. React like a friend and tell them in one short line that if they open it, play it and say "escucha este video", you will listen to its audio. ${chat.languageNote()})`);
       else if (text) say(text);
       else if (app) send('appchat:reply', { id: app, text: '…', face: 'aside', ok: false });
       return;
     }
+    // (1.18) a screenshot or photo, after «¿esto es estafa?» (or asked with it): she reads it for signs of a scam
+    if (got.kind === 'image' && got.image && (scamArmed() || asksScam(text))) return void await read.scam({ text, image: got.image }, app);
     // (1.17.0) a receipt: the photo is read on the device and she proposes the expense; nothing is saved without your yes, and the
     // photo goes nowhere (unless her AI must read it and you say so, each time). All of it stays private (not her AI's context, not the account copy)
+    if (got.kind === 'image' && got.image && dev.care?.wantsPhoto?.(text)) {
+      const quote = [SAID[lang].image, text].filter(Boolean).join(': ');
+      const first = await dev.care.attachPhoto(got.image);
+      if (app) {
+        send('appchat:reply', { id: app, text: first.line, face: first.face, ok: true });
+        dev.chatVoice?.say?.(first.line, `app-${app}`);
+      } else {
+        panel.setActions?.([]);
+        panel.chatTurn({ quote, face: 'surprised' });
+        panel.setChatBusy(false);
+        panel.setFace(first.face);
+        panel.stream(first.line, { done: true });
+      }
+      send('chatlog:add', { q: quote, a: first.line, at: Date.now(), c: window.capriConv, p: true });
+      return;
+    }
     if (got.kind === 'image' && got.image && wantsReceipt(text)) {
       const quote = [SAID[lang].image, text].filter(Boolean).join(': ');
       const first = await receiptPhoto({ image: got.image, lang });
@@ -242,7 +269,7 @@ export function sharing() {
       id: window.host.lookPut(got.image),
       persona: chat.lookPersona(),
       history: chat.history.slice(-12, -1),
-      prompt: `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user just shared ${what} with you from another app, like sending it to a friend. React to what's in it as yourself, in a few sentences: what it is, what you think, a joke if it fits; if they asked something about it, answer that. ${chat.languageNote()})${ear}`,
+      prompt: `${text || '(no message, just this)'}\n\n(Note for you, never repeat it: the user just shared ${what} with you from another app, like sending it to a friend. React to what's in it as yourself, in a few sentences: what it is, what you think, a joke if it fits; if they asked something about it, answer that. ${chat.languageNote()})${dev.school?.tutor?.(text, { image: true }) ? ` (Note for you, never repeat it, it replaces the instruction to just react: ${dev.school.tutor(text, { image: true })})` : ''}${ear}`,
     });
     if (chat.turn !== id) return;
     chat.turn = 0;
@@ -331,5 +358,5 @@ export function sharing() {
     }
     return hear({ audio: rec.audio, format: 'wav', quote: `🎧 ${quote}`, text: quote, image: rec.image || '', video });
   }
-  return { hear, song, video: (quote) => song(quote, 'system'), link: (text, app) => read.link(text, app) };
+  return { hear, song, video: (quote) => song(quote, 'system'), link: (text, app) => read.link(text, app), scam: (text, app) => read.scam({ text }, app) };
 }

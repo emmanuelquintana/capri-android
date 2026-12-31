@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arrive_title">Gut angekommen</string>
+    <string name="arrive_how">Wenn du nach dem Weggehen wieder in dein WLAN zu Hause kommst, fragt Capri, ob sie jemandem sagen soll, dass du angekommen bist. Ohne Standort und ohne neue Berechtigung, und sie sendet nie etwas ohne dein Ja. Verbinde dich mit deinem WLAN zu Hause und tippe auf „Dieses WLAN als Zuhause speichern“.</string>
+    <string name="arrive_home_saved">WLAN zu Hause: gespeichert</string>
+    <string name="arrive_home_none">WLAN zu Hause: noch nicht gespeichert</string>
+    <string name="arrive_who_none">noch niemand</string>
+    <string name="arrive_who_is">Bescheid sagen: %1$s</string>
+    <string name="arrive_save_home">Dieses WLAN als Zuhause speichern</string>
+    <string name="arrive_saved">Erledigt. Ich merke, wenn du wieder in dieses WLAN kommst.</string>
+    <string name="arrive_no_wifi">Ich konnte dieses Netz nicht erkennen. Verbinde dich zuerst mit deinem WLAN zu Hause.</string>
+    <string name="arrive_pick_who">Wem soll ich Bescheid sagen?</string>
+    <string name="arrive_who_hint">Name in deinen Kontakten, z. B. Mama</string>
+    <string name="arrive_forget">WLAN zu Hause vergessen</string>
+</resources>

@@ -113,6 +113,7 @@ export function callMode({ lang }) {
   }
 
   on('live:call', ({ on: now } = {}) => {
+    if (now && (window.dev?.practice?.active || window.dev?.school?.active)) return; // (1.18) a practice or study session has the mic: not a call
     if (now && window.capriDictating) return; // (1.17) the mic is open for «Dictar y pulir», not a call
     if (now) start();
     else stop();
@@ -127,7 +128,18 @@ export function callMode({ lang }) {
 
   return {
     get active() { return Boolean(call); },
-    start: () => call_('voice:call', { on: true }).then((ok) => { if (!ok) dev()?.panel?.say({ kind: 'info', face: 'aside', line: K.fixed('busy', L()), quote: '', hold: 6000 }); }).catch(() => {}),
+    start: () => call_('voice:call', { on: true }).then((ok) => {
+      if (!ok) return dev()?.panel?.say({ kind: 'info', face: 'aside', line: K.fixed('busy', L()), quote: '', hold: 6000 });
+      // (1.17.3) a call that shows «En llamada» but can't hear you says why and ends (a phone without the permission or the voice model)
+      setTimeout(async () => {
+        if (!call) return;
+        const why = K.whyDeaf(await call_('voice:callState').catch(() => ''));
+        if (!why || !call) return;
+        dev()?.panel?.say({ kind: 'info', face: 'aside', line: K.fixed(why, L()), quote: '', hold: 9000 });
+        send('voice:say', { id: `call-${Date.now()}`, kind: 'answer', text: K.fixed(why, L()), lang: LOCALES[L()] });
+        setTimeout(() => send('voice:call', { on: false }), 300);
+      }, 4000);
+    }).catch(() => {}),
     hangUp,
     /** what you said in the call: true when it was a hang up (she says bye, the call ends) */
     heard(text) {

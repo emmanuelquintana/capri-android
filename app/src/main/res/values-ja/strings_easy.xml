@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.18) «Modo fácil» y «Descubre a Capri» -->
+<resources>
+    <string name="easy_title">かんたんモード</string>
+    <string name="easy_how">文字を大きくして、必要なボタンだけにします。オフにすればすべて元に戻ります。</string>
+    <string name="easy_talk">カプリと話す</string>
+    <string name="easy_help">ヘルプ</string>
+    <string name="easy_off">通常の画面に戻る</string>
+    <string name="disc_week">今週のカプリ</string>
+    <string name="disc_known">もう使っています</string>
+    <string name="disc_count">%2$d個中%1$d個を試しました</string>
+    <string name="disc_done">カプリが紹介した機能をすべて試しました。すばらしい!</string>
+    <string name="disc_selfcheck_how">カプリがマイク、耳、権限、インターネット、AIを確認し、うまくいかないところの修正を提案します。</string>
+    <string name="disc_recap">あなたのふりかえり</string>
+    <string name="disc_recap_how">カプリと過ごした時間を卒業アルバムのように。いっしょにしたことと、カプリの成長を見られます。</string>
+</resources>

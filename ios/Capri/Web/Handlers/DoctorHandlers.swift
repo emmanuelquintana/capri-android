@@ -11,7 +11,7 @@ enum DoctorHandlers {
     /// Métodos que registra este archivo (se restan de UnsupportedHandlers.names).
     static let handled: Set<String> = [
         "doctor:facts", "doctor:fix", "doctor:fish", "selftest:result",
-        "voice:call", "voice:dictate",
+        "voice:dictate",
         "zen:state", "pilot:state", "sounds:list", "look:changed",
         "appchat:spoken", "pc:cpu",
         // (1.17 candidata 11)
@@ -21,9 +21,7 @@ enum DoctorHandlers {
     /// El último informe de «Probar mi configuración» (selftest:result). Solo lo escribe el puente, en el hilo del puente.
     static var lastSelfTest: [String: Any]?
 
-    /// El modo llamada («llámame» / «cuelga») y el dictado, tal como los pidió la página. iOS no los atiende aparte: el
-    /// oído se pausa con el chat ocupado (EarsController.setChatBusy, desde ChatView), así que aquí solo se recuerda.
-    static var callOn = false
+    /// El dictado, tal como lo pidió la página.
     static var dictateOn = false
 }
 
@@ -45,14 +43,6 @@ func registerDoctorHandlers(_ bridge: CapriBridge) {
     bridge.register("selftest:result") { args in
         DoctorHandlers.lastSelfTest = BridgeArgs.object(args)
         return true
-    }
-
-    // Como Ears.setConversation: devuelve lo que quedó, aquí lo que se pidió (no hay modo llamada en iOS todavía).
-    bridge.register("voice:call") { args in
-        // El oído de iPhone solo atiende cuando dices su nombre: el modo llamada (hablar seguido) aún no existe aquí.
-        // Se responde «no» para que la página lo diga («ahora no puedo») en vez de fingir que empezó.
-        DoctorHandlers.callOn = false
-        return false
     }
 
     // Como Ears.setDictating: true si el dictado quedó encendido.

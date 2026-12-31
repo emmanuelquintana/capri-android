@@ -11,20 +11,24 @@
 import { call } from './native.js';
 import * as K from './initiative-core.js';
 import { lockedLine } from './lock.js'; // (1.17) the app lock
+import * as M from './plans-core.js'; // (1.18) plans you mention in chat: luck the day of, how it went after
+import { readBook } from './calendar-core.js';
+
+const HOUR = 3600 * 1000;
 
 const T = {
-  es: { how: '¿Cómo te fue en «{title}»?', talk: 'Te cuento', later: 'Luego' },
-  en: { how: 'How did “{title}” go?', talk: 'Let me tell you', later: 'Later' },
-  fr: { how: 'Comment s’est passé « {title} » ?', talk: 'Je te raconte', later: 'Plus tard' },
-  pt: { how: 'Como foi «{title}»?', talk: 'Te conto', later: 'Depois' },
-  ru: { how: 'Как прошло «{title}»?', talk: 'Расскажу', later: 'Позже' },
-  vi: { how: '“{title}” thế nào rồi?', talk: 'Mình kể nhé', later: 'Để sau' },
-  ja: { how: '「{title}」はどうだった？', talk: '話すね', later: 'あとで' },
-  de: { how: 'Wie war „{title}“?', talk: 'Ich erzähl’s dir', later: 'Später' },
-  it: { how: 'Com’è andata «{title}»?', talk: 'Te lo racconto', later: 'Dopo' },
+  es: { how: '¿Cómo te fue en «{title}»?', talk: 'Te cuento', later: 'Luego', luck: '¡Mucha suerte con «{title}»! Aquí estoy para lo que quieras.', thanks: 'Gracias' },
+  en: { how: 'How did “{title}” go?', talk: 'Let me tell you', later: 'Later', luck: 'Good luck with “{title}”! I’m here if you need me.', thanks: 'Thanks' },
+  fr: { how: 'Comment s’est passé « {title} » ?', talk: 'Je te raconte', later: 'Plus tard', luck: 'Bonne chance pour « {title} » ! Je suis là si tu as besoin de moi.', thanks: 'Merci' },
+  pt: { how: 'Como foi «{title}»?', talk: 'Te conto', later: 'Depois', luck: 'Boa sorte com «{title}»! Estou aqui para o que precisar.', thanks: 'Obrigada' },
+  ru: { how: 'Как прошло «{title}»?', talk: 'Расскажу', later: 'Позже', luck: 'Удачи с «{title}»! Я рядом, если что-нибудь понадобится.', thanks: 'Спасибо' },
+  vi: { how: '“{title}” thế nào rồi?', talk: 'Mình kể nhé', later: 'Để sau', luck: 'Chúc bạn may mắn với “{title}”! Mình luôn ở đây nếu bạn cần.', thanks: 'Cảm ơn' },
+  ja: { how: '「{title}」はどうだった？', talk: '話すね', later: 'あとで', luck: '「{title}」がんばってね！必要なときはいつでもそばにいるよ。', thanks: 'ありがとう' },
+  de: { how: 'Wie war „{title}“?', talk: 'Ich erzähl’s dir', later: 'Später', luck: 'Viel Glück bei „{title}“! Ich bin da, wenn du mich brauchst.', thanks: 'Danke' },
+  it: { how: 'Com’è andata «{title}»?', talk: 'Te lo racconto', later: 'Dopo', luck: 'In bocca al lupo con «{title}»! Ci sono se ti serve qualcosa.', thanks: 'Grazie' },
 };
 
-export function initiative({ cfg, setConfig, lang, readMemory, saveMemory }) {
+export function initiative({ cfg, setConfig, lang, readMemory, saveMemory, soonList = () => [] }) {
   const dev = window.dev;
   const { capri, panel, chat } = dev || {};
   if (!capri || !panel || !chat) return null;
@@ -34,7 +38,7 @@ export function initiative({ cfg, setConfig, lang, readMemory, saveMemory }) {
 
   const free = () => !capri.hidden && !capri.stowed && !capri.dormant && !capri.busy && !chat.open && !chat.turn && !panel.current
     && !dev.wardrobe?.isOpen && !cfg().gamer && !cfg().streaming && cfg().perfMode !== 'lite' && !window.capriSaving
-    && !dev.focus?.on() && !dev.callmode?.active
+    && !dev.focus?.on() && !dev.callmode?.active && !window.capriCooking // (1.18) no nags while she cooks with you && !window.capriPracticing // (1.18) no nags while she practices with you
     && !lockedLine(); // (1.17) locked: she asks nothing from your memory or calendar
 
   const ask = (line, key) => {
@@ -56,9 +60,55 @@ export function initiative({ cfg, setConfig, lang, readMemory, saveMemory }) {
     });
   };
 
+  // (1.18) the plans you mentioned (plans.js) and the events of your own agenda; never throws
+  const soon = () => {
+    try {
+      const list = soonList();
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  };
+  const ownEvents = () => {
+    try {
+      return readBook(localStorage.getItem('capri.calendar')).events;
+    } catch {
+      return [];
+    }
+  };
+
+  // (1.18) «¡Mucha suerte!»: she wishes you luck the day of a plan. Her line only, no chat opened, no AI.
+  const wish = (line, key) => {
+    setConfig({ initiativeAt: Date.now() });
+    saveMemory({ asked: K.KEEP(done(), key) }); // once per plan, whatever you answer
+    capri.perform?.('hop');
+    const t = T[lang()] || T.en;
+    panel.say({ kind: 'done', face: 'happy', line, hold: 20000, actions: [{ id: 'ok', label: t.thanks, primary: true }] });
+  };
+
+  // (1.18) the luck check, before the gap gate: 7:00 to 21:59, 3 h after her last word, and only a wish of luck
+  async function luckTick(now) {
+    const hour = new Date(now).getHours();
+    if (level() === 'off' || hour < 7 || hour > 21 || now - (Number(cfg().initiativeAt) || 0) < 3 * HOUR || !free()) return false;
+    const p = [M.pick(soon(), done(), now), M.pickBook(ownEvents(), done(), now)].find((x) => x?.kind === 'luck');
+    if (!p) return false;
+    busy = true;
+    try {
+      // zen mode (Zen.kt): she doesn't talk on her own, not even to wish you luck
+      const zen = await call('zen:state').catch(() => null);
+      if (zen?.on || !free()) return false;
+      const t = T[lang()] || T.en;
+      wish(t.luck.replace('{title}', p.m.title), p.key);
+      return true;
+    } finally {
+      busy = false;
+    }
+  }
+
   async function tick() {
     if (busy || document.hidden || level() === 'off') return;
     const now = Date.now();
+    if (await luckTick(now)) return;
     if (!K.due({ level: level(), now, last: Number(cfg().initiativeAt) || 0, hour: new Date(now).getHours() }) || !free()) return;
     busy = true;
     try {
@@ -73,6 +123,9 @@ export function initiative({ cfg, setConfig, lang, readMemory, saveMemory }) {
         const title = event.title.replace(/\s+/g, ' ').trim().slice(0, 50);
         return ask(t.how.replace('{title}', title), K.eventKey(event));
       }
+      // 1b. (1.18) a plan you mentioned, or your own agenda: how did it go (its luck was wished above, if it was due)
+      const how = [M.pick(soon(), done(), now), M.pickBook(ownEvents(), done(), now)].find((x) => x?.kind === 'how');
+      if (how) return ask(t.how.replace('{title}', how.m.title), how.key);
       // 2. what she remembers: one small question to her AI, at most every ~20 h
       if (cfg().longMemory === false || ['claude'].includes(cfg().provider)) return;
       if (!K.aiDue(now, Number(cfg().initiativeAiAt) || 0)) return;

@@ -285,8 +285,11 @@ object CapriVoice {
         cancel.set(false)
         // (1.12.0) a cut connection goes on from where it was, a few times, before it gives up
         var tries = 0
+        var dropped = false
         while (true) {
             var have = if (part.length() <= pack.bytes) part.length() else 0L.also { part.delete() }
+            // (1.17.1, «error 416»): a part that is already whole is not asked for again, it goes straight to the check
+            if (ResumePlan.start(have, pack.bytes) == ResumePlan.Start.WHOLE) break
             try {
                 val conn = (URL("$CHANNEL/${pack.file}").openConnection() as HttpURLConnection).apply {
                     connectTimeout = 15000
@@ -295,7 +298,17 @@ object CapriVoice {
                 }
                 try {
                     val code = conn.responseCode
-                    if (code == 200) have = 0L else require(code == 206) { "HTTP $code" }
+                    when (ResumePlan.reply(code, have, pack.bytes, dropped)) {
+                        ResumePlan.Reply.RESTART -> have = 0L
+                        ResumePlan.Reply.APPEND -> {}
+                        ResumePlan.Reply.WHOLE -> break
+                        ResumePlan.Reply.DROP -> {
+                            // the server no longer has that point (another pack size): start over once
+                            Diag.add("I", "voice download: HTTP 416, part dropped and started again")
+                            part.delete(); dropped = true; continue
+                        }
+                        ResumePlan.Reply.FAIL -> error("HTTP $code")
+                    }
                     conn.inputStream.use { input ->
                         java.io.FileOutputStream(part, have > 0).use { out ->
                             val buf = ByteArray(64 * 1024)

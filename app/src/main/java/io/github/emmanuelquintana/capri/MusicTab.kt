@@ -151,6 +151,10 @@ class MusicTab(private val activity: Activity) {
     }
 
     private inner class Bridge {
+    /** (1.18) Betas only: «acceso maestro» (master.js). The public/Play build never says yes. */
+    @JavascriptInterface
+    fun beta(): Boolean = Beta.isBetaBuild()
+
         @JavascriptInterface
         fun info(): String = JSONObject()
             .put("lang", Lang.current(activity))

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="automations_title">Автоматизации</string>
+    <string name="p_automations_how">Когда что-то происходит (наушники, зарядка, батарея, время), Capri делает то, что ты выбрал(а).</string>
+</resources>

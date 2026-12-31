@@ -254,6 +254,8 @@ export class Reminders {
     this.save();
     // (1.17.0) a habit's reminder: «ya lo hice» also counts it in the habit (this is still only what it insisted on)
     if (r.habit) globalThis.window?.dev?.habits?.logFromReminder(r.habit);
+    // (1.18) a medicine's reminder: «ya lo hice» logs that dose (meds.js; it never counts one twice)
+    if (r.med) { const l = globalThis.window?.dev?.meds?.logFromReminder(r.med, r.slot); if (l) try { globalThis.window?.dev?.panel?.say({ kind: 'info', face: 'smug', line: l, hold: 6000 }); } catch { /* no panel */ } }
     return d;
   }
 

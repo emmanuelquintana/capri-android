@@ -40,6 +40,8 @@ class Ui(private val a: Activity) {
     val body: Typeface = Compat.font(a, R.font.chakrapetch_semibold, Typeface.DEFAULT)
     val mono: Typeface = Compat.font(a, R.font.jetbrains_mono, Typeface.MONOSPACE)
     private val density = a.resources.displayMetrics.density
+    /** (1.18) «Modo fácil»: every text is bigger and the buttons taller while it is on (Easy.kt). Read once per screen: turning it on restarts the screen. */
+    val easy: Boolean = Easy.on(a)
     private val main = Handler(Looper.getMainLooper())
 
     fun dp(v: Float) = v * density
@@ -47,7 +49,7 @@ class Ui(private val a: Activity) {
 
     fun text(t: CharSequence, size: Float, color: Int, face: Typeface = body) = TextView(a).apply {
         text = t
-        textSize = size
+        textSize = Easy.scaled(size, easy)
         setTextColor(color)
         typeface = face
         // (1.17, accesibilidad) a row's «›» / «▸» / «▾» is decoration (the row itself is the button): a screen reader would say
@@ -132,7 +134,7 @@ class Ui(private val a: Activity) {
                 setPadding(dpi(12), dpi(10), dpi(12), dpi(10))
             }
         }
-        minimumHeight = dpi(if (kind == Kind.MAIN) 52 else 44) // (1.17) a thumb-sized target, even the small outlined ones
+        minimumHeight = dpi(Easy.taller(if (kind == Kind.MAIN) 52 else 44, easy)) // (1.17) a thumb-sized target, even the small outlined ones
         // (1.17, accesibilidad) a screen reader says "button" (it is a text view that draws like one)
         accessibilityDelegate = object : View.AccessibilityDelegate() {
             override fun onInitializeAccessibilityNodeInfo(host: View, info: android.view.accessibility.AccessibilityNodeInfo) {

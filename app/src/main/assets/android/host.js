@@ -31,17 +31,34 @@ import { Notes } from './notes.js';
 import './wink.js'; // what she says, also in her notification
 import { followTurns } from './turn.js';
 import { listen, callFromText, clockFromText, routineStep, routineKnows } from './listen.js';
-import { routines } from './routines.js'; // (1.17.0) your own routines by name
+import { routines, loadRoutines } from './routines.js'; // (1.17.0) your own routines by name
+import { automations } from './automations.js'; // (1.18.0, Emma: «automatizaciones con tu voz») «cuando conecte los audífonos, pon mi música»
+import { nameKey } from './routines-core.js';
+import { meds } from './meds.js'; // (1.18) your medicines: schedules, pills left, when to buy more (kept on this phone)
+import { leave } from './leave.js'; // (1.18) «¿a qué hora salgo?»: your trip times, an estimate with no live traffic
+import { breaks } from './breaks.js'; // (1.18) active breaks: stretch, water, rest your eyes (off until you switch it on)
 import { habits } from './habits.js'; // (1.17.0) your habits with streaks: «tomé un vaso de agua» (kept on this phone)
+import { room } from './room.js'; // (1.18) her room: decoration, weather clothes and what the days together open (room.html)
+import { journal } from './journal.js'; // (1.18) Diario por voz: «querido diario, hoy…» (kept on this phone)
+import { mood } from './mood.js'; // (1.18) Tu ánimo: one mood tap a day, kept on this phone
+import { breathe } from './breathe.js'; // (1.18) Respirar juntas: «respiremos», «tengo ansiedad»
+import { stories } from './stories.js'; // (1.18) Cuentos para dormir: «cuéntame un cuento para dormir»
+import { moments } from './moments.js'; // (1.18) special dates, days together and the album: «guarda este momento» (kept on this phone)
+import { friends } from './friends.js'; // (1.18) la Capri de un amigo te visita un rato y retos en los minijuegos, por código sin servidor (friends.html)
 import { initLists, restoreRaw as restoreListsRaw } from './lists.js'; // (1.17) «agrega leche al súper»: your lists (the account copy, the PC by the link)
-import { bills, saveBills } from './bills.js'; // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
+import { bills, saveBills } from './bills.js';
+import { care } from './care.js'; // (1.18) savings goals, warranties and subscriptions: all on the device // (1.17.0) «Netflix cobra 199 cada mes el día 5»: fixed payments and their warnings, all on the device
 import { addFixed } from './expenses.js'; // (1.17.0) a fixed payment that charged goes into the expense book (once)
 import { calendarMode, restoreRaw as restoreCalendarRaw } from './calendar.js';
+import { initSchool } from './school.js'; // (1.18) tarjetas, tutora, ensayos, entrevista y proyectos (school.js)
+import { practice } from './practice.js'; // (1.18) «practiquemos inglés»: a practice session with her, in the language you learn (practice.js)
+import { errands } from './errand.js'; // (1.18) «prepárame para mañana»: your day gathered, the steps proposed, done after your «sí» (errand.js)
 import { createUndo } from './undo.js'; // (1.17 «Deshacer») takes back what she saved (expenses, lists, agenda, payments, habits, places, routines, reminders) // (1.17.0) «ponme dentista el jueves a las 5», «planea mi día», «Mi agenda»: tu agenda, solo en este aparato
 import { tweak } from './phone-tweaks.js';
 import { iconMode } from './icon.js';
 import { floatMode } from './float.js';
 import { longMemory } from './memory.js';
+import { plans } from './plans.js'; // (1.18) plans you mention in chat: remembered, wished luck, asked how it went
 import { initiative } from './initiative.js'; // (1.17) she asks about real things in your life
 import { forgetPatch, addPatch, editPatch } from './memory-core.js'; // (1.17) editing what she remembers
 import { phoneCare } from './phone-care.js';
@@ -62,6 +79,7 @@ import { reading } from './reading.js';
 import { home } from './home.js'; // (1.14.0) her house: the lights, the AC… by voice (Home Assistant)
 import * as imageCore from './image-core.js'; // (1.17.0) pictures from chat (image.js)
 import { minecraft } from './minecraft.js'; // (1.14.0) a Minecraft addon, made from a sentence (minecraft-core.js)
+import { widgets } from './widgets.js'; // (1.18) «Widgets a tu medida»: a widget made from a sentence (widgets-core.js), kept in your account copy
 import { textureMaker } from './texture.js'; // (1.17.x) a Minecraft texture, drawn as PNG (texture-core.js); the addons use it too
 import { petting } from './petting.js'; // (1.17) petted: one finger on her head, two, or two taps
 import { community } from './community.js'; // (1.13.0) pronouns, personalities, pets, pause… (shared with the PC app)
@@ -80,10 +98,21 @@ import { checkIn } from './checkin.js';
 import { typing } from './typing.js';
 import { appChat } from './appchat.js';
 import { callMode } from './callmode.js'; // (1.17) modo llamada
+import { arrive } from './arrive.js'; // (1.18) «Llegué bien»: back on your home Wi-Fi, she offers to tell someone
+import { carMode } from './carmode.js'; // (1.18) modo coche: the car's Bluetooth, her messages and replies
+import { initCook } from './cook.js'; // (1.18) «cocinemos tacos», «¿qué cocino?»: she cooks with you step by step, hands free
+import { interpreter } from './interpreter.js'; // (1.18) modo intérprete: she translates between you and another person, by turns
+import { followUp } from './followup.js'; // (1.18) conversación seguida: «Te sigo escuchando» while her ears wait for your next words
 import { sleepMode } from './sleep.js';
 import { words as remindWords, labelOf as remindLabel, INSIST_DEFAULT } from './reminders-plus-core.js'; // (1.17) repeating and insisting reminders
 import { missedMode } from './missed.js';
+import { vipMode } from './vip.js'; // (1.18) «Personas importantes»
+import { creatorMode } from './creator.js'; // (1.18) «Ideas para videos»: ideas, títulos y guiones con el estilo de tu canal
+import { subtitlesMode } from './subtitles.js'; // (1.18) «Subtítulos»: el sonido de un video que eliges, en .srt y .vtt
+import { gameSession } from './gamesession.js'; // (1.18) «Resumen de partida»: how long, how hot, how much battery, when gamer mode ends
+import { parcelsMode } from './parcels.js'; // (1.18) «seguir mis paquetes»: shipping notices, a status list on the phone (optional)
 import { mailReplyMode } from './mail-reply.js'; // (1.17.0) «contesta ese correo»: a draft in your mail app, sent only with your yes
+import { initMeeting } from './meeting.js'; // (1.18) «toma notas de la clase»: local notes, always-visible recording bar
 import { dictateMode } from './dictate.js'; // (1.17.0) «dicta un mensaje»: she gives it back well written
 import { zenMode } from './zen.js';
 import { reactMode } from './reactmode.js';
@@ -126,7 +155,7 @@ const DEFAULTS = {
   welcomed: false, assistant: 'auto', linked: false, chatModel: null, provider: 'pollinations', apiKeys: {}, aiFallback: true,
   customUrl: '', claudeCwd: null, userName: '', persona: '', myLines: [], memories: [], claudeMode: 'default',
   claude: true, rest: 'corner', theme: 'nightcity', motion: 'auto', motionAsked: false, render: 'auto', follow: true,
-  jealous: true, closePages: true, reminders: [], remindQuiet: 'wait', snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
+  jealous: true, closePages: true, reminders: [], remindQuiet: 'wait', snoozeMinutes: 10, bond: null, pcReact: true, watchScreen: false, reactMode: false, togetherPace: 'normal', togetherHear: true, neuroAt: 0, lookAsked: false, gamer: false, quietApp: true,
   spontaneous: false, spontaneousEvery: 30, talk: 'normal', location: '',
   // Android
   ollamaHost: '127.0.0.1:11434', // Ollama in Termux on the phone, or your PC's address on your network
@@ -329,7 +358,7 @@ async function loadMemory() {
 }
 function forgetChats() {
   llm.resetClaude();
-  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], mine: [], gone: [], phrases: [], feeling: null, last: null, seen: null });
+  saveMemory({ history: [], convHistory: {}, claude: null, facts: [], mine: [], gone: [], phrases: [], feeling: null, last: null, seen: null, soon: [] });
   sendCommand('forget');
 }
 
@@ -2342,6 +2371,7 @@ const GAMER_LINES = {
   it: { on: ['Modalità gamer. Resto piccola qui, vai a vincere.', 'Modalità gamer attiva. Non ti disturbo, choom.'], off: ['Com’è andata la partita?', 'Modalità gamer disattivata. Hai vinto?'] },
 };
 function gamerMode(on) {
+  window.dev?.gameSession?.gamer(on); // (1.18) «Resumen de partida»
   const dev = window.dev;
   const capri = dev?.capri;
   if (!capri) return;
@@ -2428,13 +2458,16 @@ on('settings:apply', async (p = {}) => {
     const said = (readMemory().history || []).at(-1)?.content;
     let gone = readMemory().gone || [];
     for (const f of readMemory().facts || []) gone = forgetPatch({ gone }, f).gone;
-    saveMemory({ facts: [], mine: [], gone, phrases: [], feeling: null, last: null, seen: said ? String(said).slice(0, 200) : null });
+    saveMemory({ facts: [], mine: [], gone, phrases: [], feeling: null, last: null, soon: [], seen: said ? String(said).slice(0, 200) : null });
   }
   if ('icon' in p) updateConfig({ icon: Boolean(p.icon), ...(p.icon && { visible: true }) });
   // the app's own Vestuario screen (ClosetActivity): what you picked there, on her now
   if (p.wardrobeLook && typeof p.wardrobeLook === 'object') { updateConfig({ look: { ...p.wardrobeLook, mane: 'default', mask: 'default' } }); closet?.apply(); }
   // her voice and ears (the app's Settings › Talk to her; Ears.kt reads them from config.json each time)
   for (const key of ['voiceFilter', 'voicePace']) if (typeof p[key] === 'string') updateConfig({ [key]: p[key] });
+  // (1.18) conversación seguida (how long her ears wait for your next words) and interrumpirla hablando (Ears.kt reads both)
+  if (['off', 'short', 'normal', 'long'].includes(p.followUp)) updateConfig({ followUp: p.followUp });
+  if ('bargeIn' in p) updateConfig({ bargeIn: Boolean(p.bargeIn) });
   if ('cloudEars' in p) updateConfig({ cloudEars: Boolean(p.cloudEars) }); // (1.14.0) Whisper in the cloud with your own key (CloudEar.kt)
   if ('ears2' in p) updateConfig({ ears2: Boolean(p.ears2) }); // (1.14) the optional neural ears (ears2/WakeWordV2.kt), off until you turn them on
   // her accent in each language (Ears.kt: the voice and the ears for it)
@@ -2574,6 +2607,7 @@ ready.then(() => {
     // (1.17, community) gamer mode with her bubbles off: she's only heard (never an answer's, a prompt's or a chat's own panel)
     window.dev.panel.quiet = (msg) => cfg.gamer === true && cfg.gamerBubbles === false && !(msg.chat || msg.actions?.length || msg.report || msg.guide || msg.progress !== undefined);
     longMemory({ cfg: () => cfg, readMemory, saveMemory });
+    const mom = plans({ cfg: () => cfg, readMemory, saveMemory }); // (1.18) the plans you mentioned (memory.json's soon)
     phoneCare({ cfg: () => cfg });
     window.dev.focus = focusMode(); // (Agenda.kt) her quiet while a focus block runs (moods.js, voicelines.js, spontaneous)
     // (1.17) her sleep mode, her zen mode or a focus block: a reminder that insists waits for them to end (unless the person chose otherwise)
@@ -2597,6 +2631,12 @@ ready.then(() => {
     reactions({ cfg: () => cfg }); // her reactions to your music, videos, games (react.js)
     window.dev.hearing = hearing(); // she's listening: her sign while you talk to her
     window.dev.callmode = callMode({ lang: () => resolveLang(cfg.lang) }); // (1.17) modo llamada: initiative, no repeats, hang up
+    window.dev.car = carMode({ lang: () => resolveLang(cfg.lang) }); // (1.18) modo coche: reads your messages, takes your reply on «sí»
+    window.dev.arrive = arrive({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // (1.18) «Llegué bien»: only offers; sends nothing alone
+    window.dev.cook = initCook({ lang: () => resolveLang(cfg.lang) }); // (1.18) cocinar juntas y «¿qué cocino?» (cook.js)
+    window.dev.interp = interpreter({ lang: () => resolveLang(cfg.lang) }); // (1.18) modo intérprete: your turns, her translations (listen.js asks it first)
+    on('interp:heard', (e = {}) => window.dev.interp?.heard(e.text, e.lang)); // (iPhone) the phone's own ears hand over what they heard, in the turn's language
+    window.dev.followup = followUp({ lang: () => resolveLang(cfg.lang) }); // (1.18) the follow-up window's pill
     window.dev.agenda = agenda(); // your classes and your calendar: she says her reminder too (Agenda.kt)
     window.dev.circle = () => call('look:circle').catch(() => null); // (1.13.0) «círculo para buscar»: community.js's button
     window.dev.share = sharing(); // pictures, videos, documents and sounds shared with her from other apps (share.js)
@@ -2613,6 +2653,7 @@ ready.then(() => {
     window.dev.reading = reading(window.dev); // (1.12.0) the book you're reading: recaps without spoilers
     window.dev.home = home(window.dev); // (1.14.0) "apaga las luces": Home Assistant, so Alexa, Google Home, Hue… too
     window.dev.minecraft = minecraft(window.dev); // (1.14.0) "hazme un addon de Minecraft": the addon, saved and opened for Minecraft
+    window.dev.widgets = widgets(window.dev, { readMemory, saveMemory }); // (1.18) "hazme un widget con la hora en rosa": your own widgets (widgets.js), synced to the Home screen
     window.dev.texture = textureMaker(window.dev); // (1.17.x) "hazme una textura de espada de fuego": a PNG, and "más roja" for it
     window.dev.clockFromText = clockFromText; // (1.14.0) an alarm or a timer typed in her chat
     window.dev.callFromText = callFromText; // (1.14.0) "llama a mamá" typed in her chat
@@ -2621,7 +2662,7 @@ ready.then(() => {
     chatAsks({ lang: () => resolveLang(cfg.lang) }); // games, history, a message by WhatsApp: done, not asked to her AI
     laser({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // an app uninstalled: her beam
     window.dev.autoDress = autoDress({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she dresses herself
-    window.dev.initiative = initiative({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // (1.17) «¿cómo te fue en el examen?», once per thing
+    window.dev.initiative = initiative({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory, soonList: () => (mom ? mom.list() : []) }); // (1.17) «¿cómo te fue en el examen?», once per thing
     window.dev.checkIn = checkIn({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang), readMemory, saveMemory }); // she asks how you are
     typing({ cfg: () => cfg }); // you type: she lies on top of the keyboard (in a game: on her phone)
     window.dev.twin = twins({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // two of her (two fingers pulled apart)
@@ -2630,11 +2671,34 @@ ready.then(() => {
     appChat({ lang: () => resolveLang(cfg.lang) }); // her chat inside the app (its Chat tab)
     window.dev.sleep = sleepMode({ cfg: () => cfg, lang: () => resolveLang(cfg.lang) }); // she sleeps with you (Sleep.kt)
     window.dev.dictate = dictateMode({ lang: () => resolveLang(cfg.lang) }); // «Dictar y pulir» (1.17)
+    window.dev.meeting = initMeeting({ lang: () => resolveLang(cfg.lang) }); // (1.18) notas de clases y reuniones
     window.dev.missed = missedMode({ lang: () => resolveLang(cfg.lang) }); // «¿qué me perdí?» (1.17, optional)
+    window.dev.vip = vipMode({ lang: () => resolveLang(cfg.lang) }); // «Personas importantes» (1.18, optional: Ajustes › Notificaciones)
+    window.dev.gameSession = gameSession({ lang: () => resolveLang(cfg.lang) }); // «Resumen de partida» (1.18)
+    window.dev.creator = creatorMode({ lang: () => resolveLang(cfg.lang) }); // «Ideas para videos» (1.18)
+    window.dev.subtitles = subtitlesMode({ lang: () => resolveLang(cfg.lang) }); // «Subtítulos» (1.18)
+    window.dev.parcels = parcelsMode({ lang: () => resolveLang(cfg.lang) }); // «Seguir mis paquetes» (1.18, optional: Ajustes › Notificaciones)
     window.dev.mailReply = mailReplyMode({ lang: () => resolveLang(cfg.lang) }); // «Contestar correos» (1.17, optional: Ajustes › Notificaciones)
     window.dev.zen = zenMode({ lang: () => resolveLang(cfg.lang) }); // her focus mode: your unlocks, the apps you leave alone (Zen.kt)
     window.dev.routines = routines({ lang: () => resolveLang(cfg.lang), run: routineStep, knows: routineKnows, openPage: () => send('page:open', { page: 'routines' }) }); // (1.17.0) «Capri, modo estudio»: your steps, one after another
+    // (1.18.0, Emma: «automatizaciones con tu voz») when X happens, do Y: the phone's events come in below (battery, headphones)
+    window.dev.automations = automations({
+      lang: () => resolveLang(cfg.lang), runRoutine: (k) => window.dev.routines.runByKey(k), runSteps: (s, l) => window.dev.routines.runSteps(s, l),
+      knowsRoutine: (k) => loadRoutines().some((r) => nameKey(r.name) === k), knows: routineKnows, openPage: () => send('page:open', { page: 'automations' }),
+    });
+    on('battery:update', (b) => { if (b && typeof b.percent === 'number') window.dev.automations?.fire({ type: 'battery', percent: b.percent, charging: b.charging === true }); });
+    on('audio:headphones', (e) => { if (e) window.dev.automations?.fire({ type: e.connected ? 'headphones' : 'headphones_off', name: e.name }); }); // Kotlin: on transitions only
+    window.dev.meds = meds({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) meds.html
+    window.dev.leave = leave({ lang: () => resolveLang(cfg.lang) }); // (1.18) leave.html
+    window.dev.breaks = breaks({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); window.dev.breaks.start(); // (1.18) breaks.html
     window.dev.habits = habits({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) your habits and streaks (habits.html)
+    window.dev.journal = journal({ lang: () => resolveLang(cfg.lang), openPage: () => send('page:open', { page: 'journal' }) }); // (1.18) your voice diary (journal.html), only on this phone
+    window.dev.mood = mood({ lang: () => resolveLang(cfg.lang) }); // (1.18) your mood, a tap a day (mood.html)
+    window.dev.breathe = breathe({ lang: () => resolveLang(cfg.lang), openPage: () => send('page:open', { page: 'breathe' }) }); // (1.18) breathing together (breathe.html)
+    window.dev.stories = stories({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) bedtime stories that switch themselves off (stories.html)
+    window.dev.moments = moments({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) special dates, days together and the album (moments.html)
+    window.dev.room = room({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) her room, the weather clothes and the unlock heads-ups
+    window.dev.friends = friends({ lang: () => resolveLang(cfg.lang), cfg: () => cfg }); // (1.18) visitas y retos con amigos (friends.html)
     window.dev.lists = initLists({ readMemory, saveMemory, lang: () => resolveLang(cfg.lang), call, on, openPage: () => send('page:open', { page: 'lists' }) }); // (1.17) your lists: window.dev.lists.openItems() is sync
     window.dev.bills = bills({
       lang: () => resolveLang(cfg.lang), notifyHere: false, sync: (list) => send('bills:sync', { list }),
@@ -2648,12 +2712,26 @@ ready.then(() => {
       setInterval(billsCheck, 30 * 60 * 1000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) billsCheck(); });
     }
+    window.dev.care = care({
+      lang: () => resolveLang(cfg.lang), say: (line, face) => window.dev.panel?.say({ kind: 'info', face: face || 'smug', line, hold: 7000 }),
+      openPage: () => send('page:open', { page: 'care' }),
+    }); // (1.18) «quiero juntar 3000 para marzo», «la garantía de la lavadora vence…», «¿qué suscripciones tengo?»: reminders before they end
+    {
+      const careCheck = () => window.dev.care.reconcile(Date.now());
+      setTimeout(careCheck, 20000); // after the reminders are loaded
+      setInterval(careCheck, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) careCheck(); });
+    }
     window.dev.calendar = calendarMode({ lang: () => resolveLang(cfg.lang) }); // (1.17.0) tu agenda: los recordatorios de tus eventos con hora, «qué tengo mañana» (calendar.js)
     // (1.17) «Deshacer»: what she saved by voice or in her chat, taken back once (undo.js); each store is written through its module
     window.dev.undo = createUndo({
       lang: () => resolveLang(cfg.lang),
       restore: { 'capri.lists': (raw) => restoreListsRaw(raw), 'capri.bills': (raw) => saveBills(raw), 'capri.calendar': (raw) => restoreCalendarRaw(raw), after: () => {} },
     });
+    // (1.18) «prepárame para mañana»: after the undo (each step is one of her commands, run through routineStep)
+    window.dev.errands = errands({ lang: () => resolveLang(cfg.lang), run: routineStep, now: () => Date.now() });
+    window.dev.school = initSchool({ lang: () => resolveLang(cfg.lang) }); // (1.18) Estudiar y preparar trabajos (school.js)
+    window.dev.practice = practice({ lang: () => resolveLang(cfg.lang) }); // (1.18) «practiquemos inglés» (practice.js)
     window.dev.reactMode = reactMode({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // she watches your videos with you
     window.dev.neuro = neuroDances({ cfg: () => cfg, setConfig: updateConfig, lang: () => resolveLang(cfg.lang) }); // braindances she records for you
   }, 300);

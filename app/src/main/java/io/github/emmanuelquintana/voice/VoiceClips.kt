@@ -14,6 +14,8 @@ import java.util.zip.ZipFile
 
 private const val maxClipBytes = 1024 * 1024L
 private const val maxPackBytes = 75 * 1024 * 1024L
+/** (1.17.2) was 900: the 9.13.0 packs have 1141 and 1143 phrases, so every install ended as «Failed requirement.» */
+internal const val MAX_PACK_CLIPS = 4000
 private val clipToken = Regex("[a-z0-9_]+(?:[.-][a-z0-9_]+)*")
 private val checksum = Regex("[a-f0-9]{64}")
 private val packId = Regex("capri-clips-(es-MX|en-US)-(demo|production|private-pilot|private-production)")
@@ -46,7 +48,7 @@ class VoiceClipLibrary(directory: File, allowPrivate: Boolean = false) {
         require(manifest.getInt("schemaVersion") == 1 && packId.matches(id) &&
             id == "capri-clips-$language-$scope" && clipToken.matches(manifest.getString("version")))
         val entries = manifest.getJSONArray("clips")
-        require(entries.length() in 1..900)
+        require(entries.length() in 1..MAX_PACK_CLIPS)
         clips = List(entries.length()) { index ->
             val row = entries.getJSONObject(index)
             val clip = VoiceClip(row.getString("id"), row.getString("eventId"), row.getString("language"),

@@ -11,6 +11,12 @@ struct ChatView: View {
     /// Para que el chip se actualice si cambia el proveedor en Ajustes.
     @ObservedObject private var config = AppConfig.shared
     @ObservedObject private var ears = EarsController.shared
+    /// (1.18) La llamada («En llamada» y «Colgar» sobre la barra de entrada; «Llamar» en la cabecera).
+    @ObservedObject private var call = CallModeController.shared
+    /// (1.18, notas de clase) La barra roja «● Grabando · mm:ss · Pausar · Parar» mientras Capri toma notas (MeetingBar.swift).
+    @ObservedObject private var meeting = MeetingRecorder.shared
+    /// (Siri) Lo que piden Siri o los Atajos («Hablar con Capri», «Preguntarle a Capri»), SiriInbox.swift.
+    @ObservedObject private var siri = SiriInbox.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var showCommands = false
     /// 📷: la hoja «Cámara» / «Fotos»; luego la cámara, Fotos o el selector de archivos (📎).
@@ -58,6 +64,14 @@ struct ChatView: View {
                     .padding(.horizontal)
                     .padding(.top, 6)
             }
+            if meeting.active {
+                MeetingBar()
+            }
+            if call.on {
+                callPill
+            } else if ears.followUpOpen {
+                followUpPill
+            }
             inputBar
         }
         .background(Hud.ink.ignoresSafeArea())
@@ -67,6 +81,7 @@ struct ChatView: View {
             ears.setAppLanguage(model.settings.language)
             ears.onHeard = { [weak vm] text in vm?.heard(text) }
             ears.setChatVisible(scenePhase == .active)
+            consumeSiri()
         }
         .onDisappear {
             vm.stopListening()
@@ -75,6 +90,11 @@ struct ChatView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             ears.setChatVisible(phase == .active)
+        }
+        .onChange(of: siri.pending) { _, new in
+            if new != nil {
+                consumeSiri()
+            }
         }
         .onChange(of: vm.isStreaming || vm.isListening) { _, busy in
             ears.setChatBusy(busy)
@@ -206,11 +226,78 @@ struct ChatView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Comandos")
+
+                // (1.18, modo llamada) «Llamar»: abre la llamada (como el botón de llamada de ChatTab.kt).
+                if !call.on {
+                    Button {
+                        if !call.start() {
+                            vm.showNotice(T("Ahorita no puedo abrir la llamada: activa su oído en Ajustes."))
+                        }
+                    } label: {
+                        squareBox(Image(systemName: "phone")
+                            .font(.system(size: 15, weight: .regular))
+                            .foregroundStyle(Hud.yellow))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(T("Llamar"))
+                }
             }
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 10)
+    }
+
+    /// (1.18) «En llamada 02:13» y «Colgar», mientras la llamada está puesta (la pastilla de Android).
+    /// (1.18, conversación seguida) «Te sigo escuchando»: mientras la ventana está abierta, lo que digas va para ella sin su
+    /// nombre. Solo se ve; no se guarda en el chat. Su look es el de la pastilla de la llamada.
+    private var followUpPill: some View {
+        HStack(spacing: 10) {
+            Circle()
+                .fill(Hud.cyan)
+                .frame(width: 8, height: 8)
+            Text(verbatim: T("Te sigo escuchando"))
+                .font(HudFont.mono(12))
+                .foregroundStyle(Hud.paper)
+            Spacer(minLength: 8)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var callPill: some View {
+        HStack(spacing: 10) {
+            Circle()
+                .fill(Hud.green)
+                .frame(width: 8, height: 8)
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                Text(verbatim: "\(T("En llamada")) \(Self.clock(since: call.startedAt, now: context.date))")
+                    .font(HudFont.mono(12))
+                    .foregroundStyle(Hud.paper)
+            }
+            Spacer(minLength: 8)
+            Button {
+                call.hangUp(goodbye: false)
+            } label: {
+                Text(verbatim: T("Colgar"))
+                    .font(HudFont.mono(12))
+                    .foregroundStyle(Hud.ink)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .hudPlate(frame: Hud.red, fill: Hud.red, echo: nil, cut: 6, stroke: 0)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(T("Colgar"))
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+    }
+
+    /// Mm:ss desde que empezó la llamada.
+    private static func clock(since start: Date, now: Date) -> String {
+        let s = max(0, Int(now.timeIntervalSince(start)))
+        return String(format: "%02d:%02d", s / 60, s % 60)
     }
 
     private var faceAvatar: some View {
@@ -251,6 +338,16 @@ struct ChatView: View {
         Task {
             try? await Task.sleep(nanoseconds: 350_000_000)
             open()
+        }
+    }
+
+    /// Toma la petición de Siri o de un atajo (si hay) y la atiende: escuchar o preguntar (ChatViewModel.handleSiri).
+    private func consumeSiri() {
+        guard let request = siri.take() else {
+            return
+        }
+        Task {
+            await vm.handleSiri(request, language: model.settings.language)
         }
     }
 

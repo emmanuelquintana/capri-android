@@ -210,6 +210,7 @@ object Account {
         // (1.15.0) the community effects you added: their recipes (drawn here, no picture to bring back)
         out.put("fx", Skins.fxList(c))
         out.put("anims", Skins.animList(c)) // (1.17) the community animations (their strips come from the store again)
+        out.put("decor", Decor.list(c)) // (1.18) the community decorations for her room (their pictures come from the store again)
         // (1.13.0) your voiceprint, only if you turned that on (Ajustes > Oídos)
         VoiceId.export(c)?.let { out.put("voiceprint", it) }
         return out
@@ -278,6 +279,7 @@ object Account {
         snap.optJSONArray("skins")?.let { Skins.restore(c, it) }
         snap.optJSONArray("fx")?.let { Skins.fxRestore(c, it) } // (1.15.0)
         snap.optJSONArray("anims")?.let { Skins.animRestore(c, it) } // (1.17)
+        snap.optJSONArray("decor")?.let { Decor.restore(c, it) } // (1.18)
         snap.optJSONObject("voiceprint")?.let { runCatching { VoiceId.import(c, it) } }
         runCatching { Agenda.plan(c) }
         prefs(c).edit().putLong("up", maxOf(lastSaved(c), snap.optLong("at"))).apply() // (not offered again)

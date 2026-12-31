@@ -3,6 +3,7 @@ import WidgetKit
 
 // Widgets de Capri para la pantalla de inicio (equivalentes a SleepWidget.kt y PomodoroWidget.kt).
 // Sin AppIntents: los botones son enlaces capri://… que abren la app y hacen la misma acción (Capri/Widgets/WidgetLinks.swift).
+// (1.18) Los widgets a tu medida (CustomWidgets.swift) sí usan AppIntents para elegir su diseño.
 // Estado: UserDefaults del App Group (WidgetShared.swift). Sin App Group, el widget muestra su estado neutro.
 
 @main
@@ -10,13 +11,16 @@ struct CapriWidgetBundle: WidgetBundle {
     var body: some Widget {
         CapriSleepWidget()
         CapriPomodoroWidget()
+        CapriSmallCustomWidget()
+        CapriMediumCustomWidget()
+        CapriLargeCustomWidget()
     }
 }
 
 // MARK: - Lectura del estado compartido
 
 private func sharedDefaults() -> UserDefaults? {
-    UserDefaults(suiteName: WidgetShared.suite)
+    UserDefaults(suiteName: WidgetShared.resolvedSuite)
 }
 
 struct SleepSnapshot {

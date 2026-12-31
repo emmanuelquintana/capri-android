@@ -21,6 +21,7 @@
     <string name="g16_game_merge">Слияние</string>
     <string name="g16_game_dice">Гонка костей</string>
     <string name="g16_game_hack">Взлом</string>
+    <string name="g16_game_breach">Вторжение</string>
     <string name="g16_game_snake">Нейрокабель</string>
     <string name="g16_game_lights">Блэкаут</string>
     <string name="g16_game_hangman">Виселица</string>

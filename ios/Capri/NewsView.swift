@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 import UIKit
 
@@ -18,6 +19,8 @@ struct NewsView: View {
     @State private var showAllTips = false
     /// (1.17) La comunidad plegada al final de Inicio.
     @State private var showCommunity = false
+    /// (1.18) «Modo fácil» (EasyMode.swift): con él encendido, Inicio deja tres botones grandes y oculta algunos bloques.
+    @AppStorage(EasyMode.key) private var easy = false
 
     private let donateURL = URL(string: "https://paypal.me/Joseemmanuelq")!
     private let coffeeURL = URL(string: "https://buymeacoffee.com/capri_emma")!
@@ -36,38 +39,54 @@ struct NewsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     header
+                    // (1.18) «Modo fácil»: arriba de todo lo que se queda, tres botones grandes (como easyHome() en Android)
+                    if easy {
+                        easyButtons
+                    }
                     // (1.16.3, Emma) Tu recap, justo bajo la cabecera: lo primero que se pulsa (como en Android)
-                    Button(RecapText.text(.button).uppercased() + " ›") {
-                        AppNavigator.shared.open("recap", extra: [:])
+                    if EasyMode.homeKeeps("recap", on: easy) {
+                        Button(RecapText.text(.button).uppercased() + " ›") {
+                            AppNavigator.shared.open("recap", extra: [:])
+                        }
+                        .buttonStyle(HudButtonStyle(.main))
+                        .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(HudButtonStyle(.main))
-                    .frame(maxWidth: .infinity)
                     // (1.17) Descubre: lo que Capri puede hacer, tres consejos al día (ocho en total)
-                    discoverCard
-                    commandsCard
-                    memoriesCard
-
-                    // Igual que la búsqueda de «voz» (pestaña Ajustes).
-                    Button("¿CÓMO LE PONGO SU VOZ?") {
-                        go(4)
+                    if !easy { discoverCard }
+                    if EasyMode.homeKeeps("commands", on: easy) {
+                        commandsCard
                     }
-                    .buttonStyle(HudButtonStyle(.line))
-                    .frame(maxWidth: .infinity)
+                    if !easy {
+                        memoriesCard
+
+                        // Igual que la búsqueda de «voz» (pestaña Ajustes).
+                        Button(T("¿Cómo le pongo su voz?").uppercased()) {
+                            go(4)
+                        }
+                        .buttonStyle(HudButtonStyle(.line))
+                        .frame(maxWidth: .infinity)
+                    }
 
                     // Actualizaciones, recorrido y lo nuevo por versión
                     UpdateBanner()
-                    #if !STORE
-                    versionCard
-                    #endif
-                    Button("VER LO NUEVO (RECORRIDO)") {
-                        if let newest = releases.first?.id { openReleases.insert(newest) }
+                    // (1.18) Esta semana en Capri: una cosa que aún no has probado (Discover.swift), sin avisos
+                    DiscoverCard()
+                    if !easy {
+                        #if !STORE
+                        versionCard
+                        #endif
+                        Button(T("Ver lo nuevo (recorrido)").uppercased()) {
+                            if let newest = releases.first?.id { openReleases.insert(newest) }
+                        }
+                        .buttonStyle(HudButtonStyle(.line))
+                        .frame(maxWidth: .infinity)
+                        NewsReleaseList(releases: releases, openReleases: $openReleases)
                     }
-                    .buttonStyle(HudButtonStyle(.line))
-                    .frame(maxWidth: .infinity)
-                    NewsReleaseList(releases: releases, openReleases: $openReleases)
 
                     // (1.17) la comunidad, plegada en una sola tarjeta al final: Discord, donar, TikTok y X
-                    communitySection
+                    if EasyMode.homeKeeps("community", on: easy) {
+                        communitySection
+                    }
 
                     licenseLink
                 }
@@ -85,6 +104,35 @@ struct NewsView: View {
         .sheet(isPresented: $showLicense) {
             NewsLicenseView()
         }
+    }
+
+    // MARK: - Modo fácil
+
+    /// (1.18) «Modo fácil»: tres botones grandes (Android easyHome()): hablar con Capri, la ayuda (el recorrido de lo nuevo)
+    /// y volver a la app completa. Los textos son los de Android (easy_talk, easy_help, easy_off).
+    private var easyButtons: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            easyButton(T("Hablar con Capri"), .main) {
+                AppNavigator.shared.requestedTab = .chat
+            }
+            easyButton(T("Ayuda"), .line) {
+                AppNavigator.shared.sheet = .tour
+            }
+            easyButton(T("Volver a la app completa"), .line) {
+                EasyMode.set(false)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Un botón de Inicio en modo fácil: 25 % más alto que los de siempre (el dedo lo encuentra mejor).
+    private func easyButton(_ title: String, _ kind: HudButtonStyle.Kind, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .frame(maxWidth: .infinity, minHeight: 62)
+        }
+        .buttonStyle(HudButtonStyle(kind))
+        .frame(maxWidth: .infinity)
     }
 
     // MARK: - Cabecera
@@ -138,13 +186,13 @@ struct NewsView: View {
 
     private var versionCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HudLabel("ACTUALIZACIONES")
-            Text("Versión \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"). Las versiones nuevas están en las releases del proyecto.")
+            HudLabel(T("Actualizaciones"))
+            Text(String(format: T("Versión %@. Las versiones nuevas están en las releases del proyecto."), Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"))
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
             // (1.15.5) busca en ese momento (sin esperar las 3 horas) y dice qué encontró
-            Button("BUSCAR ACTUALIZACIÓN AHORA ›") {
+            Button(T("Buscar actualización ahora").uppercased() + " ›") {
                 Task { await updates.check(force: true) }
             }
             .buttonStyle(HudButtonStyle(.line))
@@ -161,7 +209,7 @@ struct NewsView: View {
     }
 
     private var licenseLink: some View {
-        Button("Licencia") {
+        Button(T("Licencia")) {
             showLicense = true
         }
         .buttonStyle(.plain)
@@ -176,12 +224,12 @@ struct NewsView: View {
 
     private var commandsCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HudLabel("COMANDOS")
-            Text("Lo que le puedes pedir a Capri: escríbele o dicta en su chat, cambia de traje en Trajes y ajusta el modo bajo consumo y la voz en Ajustes.")
+            HudLabel(T("Comandos"))
+            Text(T("Lo que le puedes pedir a Capri: escríbele o dicta en su chat, cambia de traje en Trajes y ajusta el modo bajo consumo y la voz en Ajustes."))
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("VER TODOS LOS COMANDOS ›") {
+            Button(T("Ver todos los comandos").uppercased() + " ›") {
                 showCommands = true
             }
             .buttonStyle(HudButtonStyle(.green))
@@ -271,7 +319,7 @@ struct NewsView: View {
                 }
             } label: {
                 HStack {
-                    HudLabel("COMUNIDAD", color: Hud.red)
+                    HudLabel(T("Comunidad"), color: Hud.red)
                     Spacer(minLength: 8)
                     Text(showCommunity ? "–" : "+")
                         .font(HudFont.head(20))
@@ -285,7 +333,7 @@ struct NewsView: View {
                     .font(HudFont.body(14))
                     .foregroundStyle(Hud.paper2)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Entrar al Discord ↗") {
+                Button(T("Entrar al Discord") + " ↗") {
                     UIApplication.shared.open(discordURL)
                 }
                 .buttonStyle(HudButtonStyle(.line))
@@ -295,7 +343,7 @@ struct NewsView: View {
                 Button {
                     UIApplication.shared.open(donateURL)
                 } label: {
-                    Label("DONAR", systemImage: "heart")
+                    Label(T("Donar").uppercased(), systemImage: "heart")
                 }
                 .buttonStyle(HudButtonStyle(.green))
                 .frame(maxWidth: .infinity)
@@ -311,12 +359,12 @@ struct NewsView: View {
                 .buttonStyle(HudButtonStyle(.line))
                 .frame(maxWidth: .infinity)
                 #endif
-                Button("Seguir en TikTok ↗") {
+                Button(T("Seguir en TikTok") + " ↗") {
                     UIApplication.shared.open(tiktokURL)
                 }
                 .buttonStyle(HudButtonStyle(.line))
                 .frame(maxWidth: .infinity)
-                Button("Seguir en X (Twitter) ↗") {
+                Button(T("Seguir en X (Twitter)") + " ↗") {
                     UIApplication.shared.open(xURL)
                 }
                 .buttonStyle(HudButtonStyle(.line))
@@ -331,21 +379,21 @@ struct NewsView: View {
     /// Su historial de chat y sus neurodanzas (textos de values-es: p_chatlog_how, p_neuro_how).
     private var memoriesCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HudLabel("HISTORIAL Y NEURODANZAS")
-            Text("Todas tus pláticas con ella.")
+            HudLabel(T("Historial y neurodanzas"))
+            Text(T("Todas tus pláticas con ella."))
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("HISTORIAL ›") {
+            Button(T("Historial").uppercased() + " ›") {
                 AppNavigator.shared.open("chatlog", extra: [:])
             }
             .buttonStyle(HudButtonStyle(.line))
             .frame(maxWidth: .infinity)
-            Text("Las neurodanzas que graba para ti.")
+            Text(T("Las neurodanzas que graba para ti."))
                 .font(HudFont.body(15))
                 .foregroundStyle(Hud.paper2)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("NEURODANZAS ›") {
+            Button(T("Neurodanzas").uppercased() + " ›") {
                 AppNavigator.shared.open("neuro", extra: [:])
             }
             .buttonStyle(HudButtonStyle(.green))
@@ -395,7 +443,7 @@ private struct NewsLicenseView: View {
     private var text: String {
         guard let url = Bundle.main.resourceURL?.appendingPathComponent("assets/capri/LICENSE"),
               let body = try? String(contentsOf: url, encoding: .utf8) else {
-            return "La licencia no está en esta versión de la app."
+            return T("La licencia no está en esta versión de la app.")
         }
         return body
     }
@@ -404,12 +452,12 @@ private struct NewsLicenseView: View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HudLabel("LICENCIA")
+                    HudLabel(T("Licencia"))
                     Text(verbatim: text)
                         .font(HudFont.mono(11))
                         .foregroundStyle(Hud.paper2)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Button("CERRAR") {
+                    Button(T("Cerrar").uppercased()) {
                         dismiss()
                     }
                     .buttonStyle(HudButtonStyle(.line))

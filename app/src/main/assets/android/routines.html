@@ -27,6 +27,7 @@
     .warn { color:#ffcf40; font-size:13px; min-height:1em; }
     #notice { min-height:1.4em; color:var(--m-green); }
     .muted { color:var(--paper-2,#cfcec5); opacity:.85; }
+    [role="status"]:empty { display:none; }
   </style>
 </head>
 <body>
@@ -35,6 +36,7 @@
   <div id="notice" role="status"></div>
   <section id="list"></section>
   <section style="margin-top:22px"><div class="tag" id="examplesTitle"></div><div id="examples" class="chips" style="margin-top:10px"></div></section>
+  <section style="margin-top:26px"><div class="tag" id="storeTitle"></div><div class="actions"><button id="storeOpen" class="btn" type="button" aria-expanded="false" aria-controls="store"></button></div><div id="store" hidden style="margin-top:12px"></div></section>
   <script src="a11y.js"></script>
   <script type="module" src="routines-page.js"></script>
 </body>

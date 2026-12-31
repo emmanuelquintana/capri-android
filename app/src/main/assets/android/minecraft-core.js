@@ -932,6 +932,15 @@ export function build(input, { now, rand, idea } = {}) {
     const root = single ? '' : `${title} ${pack}/`;
     entries.push({ name: `${root}manifest.json`, data: enc.encode(JSON.stringify(manifest, null, 2)) });
   }
+  // every pack gets a pack_icon.png (Minecraft shows a magenta/black «missing texture» square without one): the
+  // addon's first drawn texture, or a gem when it has none
+  const firstPng = paths.find((p) => p.toLowerCase().endsWith('.png') && files[p]?.png);
+  const iconPng = firstPng ? files[firstPng].png : { shape: 'gem', colors: ['#6c5ce7', '#e7c35a'] };
+  for (const pack of Object.keys(packs)) {
+    if (!paths.includes(`${pack}/pack_icon.png`)) {
+      entries.push({ name: single ? 'pack_icon.png' : `${title} ${pack}/pack_icon.png`, data: renderPng(iconPng) });
+    }
+  }
   for (const path of paths) {
     const value = files[path];
     const rest = path.slice(path.indexOf('/') + 1);

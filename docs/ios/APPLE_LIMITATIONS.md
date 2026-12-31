@@ -67,6 +67,7 @@ ventana global que flote sobre apps de terceros. Capri solo puede mostrarse dent
 
 - App Intents permite exponer acciones de Capri a Atajos y a Siri. Sustituye a la pestaña de «acciones» de Android
   (`Actions.kt`), pero sin lanzar otras apps arbitrarias.
+- (1.18) Hecho: «Hablar con Capri» y «Preguntarle a Capri» (Siri, Atajos, botón de acción), ver `docs/ios/SIRI.md`. Sin probar en dispositivo.
 - **Criterio de diseño:** no se documenta un comportamiento de Siri que no se haya probado en dispositivo.
 
 ## Compartir hacia Capri

@@ -108,7 +108,7 @@ struct HomeView: View {
                     .tracking(1.2)
                     .foregroundStyle(Hud.cyan)
                 // La frase completa reserva el tamaño; lo escrito se superpone.
-                Text(line)
+                Text(T(line))
                     .font(HudFont.body(17))
                     .opacity(0)
                     .overlay(alignment: .topLeading) {
@@ -123,10 +123,10 @@ struct HomeView: View {
             .hudPlate(frame: Hud.cyan, fill: Hud.ink2, echo: Hud.red)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Frase de Capri")
-        .accessibilityValue(line)
-        .accessibilityHint("Toca para oír otra frase")
-        .task(id: lineID) { await typeOut(line) }
+        .accessibilityLabel(T("Frase de Capri"))
+        .accessibilityValue(T(line))
+        .accessibilityHint(T("Toca para oír otra frase"))
+        .task(id: lineID) { await typeOut(T(line)) }
     }
 
     /// Escribe la frase letra a letra; con reducir movimiento aparece entera.

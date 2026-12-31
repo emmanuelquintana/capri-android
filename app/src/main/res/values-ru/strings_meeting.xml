@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meeting_channel">Заметки с занятий и встреч</string>
+    <string name="meeting_notify_title">Capri записывает заметку</string>
+    <string name="meeting_notify_text">Записывается только на этом телефоне. Звук не сохраняется.</string>
+    <string name="meeting_notify_paused">Пауза: ничего не записывается.</string>
+    <string name="meeting_notify_stop">Стоп</string>
+</resources>

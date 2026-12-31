@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_lockscreen">Écran verrouillé</string>
+    <string name="g_lockscreen_short">Utilise-la avec le téléphone verrouillé</string>
+    <string name="lockscreen_title">Capri sur l\'écran verrouillé</string>
+    <string name="lockscreen_face">Visage de Capri</string>
+    <string name="lockscreen_listening">Je t\'écoute…</string>
+    <string name="lockscreen_thinking">Je réfléchis…</string>
+    <string name="lockscreen_hint">Dis « Hey Capri » et demande. La musique, le volume, les minuteurs, l\'heure et la météo marchent téléphone verrouillé. Les messages, l\'agenda, le courrier, les dépenses et ton historique attendent que tu déverrouilles.</string>
+    <string name="lockscreen_talk">Parler</string>
+    <string name="lockscreen_unlock">Déverrouiller</string>
+    <string name="lockscreen_close">Fermer</string>
+    <string name="lockscreen_speak">Parle maintenant…</string>
+    <string name="lockscreen_cant">Je ne peux pas écouter maintenant</string>
+    <string name="lockscreen_voice_line">Déverrouille le téléphone et je t\'aide pour ça.</string>
+    <string name="lockscreen_always">L\'afficher à chaque fois que l\'écran verrouillé s\'allume</string>
+    <string name="lockscreen_always_how">Désactivé : elle apparaît quand tu l\'appelles par son nom. Activé : elle est là à chaque fois que l\'écran verrouillé s\'allume (sur le bureau, en charge, sur un support).</string>
+    <string name="lockscreen_need_draw">Capri a besoin de « Afficher par-dessus les autres applis » pour apparaître sur l\'écran verrouillé. Active-le dans les réglages du téléphone.</string>
+    <string name="lockscreen_how">Téléphone verrouillé, Capri affiche son propre écran par-dessus le verrouillage et répond à la voix. Ce qui t\'appartient (messages, agenda, courrier, dépenses, historique, son IA, tes clés) attend que tu déverrouilles ; la musique, le volume, les minuteurs, l\'heure, la météo et ses mouvements marchent comme toujours. Écran éteint, elle n\'écoute pas. Rien n\'est enregistré et aucune nouvelle permission n\'est demandée.</string>
+</resources>

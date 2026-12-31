@@ -1,3 +1,4 @@
+import CapriCore
 import SwiftUI
 
 // Ajustes (Android: settingsPage() de MainActivity.kt). El menú sigue el mismo orden que Android: primero la tarjeta de
@@ -9,13 +10,15 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject private var cfg = AppConfig.shared
+    /// (1.18) «Modo fácil» (EasyMode.swift): el mismo interruptor que el de Android, arriba de los grupos.
+    @AppStorage(EasyMode.key) private var easy = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         HudScreen {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    HudLabel("AJUSTES")
+                    HudLabel(T("Ajustes"))
                         .padding(.top, 12)
 
                     Text(Ui17Text.text(.setIntro))
@@ -27,6 +30,9 @@ struct SettingsView: View {
                         sectionTitle(.secYou)
                         profileCard
                     }
+
+                    // (1.18) Modo fácil: letras más grandes y solo los botones que se necesitan (easy_title, easy_how)
+                    easyCard
 
                     // (1.17) Los siete grupos de Android, en su orden. Cada grupo es una sola placa con filas compactas.
                     group(.secVoice) {
@@ -57,6 +63,9 @@ struct SettingsView: View {
                         row(T("Permisos"),
                             status: T("Lo que puede hacer en tu teléfono"),
                             icon: "checkmark.shield", color: Hud.green, to: PermissionsSettingsView())
+                        row(T("Celular ↔ PC"),
+                            status: T("Manda fotos, enlaces y textos a tu PC por tu Wi-Fi"),
+                            icon: "desktopcomputer", color: Hud.cyan, to: LinkSettingsView())
                         row(T("Rendimiento y teléfono"),
                             status: T("Modo ligero, estadísticas y la bienvenida"),
                             icon: "iphone", color: Hud.yellow, to: PhoneSettingsView())
@@ -107,6 +116,23 @@ struct SettingsView: View {
         }
         .navigationTitle(T("Ajustes"))
         .navigationBarTitleDisplayMode(.inline)
+        // (1.18) la pantalla ya tiene su propio encabezado («// AJUSTES»): la barra del sistema solo ponía el título en
+        // negro sobre fondo oscuro. Se oculta en esta raíz; las pantallas que se abren desde aquí conservan la suya.
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    /// (1.18) «Modo fácil»: el interruptor y su explicación. Al cambiarlo, toda la app se vuelve a dibujar (RootView).
+    private var easyCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HudSettingsToggle(T("Modo fácil"), isOn: $easy)
+            Text(T("Letra más grande y solo los botones que necesitas. Todo sigue ahí cuando lo apagas."))
+                .font(HudFont.body(13))
+                .foregroundStyle(Hud.paper2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .hudPlate(frame: Hud.yellow)
     }
 
     /// Versión de la app (CFBundleShortVersionString) al final de la pantalla.
@@ -121,7 +147,7 @@ struct SettingsView: View {
             YouSettingsView()
         } label: {
             VStack(alignment: .leading, spacing: 6) {
-                Text(cfg.string("userName") ?? "Tu nombre")
+                Text(cfg.string("userName") ?? T("Tu nombre"))
                     .font(HudFont.head(20))
                     .foregroundStyle(Hud.paper)
                     .lineLimit(1)
@@ -303,7 +329,7 @@ struct HudSettingsToggle: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if title != "Activado" {
+            if title != "Activado" && title != T("Activado") {
                 Text(title)
                     .font(HudFont.body(16))
                     .foregroundStyle(Hud.paper)
@@ -371,7 +397,7 @@ struct HudSettingsChoice<Value: Hashable>: View {
                 }
                 .buttonStyle(HudButtonStyle(options[index].1 == selected ? .main : .line))
                 .accessibilityLabel(options[index].0)
-                .accessibilityValue(options[index].1 == selected ? "seleccionada" : "")
+                .accessibilityValue(options[index].1 == selected ? T("seleccionada") : "")
             }
         }
     }

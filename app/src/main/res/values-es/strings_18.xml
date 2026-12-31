@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="followup_title">Conversación seguida</string>
+    <string name="followup_how">Después de que te conteste algo que le dijiste en voz alta, sigue escuchando unos segundos, para que digas lo siguiente sin decir su nombre. Decir «gracias» o «nada» lo cierra.</string>
+    <string name="followup_short">Corta</string>
+    <string name="followup_normal">Normal</string>
+    <string name="followup_long">Larga</string>
+    <string name="bargein_title">Interrumpirla hablando</string>
+    <string name="bargein_how">Mientras habla, di «para», «espera» u «olvídalo» y se calla. Funciona si el teléfono puede cancelar su propia voz; si no, te escucha cuando termina.</string>
+</resources>

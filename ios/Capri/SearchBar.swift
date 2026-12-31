@@ -96,6 +96,11 @@ enum SearchIndex {
 
     /// Busca `query` en el título y el lugar de cada resultado. Ignora mayúsculas y acentos. Máximo 8 resultados;
     /// primero los que nombran la búsqueda en el título.
+    /// Lo que se ve de un lugar: cada parte («Ajustes › Voz») en el idioma de la app.
+    static func shownPlace(_ place: String) -> String {
+        place.components(separatedBy: " › ").map { T($0) }.joined(separator: " › ")
+    }
+
     static func search(_ query: String) -> [SearchHit] {
         let terms = fold(query)
             .split(separator: " ")
@@ -103,7 +108,7 @@ enum SearchIndex {
         guard !terms.isEmpty else { return [] }
 
         let matches = all.filter { hit in
-            let haystack = fold(hit.title + " " + hit.place)
+            let haystack = fold(hit.title + " " + hit.place + " " + T(hit.title) + " " + shownPlace(hit.place))
             return terms.allSatisfy { haystack.contains($0) }
         }
 
@@ -169,7 +174,7 @@ struct CapriSearchBar: View {
 
             ZStack(alignment: .leading) {
                 if query.isEmpty {
-                    Text("Busca cualquier cosa en Capri")
+                    Text(T("Busca cualquier cosa en Capri"))
                         .font(HudFont.body(17))
                         .foregroundStyle(Hud.paper3)
                         .allowsHitTesting(false)
@@ -187,7 +192,7 @@ struct CapriSearchBar: View {
                             select(first)
                         }
                     }
-                    .accessibilityLabel("Busca cualquier cosa en Capri")
+                    .accessibilityLabel(T("Busca cualquier cosa en Capri"))
             }
 
             if !query.isEmpty {
@@ -201,7 +206,7 @@ struct CapriSearchBar: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Borrar búsqueda")
+                .accessibilityLabel(T("Borrar búsqueda"))
             }
         }
         .padding(.vertical, 6)
@@ -211,7 +216,7 @@ struct CapriSearchBar: View {
     private var resultsList: some View {
         VStack(alignment: .leading, spacing: 0) {
             if results.isEmpty {
-                Text("Nada con ese nombre en Capri.")
+                Text(T("Nada con ese nombre en Capri."))
                     .font(HudFont.mono(12))
                     .foregroundStyle(Hud.paper3)
                     .padding(12)
@@ -222,12 +227,12 @@ struct CapriSearchBar: View {
                         select(hit)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(verbatim: hit.title)
+                            Text(verbatim: T(hit.title))
                                 .font(HudFont.body(16))
                                 .foregroundStyle(Hud.paper)
                                 .lineLimit(1)
                             if !hit.place.isEmpty {
-                                Text(verbatim: hit.place.uppercased())
+                                Text(verbatim: SearchIndex.shownPlace(hit.place).uppercased())
                                     .font(HudFont.mono(11))
                                     .tracking(0.8)
                                     .foregroundStyle(Hud.paper3)

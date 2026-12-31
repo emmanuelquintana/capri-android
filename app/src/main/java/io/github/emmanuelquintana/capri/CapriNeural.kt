@@ -962,8 +962,11 @@ object CapriNeural {
             // (1.12.0, community: "error al bajar su voz": "Software caused connection abort") a cut connection
             // (the screen went off, Wi-Fi changed) goes on from where it was, a few times, before it gives up
             var tries = 0
+            var dropped = false
             while (true) {
                 var have = if (part.length() <= m.bytes) part.length() else 0L.also { part.delete() }
+                // (1.17.1, «error 416»): a part that is already whole goes straight to the check
+                if (ResumePlan.start(have, m.bytes) == ResumePlan.Start.WHOLE) break
                 try {
                     val conn = (URL("$SOURCE/${m.name}").openConnection() as HttpURLConnection).apply {
                         connectTimeout = 20_000; readTimeout = 60_000; instanceFollowRedirects = true
@@ -971,7 +974,16 @@ object CapriNeural {
                     }
                     try {
                         val code = conn.responseCode
-                        if (code == 200) have = 0L else require(code == 206) { "HTTP $code" }
+                        when (ResumePlan.reply(code, have, m.bytes, dropped)) {
+                            ResumePlan.Reply.RESTART -> have = 0L
+                            ResumePlan.Reply.APPEND -> {}
+                            ResumePlan.Reply.WHOLE -> break
+                            ResumePlan.Reply.DROP -> {
+                                Diag.add("I", "voice $ID download: HTTP 416, part dropped and started again")
+                                part.delete(); dropped = true; continue
+                            }
+                            ResumePlan.Reply.FAIL -> error("HTTP $code")
+                        }
                         conn.inputStream.use { input ->
                             java.io.FileOutputStream(part, have > 0).use { out ->
                                 val buf = ByteArray(256 * 1024)
