@@ -268,7 +268,7 @@ class HostBridge(private val service: CapriService) {
         "voice:quiet" -> service.getSystemService(android.app.NotificationManager::class.java)
             ?.let { it.currentInterruptionFilter != android.app.NotificationManager.INTERRUPTION_FILTER_ALL } ?: false
         "voice:torch" -> service.ears?.torch(if (obj(args).isNull("on")) null else obj(args).optBoolean("on")) ?: JSONObject.NULL
-        "voice:off" -> Ears.setEnabled(service, false)
+        "voice:off" -> Ears.setEnabled(service, false, "she heard «deja de escuchar»")
         // (1.17) modo llamada: «llámame» / «cuelga» start and end the live conversation (callmode.js); Ears decides if the mic is free
         "voice:call" -> { Ears.setConversation(service, obj(args).optBoolean("on")); Ears.conversation }
         // (1.17.3) what her ears are doing right now (Ears.status): callmode.js ends a call that can't hear you, saying why
