@@ -317,6 +317,11 @@ object FishVoice {
                         // (a timeout, a reset) is tried again twice before the answer is given up; before, it ended the whole answer
                         // and her cloud voice rested, so the next answers came in the phone's voice
                         var attempt = 0
+                        // (1.18.2, community: «dice cosas que no están en el texto») audio far longer than this sentence can take
+                        // has words of its own in it: asked again (up to twice) and the shortest take is the one she says
+                        var again = false
+                        var longTries = 0
+                        var shortest: ByteArray? = null
                         while (true) {
                             try {
                         var h = open(key, body, voiceId)
@@ -343,16 +348,28 @@ object FishVoice {
                                 }
                                 // Fish returns raw 24 kHz PCM16. Buffer one sentence so malformed or clipped audio can
                                 // be rejected before it is heard, including odd tails.
-                                val bytes = h.inputStream.use { VoiceAudioGuard.readPcm16(it, RATE * 2 * 60, live) }
+                                var bytes = h.inputStream.use { VoiceAudioGuard.readPcm16(it, RATE * 2 * 60, live) }
                                 ok = bytes != null // (read to its end: the connection goes back to the pool, no new handshake)
                                 if (bytes == null) return@execute
-                                if (n == 0) Diag.add("I", "voice $ID: first sentence ready in ${android.os.SystemClock.elapsedRealtime() - askedAt} ms (${sentence.length} letters)")
-                                total.set(sentences.size + if (ended) 0 else 1)
-                                ready.put(bytes)
+                                again = false
+                                if (!eleven && VoiceAudioGuard.runsLong(bytes, sentence, speed, RATE)) {
+                                    val keep = shortest
+                                    if (keep == null || bytes.size < keep.size) shortest = bytes
+                                    if (++longTries <= 2) {
+                                        Diag.add("W", "voice $ID: sentence ${n + 1} came out too long (${bytes.size / 2 * 1000L / RATE} ms for ${sentence.length} letters), asking again")
+                                        again = true
+                                    } else bytes = shortest!!
+                                }
+                                if (!again) {
+                                    if (n == 0) Diag.add("I", "voice $ID: first sentence ready in ${android.os.SystemClock.elapsedRealtime() - askedAt} ms (${sentence.length} letters)")
+                                    total.set(sentences.size + if (ended) 0 else 1)
+                                    ready.put(bytes)
+                                }
                             } finally {
                                 active.remove(h)
                                 if (!ok) h.disconnect()
                             }
+                                    if (again) continue
                                     break
                             } catch (e: java.io.IOException) {
                                 if (!live() || ++attempt > 2) throw e

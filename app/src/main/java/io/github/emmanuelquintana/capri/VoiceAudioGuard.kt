@@ -23,6 +23,20 @@ internal object VoiceAudioGuard {
         return pcm
     }
 
+    /**
+     * (1.18.2, community: «dice cosas que no están en el texto») the cloud voice sometimes adds words of its own (it
+     * continues a sample's story) before or after what it was given. Those extra words make the audio longer than any
+     * reading of this text at this speed could be. True when [pcm] (24 kHz mono PCM16, [rate] samples/s) is clearly too
+     * long for [text]. Generous on purpose (slow readers and pauses pass), so it only catches a clear invention.
+     */
+    fun runsLong(pcm: ByteArray, text: String, speed: Double, rate: Int): Boolean {
+        val letters = text.count { it.isLetterOrDigit() }
+        if (letters == 0) return false
+        val seconds = pcm.size / 2.0 / rate
+        val limit = letters / (9.5 * speed.coerceIn(0.5, 2.0)) + 1.2
+        return seconds > limit
+    }
+
     fun safePcm16(pcm: ByteArray): Boolean {
         if (pcm.isEmpty() || pcm.size % 2 != 0) return false
         // Fish was asked for headerless PCM, so common container or error payloads are not audio.
