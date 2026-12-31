@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.18.2
+
+- **🛠️ Correzioni**
+- **«Ehi Capri» non si spegne più in silenzio:** se manca il permesso del microfono, Capri lo spiega, apre le Impostazioni e, al tuo ritorno, si accende da sola.
+- **La sua voce nel cloud (Fish Audio) non si disattiva più da sola** quando ripristini il tuo account da un altro telefono o dal PC, e se dice parole che non erano nel testo, richiede quella frase per farlo accadere meno.
+
 ## 1.18.1
 
 - **🛠️ Correzioni**

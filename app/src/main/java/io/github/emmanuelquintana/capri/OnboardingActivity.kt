@@ -831,10 +831,15 @@ object Permissions {
      * with nothing on the screen: the «Conceder» button looked dead. From the second ask on it opens this app's page in the
      * system settings instead (where the permission can be switched on).
      */
+    /** (1.18.2) Android won't show its prompt again: asked before, and no rationale to show. */
+    fun isBlocked(askedBefore: Boolean, rationale: Boolean) = askedBefore && !rationale
+    fun blocked(a: Activity, permission: String) =
+        isBlocked(a.getSharedPreferences("app", Context.MODE_PRIVATE).getBoolean("asked_$permission", false), a.shouldShowRequestPermissionRationale(permission))
+
     fun ask(a: Activity, permission: String, code: Int) {
         val prefs = a.getSharedPreferences("app", Context.MODE_PRIVATE)
         val key = "asked_$permission"
-        if (prefs.getBoolean(key, false) && !a.shouldShowRequestPermissionRationale(permission)) {
+        if (blocked(a, permission)) {
             runCatching {
                 a.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }

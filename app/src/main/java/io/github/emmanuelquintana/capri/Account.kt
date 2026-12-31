@@ -229,6 +229,9 @@ object Account {
         "musicPkg", "videoPkg", "callOnly", "chatHide", "pausedUntil", "autoDressAt", "streamYoutubeKey",
         // (1.17.0) your fixed payments: this phone only (Bills.kt), never in the account copy
         "bills",
+        // (1.18.2, «el Fish Audio se me quitó de la nada») the switch «voz local o en la nube» is this device's too: a copy
+        // from the PC or another phone with it off silently took her cloud voice away here
+        "voiceCloud",
     )
     private fun local(key: String) = key in LOCAL || key.startsWith("phoneVoice_")
 
@@ -246,6 +249,20 @@ object Account {
 
     private fun type(v: Any) = when (v) { is String -> "s"; is Int -> "i"; is Long -> "l"; is Float -> "f"; is Boolean -> "b"; else -> "s" }
 
+    /**
+     * (1.18.2) Her cloud voice (prefs "fish") is set up per phone: the key never travels, so a copy from another device must not
+     * switch it off, change the service or the model, or swap a voice this phone already has. They only fill in what is empty
+     * (a new phone with no key still gets your choices). True = leave this phone's value as it is.
+     */
+    internal fun keepLocalFish(name: String, key: String, hasLocalKey: Boolean, localValue: String): Boolean {
+        if (name != "prefs.fish") return false
+        return when (key) {
+            "on", "provider", "model" -> hasLocalKey
+            "voice", "elevenVoice" -> localValue.isNotEmpty()
+            else -> false
+        }
+    }
+
     /** Puts a snapshot back on this phone. Her page must be closed (it keeps its own copy and saves over files). */
     fun restore(c: Context, snap: JSONObject) {
         val store = Store(c)
@@ -262,9 +279,12 @@ object Account {
         snap.keys().forEach { k ->
             if (!k.startsWith("prefs.")) return@forEach
             val o = snap.optJSONObject(k) ?: return@forEach
-            val e = c.getSharedPreferences(k.removePrefix("prefs."), Context.MODE_PRIVATE).edit()
+            val sp = c.getSharedPreferences(k.removePrefix("prefs."), Context.MODE_PRIVATE)
+            val e = sp.edit()
+            val hasLocalKey = !sp.getString("key", null).isNullOrEmpty() || !sp.getString("elevenKey", null).isNullOrEmpty()
             o.keys().forEach { key ->
                 val pair = o.optJSONArray(key) ?: return@forEach
+                if (keepLocalFish(k, key, hasLocalKey, if (k == "prefs.fish") sp.getString(key, "").orEmpty() else "")) return@forEach
                 when (pair.optString(0)) {
                     "i" -> e.putInt(key, pair.optInt(1)); "l" -> e.putLong(key, pair.optLong(1))
                     "f" -> e.putFloat(key, pair.optDouble(1).toFloat()); "b" -> e.putBoolean(key, pair.optBoolean(1))

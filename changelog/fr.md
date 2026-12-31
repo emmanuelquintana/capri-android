@@ -2,6 +2,12 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
+## 1.18.2
+
+- **🛠️ Corrections**
+- **« Dis Capri » ne s'éteint plus en silence :** si l'autorisation du micro manque, Capri l'explique, ouvre les Réglages et, à ton retour, s'active toute seule.
+- **Sa voix dans le cloud (Fish Audio) ne se coupe plus toute seule** quand tu restaures ton compte depuis un autre téléphone ou le PC, et si elle dit des mots qui n'étaient pas dans le texte, elle redemande cette phrase pour que ça arrive moins.
+
 ## 1.18.1
 
 - **🛠️ Corrections**

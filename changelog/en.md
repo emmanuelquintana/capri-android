@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.18.2
+
+- **🛠️ Bug fixes**
+- **“Hey Capri” no longer turns itself off silently:** if the microphone permission is missing, Capri explains it, opens Settings and, when you come back, switches itself on.
+- **Her cloud voice (Fish Audio) no longer drops by itself** when you restore your account from another phone or the PC, and if it says words that weren't in the text, it asks for that sentence again so it happens less.
+
 ## 1.18.1
 
 - **🛠️ Bug fixes**

@@ -1008,6 +1008,10 @@ class MainActivity : Activity() {
         // (1.12.2) the language changed while you were away (her own menu): the app in it now
         if (madeIn != null && Lang.get(this) != madeIn) { recreate(); return }
         if (!::ui.isInitialized) return
+        if (voiceAfterSettings) {
+            voiceAfterSettings = false
+            if (Ears.allowed(this) && !Ears.enabled(this)) { wantVoice = false; turnVoiceOn() } else if (!Ears.allowed(this)) wantVoice = false
+        }
         CapriVoice.keepFresh(this) // (1.17) her phrases, current, on their own in the background
         gamesRecentRefresh?.invoke() // (1.17) «Seguir jugando» after coming back from a game
         ui.motionLevel = ui.motionFrom(this) // (1.16) ultra ligero / ligero / her animations: how much the app moves
@@ -1100,6 +1104,8 @@ class MainActivity : Activity() {
     }
 
     private var wantVoice = false
+    /** (1.18.2) the switch was tapped with the microphone blocked and the system's settings page opened: finish on coming back. */
+    private var voiceAfterSettings = false
     private var wantChat = false
     private var chatSession = false
 
@@ -1207,7 +1213,7 @@ class MainActivity : Activity() {
     }
 
     private fun toggleVoice() {
-        if (Ears.enabled(this)) return Ears.setEnabled(this, false).also { refresh() }
+        if (Ears.enabled(this)) return Ears.setEnabled(this, false, "switch").also { refresh() }
         // Los motores locales y sus descargas no dependen del servicio de voz del sistema.
         if (Lang.current(this) !in WakeWord.Models.NAMES && !Ears2.wanted(this) &&
             !Ears.hasPlatformEngine(this)) {
@@ -1216,6 +1222,12 @@ class MainActivity : Activity() {
         }
         if (!Ears.allowed(this)) {
             wantVoice = true
+            // (1.18.2) Android no longer shows its prompt (refused twice, or the system took the permission back): the switch used to
+            // stay off and the app's settings page opened with no word. Now she says why, and turns on by herself when you come back with it allowed.
+            if (Permissions.blocked(this, android.Manifest.permission.RECORD_AUDIO)) {
+                voiceAfterSettings = true
+                Toast.makeText(this, R.string.settings_voice_nomic, Toast.LENGTH_LONG).show()
+            }
             Permissions.ask(this, android.Manifest.permission.RECORD_AUDIO, Permissions.MIC)
             return
         }

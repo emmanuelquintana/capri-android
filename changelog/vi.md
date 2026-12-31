@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.18.2
+
+- **🛠️ Sửa lỗi**
+- **“Này Capri” không còn tự tắt trong im lặng:** nếu thiếu quyền micro, Capri sẽ giải thích, mở Cài đặt và khi bạn quay lại sẽ tự bật.
+- **Giọng đám mây của cô ấy (Fish Audio) không còn tự tắt** khi bạn khôi phục tài khoản từ điện thoại khác hoặc PC, và nếu cô ấy nói những từ không có trong văn bản, câu đó sẽ được yêu cầu lại để giảm tình trạng này.
+
 ## 1.18.1
 
 - **🛠️ Sửa lỗi**
