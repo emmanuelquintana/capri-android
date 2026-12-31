@@ -674,6 +674,7 @@ async function boot() {
     pc.enabled = cfg.pcReact !== false;
     wantsOut = cfg.visible !== false;
     reminders.sync(cfg.reminders); // one may have been cancelled from her menu
+    if (Array.isArray(cfg.medsDone) && cfg.medsDone.length) window.dev?.meds?.drain(cfg.medsDone, () => host.setConfig({ medsDone: [] })); // (1.18) «Ya lo hice» from the notification logs the dose once
     if (Array.isArray(cfg.habitsDone) && cfg.habitsDone.length) window.dev?.habits?.drain(cfg.habitsDone, () => host.setConfig({ habitsDone: [] })); // (1.17) «Ya lo hice» from the notification counts the habit once
     remindQuiet = cfg.remindQuiet === 'always' ? 'always' : 'wait';
     selectedSnoozeMinutes = snoozeMinutes(cfg.snoozeMinutes);

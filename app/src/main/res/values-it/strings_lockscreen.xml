@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_lockscreen">Schermata bloccata</string>
+    <string name="g_lockscreen_short">Usala con il telefono bloccato</string>
+    <string name="lockscreen_title">Capri sulla schermata bloccata</string>
+    <string name="lockscreen_face">Il volto di Capri</string>
+    <string name="lockscreen_listening">Ti ascolto…</string>
+    <string name="lockscreen_thinking">Sto pensando…</string>
+    <string name="lockscreen_hint">Di\' «Ehi Capri» e chiedi. Musica, volume, timer, ora e meteo funzionano a telefono bloccato. Messaggi, agenda, posta, spese e cronologia aspettano che tu sblocchi.</string>
+    <string name="lockscreen_talk">Parla</string>
+    <string name="lockscreen_unlock">Sblocca</string>
+    <string name="lockscreen_close">Chiudi</string>
+    <string name="lockscreen_speak">Parla ora…</string>
+    <string name="lockscreen_cant">Ora non riesco ad ascoltare</string>
+    <string name="lockscreen_voice_line">Sblocca il telefono e ti aiuto con questo.</string>
+    <string name="lockscreen_always">Mostrala ogni volta che si accende la schermata bloccata</string>
+    <string name="lockscreen_always_how">Spento: compare quando la chiami per nome. Acceso: c\'è ogni volta che si accende la schermata bloccata (sulla scrivania, in carica, su un supporto).</string>
+    <string name="lockscreen_need_draw">Capri ha bisogno di «Mostra sopra altre app» per comparire sulla schermata bloccata. Attivalo nelle impostazioni del telefono.</string>
+    <string name="lockscreen_how">A telefono bloccato, Capri mostra una schermata sua sopra il blocco e risponde a voce. Ciò che è tuo (messaggi, agenda, posta, spese, cronologia, la sua IA, le tue chiavi) aspetta che sblocchi il telefono; musica, volume, timer, ora, meteo e i suoi movimenti funzionano come sempre. A schermo spento non ascolta. Non salva nulla e non servono nuovi permessi.</string>
+</resources>

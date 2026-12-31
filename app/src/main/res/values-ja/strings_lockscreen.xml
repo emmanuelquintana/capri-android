@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_lockscreen">ロック画面</string>
+    <string name="g_lockscreen_short">ロック中でも使う</string>
+    <string name="lockscreen_title">ロック画面のCapri</string>
+    <string name="lockscreen_face">Capriの顔</string>
+    <string name="lockscreen_listening">聞いているよ…</string>
+    <string name="lockscreen_thinking">考え中…</string>
+    <string name="lockscreen_hint">「ねえCapri」と呼んで聞いてみて。音楽、音量、タイマー、時刻、天気はロック中でも使えます。メッセージ、予定、メール、支出、履歴は、ロックを解除するまで待ちます。</string>
+    <string name="lockscreen_talk">話す</string>
+    <string name="lockscreen_unlock">ロック解除</string>
+    <string name="lockscreen_close">閉じる</string>
+    <string name="lockscreen_speak">どうぞ話して…</string>
+    <string name="lockscreen_cant">今は聞き取れません</string>
+    <string name="lockscreen_voice_line">スマホのロックを解除してね。そうしたら手伝うよ。</string>
+    <string name="lockscreen_always">ロック画面が点くたびに表示する</string>
+    <string name="lockscreen_always_how">オフ：名前を呼んだときに現れます。オン：ロック画面が点くたびに表示されます（机の上、充電中、スタンドの上など）。</string>
+    <string name="lockscreen_need_draw">ロック画面に表示するには「他のアプリの上に重ねて表示」の許可が必要です。スマホの設定でオンにしてください。</string>
+    <string name="lockscreen_how">ロック中は、Capriがロック画面の上に専用の画面を出して、声で答えます。あなたの情報（メッセージ、予定、メール、支出、履歴、AI、キー）はロック解除まで待ち、音楽、音量、タイマー、時刻、天気、動きはいつも通り使えます。画面が消えている間は聞きません。何も保存せず、新しい許可も要りません。</string>
+</resources>

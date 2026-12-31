@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_group">Photos and stickers</string>
+    <string name="photo_title">Photo with Capri</string>
+    <string name="photo_how">Take a photo, or pick one from your gallery, and Capri appears in it. The camera that opens is your phone\'s own, so Capri asks for no camera permission. Nothing leaves your phone until you share it.</string>
+    <string name="photo_take">Take a photo</string>
+    <string name="photo_pick">Pick a photo</string>
+    <string name="photo_skin_note">Only her own outfits go into pictures you share: a community skin was drawn by someone else, so her usual look stands in.</string>
+    <string name="photo_left">Left</string>
+    <string name="photo_center">Center</string>
+    <string name="photo_right">Right</string>
+    <string name="photo_smaller">Smaller</string>
+    <string name="photo_bigger">Bigger</string>
+    <string name="photo_flip">Flip</string>
+    <string name="photo_share">Share</string>
+    <string name="photo_save">Save image</string>
+    <string name="photo_saved">Saved in Downloads/Capri</string>
+    <string name="photo_fail">Couldn\'t make the picture</string>
+    <string name="photo_text">Me and Capri</string>
+    <string name="photo_community_used">You\'re wearing a community skin: in this picture she wears her usual look.</string>
+    <string name="sticker_title">Stickers for WhatsApp</string>
+    <string name="sticker_how">Eight stickers of Capri in the outfit she wears now, with phrases in your language. They\'re made on your phone and handed to WhatsApp.</string>
+    <string name="sticker_add">Add to WhatsApp</string>
+    <string name="sticker_fail">Couldn\'t make the stickers</string>
+    <string name="sticker_no_wa">WhatsApp isn\'t installed on this phone</string>
+    <string name="sticker_pack_name">Capri</string>
+    <string name="sticker_alt">Capri sticker: %1$s</string>
+    <string name="sticker_t1">Hello!</string>
+    <string name="sticker_t2">Thank you</string>
+    <string name="sticker_t3">Hahaha</string>
+    <string name="sticker_t4">Love you</string>
+    <string name="sticker_t5">Okay</string>
+    <string name="sticker_t6">Good night</string>
+    <string name="sticker_t7">On my way</string>
+    <string name="sticker_t8">You can do it!</string>
+</resources>

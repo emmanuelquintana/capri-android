@@ -15,6 +15,29 @@ import android.graphics.drawable.Drawable
  */
 object Hud {
     /**
+     * (1.18) Christmas mode on a full-screen page: snow and a string of lights in a canvas BEHIND the page's content
+     * (z-index -1, the page's plain background colours made clear so it shows), so nothing falls over a text or a button.
+     * Never takes a tap; stands still when her animations are off.
+     */
+    const val XMAS_JS = """(function(){if(window.__capriXmas)return;window.__capriXmas=1;var d=document,r=d.documentElement,s=d.createElement('style');
+s.textContent='html,body{background-color:transparent!important}#capri-xmas{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}';d.head.appendChild(s);
+var c=d.createElement('canvas');c.id='capri-xmas';c.setAttribute('aria-hidden','true');d.body.insertBefore(c,d.body.firstChild);var x=c.getContext('2d'),W,H,dp=window.devicePixelRatio||1,F=[];
+function size(){W=innerWidth;H=innerHeight;c.width=W*dp;c.height=H*dp;x.setTransform(dp,0,0,dp,0,0);F=[];for(var i=0;i<34;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.2,v:22+Math.random()*34,w:6+Math.random()*14,p:Math.random()*6.28});}
+size();addEventListener('resize',size);var L=['#ff2b4f','#2bd96b','#27d3e8','#f5ee1e'],last=0;
+function still(){return r.getAttribute('data-motion')==='off'||r.getAttribute('data-motion')==='reduced'}
+function f(t){var dt=last&&!still()?Math.min((t-last)/1000,.12):0;last=t;x.clearRect(0,0,W,H);var T=t/1000;
+for(var i=0;i<F.length;i++){var q=F[i];q.y+=q.v*dt;if(q.y>H+q.r){q.y=-q.r;q.x=Math.random()*W}x.fillStyle='rgba(255,255,255,'+(q.r>2.4?.92:.66)+')';x.beginPath();x.arc(q.x+(still()?0:Math.sin(T*.8+q.p)*q.w),q.y,q.r,0,6.283);x.fill()}
+x.strokeStyle='rgba(90,100,110,.6)';x.lineWidth=2;x.beginPath();x.moveTo(0,4);x.quadraticCurveTo(W/2,32,W,4);x.stroke();
+for(var j=0;j<=9;j++){var u=j/9,bx=u*W,by=4+56*u*(1-u)+5,lit=still()||Math.sin(T*2.2+j*.9)>-.35;x.globalAlpha=lit?1:.28;x.fillStyle=L[j%4];x.shadowColor=L[j%4];x.shadowBlur=lit?8:0;x.beginPath();x.arc(bx,by,3.6,0,6.283);x.fill()}
+x.globalAlpha=1;x.shadowBlur=0;if(!d.hidden)requestAnimationFrame(f)}
+requestAnimationFrame(f);d.addEventListener('visibilitychange',function(){if(!d.hidden){last=0;requestAnimationFrame(f)}})})();"""
+
+    /** Runs [XMAS_JS] once a page finished loading, when Christmas mode is on. */
+    fun xmasInto(activity: android.app.Activity, web: android.webkit.WebView) {
+        if (Store(activity).configFlag("xmas", false)) web.evaluateJavascript(XMAS_JS, null)
+    }
+
+    /**
      * (1.12.0, Emma's screenshots: "// CAPRI · LIVE" over the clock in the Vestuario, Conecta 4's portrait over
      * the status bar) A full-screen page kept clear of the status and navigation bars: Android 15 and later draw
      * every app under them. The page sits in a frame padded by their height (and the keyboard's, when it's up).
@@ -23,8 +46,8 @@ object Hud {
         val frame = android.widget.FrameLayout(activity).apply {
             setBackgroundColor(INK)
             addView(page, android.widget.FrameLayout.LayoutParams(-1, -1))
-            // (1.13.0, Emma: "la decoración en todas las pantallas") Christmas mode's snow and lights on every full-screen page
-            if (Store(activity).configFlag("xmas", false)) addView(XmasView(activity).also { it.enable(true) }, android.widget.FrameLayout.LayoutParams(-1, -1))
+            // (1.13.0, Emma: "la decoración en todas las pantallas") Christmas mode's snow and lights on every full-screen page:
+            // (1.18, Emma: the snow covered the texts) now drawn by the page itself, BEHIND its texts and buttons (see XMAS_JS)
         }
         frame.setOnApplyWindowInsetsListener { v, insets ->
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {

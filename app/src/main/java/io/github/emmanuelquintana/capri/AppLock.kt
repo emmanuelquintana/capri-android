@@ -45,6 +45,12 @@ object AppLock {
         Diag.add("I", "lock: ${if (on) "on" else "off"}")
     }
 
+    /**
+     * What hands something of yours over waits when the app lock is closed, or when the phone itself is locked and «Pantalla bloqueada»
+     * (LockScreen.kt) is on. Her page and the bridge ask this; the app's own screens ask isLocked.
+     */
+    fun gated(c: Context): Boolean = isLocked(c) || LockScreen.blocked(c)
+
     fun unlockNow() { until = Long.MAX_VALUE }
 
     /** The confirm prompt is over (passed or not). */

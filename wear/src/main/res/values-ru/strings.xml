@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Capri</string>
+    <string name="talk">Поговорить с Capri</string>
+    <string name="talk_prompt">Скажите что-нибудь Capri</string>
+    <string name="status_looking">Ищу Capri на телефоне…</string>
+    <string name="status_ready">Capri готова</string>
+    <string name="status_setup">Включите в Capri: Настройки › Часы</string>
+    <string name="status_no_phone">Телефон не рядом</string>
+    <string name="status_thinking">Capri думает…</string>
+    <string name="status_timeout">Capri не ответила. Она включена на телефоне? (Настройки › Часы)</string>
+    <string name="status_no_speech">Эти часы не поддерживают диктовку</string>
+    <string name="channel_name">Capri</string>
+    <string name="notif_title">Capri</string>
+    <string name="tile_talk">Говорить</string>
+    <string name="tile_empty">Capri пока не ответила</string>
+    <!-- (1.18, the face) the watch's face and its functions -->
+    <string name="face_desc">Capri, нажмите, чтобы говорить</string>
+    <string name="functions_title">Функции</string>
+    <string name="type_button">Ввести</string>
+    <string name="type_prompt">Напишите Capri</string>
+    <string name="music_prev_desc">Назад</string>
+    <string name="music_toggle_desc">Воспроизведение или пауза</string>
+    <string name="music_next_desc">Далее</string>
+    <string name="fn_today_label">Что у меня сегодня?</string>
+    <string name="fn_today_say">Что у меня сегодня?</string>
+    <string name="fn_reminders_label">Мои напоминания</string>
+    <string name="fn_reminders_say">Какие у меня напоминания?</string>
+    <string name="fn_shopping_label">Мой список покупок</string>
+    <string name="fn_shopping_say">Прочитай мой список покупок</string>
+    <string name="fn_plan_label">План на день</string>
+    <string name="fn_plan_say">Составь план на день</string>
+    <string name="fn_missed_label">Что я пропустил?</string>
+    <string name="fn_missed_say">Что я пропустил?</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the tile's picture in the watch's tile picker (androidx.wear.tiles.PREVIEW): a teal round button with a microphone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path
+        android:fillColor="#FF0E7C8A"
+        android:pathData="M96,20 A76,76 0 1,1 95.99,20 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M86,56 a10,10 0 0,1 20,0 v40 a10,10 0 0,1 -20,0 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M72,90 a24,24 0 0,0 48,0 h-6 a18,18 0 0,1 -36,0 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M93,114 h6 v16 h-6 Z" />
+</vector>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (1.18) «Modo fácil» y «Descubre a Capri» -->
+<resources>
+    <string name="easy_title">Простой режим</string>
+    <string name="easy_how">Крупные буквы и только нужные кнопки. Всё остаётся на месте, когда вы его выключите.</string>
+    <string name="easy_talk">Поговорить с Капри</string>
+    <string name="easy_help">Помощь</string>
+    <string name="easy_off">Вернуться к полному приложению</string>
+    <string name="disc_week">На этой неделе в Капри</string>
+    <string name="disc_known">Я уже пользуюсь</string>
+    <string name="disc_count">Опробовано: %1$d из %2$d</string>
+    <string name="disc_done">Вы попробовали всё, что показала Капри. Отлично!</string>
+    <string name="disc_selfcheck_how">Капри проверяет микрофон, слух, разрешения, интернет и ИИ и предлагает исправить то, что не работает.</string>
+    <string name="disc_recap">Ваш итог</string>
+    <string name="disc_recap_how">Ваше время с Капри, как школьный альбом: что вы делали вместе и как она росла.</string>
+</resources>

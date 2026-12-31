@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mood_title">Tu ánimo</string>
+    <string name="p_mood_how">Tu ánimo, guardado solo en este teléfono: marca cómo estás cada día con una cara y mira el mes como calendario. Di «Capri, hoy me siento bien».</string>
+</resources>

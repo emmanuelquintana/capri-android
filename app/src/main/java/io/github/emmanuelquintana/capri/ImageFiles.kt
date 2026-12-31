@@ -22,11 +22,13 @@ object ImageFiles {
     private const val WEEK_MS = 7L * 24 * 60 * 60 * 1000
     private const val IBIS = "jp.ne.ibis.ibispaintx.app"
     private val SAFE_CHARS = Regex("[^A-Za-z0-9._-]")
-    private val KINDS = mapOf("png" to "image/png", "jpg" to "image/jpeg", "webp" to "image/webp", "psd" to "image/vnd.adobe.photoshop")
+    private val KINDS = mapOf("png" to "image/png", "jpg" to "image/jpeg", "webp" to "image/webp", "psd" to "image/vnd.adobe.photoshop",
+        // (1.18) text she writes for you (video scripts, subtitles): Download/Capri, as plain text
+        "txt" to "text/plain", "srt" to "application/x-subrip", "vtt" to "text/vtt")
 
     fun dir(c: Context) = File(c.cacheDir, "images").apply { mkdirs() }
 
-    /** A plain file name: path parts and odd characters become "_", and only png / jpg / webp / psd pass. */
+    /** A plain file name: path parts and odd characters become "_", and only png / jpg / webp / psd (and, 1.18, txt / srt / vtt) pass. */
     fun clean(name: String): String? {
         val base = name.substringAfterLast('/').substringAfterLast('\\').replace(SAFE_CHARS, "_").trimStart('.').take(80)
         return base.takeIf { KINDS.containsKey(it.substringAfterLast('.', "")) }
@@ -67,7 +69,7 @@ object ImageFiles {
     private fun toPhone(c: Context, file: String, bytes: ByteArray): String? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
         val type = KINDS[file.substringAfterLast('.')] ?: return null
-        val psd = file.endsWith(".psd")
+        val psd = !type.startsWith("image/") || file.endsWith(".psd") // (1.18) the PSD and the text files go to Downloads
         return runCatching {
             val resolver = c.contentResolver
             val values = ContentValues().apply {

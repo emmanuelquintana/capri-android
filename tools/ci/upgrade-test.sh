@@ -83,14 +83,29 @@ snap old-01-start 2
 tap "empezar"; sleep 2
 adb shell input text "Lupita"; sleep 1
 tap "siguiente"; sleep 2
-snap old-02-ai 2
-tapdown "sin cuenta" 4
-tap "siguiente"; sleep 2
-snap old-03-perms 2
-tap "siguiente"; sleep 2
-tap "iniciar"; sleep 10
+snap old-02-size 2
+# (1.17) la bienvenida tiene más pasos (tamaño, voz, permisos…): se avanza paso a paso hasta que sale de ella
+for i in 1 2 3 4 5 6 7 8; do
+  dump
+  if grep -qi 'omitir: seguir sin clave' /tmp/ui.xml; then tap "omitir: seguir sin clave"
+  elif grep -qi 'text="sin cuenta' /tmp/ui.xml; then tap "sin cuenta"; tap "siguiente"
+  elif grep -qi 'text="iniciar\|text="listo\|text="terminar\|text="comenzar\|text="vamos\|text="entrar' /tmp/ui.xml; then
+    for w in iniciar listo terminar comenzar vamos entrar; do grep -qi "text=\"$w" /tmp/ui.xml && { tap "$w"; break; }; done
+  elif grep -qi 'text="siguiente"' /tmp/ui.xml; then tap "siguiente"
+  elif grep -qi 'text="empezar"' /tmp/ui.xml; then echo "sigue la bienvenida sin botón conocido"; break
+  else break; fi
+  sleep 3
+  snap old-03-step$i 1
+done
+sleep 8
 snap old-04-main 3
 adb shell dumpsys package $PKG | grep -m1 versionName
+# (1.18) lo que la versión publicada guardó (config.json, memory.json y ajustes): se compara después de actualizar
+adb root >/dev/null 2>&1; adb wait-for-device; sleep 3
+adb shell "cat /data/data/$PKG/files/config.json" > old-config.json 2>/dev/null
+adb shell "cat /data/data/$PKG/files/memory.json" > old-memory.json 2>/dev/null
+adb shell "ls /data/data/$PKG/shared_prefs" > old-prefs.txt 2>/dev/null
+echo "guardado antes: config $(wc -c < old-config.json) B, memoria $(wc -c < old-memory.json) B, ajustes $(wc -l < old-prefs.txt)"
 
 echo "=== 2) la de esta rama, encima"
 adb shell input keyevent KEYCODE_HOME
@@ -110,6 +125,35 @@ for sub in personal her; do
   if has "lupita"; then echo "el nombre sigue (Ajustes › $sub): sí"; found=1; break; fi
 done
 [ "${found:-0}" = 1 ] || echo "(el nombre solo sale en la bienvenida; no se exige en Ajustes)"
+# (1.18) nada de lo que había se perdió ni cambió de valor (se mira en dos momentos: a los ~25 s y un minuto más tarde)
+adb shell "cat /data/data/$PKG/files/config.json" > mid-config.json 2>/dev/null
+python3 - <<'PY'
+import json
+for n in ('old-config.json', 'mid-config.json'):
+    try: c = json.load(open(n)); print(n, 'bills =', json.dumps(c.get('bills', '«no está»'))[:120], '| claves', len(c))
+    except Exception as e: print(n, 'ilegible', e)
+PY
+sleep 60
+adb shell "cat /data/data/$PKG/files/config.json" > new-config.json 2>/dev/null
+adb shell "cat /data/data/$PKG/files/memory.json" > new-memory.json 2>/dev/null
+adb shell "ls /data/data/$PKG/shared_prefs" > new-prefs.txt 2>/dev/null
+python3 - <<'PY' || fail=1
+import json, sys
+bad = 0
+for name in ('config', 'memory'):
+    try:
+        old = json.load(open(f'old-{name}.json')); new = json.load(open(f'new-{name}.json'))
+    except Exception as e:
+        print(f'{name}: no se pudo leer ({e})'); bad = 1; continue
+    lost = [k for k in old if k not in new]
+    changed = [k for k in old if k in new and old[k] != new[k] and k not in ('history', 'last', 'seen')]
+    print(f'{name}: {len(old)} claves antes, {len(new)} después; perdidas {lost}; con otro valor {changed}')
+    if lost: bad = 1
+old_p = set(open('old-prefs.txt').read().split()); new_p = set(open('new-prefs.txt').read().split())
+print('ajustes que faltan:', sorted(old_p - new_p))
+if old_p - new_p: bad = 1
+sys.exit(bad)
+PY
 exit $fail
 # (relanzada sobre la candidata con el arreglo de SizePicker)
 # (otra vez, sobre la cabeza con el chequeo corregido de Android 7)

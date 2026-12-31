@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_lockscreen">Pantalla bloqueada</string>
+    <string name="g_lockscreen_short">Úsala con el teléfono bloqueado</string>
+    <string name="lockscreen_title">Capri sobre la pantalla bloqueada</string>
+    <string name="lockscreen_face">Cara de Capri</string>
+    <string name="lockscreen_listening">Te escucho…</string>
+    <string name="lockscreen_thinking">Pensando…</string>
+    <string name="lockscreen_hint">Di «Oye Capri» y pregunta. La música, el volumen, los temporizadores, la hora y el clima funcionan con el teléfono bloqueado. Los mensajes, la agenda, el correo, los gastos y tu historial esperan a que lo desbloquees.</string>
+    <string name="lockscreen_talk">Hablar</string>
+    <string name="lockscreen_unlock">Desbloquear</string>
+    <string name="lockscreen_close">Cerrar</string>
+    <string name="lockscreen_speak">Habla ahora…</string>
+    <string name="lockscreen_cant">Ahora no puedo escuchar</string>
+    <string name="lockscreen_voice_line">Desbloquea el teléfono y te ayudo con eso.</string>
+    <string name="lockscreen_always">Mostrarla cada vez que se encienda la pantalla bloqueada</string>
+    <string name="lockscreen_always_how">Apagado: aparece cuando la llamas por su nombre. Encendido: está ahí cada vez que se enciende la pantalla bloqueada (en el escritorio, cargando, en un soporte).</string>
+    <string name="lockscreen_need_draw">Capri necesita «Mostrar sobre otras apps» para aparecer en la pantalla bloqueada. Actívalo en los ajustes del teléfono.</string>
+    <string name="lockscreen_how">Con el teléfono bloqueado, Capri muestra su propia pantalla sobre el bloqueo y contesta por voz. Lo tuyo (mensajes, agenda, correo, gastos, historial, su IA, tus claves) espera a que desbloquees el teléfono; la música, el volumen, los temporizadores, la hora, el clima y sus movimientos funcionan como siempre. Con la pantalla apagada no escucha. No se guarda nada y no pide permisos nuevos.</string>
+</resources>

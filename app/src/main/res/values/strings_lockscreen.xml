@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="g_lockscreen">Lock screen</string>
+    <string name="g_lockscreen_short">Use her with the phone locked</string>
+    <string name="lockscreen_title">Capri over the lock screen</string>
+    <string name="lockscreen_face">Capri\'s face</string>
+    <string name="lockscreen_listening">Listening…</string>
+    <string name="lockscreen_thinking">Thinking…</string>
+    <string name="lockscreen_hint">Say «Hey Capri» and ask. Music, volume, timers, the time and the weather work with the phone locked. Messages, agenda, mail, expenses and your history wait for you to unlock.</string>
+    <string name="lockscreen_talk">Talk</string>
+    <string name="lockscreen_unlock">Unlock</string>
+    <string name="lockscreen_close">Close</string>
+    <string name="lockscreen_speak">Speak now…</string>
+    <string name="lockscreen_cant">I can\'t listen right now</string>
+    <string name="lockscreen_voice_line">Unlock the phone and I\'ll help you with that.</string>
+    <string name="lockscreen_always">Show her whenever the lock screen lights up</string>
+    <string name="lockscreen_always_how">Off: she appears when you call her by name. On: she\'s there every time the lock screen lights up (on the desk, charging, on a stand).</string>
+    <string name="lockscreen_need_draw">Capri needs «Show over other apps» to appear on the lock screen. Turn it on in the phone\'s settings.</string>
+    <string name="lockscreen_how">When the phone is locked, Capri shows her own screen over the lock screen and answers by voice. Anything of yours (messages, agenda, mail, expenses, history, her AI, your keys) waits until you unlock the phone; music, volume, timers, the time, the weather and her moves work as always. With the screen off she doesn\'t listen. Nothing is stored and no new permission is needed.</string>
+</resources>
