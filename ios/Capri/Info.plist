@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Capri</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.github.emmanuelquintana.capri.ios</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>capri</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Capri lee tu biblioteca de música para poder ponerte tus canciones.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Capri lee tu calendario para recordarte tus clases y eventos.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Para sacarle una foto a algo y mandársela a Capri.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Capri usa Face ID para abrir la app si activas el bloqueo en Ajustes. Capri nunca ve ni guarda tu cara.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Capri se conecta a Ollama en tu PC, a tu casa inteligente (Home Assistant) o a tu PC con Capri por tu Wi-Fi, solo para hablar contigo y mandarte lo que le pidas.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Capri usa el micrófono solo mientras mantienes pulsado el botón de dictado del chat.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Para guardar en tus fotos la imagen de tu recap con Capri, si la quieres guardar.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Capri convierte tu voz en texto para escribir en el chat. Si el dispositivo lo permite, el reconocimiento se hace en el propio iPhone o iPad.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>chakrapetch_bold.ttf</string>
+		<string>chakrapetch_semibold.ttf</string>
+		<string>jetbrains_mono.ttf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<!-- (1.18) App Group de los widgets. SideStore/AltStore lo cambian al firmar y lo avisan aquí (WidgetShared.resolvedSuite).
+	     Sin App Group compartido, los widgets muestran su estado neutro. -->
+	<key>ALTAppGroups</key>
+	<array>
+		<string>group.io.github.emmanuelquintana.capri.ios</string>
+	</array>
+</dict>
+</plist>

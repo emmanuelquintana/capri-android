@@ -173,6 +173,7 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 ## 1.16.0
 
 - **✨ Novidades**
+- **Seu recap:** seu ano com a Capri em slides, pronto para compartilhar: quantos dias estamos juntos, quanto conversamos, o que jogamos e o seu tipo. Abra em Novidades, pelo sininho ou pela oferta após atualizar, e veja também «Como crescemos». Tudo fica no seu celular.
 - **Voz imersiva:** quando a Capri olha sua tela, a voz muda conforme o que ela vê (medo, tristeza, alegria, tédio). Nova opção em Personalidade: «Fala como se fosse real», sem mencionar telas ou apps (se você perguntar a sério, ela diz a verdade).
 - **Assistente mais útil:** peça «volume em 50», «quanta bateria me resta», «quanto espaço livre tenho» ou «abre o wifi» e a Capri faz ou responde na hora, até em sequência.
 - **Seu recap:** seu ano com a Capri em slides, pronto para compartilhar: quantos dias estamos juntos, quanto conversamos, o que jogamos e o seu tipo. Abra em Novidades, pelo sininho ou pela oferta após atualizar, e veja também «Como crescemos». Tudo fica no seu celular.

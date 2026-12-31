@@ -29,16 +29,15 @@ import java.util.Locale
  */
 class MainActivity : Activity(), WearInbox.Listener {
     private val main = Handler(Looper.getMainLooper())
-    // (internal, not private: the debug-only demo hook in src/debug sets screen states for the store shots)
-    internal lateinit var scroll: ScrollView
+    private lateinit var scroll: ScrollView
     private lateinit var face: ImageView
-    internal lateinit var status: TextView
-    internal lateinit var answer: TextView
-    internal lateinit var functions: View
+    private lateinit var status: TextView
+    private lateinit var answer: TextView
+    private lateinit var functions: View
     private lateinit var overlay: ScrollView
     private lateinit var fullAnswer: TextView
     private var ready = false
-    internal var thinking = false
+    private var thinking = false
     // the drawable on screen (0 before the first face) and the one the last request asked for
     private var faceId = 0
     private var wantedFaceId = 0
@@ -69,11 +68,7 @@ class MainActivity : Activity(), WearInbox.Listener {
         val w = resources.displayMetrics.widthPixels
         val h = resources.displayMetrics.heightPixels
         val d = (minOf(w, h) * 0.8f).toInt()
-        // (1.18) at least the whole screen, but never a fixed height: with one, her answer under the face was cut off and never seen
-        findViewById<View>(R.id.page_face).apply {
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-            minimumHeight = h
-        }
+        findViewById<View>(R.id.page_face).layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, h)
         face.layoutParams = LinearLayout.LayoutParams(d, d)
         showFace(GRIN, animate = false)
 
@@ -140,7 +135,7 @@ class MainActivity : Activity(), WearInbox.Listener {
      * Shows a face. The name is FaceMap's (smug, look, ...; unknown or null is the grin). A change fades the old face out
      * and the new one in, 75 ms each (150 ms in all).
      */
-    internal fun showFace(name: String?, animate: Boolean = true) {
+    private fun showFace(name: String?, animate: Boolean = true) {
         val id = resources.getIdentifier(FaceMap.resName(name), "drawable", packageName)
         if (id == 0 || id == wantedFaceId) return
         wantedFaceId = id
@@ -222,7 +217,6 @@ class MainActivity : Activity(), WearInbox.Listener {
         main.postDelayed(timeout, 60_000L)
         showFace(THINKING)
         status.text = getString(R.string.status_thinking)
-        scroll.smoothScrollTo(0, 0)
         withNodes { nodes ->
             if (nodes.isEmpty()) noPhone()
             else nodes.forEach { send(it, PATH_ASK, text.toByteArray(Charsets.UTF_8)) }
@@ -258,8 +252,6 @@ class MainActivity : Activity(), WearInbox.Listener {
         answer.text = text
         showFace(face)
         status.text = getString(R.string.status_ready)
-        // bring her answer into view (the face above it stays partly visible)
-        scroll.post { scroll.smoothScrollTo(0, maxOf(0, answer.bottom + 12 - resources.displayMetrics.heightPixels * 22 / 25)) }
     }
 
     private fun noPhone() {

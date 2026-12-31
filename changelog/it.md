@@ -173,6 +173,7 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 ## 1.16.0
 
 - **✨ Novità**
+- **Il tuo recap:** il tuo anno con Capri in slide, pronto da condividere: quanti giorni siamo insieme, quanto abbiamo parlato, a cosa abbiamo giocato e il tuo tipo. Aprilo da Novità, dalla campanella o dall'offerta dopo l'aggiornamento, e guarda anche «Come siamo cresciuti». Tutto resta sul tuo telefono.
 - **Voce immersiva:** quando Capri guarda il tuo schermo la voce cambia in base a ciò che vede (paura, tristezza, gioia, noia). Nuova opzione in Personalità: «Parla come se fosse reale», senza nominare schermi o app (se chiedi sul serio, dice la verità).
 - **Assistente più utile:** chiedi «volume a 50», «quanta batteria mi resta», «quanto spazio libero ho» o «apri il wifi» e Capri lo fa o risponde subito, anche in sequenza.
 - **Il tuo recap:** il tuo anno con Capri in slide, pronto da condividere: quanti giorni siamo insieme, quanto abbiamo parlato, a cosa abbiamo giocato e il tuo tipo. Aprilo da Novità, dalla campanella o dall'offerta dopo l'aggiornamento, e guarda anche «Come siamo cresciuti». Tutto resta sul tuo telefono.
