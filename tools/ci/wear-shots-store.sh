@@ -40,3 +40,4 @@ run() {  # $1 idioma, $2 respuesta 1, $3 respuesta 2
 run es "Hoy tienes dentista a las 5 y la entrega del proyecto es mañana." "¡Listo! Te acompaño con música tranquila mientras estudias."
 run en-US "You have the dentist at 5 today, and the project is due tomorrow." "Done! I will keep you company with calm music while you study."
 exit 0
+# (ajuste fino de la posición de la respuesta)
