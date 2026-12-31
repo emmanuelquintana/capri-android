@@ -2,13 +2,6 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
-<<<<<<< HEAD
-## 1.17.2
-
-- **🛠 Bugs fixed**
-- **Downloading her voice works now:** for some people the download of her recorded phrases ended in “fail requirements” and they were not installed. Now all of them install.
-- **No false errors:** if you already have the latest voice, the download notice no longer says “Couldn’t”. And the “Download her voice” text no longer shows an old number of phrases.
-=======
 ## 1.18.0
 
 - **✨ What's new**
@@ -46,7 +39,6 @@ The same as CHANGELOG.md (Spanish, the original), in English: the app shows it w
 - **Friends:** your friends’ Capris visit you for a while and you can challenge them to mini-games with a short code you send through any chat. No server.
 - **Capri in your photo, and stickers:** take or pick a photo and Capri appears in it; and make Capri stickers with phrases in your language for your chats.
 - **Interpreter mode:** say “Capri, be my interpreter from Spanish to English” and she listens to each person, translates and says it out loud.
->>>>>>> origin/claude/project-thread-l4y08i
 
 ## 1.17.1
 

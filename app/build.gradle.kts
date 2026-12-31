@@ -14,13 +14,8 @@ android {
         targetSdk = 35
         // Capri Android's own numbering (MAJOR.MINOR.PATCH), not the desktop's;
         // versionCode = MAJOR*10000 + MINOR*100 + PATCH, always above the old 5xx builds
-<<<<<<< HEAD
-        versionCode = 11702
-        versionName = "1.17.2"
-=======
         versionCode = 11800
         versionName = "1.18.0"
->>>>>>> origin/claude/project-thread-l4y08i
         // Emma's beta channel (.github/workflows/beta.yml, Beta.kt): -PcapriBeta=N makes "<version>-beta.N",
         // same versionCode, so the release of that version later installs over it
         (project.findProperty("capriBeta") as String?)?.let { versionName += "-beta.$it" }

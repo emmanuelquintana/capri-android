@@ -2,13 +2,6 @@
 
 Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli l’affiche quand elle est en français.
 
-<<<<<<< HEAD
-## 1.17.2
-
-- **🛠 Erreurs corrigées**
-- **Télécharger sa voix fonctionne :** pour certaines personnes, le téléchargement de ses phrases enregistrées se terminait par « fail requirements » et elles ne s’installaient pas. Maintenant elles s’installent toutes.
-- **Plus de fausses erreurs :** si tu as déjà la voix la plus récente, l’avis de téléchargement ne dit plus « Échec ». Et le texte « Télécharger sa voix » n’affiche plus un ancien nombre de phrases.
-=======
 ## 1.18.0
 
 - **✨ Nouveautés**
@@ -46,7 +39,6 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 - **Amis :** les Capri de tes amis te rendent visite un moment et tu peux les défier à des mini-jeux avec un court code envoyé par n’importe quelle messagerie. Sans serveur.
 - **Capri dans ta photo, et stickers :** prends ou choisis une photo et Capri y apparaît ; crée aussi des stickers de Capri avec des phrases dans ta langue pour tes discussions.
 - **Mode interprète :** dis « Capri, sois mon interprète de l’espagnol à l’anglais » et elle écoute chaque personne, traduit et le dit à voix haute.
->>>>>>> origin/claude/project-thread-l4y08i
 
 ## 1.17.1
 

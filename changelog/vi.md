@@ -2,13 +2,6 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
-<<<<<<< HEAD
-## 1.17.2
-
-- **🛠 Lỗi đã sửa**
-- **Tải giọng cô ấy đã chạy được:** với một số người, việc tải các câu thu âm kết thúc bằng «fail requirements» và không được cài đặt. Giờ tất cả đều được cài.
-- **Hết báo lỗi giả:** nếu bạn đã có giọng mới nhất, thông báo tải không còn ghi «Không thực hiện được». Và dòng chữ «Tải giọng cô ấy» không còn hiện số câu cũ.
-=======
 ## 1.18.0
 
 - **✨ Có gì mới**
@@ -46,7 +39,6 @@ Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt:
 - **Bạn bè:** Capri của bạn bè đến chơi một lúc và bạn có thể thách đấu họ ở các trò chơi nhỏ bằng một mã ngắn gửi qua bất kỳ cuộc trò chuyện nào. Không cần máy chủ.
 - **Capri trong ảnh của bạn và nhãn dán:** chụp hoặc chọn một ảnh và Capri xuất hiện trong đó; cũng có thể tạo nhãn dán Capri với câu nói bằng ngôn ngữ của bạn cho các cuộc trò chuyện.
 - **Chế độ thông dịch:** nói «Capri, làm thông dịch viên của mình từ tiếng Tây Ban Nha sang tiếng Anh» và cô ấy nghe từng người, dịch rồi nói to lên.
->>>>>>> origin/claude/project-thread-l4y08i
 
 ## 1.17.1
 

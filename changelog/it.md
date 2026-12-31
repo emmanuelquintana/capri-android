@@ -2,13 +2,6 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
-<<<<<<< HEAD
-## 1.17.2
-
-- **🛠 Errori corretti**
-- **Scaricare la sua voce funziona:** per alcune persone il download delle sue frasi registrate finiva con «fail requirements» e non venivano installate. Ora si installano tutte.
-- **Niente falsi errori:** se hai già la voce più recente, l’avviso di download non dice più «Non riuscito». E il testo «Scarica la sua voce» non mostra più un vecchio numero di frasi.
-=======
 ## 1.18.0
 
 - **✨ Novità**
@@ -46,7 +39,6 @@ Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mos
 - **Amici:** le Capri dei tuoi amici vengono a trovarti per un po’ e puoi sfidarle a minigiochi con un breve codice inviato da qualsiasi chat. Senza server.
 - **Capri nella tua foto e sticker:** scatta o scegli una foto e Capri compare al suo interno; crea anche sticker di Capri con frasi nella tua lingua per le tue chat.
 - **Modalità interprete:** di’ «Capri, fai da interprete dallo spagnolo all’inglese» e lei ascolta ogni persona, traduce e lo dice ad alta voce.
->>>>>>> origin/claude/project-thread-l4y08i
 
 ## 1.17.1
 

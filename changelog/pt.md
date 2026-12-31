@@ -2,13 +2,6 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
-<<<<<<< HEAD
-## 1.17.2
-
-- **🛠 Erros corrigidos**
-- **Baixar a voz dela funciona:** para algumas pessoas o download das frases gravadas terminava em «fail requirements» e elas não eram instaladas. Agora todas são instaladas.
-- **Sem falsos erros:** se você já tem a voz mais recente, o aviso de download não diz mais «Não foi possível». E o texto «Baixar a voz dela» não mostra mais um número antigo de frases.
-=======
 ## 1.18.0
 
 - **✨ Novidades**
@@ -46,7 +39,6 @@ O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostr
 - **Amigos:** as Capris dos seus amigos te visitam por um tempo e você pode desafiá-los em minijogos com um código curto enviado por qualquer chat. Sem servidor.
 - **Capri na sua foto e figurinhas:** tire ou escolha uma foto e a Capri aparece nela; e crie figurinhas da Capri com frases no seu idioma para seus chats.
 - **Modo intérprete:** diga «Capri, seja minha intérprete de espanhol para inglês» e ela escuta cada pessoa, traduz e fala em voz alta.
->>>>>>> origin/claude/project-thread-l4y08i
 
 ## 1.17.1
 

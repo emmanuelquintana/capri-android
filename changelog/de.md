@@ -2,13 +2,6 @@
 
 Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt es, wenn sie auf Deutsch ist.
 
-<<<<<<< HEAD
-## 1.17.2
-
-- **🛠 Behobene Fehler**
-- **Ihre Stimme herunterladen funktioniert:** Bei manchen Leuten endete der Download ihrer aufgenommenen Sätze mit «fail requirements» und sie wurden nicht installiert. Jetzt werden alle installiert.
-- **Keine falschen Fehler:** Wenn du schon die neueste Stimme hast, steht in der Download-Meldung nicht mehr «Fehlgeschlagen». Und der Text «Ihre Stimme herunterladen» zeigt keine alte Satzzahl mehr.
-=======
 ## 1.18.0
 
 - **✨ Neu**
@@ -46,7 +39,6 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 - **Freunde:** Die Capris deiner Freunde besuchen dich eine Weile und du kannst sie mit einem kurzen Code, den du über jeden Chat schickst, zu Minispielen herausfordern. Ohne Server.
 - **Capri in deinem Foto und Sticker:** Mach ein Foto oder wähle eins und Capri erscheint darin; außerdem kannst du Capri-Sticker mit Sprüchen in deiner Sprache für deine Chats erstellen.
 - **Dolmetscher-Modus:** Sag „Capri, sei meine Dolmetscherin von Spanisch auf Englisch“ und sie hört jeder Person zu, übersetzt und sagt es laut.
->>>>>>> origin/claude/project-thread-l4y08i
 
 ## 1.17.1
 

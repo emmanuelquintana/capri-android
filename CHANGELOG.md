@@ -3,13 +3,6 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
-<<<<<<< HEAD
-## 1.17.2
-
-- **🛠️ Errores corregidos**
-- **Bajar su voz ya funciona:** a algunas personas la descarga de sus frases grabadas terminaba en «fail requirements» y no se instalaban. Ahora se instalan todas.
-- **Sin falsos errores:** si ya tienes la voz más reciente, el aviso de descarga ya no dice «No se pudo». Y el texto de «Bajar su voz» ya no cuenta un número viejo de frases.
-=======
 ## 1.18.0
 
 - **✨ Novedades**
@@ -47,7 +40,6 @@ Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se
 - **Amigos:** las Capris de tus amigos te visitan un rato y puedes retarlos a minijuegos con un código corto que mandas por cualquier chat. Sin servidor.
 - **Capri en tu foto y stickers:** toma una foto o elige una y Capri aparece en ella; y crea stickers de Capri con frases en tu idioma para tus chats.
 - **Modo intérprete:** di «Capri, sé mi intérprete de español a inglés» y ella escucha a cada persona, traduce y lo dice en voz alta.
->>>>>>> origin/claude/project-thread-l4y08i
 
 ## 1.17.1
 
