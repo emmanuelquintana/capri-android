@@ -6,6 +6,7 @@ Le même que CHANGELOG.md (en espagnol, l’original), en français : l’appli 
 
 - **🛠️ Corrections**
 - **Moins de fermetures inattendues :** Capri ne se ferme plus quand Android 14 ou plus récent refuse de démarrer son service (musique, micro ou notification fixe) en arrière-plan ; elle essaie autrement et le note, sans fermer l'appli.
+- **« Coller » ne ferme plus l'appli** dans les champs de clés et de codes, et Capri ne se fige plus quand le téléphone libère de la mémoire pendant le chargement de son oreille.
 
 ## 1.18.0
 

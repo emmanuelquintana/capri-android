@@ -6,6 +6,7 @@ Dasselbe wie CHANGELOG.md (Spanisch, das Original), auf Deutsch: Die App zeigt e
 
 - **🛠️ Fehlerbehebungen**
 - **Weniger unerwartete Abstürze:** Capri schließt sich nicht mehr, wenn Android 14 oder neuer den Start ihres Dienstes (Musik, Mikrofon oder feste Benachrichtigung) im Hintergrund verweigert; sie versucht es anders und protokolliert es, ohne die App zu schließen.
+- **„Einfügen“ schließt die App nicht mehr** in Schlüssel- und Code-Feldern, und Capri friert nicht mehr ein, wenn das Telefon Speicher freigibt, während ihr Gehör lädt.
 
 ## 1.18.0
 
