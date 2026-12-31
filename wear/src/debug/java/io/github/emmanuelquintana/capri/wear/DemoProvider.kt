@@ -40,7 +40,7 @@ class DemoProvider : ContentProvider() {
                     "ready" -> { a.thinking = false; a.answer.text = ""; a.showFace("grin"); a.status.text = a.getString(R.string.status_ready) }
                     "listening" -> { a.thinking = false; a.showFace("look"); a.status.text = a.getString(R.string.talk_prompt) }
                     "thinking" -> { a.thinking = true; a.showFace("thinking"); a.status.text = a.getString(R.string.status_thinking) }
-                    "reply" -> { a.thinking = false; a.answer.text = text; a.showFace(i.getStringExtra("face")); a.status.text = a.getString(R.string.status_ready); a.scroll.post { a.scroll.smoothScrollTo(0, maxOf(0, a.answer.bottom + 12 - a.resources.displayMetrics.heightPixels * 7 / 10)) } }
+                    "reply" -> { a.thinking = false; a.answer.text = text; a.showFace(i.getStringExtra("face")); a.status.text = a.getString(R.string.status_ready); a.scroll.post { a.scroll.smoothScrollTo(0, maxOf(0, a.answer.bottom + 12 - a.resources.displayMetrics.heightPixels * 22 / 25)) } }
                     "scroll" -> a.scroll.scrollTo(0, if (i.hasExtra("abs")) i.getIntExtra("abs", 0) else a.functions.top + i.getIntExtra("y", 0))
                 }
             }

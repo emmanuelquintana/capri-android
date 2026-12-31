@@ -259,7 +259,7 @@ class MainActivity : Activity(), WearInbox.Listener {
         showFace(face)
         status.text = getString(R.string.status_ready)
         // bring her answer into view (the face above it stays partly visible)
-        scroll.post { scroll.smoothScrollTo(0, maxOf(0, answer.bottom + 12 - resources.displayMetrics.heightPixels * 7 / 10)) }
+        scroll.post { scroll.smoothScrollTo(0, maxOf(0, answer.bottom + 12 - resources.displayMetrics.heightPixels * 22 / 25)) }
     }
 
     private fun noPhone() {
