@@ -2,6 +2,12 @@
 
 O mesmo que o CHANGELOG.md (em espanhol, o original), em português: o app mostra este quando está em português.
 
+## 1.18.2
+
+- **🛠️ Erros corrigidos**
+- **O «Oi Capri» não se desliga mais em silêncio:** se falta a permissão do microfone, a Capri explica, abre as Configurações e, quando você volta, liga sozinha.
+- **A voz dela na nuvem (Fish Audio) não se desliga mais sozinha** ao restaurar sua conta de outro celular ou do PC, e se ela disser palavras que não estavam no texto, pede essa frase de novo para acontecer menos.
+
 ## 1.18.1
 
 - **🛠️ Erros corrigidos**

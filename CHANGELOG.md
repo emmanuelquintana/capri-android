@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.18.2
+
+- **🛠️ Errores corregidos**
+- **«Oye Capri» ya no se apaga en silencio:** si falta el permiso del micrófono, Capri te lo explica, abre Ajustes y, al volver, se enciende sola.
+- **Su voz en la nube (Fish Audio) ya no se quita sola** al restaurar tu cuenta desde otro teléfono o la PC, y si dice palabras que no estaban en el texto, vuelve a pedir esa frase para que pase menos.
+
 ## 1.18.1
 
 - **🛠️ Errores corregidos**
