@@ -1534,7 +1534,7 @@ class MainActivity : Activity() {
             }
             dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), WRAP_CONTENT)
             dialog.show()
-            card.postDelayed({ if (dialog.isShowing && !isFinishing) dialog.dismiss() }, 12000L)
+            card.postDelayed({ runCatching { if (dialog.isShowing && !isFinishing && !isDestroyed) dialog.dismiss() } }, 12000L) // (1.18.1) the window may be gone by then
         }
     }
 

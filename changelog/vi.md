@@ -2,6 +2,12 @@
 
 Giống CHANGELOG.md (tiếng Tây Ban Nha, bản gốc), bằng tiếng Việt: ứng dụng hiển thị nó khi đang ở tiếng Việt.
 
+## 1.18.1
+
+- **🛠️ Sửa lỗi**
+- **Ít bị đóng đột ngột hơn:** Capri không còn tự đóng khi Android 14 trở lên không cho khởi động dịch vụ (nhạc, micro hoặc thông báo cố định) ở nền; giờ cô thử cách khác và ghi lại, không đóng ứng dụng.
+- **Nút «Dán» không còn làm đóng ứng dụng** ở các ô khóa và mã, và Capri không còn bị treo khi điện thoại giải phóng bộ nhớ lúc cô đang tải đôi tai.
+
 ## 1.18.0
 
 - **✨ Có gì mới**

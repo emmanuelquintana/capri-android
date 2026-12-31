@@ -2,6 +2,12 @@
 
 The same as CHANGELOG.md (Spanish, the original), in English: the app shows it when it's in English.
 
+## 1.18.1
+
+- **🛠️ Bug fixes**
+- **Fewer unexpected closes:** Capri no longer closes when Android 14 or newer won't let it start its service (music, microphone or her fixed notification) in the background; it now tries another way and logs it, without closing the app.
+- **“Paste” no longer closes the app** in key and code fields, and Capri no longer freezes when the phone frees memory while her ears are loading.
+
 ## 1.18.0
 
 - **✨ What's new**

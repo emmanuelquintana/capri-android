@@ -3,6 +3,12 @@
 Cada versión, lo nuevo primero. El apartado de cada versión es el texto que se ve en su página de
 *Releases* y en el aviso de actualización de la app.
 
+## 1.18.1
+
+- **🛠️ Errores corregidos**
+- **Menos cierres inesperados:** Capri ya no se cierra cuando Android 14 o más nuevo no le deja iniciar su servicio (la música, el micrófono o su aviso fijo) en segundo plano; ahora lo intenta de otra forma y lo anota, sin cerrar la app.
+- **«Pegar» ya no cierra la app** en los campos de claves y códigos, y Capri ya no se congela cuando el teléfono libera memoria mientras ella carga su oído.
+
 ## 1.18.0
 
 - **✨ Novedades**

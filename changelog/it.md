@@ -2,6 +2,12 @@
 
 Lo stesso di CHANGELOG.md (spagnolo, l’originale), in italiano: l’app lo mostra quando è in italiano.
 
+## 1.18.1
+
+- **🛠️ Correzioni**
+- **Meno chiusure impreviste:** Capri non si chiude più quando Android 14 o successivo non le permette di avviare il servizio (musica, microfono o notifica fissa) in background; prova in un altro modo e lo annota, senza chiudere l'app.
+- **«Incolla» non chiude più l'app** nei campi di chiavi e codici, e Capri non si blocca più quando il telefono libera memoria mentre carica il suo udito.
+
 ## 1.18.0
 
 - **✨ Novità**
