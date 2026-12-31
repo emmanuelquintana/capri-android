@@ -63,16 +63,34 @@ object EngineCache {
         Thread({ runCatching { neural(app).warm() } }, "capri-ears2-warm").start()
     }
 
-    /** Suelta y olvida los tres motores. Lo llama el oído al apagarse (pantalla apagada, sin micrófono). */
+    /**
+     * Suelta y olvida los tres motores. (1.18.1, Play vitals: ANR del hilo principal) cada motor espera su propio bloqueo,
+     * que lo tiene quien carga el modelo (segundos) o transcribe; llamado desde el hilo principal (onTrimMemory) congelaba la
+     * app. Desde el hilo principal ahora se hace en otro hilo; el motor sigue esperando a que acabe lo que está usando.
+     */
     fun releaseAll() {
+        OffMain.run(Looper.myLooper() === Looper.getMainLooper(), "capri-ears2-release") { releaseNow() }
+    }
+
+    private fun releaseNow() {
         main.removeCallbacks(idleRelease)
-        synchronized(lock) {
-            runCatching { neuralEngine?.release() }
-            runCatching { voskEngine?.release() }
-            runCatching { voiceprintEngine?.release() }
+        val (n, v, p) = synchronized(lock) {
+            val t = Triple(neuralEngine, voskEngine, voiceprintEngine)
             neuralEngine = null
             voskEngine = null
             voiceprintEngine = null
+            t
         }
+        // fuera del bloqueo de la caché: quien pide un motor nuevo no espera a que el viejo termine
+        runCatching { n?.release() }
+        runCatching { v?.release() }
+        runCatching { p?.release() }
+    }
+}
+
+/** Corre [block] aquí, o en un hilo nuevo si [onMain] (para no bloquear el hilo principal). */
+object OffMain {
+    fun run(onMain: Boolean, name: String, block: () -> Unit) {
+        if (onMain) Thread(block, name).start() else block()
     }
 }

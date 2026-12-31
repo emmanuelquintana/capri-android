@@ -78,7 +78,10 @@ object ModelPacks {
     fun dir(context: Context, id: Id): File = File(context.filesDir, "ears2/${id.name.lowercase()}")
 
     /** Hash de la lista de hashes de los archivos del paquete: lo que guarda ".ok" para dar por bueno el paquete. */
-    private fun packHash(id: Id): String =
+    private val packHashes = java.util.concurrent.ConcurrentHashMap<Id, String>() // (1.18.1) it is constant: not rebuilt on every check (memory churn)
+    private fun packHash(id: Id): String = packHashes.getOrPut(id) { computePackHash(id) }
+
+    private fun computePackHash(id: Id): String =
         hexOf(MessageDigest.getInstance("SHA-256").digest(items(id).joinToString("\n") { it.sha256 }.toByteArray()))
 
     fun installed(context: Context, id: Id): Boolean {

@@ -518,7 +518,7 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
                 if (rr - l < 4 || b - t < 4) continue
                 want.add(intArrayOf(l, t, rr - l, b - t))
             }
-            while (views.size < want.size) add()
+            while (views.size < want.size) if (!add()) break // (1.18.1) Android refused a window: stop, never loop or crash
             for (i in views.indices) {
                 val v = views[i]
                 val p = v.layoutParams as WindowManager.LayoutParams
@@ -551,7 +551,8 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
             try { wm.updateViewLayout(v, v.layoutParams) } catch (_: Exception) {}
         }
 
-        private fun add() {
+        /** (1.18.1, Play vitals: BadTokenException) false when Android refuses the window (permission gone, service going down). */
+        private fun add(): Boolean {
             val v = View(context)
             v.setOnTouchListener { pad, ev -> forward(pad, ev) }
             v.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO // (1.17) touch pads, nothing for a screen reader to land on
@@ -559,8 +560,14 @@ class Overlay(private val context: Context, private val bridge: HostBridge) {
                 flags = flags or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
             }
             v.visibility = View.GONE
-            wm.addView(v, p)
+            try {
+                wm.addView(v, p)
+            } catch (e: Exception) {
+                Diag.add("W", "touch pad refused: ${e.javaClass.simpleName}")
+                return false
+            }
             views.add(v)
+            return true
         }
 
         // The finger on a pad, handed to her page at the same place on screen. Placed from the

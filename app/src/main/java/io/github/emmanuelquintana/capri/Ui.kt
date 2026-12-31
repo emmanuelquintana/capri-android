@@ -190,7 +190,8 @@ class Ui(private val a: Activity) {
             if (text.isEmpty()) android.widget.Toast.makeText(a, R.string.ai_paste_none, android.widget.Toast.LENGTH_SHORT).show()
             else {
                 field.setText(text)
-                field.setSelection(text.length)
+                // (1.18.1, Play vitals: the top crash) a field with a length limit keeps less than was pasted
+                field.setSelection(clampCursor(text.length, field.text?.length ?: 0))
             }
         }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { leftMargin = dpi(8) })
     }
@@ -1003,3 +1004,6 @@ class BoltWipe(c: Context) : View(c) {
         super.onDetachedFromWindow()
     }
 }
+
+/** (1.18.1) The cursor position valid for a field now [fieldLength] long (never past its end). */
+internal fun clampCursor(wanted: Int, fieldLength: Int): Int = wanted.coerceIn(0, maxOf(0, fieldLength))

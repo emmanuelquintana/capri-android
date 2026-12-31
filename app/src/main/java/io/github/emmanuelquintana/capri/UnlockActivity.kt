@@ -64,7 +64,7 @@ class UnlockActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
-        signal?.cancel()
+        runCatching { signal?.cancel() } // (1.18.1, Play vitals: SecurityException here closed the app)
         signal = null
         asked = false
     }
