@@ -65,8 +65,8 @@ object Doctor {
         "mic" -> Vendor.open(context, Vendor.appPage(context))
         "voice_on" -> {
             // on already but stuck: off and on again starts her ears from scratch
-            if (Ears.enabled(context)) Ears.setEnabled(context, false)
-            Ears.setEnabled(context, true)
+            if (Ears.enabled(context)) Ears.setEnabled(context, false, "doctor restart")
+            Ears.setEnabled(context, true, "doctor restart")
             true
         }
         "volume" -> {

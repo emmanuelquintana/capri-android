@@ -1560,7 +1560,9 @@ class Ears(private val service: CapriService) {
 
         fun allowed(context: Context) = context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
-        fun setEnabled(context: Context, on: Boolean) {
+        fun setEnabled(context: Context, on: Boolean, why: String = "") {
+            // (1.18.2, «Oye Capri se apaga solo») who flipped the switch goes in the log: a report can then say which path did it
+            Diag.add("I", "voice switch ${if (on) "on" else "off"}${if (why.isNotEmpty()) " ($why)" else ""}")
             if (!on && conversation) setConversation(context, false)
             context.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean(PREF, on).apply()
             CapriService.current?.voiceChanged()
