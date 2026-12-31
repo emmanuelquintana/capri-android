@@ -34,13 +34,9 @@ run() {  # $1 idioma, $2 respuesta 1, $3 respuesta 2
   lang=$1
   adb shell cmd locale set-app-locales $pkg --locales $lang; echo "idioma $lang: $?"
   adb shell am force-stop $pkg
-  take $lang-1-lista       st ready
-  take $lang-2-escuchando  st listening
-  take $lang-3-pensando    st thinking
-  take $lang-4-respuesta   bash -c "$(declare -f demo st); D=$D pkg=$pkg; st reply --es face smug --es text \"$2\"; st scroll --ei abs 230"
-  take $lang-5-respuesta-risa bash -c "$(declare -f demo st); D=$D pkg=$pkg; st reply --es face laugh --es text \"$3\"; st scroll --ei abs 230"
-  for y in 480 600 720 840 960 1080; do take $lang-6-scroll$y bash -c "$(declare -f demo st); D=$D pkg=$pkg; st ready; st scroll --ei abs $y"; done
+  take $lang-4-respuesta   bash -c "$(declare -f demo st); D=$D pkg=$pkg; st reply --es face smug --es text \"\\'$2\\'\"; st scroll --ei abs 230"
+  take $lang-5-respuesta-risa bash -c "$(declare -f demo st); D=$D pkg=$pkg; st reply --es face laugh --es text \"\\'$3\\'\"; st scroll --ei abs 230"
 }
 run es "Hoy tienes dentista a las 5 y la entrega del proyecto es mañana." "¡Listo! Te acompaño con música tranquila mientras estudias."
-run en-US "You have the dentist at 5 today, and the project is due tomorrow." "Done! I'll keep you company with some calm music while you study."
+run en-US "You have the dentist at 5 today, and the project is due tomorrow." "Done! I will keep you company with calm music while you study."
 exit 0
