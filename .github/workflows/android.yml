@@ -103,6 +103,11 @@ jobs:
           [ -n "$KEY_PASSWORD_SECRET" ] && export CAPRI_KEYSTORE_PASSWORD="$KEY_PASSWORD_SECRET" CAPRI_KEY_ALIAS="$KEY_ALIAS_SECRET" CAPRI_KEY_PASSWORD="$KEY_PASS_SECRET"
           ./gradlew --no-daemon assembleGithubRelease lintGithubRelease bundlePlayRelease
 
+      # the Kotlin unit tests (app/src/test) used to run only on PRs into `next`, never on main, which is what gets published:
+      # a red one now stops the release (the release step below only runs if every step before it passed)
+      - name: Kotlin unit tests
+        run: ./gradlew --no-daemon testGithubDebugUnitTest
+
       # (1.18, layer 2) the watch app, signed with the same key as the phone's app (the Data Layer needs the same signature)
       - name: Build the watch app (release)
         env:
