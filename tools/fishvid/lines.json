@@ -1,36 +1,48 @@
 [
  {
-  "id": "vgp-es-01-intro",
+  "id": "dom-es-01-intro",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "¡Choom! La actualización uno punto diecisiete de Capri ya está en Google Play."
+  "text": "¡Choom! Capri tiene casa nueva en internet. Su dirección ahora es get capri punto app."
  },
  {
-  "id": "vgp-es-02-pasos",
+  "id": "dom-es-02-qr",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Abre Play Store, busca Capri y toca Actualizar. Así de fácil."
+  "text": "Ahí bajas Capri para Android, iPhone y PC. Escanea el código o toca el enlace de mi descripción."
  },
  {
-  "id": "vgp-es-03-follow",
+  "id": "dom-es-03-ya",
+  "lang": "es",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "Si ya tienes Capri, no tienes que reinstalar nada. Todo sigue igual."
+ },
+ {
+  "id": "dom-es-04-follow",
   "lang": "es",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Sígueme para no perderte nada. ¡Nos vemos en Night City!"
  },
  {
-  "id": "vgp-en-01-intro",
+  "id": "dom-en-01-intro",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Choom! Capri update one point seventeen is now on Google Play."
+  "text": "Choom! Capri has a new home on the internet. Its address is now get capri dot app."
  },
  {
-  "id": "vgp-en-02-pasos",
+  "id": "dom-en-02-qr",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
-  "text": "Open the Play Store, search for Capri and tap Update. That easy."
+  "text": "You can get Capri there for Android, iPhone and PC. Scan the code or tap the link in my bio."
  },
  {
-  "id": "vgp-en-03-follow",
+  "id": "dom-en-03-ya",
+  "lang": "en",
+  "voice": "0a56e85c27c6490caf07bf61d2a229f0",
+  "text": "If you already have Capri, you don't need to reinstall anything. Everything stays the same."
+ },
+ {
+  "id": "dom-en-04-follow",
   "lang": "en",
   "voice": "0a56e85c27c6490caf07bf61d2a229f0",
   "text": "Follow me so you don't miss anything. See you in Night City!"
