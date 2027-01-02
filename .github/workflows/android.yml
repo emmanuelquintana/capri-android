@@ -264,10 +264,27 @@ jobs:
           echo "file=$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/notes.md"
 
+      # (1.18.3) a version that is already published is never touched again: merging a workflow-only or doc-only change to main
+      # used to rebuild the APK and overwrite the published one (same version, different bytes) and its notes.
+      # New version = no release with an APK yet = it is published as before.
+      - name: Is this version already published?
+        id: already
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v${{ steps.apk.outputs.version }}"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$v" --jq '[.assets[].name | select(endswith(".apk"))] | length' 2>/dev/null || echo 0)
+          if [ "${n:-0}" -gt 0 ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$v is already published with its APK: the release is left as it is (raise the version to publish a new one)"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # every build of main is published as the release of its version (a direct download link),
       # only when signed with the release key: the app updates itself from these
       - name: Publicar la versión
-        if: steps.key.outputs.signed == 'true' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        if: steps.key.outputs.signed == 'true' && steps.already.outputs.exists != 'true' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.apk.outputs.version }}
