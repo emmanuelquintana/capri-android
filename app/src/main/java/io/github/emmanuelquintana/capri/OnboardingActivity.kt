@@ -368,7 +368,7 @@ class OnboardingActivity : Activity() {
         // suggestions: what she calls everyone, until you say
         val chips = ui.row()
         for (s in listOf("choom", "jefe", "netrunner")) {
-            chips.addView(ui.button(s, Ui.Kind.LINE) { field.setText(s); field.setSelection(s.length) },
+            chips.addView(ui.button(s, Ui.Kind.LINE) { field.setText(s); field.setSelection(clampCursor(s.length, field.text?.length ?: 0)) },
                 LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { rightMargin = ui.dpi(8) })
         }
         page.addView(chips, ui.block(14))
