@@ -273,8 +273,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="v${{ steps.apk.outputs.version }}"
-          n=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$v" --jq '[.assets[].name | select(endswith(".apk"))] | length' 2>/dev/null || echo 0)
-          if [ "${n:-0}" -gt 0 ]; then
+          n=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$v" --jq '[.assets[].name | select(endswith(".apk"))] | length' 2>/dev/null) || n=0
+          case "$n" in ''|*[!0-9]*) n=0 ;; esac
+          if [ "$n" -gt 0 ]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
             echo "::notice::$v is already published with its APK: the release is left as it is (raise the version to publish a new one)"
           else
